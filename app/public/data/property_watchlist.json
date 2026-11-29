@@ -2,16 +2,18 @@
   "schemaVersion": "2.0-public-stub",
   "requiresAuth": true,
   "privacyNotice": "Internal Significance assessments, Watchlist investigative dossiers, and Staff-Only strategy notes require authenticated Preservation Houston Staff or Screener sign-in.",
-  "updatedAt": "2026-11-28T19:26:58Z",
-  "lastAutoSweepAt": "2026-11-28T19:26:58Z",
+  "updatedAt": "2026-11-29T19:50:19Z",
+  "lastAutoSweepAt": "2026-11-29T19:50:19Z",
   "lastSweepHealth": {
-    "timestamp": "2026-11-28T19:26:58Z",
+    "timestamp": "2026-11-29T19:50:19Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-10"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -38,10 +40,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": ""
+        "error": "TDLR TABS (2038 SUL ROSS): HTTP request failed or timed out; TDLR TABS (4705 LIBERTY): HTTP request failed or timed out; TDLR TABS (2531 KUESTER): HTTP request failed or timed out"
       },
       "chk-13": {
         "status": "ok",
