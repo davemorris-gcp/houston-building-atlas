@@ -1,20 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T00:56:24Z",
-  "lastSweepAt": "2026-12-01T00:47:23Z",
+  "generatedAt": "2026-12-01T18:56:53Z",
+  "lastSweepAt": "2026-12-01T18:42:51Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-02",
+  "retentionFloorDate": "2026-09-03",
   "lastSweepHealth": {
-    "timestamp": "2026-12-01T00:47:23Z",
+    "timestamp": "2026-12-01T18:42:51Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 7,
-    "failedAgencies": [
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -59,28 +57,46 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 3 attempts (<urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },
   "summary": {
-    "totalEvents": 1074,
-    "criticalCount": 450,
+    "totalEvents": 1080,
+    "criticalCount": 456,
     "warningCount": 261,
     "infoCount": 363,
     "byStream": {
       "watchlist": 0,
       "agenda": 549,
       "staff": 0,
-      "permits": 525
+      "permits": 531
     },
     "operationalNoticeCount": 23,
     "daysTracked": 90
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-01",
+      "lastRunAt": "2026-12-01T18:56:53Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 6,
+      "adverseEventCount": 6,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 6
+      }
+    },
     {
       "date": "2026-11-30",
       "lastRunAt": "2026-12-01T00:56:24Z",
@@ -1797,28 +1813,393 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-02",
-      "lastRunAt": "2026-09-02T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0771210050004:26104201",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-01",
+      "localDate": "2026-12-01",
+      "timestamp": "2026-12-01T18:56:53Z",
+      "discoveredAt": "2026-12-01T18:56:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104201): 7315 JALNA ST",
+      "summary": "7315 JALNA ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-01.",
+      "address": "7315 JALNA ST",
+      "hcad": "0771210050004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0771210050004",
+      "lat": 29.80182,
+      "lng": -95.47469,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7315 JALNA ST",
+        "address": "7315 JALNA ST",
+        "hcad_num": "0771210050004",
+        "related_hcads": [
+          "0771210050004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0771210050004",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80182,
+        "lng": -95.47469,
+        "record": {
+          "project_no": "26104201",
+          "date": "2026-12-01",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "SPARENBERG         MONICA",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0761990010005:26104192",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-01",
+      "localDate": "2026-12-01",
+      "timestamp": "2026-12-01T18:56:53Z",
+      "discoveredAt": "2026-12-01T18:56:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104192): 7922 WESTWOOD DR",
+      "summary": "7922 WESTWOOD DR (Built 1951): DEMO RES/ SEWER DISC issued 2026-12-01.",
+      "address": "7922 WESTWOOD DR",
+      "hcad": "0761990010005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0761990010005",
+      "lat": 29.79947,
+      "lng": -95.48658,
+      "yearBuilt": 1951,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7922 WESTWOOD DR",
+        "address": "7922 WESTWOOD DR",
+        "hcad_num": "0761990010005",
+        "related_hcads": [
+          "0761990010005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0761990010005",
+        "year_built": 1951,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79947,
+        "lng": -95.48658,
+        "record": {
+          "project_no": "26104192",
+          "date": "2026-12-01",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "COTE               DANIEL",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0660460380022:26104948",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-01",
+      "localDate": "2026-12-01",
+      "timestamp": "2026-12-01T18:56:53Z",
+      "discoveredAt": "2026-12-01T18:56:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104948): 839 AZALEA ST",
+      "summary": "839 AZALEA ST (Built 1945): DEMO RES/SEWER DISC issued 2026-12-01.",
+      "address": "839 AZALEA ST",
+      "hcad": "0660460380022",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0660460380022",
+      "lat": 29.82811,
+      "lng": -95.41811,
+      "yearBuilt": 1945,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "839 AZALEA ST",
+        "address": "839 AZALEA ST",
+        "hcad_num": "0660460380022",
+        "related_hcads": [
+          "0660460380022"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0660460380022",
+        "year_built": 1945,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.82811,
+        "lng": -95.41811,
+        "record": {
+          "project_no": "26104948",
+          "date": "2026-12-01",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*CAROLYN GAYLE     WILSON",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0570760770018:26051599",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-01",
+      "localDate": "2026-12-01",
+      "timestamp": "2026-12-01T18:56:53Z",
+      "discoveredAt": "2026-12-01T18:56:53Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26051599): 1301 MELBOURNE ST",
+      "summary": "1301 MELBOURNE ST (Built 1932): DEMO RES/SEWER DISC issued 2026-12-01.",
+      "address": "1301 MELBOURNE ST",
+      "hcad": "0570760770018",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0570760770018",
+      "lat": 29.81665,
+      "lng": -95.356,
+      "yearBuilt": 1932,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1301 MELBOURNE ST",
+        "address": "1301 MELBOURNE ST",
+        "hcad_num": "0570760770018",
+        "related_hcads": [
+          "0570760770018"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0570760770018",
+        "year_built": 1932,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81665,
+        "lng": -95.356,
+        "record": {
+          "project_no": "26051599",
+          "date": "2026-12-01",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "ARROYO             ENRIQUE",
+          "buyer": "",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0221400000005:26104905",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-01",
+      "localDate": "2026-12-01",
+      "timestamp": "2026-12-01T18:56:53Z",
+      "discoveredAt": "2026-12-01T18:56:53Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26104905): 3422 FRANCIS ST",
+      "summary": "3422 FRANCIS ST (Built 1950): D.B./RESIDENTIAL/DEMO/ APT#4 issued 2026-12-01.",
+      "address": "3422 FRANCIS ST",
+      "hcad": "0221400000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0221400000005",
+      "lat": 29.72795,
+      "lng": -95.35294,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3422 FRANCIS ST",
+        "address": "3422 FRANCIS ST",
+        "hcad_num": "0221400000005",
+        "related_hcads": [
+          "0221400000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0221400000005",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72795,
+        "lng": -95.35294,
+        "record": {
+          "project_no": "26104905",
+          "date": "2026-12-01",
+          "permit_type": "4D",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "D.B./RESIDENTIAL/DEMO/ APT#4",
+          "owner_occupant": "*LEMA PROPERTIES LP C/O RYAN CASTILLO",
+          "buyer": "",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0012330000010:26104898",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-01",
+      "localDate": "2026-12-01",
+      "timestamp": "2026-12-01T18:56:53Z",
+      "discoveredAt": "2026-12-01T18:56:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104898): 1103 CHARTRES ST",
+      "summary": "1103 CHARTRES ST (Built 1940): DEMO BLD/ SEWER DISC issued 2026-12-01.",
+      "address": "1103 CHARTRES ST",
+      "hcad": "0012330000010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0012330000010",
+      "lat": 29.75069,
+      "lng": -95.35689,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1103 CHARTRES ST",
+        "address": "1103 CHARTRES ST",
+        "hcad_num": "0012330000010",
+        "related_hcads": [
+          "0012330000010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0012330000010",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.75069,
+        "lng": -95.35689,
+        "record": {
+          "project_no": "26104898",
+          "date": "2026-12-01",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO BLD/ SEWER DISC",
+          "owner_occupant": "*NATIONAL ADVERTISING CO",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
     {
       "id": "agenda:item:2026-12-03:2026-1760:added",
       "stream": "agenda",

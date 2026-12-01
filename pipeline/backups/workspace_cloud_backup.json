@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "description": "Public Approved_Edits historical map overrides backup (private monitoring and Staff-Only snapshots are stored separately in the restricted Google Drive Atlas_Monitoring_Backups vault).",
   "counts": {
-    "approvedOverrides": 157
+    "approvedOverrides": 158
   },
   "approvedOverrides": {
     "0031860000004": {
@@ -34,6 +34,22 @@
       "building_name": "Bethel Baptist Church Building",
       "alt_names": "",
       "bld_style": "Gothic Revival",
+      "architect": "",
+      "geometry_geojson": ""
+    },
+    "0051290000009": {
+      "hcad_num": "0051290000009",
+      "address": "1807 CROCKETT ST",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "High First Ward Historic District",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
       "architect": "",
       "geometry_geojson": ""
     },
