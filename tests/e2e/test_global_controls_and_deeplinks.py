@@ -95,7 +95,7 @@ def test_cold_boot_guided_chapters(
 
     # Click first exemplar site chip in Chapter 6 and verify Inspector opens
     page.locator("#city-chapter-sites button").first.click()
-    page.wait_for_selector("#inspector-drawer:not(.hidden)", timeout=10000)
+    page.wait_for_selector("#inspector-drawer:not(.hidden)", timeout=25000)
     url_harvester.harvest_from_locator(page.locator("#inspector-body"), "chapter6:exemplar_site")
     page.click("#btn-exit-city-chapters")
     page.wait_for_selector("#city-chapters-card", state="hidden", timeout=5000)

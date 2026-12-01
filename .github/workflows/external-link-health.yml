@@ -45,7 +45,7 @@ jobs:
 
       - name: Harvest Rendered External Links Across All 45 Stratified UI Archetypes
         working-directory: pipeline
-        run: uv run --no-sync pytest ../tests/e2e -n auto -v
+        run: uv run --no-sync pytest ../tests/e2e -n 2 -v
 
       - name: Crawl Live External Archive & Municipal URLs
         run: node scripts/check_external_links.mjs --report-only

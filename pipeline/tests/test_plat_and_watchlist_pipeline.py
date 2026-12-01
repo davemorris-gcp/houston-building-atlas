@@ -4232,3 +4232,83 @@ def test_restore_rotated_public_hearing_notices_guards_ph_shifts_and_graduated_a
     assert cur_cyc["reviews"]["PH-001"]["tier"] == "2"
 
 
+def test_historical_spreadsheet_index_preserves_prior_cycle_pdf_when_later_cycle_posts() -> None:
+    """Verify a later 2026-12-03 spreadsheet row does not overwrite 2026-10-15 history when building 2026-10-29."""
+    by_app: dict[str, dict] = {}
+    by_subdiv: dict[str, dict] = {}
+    by_app_hist: dict[str, list[dict]] = {}
+    by_subdiv_hist: dict[str, list[dict]] = {}
+    hdr = {"A": "Plat Name", "B": "App No", "AE": "Plat Link"}
+    oct15_rows = [
+        hdr,
+        {"A": "Andores Rest", "B": "2026-1647", "AE": "https://example.org/2026-1647.pdf"},
+    ]
+    dec03_rows = [
+        hdr,
+        {"A": "Andores Rest", "B": "2026-1736", "AE": "https://example.org/2026-1736_v2.pdf"},
+    ]
+    fpw._index_historical_spreadsheet_rows(
+        "2026-10-15", oct15_rows, by_app, by_subdiv, by_app_hist, by_subdiv_hist
+    )
+    fpw._index_historical_spreadsheet_rows(
+        "2026-12-03", dec03_rows, by_app, by_subdiv, by_app_hist, by_subdiv_hist
+    )
+
+    scraped_cyc = {
+        "cycle_iso": "2026-10-29",
+        "meeting_date": "October 29, 2026",
+        "file_name": "Plat-Current-Agenda-Spreadsheet-10-29-2026.xlsx",
+        "xlsx_url": "https://example.org/Plat-Current-Agenda-Spreadsheet-10-29-2026.xlsx",
+        "outline_url": "https://example.org/102926.pdf",
+        "raw_rows": [hdr],
+        "dpv_items": [],
+        "sec4_hearing_names": ["Andores Rest"],
+        "sec4_hearing_date_iso": "2026-11-12",
+        "sec3_hearing_names": [],
+        "outline_items_by_name": {},
+        "outline_items_by_app": {},
+    }
+    notices_bundle = {
+        "all_notices": [
+            {
+                "ref": "2026-1736",
+                "name": "Andores Rest",
+                "noticePdf": "https://example.org/2026-1736_PH.pdf",
+                "hearingDateIso": "2026-11-12",
+                "isDpv": False,
+            }
+        ],
+        "notices_by_ref": {},
+        "notices_by_name": {},
+        "historical_by_app": by_app,
+        "historical_by_subdiv": by_subdiv,
+        "historical_by_app_history": by_app_hist,
+        "historical_by_subdiv_history": by_subdiv_hist,
+        "plattracker_by_app": {},
+        "plattracker_spatial": {},
+    }
+    empty_idx = {
+        "hcad_map": {}, "curated_overrides": {}, "addr_exact": {}, "addr_nodir": {},
+        "street_centroids": {}, "buildings_by_hcad": {}, "subdiv_index": {}, "snbr_index": {},
+        "landmarks_by_hcad": {}, "good_brick_by_hcad": {}, "smls_by_subdiv": {}, "active_alerts_by_hcad": {},
+    }
+    cyc_out = fpw.build_single_cycle_dataset(empty_idx, scraped_cyc, notices_bundle)
+    andores = next(it for it in cyc_out["items"] if it["name"] == "Andores Rest")
+    assert andores["linkedAppNo"] == "2026-1647"
+    assert andores["linkedSourceCycle"] == "2026-10-15"
+    assert andores["pdf"] == "https://example.org/2026-1647.pdf"
+
+    # Also verify _restore_rotated_public_hearing_notices carries forward pdf/linkedAppNo/linkedSourceCycle
+    re_scraped = {
+        "cycleKey": "2026-10-29",
+        "items": [{"app": "2026-1736", "name": "Andores Rest", "pdf": "", "noticePdf": "", "atlas": {}}],
+        "reviews": {},
+    }
+    fpw._restore_rotated_public_hearing_notices(re_scraped, cyc_out)
+    restored = re_scraped["items"][0]
+    assert restored["pdf"] == "https://example.org/2026-1647.pdf"
+    assert restored["linkedAppNo"] == "2026-1647"
+    assert restored["linkedSourceCycle"] == "2026-10-15"
+
+
+

@@ -2877,32 +2877,46 @@ def _index_historical_spreadsheet_rows(
     raw_rows: list[dict[str, str]],
     by_app: dict[str, dict],
     by_subdiv: dict[str, dict],
+    by_app_history: dict[str, list[dict]] | None = None,
+    by_subdiv_history: dict[str, list[dict]] | None = None,
 ) -> None:
     """Index spreadsheet rows chronologically by app number and ordinal-preserving Subdivision Name."""
     if not raw_rows or len(raw_rows) <= 1:
         return
     col_map = _build_col_map_from_header_row(raw_rows[0])
+
+    def _merge_preferring_nonempty(prev: dict | None, cur: dict) -> dict:
+        if not prev:
+            return dict(cur)
+        merged = dict(prev)
+        for fk, fv in cur.items():
+            if fv or fk not in merged:
+                merged[fk] = fv
+        return merged
+
+    def _record_cycle_snapshot(hist_map: dict[str, list[dict]] | None, key: str, rec: dict) -> None:
+        if hist_map is None or not key:
+            return
+        entries = hist_map.setdefault(key, [])
+        if entries and entries[-1].get("sourceCycleIso") == cycle_iso and entries[-1].get("app", "").upper() == rec.get("app", "").upper():
+            entries[-1] = _merge_preferring_nonempty(entries[-1], rec)
+        else:
+            entries.append(dict(rec))
+
     for r in raw_rows[1:]:
         rec = {k: (r.get(col, "").strip() if col else "") for k, col in col_map.items()}
         if not rec["app"] and not rec["name"]:
             continue
         rec["sourceCycleIso"] = cycle_iso
 
-        def _merge_preferring_nonempty(prev: dict | None, cur: dict) -> dict:
-            if not prev:
-                return dict(cur)
-            merged = dict(prev)
-            for fk, fv in cur.items():
-                if fv or fk not in merged:
-                    merged[fk] = fv
-            return merged
-
         app_key = rec["app"].upper()
         if app_key:
             by_app[app_key] = _merge_preferring_nonempty(by_app.get(app_key), rec)
+            _record_cycle_snapshot(by_app_history, app_key, rec)
         sub_key = normalize_historical_subdivision_key(rec["name"])
         if sub_key:
             by_subdiv[sub_key] = _merge_preferring_nonempty(by_subdiv.get(sub_key), rec)
+            _record_cycle_snapshot(by_subdiv_history, sub_key, rec)
 
 
 def _extract_xlsx_cycle_iso_from_url(url: str) -> str:
@@ -3359,6 +3373,8 @@ def fetch_multi_cycle_agendas_and_notices(max_cycles: int = 6) -> dict:
     PLAT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     historical_by_app: dict[str, dict] = {}
     historical_by_subdiv: dict[str, dict] = {}
+    historical_by_app_history: dict[str, list[dict]] = {}
+    historical_by_subdiv_history: dict[str, list[dict]] = {}
 
     cycles_scraped: dict[str, dict] = {}
     all_chronological_xlsx_isos = sorted(xlsx_by_iso.keys())
@@ -3391,7 +3407,14 @@ def fetch_multi_cycle_agendas_and_notices(max_cycles: int = 6) -> dict:
                 except Exception:
                     x_bytes = None
         raw_rows = parse_xlsx_bytes(x_bytes) if x_bytes else []
-        _index_historical_spreadsheet_rows(c_iso, raw_rows, historical_by_app, historical_by_subdiv)
+        _index_historical_spreadsheet_rows(
+            c_iso,
+            raw_rows,
+            historical_by_app,
+            historical_by_subdiv,
+            by_app_history=historical_by_app_history,
+            by_subdiv_history=historical_by_subdiv_history,
+        )
 
         if c_iso not in selected_set:
             continue
@@ -3506,6 +3529,8 @@ def fetch_multi_cycle_agendas_and_notices(max_cycles: int = 6) -> dict:
         "all_notices": all_notices,
         "historical_by_app": historical_by_app,
         "historical_by_subdiv": historical_by_subdiv,
+        "historical_by_app_history": historical_by_app_history,
+        "historical_by_subdiv_history": historical_by_subdiv_history,
         "plattracker_by_app": plattracker_by_app,
         "scrapeFailed": bool(scrape_errors),
         "error": "; ".join(scrape_errors),
@@ -4010,6 +4035,26 @@ def build_single_cycle_dataset(
     # Backfill notice-only C3N and Sec. III/IV PH-* items from historical 2026 Plat Tracker spreadsheets (F2-07, DF-7)
     hist_by_app = notices_bundle.get("historical_by_app") or {}
     hist_by_subdiv = notices_bundle.get("historical_by_subdiv") or {}
+    hist_by_app_history = notices_bundle.get("historical_by_app_history") or {}
+    hist_by_subdiv_history = notices_bundle.get("historical_by_subdiv_history") or {}
+
+    def _pick_historical_on_or_before(
+        entries: list[dict] | None,
+        fallback: dict | None,
+        require_name_match: str = "",
+    ) -> dict | None:
+        candidates = list(reversed(entries)) if entries else ([fallback] if isinstance(fallback, dict) else [])
+        for cand in candidates:
+            if not isinstance(cand, dict):
+                continue
+            cand_cyc = str(cand.get("sourceCycleIso") or "")
+            if cand_cyc and default_pc_iso and cand_cyc > default_pc_iso:
+                continue
+            if require_name_match and not _notice_name_compatible(require_name_match, cand.get("name", "")):
+                continue
+            return cand
+        return None
+
     for it in items:
         app_upper = str(it.get("app") or "").strip().upper()
         is_ph_placeholder = app_upper.startswith("PH-")
@@ -4019,20 +4064,19 @@ def build_single_cycle_dataset(
         if not needs_hist:
             continue
         hist: dict | None = None
-        if not is_ph_placeholder and app_upper in hist_by_app:
-            cand_h = hist_by_app[app_upper]
-            cand_cyc = str(cand_h.get("sourceCycleIso") or "")
-            if (not cand_cyc or cand_cyc <= default_pc_iso) and _notice_name_compatible(
-                it.get("name", ""), cand_h.get("name", "")
-            ):
-                hist = cand_h
+        if not is_ph_placeholder:
+            hist = _pick_historical_on_or_before(
+                hist_by_app_history.get(app_upper),
+                hist_by_app.get(app_upper),
+                require_name_match=str(it.get("name") or ""),
+            )
         if hist is None:
             sub_key = normalize_historical_subdivision_key(it.get("name", ""))
-            if sub_key and sub_key in hist_by_subdiv:
-                cand_s = hist_by_subdiv[sub_key]
-                cand_cyc = str(cand_s.get("sourceCycleIso") or "")
-                if not cand_cyc or cand_cyc <= default_pc_iso:
-                    hist = cand_s
+            if sub_key:
+                hist = _pick_historical_on_or_before(
+                    hist_by_subdiv_history.get(sub_key),
+                    hist_by_subdiv.get(sub_key),
+                )
         if not hist:
             continue
         hist_app = str(hist.get("app") or "").strip()
@@ -5004,7 +5048,16 @@ def _restore_rotated_public_hearing_notices(cyc_data: dict, prev_cyc: dict) -> N
                 p_match = cand_by_name
         if not p_match or not p_match.get("noticePdf"):
             continue
-        for carry_k in ("noticePdf", "hearingDateIso", "hearingDate", "noticeLocation", "varianceSummary"):
+        for carry_k in (
+            "noticePdf",
+            "hearingDateIso",
+            "hearingDate",
+            "noticeLocation",
+            "varianceSummary",
+            "pdf",
+            "linkedAppNo",
+            "linkedSourceCycle",
+        ):
             if p_match.get(carry_k) and not it.get(carry_k):
                 it[carry_k] = p_match[carry_k]
         it["_c"] = classify_item(it, cyc_data.get("reviews", {}).get(it_app))

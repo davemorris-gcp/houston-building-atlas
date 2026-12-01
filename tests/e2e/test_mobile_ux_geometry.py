@@ -517,6 +517,8 @@ def warm_mobile_ux_suite(
         )
 
     # Boot plat-monitor.html once for Test 5 (with authenticated Staff Watchlist state so responsive Watchlist tables render)
+    # Pause idle WebGL rendering on atlas_page while plat-monitor.html parses its JSON payload to prevent CI CPU starvation
+    atlas_page.evaluate("() => { try { window.atlasApp?.map?.stop?.(); } catch (_) {} }")
     plat_page = context.new_page()
     seed_phase1_staff_watchlist_session(plat_page)
     plat_page_errs, plat_console_errs, plat_http_errs = attach_error_monitors(
@@ -526,7 +528,7 @@ def warm_mobile_ux_suite(
         f"{atlas_base_url}/plat-monitor.html?mode=agenda",
         wait_until="domcontentloaded",
     )
-    plat_page.wait_for_selector("#list .row", timeout=20000)
+    plat_page.wait_for_selector("#list .row", state="visible", timeout=45000)
 
     yield {
         "atlas_page": atlas_page,

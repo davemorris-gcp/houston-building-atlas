@@ -4,7 +4,11 @@ Municipal Permit Shorthand Decoder + Official HCAD Permit Type Category Shard Re
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Any
+
+DATA_DIR = Path(__file__).resolve().parents[2] / "app" / "public" / "data"
 
 from conftest import (
     DEFAULT_E2E_VIEWPORT,
@@ -260,11 +264,44 @@ def test_milestone14_early_warning_permit_and_watchlist_plain_english(
         "Expected .inspector-permit-filing-plain inside .inspector-permit-filing-box for 2000 Smith St"
     )
     assert any(
-        "Texas DSHS" in t or "asbestos" in t.lower() or "TDLR" in t or "311" in t
+        "Stage 1 pre-demolition plumbing permit" in t
+        or "Stage 2 structural demolition permit" in t
+        or "Texas DSHS" in t
+        or "asbestos" in t.lower()
+        or "TDLR" in t
+        or "311" in t
         for t in inspector_plain_notes
     ), f"Unexpected inspector plain notes for 2000 Smith St: {inspector_plain_notes}"
     for note in inspector_plain_notes:
         assert "\u2010" not in note and "\u2013" not in note and "\u2014" not in note
+
+    # 1b. If 2000 Smith St's DSHS notice has aged past the active window, verify an active DSHS parcel in Inspector
+    if not any("Texas DSHS" in t or "asbestos" in t.lower() for t in inspector_plain_notes):
+        alerts_doc = json.loads((DATA_DIR / "active_permit_alerts.json").read_text(encoding="utf-8"))
+        dshs_row = next(
+            (
+                r for r in (alerts_doc.get("alerts") or [])
+                if r.get("hcad_num") and r.get("dshs_notifications")
+            ),
+            None,
+        )
+        assert dshs_row is not None, "Expected at least one active TX DSHS alert in active_permit_alerts.json"
+        dshs_hcad = str(dshs_row["hcad_num"]).split("#")[0].strip()
+        page.goto(f"{atlas_base_url}/#hcad={dshs_hcad}", wait_until="domcontentloaded")
+        page.wait_for_function(
+            """() => {
+                const notes = Array.from(
+                    document.querySelectorAll('#inspector-body .inspector-permit-filing-box .inspector-permit-filing-plain')
+                ).map((el) => el.textContent || '');
+                return notes.some((t) => t.includes('Texas DSHS') || t.toLowerCase().includes('asbestos'));
+            }""",
+            timeout=25000,
+        )
+        dshs_plain_notes = page.locator(
+            "#inspector-body .inspector-permit-filing-box .inspector-permit-filing-plain"
+        ).all_inner_texts()
+        for note in dshs_plain_notes:
+            assert "\u2010" not in note and "\u2013" not in note and "\u2014" not in note
 
     # 2. Open the Early-Warning Permit Watch Modal and verify .pw-item-filing-plain inside .pw-item-filing
     page.evaluate("() => window.atlasApp.openPermitWatchModal('all')")
