@@ -54,7 +54,7 @@ Every day at 7:00 AM Central Time (`.github/workflows/update_live_permits.yml`),
 
 1. **Check #4: Corporate Entity Verification (`TX Comptroller Sales & Franchise Tax`)**
    - **Automated Endpoints:** `data.texas.gov` Socrata REST APIs for Active Sales Tax Permit Holders (`https://data.texas.gov/resource/jrea-zgmq.json`) and Active Franchise Taxpayers (`https://data.texas.gov/resource/9cir-efmm.json`), querying Harris County / Houston perimeter street addresses and known LLC/DBA names (`Smith St C Store LLC`, `OB Texas Properties LLC`).
-   - **Assisted Fallbacks (when no franchise tax filing exists yet):** Direct `Portal Resources` links to Texas Comptroller Taxable Entity Search (`https://comptroller.texas.gov/taxes/franchise/account-status/search`), Bizapedia (`https://www.bizapedia.com/`), Google Web Search, and TX SOSDirect (`https://direct.sos.state.tx.us/acct/acct-login.asp`).
+   - **Assisted Fallbacks (when no franchise tax filing exists yet):** Direct `Portal Resources` links to Texas Comptroller Taxable Entity Search (`https://mycpa.cpa.state.tx.us/coa/`), Bizapedia (`https://www.bizapedia.com/`), and Google Web Search (replacing retired legacy TX SOSDirect `direct.sos.state.tx.us/acct/acct-login.asp`).
 2. **Check #5: HCAD Ownership & Classification (`HCADGIS` / CAMA)**
    - **Automated Endpoints:** Live HCAD ArcGIS REST MapServer (`https://arcweb.hcad.org/server/rest/services/public/public_query/MapServer/0/query`) and annual HCAD CAMA real property tables, detecting owner-of-record transfers, mailing address changes, valuation shifts, and state land-use reclassifications.
 3. **Check #6: Liquor Licensing (`TABC Public Inquiry & Open Data`)**

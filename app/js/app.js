@@ -11982,9 +11982,9 @@ export class HoustonAtlasApp {
     );
 
     const COH_TAX_BROCHURE_URL =
-      "https://www.houstontx.gov/planning/HistoricPres/docs_pdfs/hist-incentives-broch.pdf";
+      "https://www.houstontx.gov/ecodev/historic-site-tax-exemption";
     const COH_PLM_BROCHURE_URL =
-      "https://www.houstontx.gov/planning/HistoricPres/docs_pdfs/histpres_benefits_brochure.pdf";
+      "https://www.houstontx.gov/sites/default/files/migrated/planning/HistoricPres/docs_pdfs/histpres_benefits_brochure.pdf";
     const THC_TAX_CREDIT_URL =
       "https://thc.texas.gov/preserve/projects-and-programs/preservation-tax-incentives";
     const NPS_TAX_CREDIT_URL = "https://www.nps.gov/subjects/taxincentives/index.htm";
@@ -13429,12 +13429,12 @@ export class HoustonAtlasApp {
           HAHC &amp; COA Guidelines &#8599;
         </a>
         <a
-          href="https://www.houstontx.gov/planning/HistoricPres/docs_pdfs/hist-incentives-broch.pdf"
+          href="https://www.houstontx.gov/ecodev/historic-site-tax-exemption"
           target="_blank"
           rel="noopener noreferrer"
           class="rk-action-btn secondary"
         >
-          COH Historic Tax Exemption Guide (PDF) &#8599;
+          COH Historic Tax Exemption Guide &#8599;
         </a>`;
     } else {
       step5Summary =
@@ -13466,7 +13466,7 @@ export class HoustonAtlasApp {
     } else {
       step5BtnsHtml += `
         <a
-          href="https://www.houstontx.gov/planning/Neighborhood/docs_pdfs/MLS_Brochure.pdf"
+          href="https://www.houstontx.gov/sites/default/files/migrated/planning/Neighborhood/docs_pdfs/MLS_Brochure.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="rk-action-btn secondary"
@@ -22405,7 +22405,7 @@ export class HoustonAtlasApp {
     const isNorhill = distName.toLowerCase().includes("norhill");
     const norhillGuidelineNote = isNorhill
       ? `<div style="padding:6px 8px;border-radius:6px;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.4);font-size:11px;color:#FEF3C7;">
-          <strong>Oct 2026 Design Guidelines Update:</strong> HAHC published the <a href="https://www.houstontx.gov/planning/Commissions/hahc_100826/C_Norhill_Redline_Draft_Oct_26.pdf" target="_blank" rel="noopener noreferrer" style="color:#FDE047;text-decoration:underline;font-weight:700;">Norhill Historic District Design Guidelines Redline Draft (PDF) &#8599;</a> on the October 8, 2026 docket.
+          <strong>Oct 2026 Design Guidelines Update:</strong> HAHC published the <a href="https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/hahc_100826/C_Norhill_Redline_Draft_Oct_26.pdf" target="_blank" rel="noopener noreferrer" style="color:#FDE047;text-decoration:underline;font-weight:700;">Norhill Historic District Design Guidelines Redline Draft (PDF) &#8599;</a> on the October 8, 2026 docket.
         </div>`
       : "";
 

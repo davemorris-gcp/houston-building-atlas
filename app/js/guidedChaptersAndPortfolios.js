@@ -49,7 +49,7 @@ export const CITY_HISTORY_CHAPTERS = [
       },
       {
         label: "COH Landmark Report 98L057 (Kellum-Noble House)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/98L057_Kellum-Noble_House_212_Dallas.pdf",
+        url: "https://web.archive.org/web/20170203044541/http://www.houstontx.gov/planning/HistoricPres/landmarks/98L057_Kellum_Noble_House_212_Dallas.pdf",
       },
     ],
     viewport: { lng: -95.3645, lat: 29.7608, zoom: 14.3, pitch: 0 },
@@ -189,7 +189,7 @@ export const CITY_HISTORY_CHAPTERS = [
       },
       {
         label: "COH Landmark Report 09L218 (Courtlandt Place)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/09L218_24_Courtlandt_Pl.pdf",
+        url: "https://web.archive.org/web/20170202180900/https://www.houstontx.gov/planning/HistoricPres/landmarks/09L218_24_Courtlandt_Pl.pdf",
       },
     ],
     viewport: { lng: -95.3915, lat: 29.7765, zoom: 13.0, pitch: 0 },
@@ -326,7 +326,7 @@ export const CITY_HISTORY_CHAPTERS = [
       },
       {
         label: "COH Landmark Report 12L271 (Glenbrook Valley)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf",
+        url: "https://web.archive.org/web/20200603092827/https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf",
       },
       {
         label: "TSHA Handbook of Texas: Astrodome",
@@ -643,7 +643,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 16L315 (2115 Glen Haven Blvd)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/16L315_2115_Glen_Haven.pdf",
+        url: "https://web.archive.org/web/20170202112348/http://www.houstontx.gov/planning/HistoricPres/landmarks/16L315_2115_Glen_Haven.pdf",
       },
     ],
   },
@@ -679,7 +679,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Protected Landmark Report 06PL21 (Connelly House)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/06PL21_Connelly_House_218_Avondale.pdf",
+        url: "https://web.archive.org/web/20170202235825/http://www.houstontx.gov/planning/HistoricPres/landmarks/06PL21_Connelly_House_218_Avondale.pdf",
       },
     ],
   },
@@ -691,7 +691,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Protected Landmark Report 06PL21 (Connelly House)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/06PL21_Connelly_House_218_Avondale.pdf",
+        url: "https://web.archive.org/web/20170202235825/http://www.houstontx.gov/planning/HistoricPres/landmarks/06PL21_Connelly_House_218_Avondale.pdf",
       },
     ],
   },
@@ -715,7 +715,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 13L276 (Bland House, 3262 Ella Lee Ln)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/13L276_3262_Ella_Lee_Bland_House.pdf",
+        url: "https://web.archive.org/web/20170202231038/http://www.houstontx.gov/planning/HistoricPres/landmarks/13L276_3262_Ella_Lee_Bland_House.pdf",
       },
     ],
   },
@@ -727,7 +727,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 00L085 (506 Main St)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/00L085_506_Main_Barringer-Norton.pdf",
+        url: "https://web.archive.org/web/20161228202152/https://houstontx.gov/planning/HistoricPres/landmarks/00L085_506_Main_Barringer-Norton.pdf",
       },
     ],
   },
@@ -739,7 +739,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 06L170 (Audrey Jones Beck House)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/06L170_Audrey_Jones_Beck_House_3223_Inwood.pdf",
+        url: "https://web.archive.org/web/20170221181626/http://www.houstontx.gov/planning/HistoricPres/landmarks/06L170_Audrey_Jones_Beck_House_3223_Inwood.pdf",
       },
     ],
   },
@@ -775,7 +775,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 03L110 (Fire Station No. 3)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/03L110_Fire_Station_No3_1919_Houston_Ave.pdf",
+        url: "https://web.archive.org/web/20161228205740/https://houstontx.gov/planning/HistoricPres/landmarks/03L110_Fire_Station_No3_1919_Houston_Ave.pdf",
       },
     ],
   },
@@ -787,7 +787,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Protected Landmark Report 06PL32 (1915 Bellmeade Rd)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/06PL32_Hal_and_Iley_Nunn_Davis_House_1915_Bellmeade.pdf",
+        url: "https://web.archive.org/web/20170203155132/https://www.houstontx.gov/planning/HistoricPres/landmarks/06PL32_Hal_and_Iley_Nunn_Davis_House_1915_Bellmeade.pdf",
       },
     ],
   },
@@ -799,7 +799,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 02L097 (Gulf Building)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf",
+        url: "https://web.archive.org/web/20170210205524/http://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf",
       },
     ],
   },
@@ -859,7 +859,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 12L271 (Muscanere House)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf",
+        url: "https://web.archive.org/web/20200603092827/https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf",
       },
     ],
   },
@@ -871,7 +871,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 96L037 (Antioch Baptist Church)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/96L037_Antioch_Missionary_Baptist_Church_500_Clay.pdf",
+        url: "https://web.archive.org/web/20161228210955/https://houstontx.gov/planning/HistoricPres/landmarks/96L037_Antioch_Missionary_Baptist_Church_500_Clay.pdf",
       },
     ],
   },
@@ -1015,7 +1015,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 12L271 (Glenbrook Valley)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf",
+        url: "https://web.archive.org/web/20200603092827/https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf",
       },
     ],
   },
@@ -1039,7 +1039,7 @@ export const ARCHITECT_AND_STYLE_BIOGRAPHIES = {
     citations: [
       {
         label: "COH Landmark Report 02L097 (Gulf Building)",
-        url: "https://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf",
+        url: "https://web.archive.org/web/20170210205524/http://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf",
       },
       {
         label: "HPL Digital Archives: T.G.C.A. Monthly Bulletin (May 1923)",

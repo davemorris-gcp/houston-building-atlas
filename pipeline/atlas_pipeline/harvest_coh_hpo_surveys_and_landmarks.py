@@ -215,7 +215,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "STANDARD",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Germantown_Inventory.pdf",
         "designation_report_key": "",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/guidelines/Design-Guidelines-Germantown.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/migrated/planning/HistoricPres/guidelines/Design-Guidelines-Germantown.pdf",
         "map_key": "",
     },
     "Glenbrook Valley Historic District": {
@@ -239,7 +239,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "STANDARD",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Houston_Heights_East_Inventory.pdf",
         "designation_report_key": "",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/guidelines/Design-Guidelines-Heights.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/planning/2026/Design-Guidelines-Heights.pdf",
         "map_key": "",
     },
     "Houston Heights South Historic District": {
@@ -247,7 +247,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "STANDARD",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Houston_Heights_South_Inventory.pdf",
         "designation_report_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricProperties_2010/pending/HHS_HD_report.pdf",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/guidelines/Design-Guidelines-Heights.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/planning/2026/Design-Guidelines-Heights.pdf",
         "map_key": "",
     },
     "Houston Heights West Historic District": {
@@ -255,7 +255,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "STANDARD",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Houston_Heights_West_Inventory.pdf",
         "designation_report_key": "",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/guidelines/Design-Guidelines-Heights.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/planning/2026/Design-Guidelines-Heights.pdf",
         "map_key": "",
     },
     "Main Street/Market Square Historic District": {
@@ -271,7 +271,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "NORHILL_STATUS_LAST",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Norhill_Inventory.pdf",
         "designation_report_key": "",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/norhill/Norhill-Design-Guidelines_Jan2026_CQ-FINAL_draft.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/migrated/planning/HistoricPres/norhill/Norhill-Design-Guidelines_Jan2026_CQ-FINAL_draft.pdf",
         "map_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/pj17025_Norhill.pdf",
     },
     "Old Sixth Ward Historic District": {
@@ -279,7 +279,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "OLD_SIXTH_WARD_STATUS_ONLY",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Old_Sixth_Ward_Inventory.pdf",
         "designation_report_key": "",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/guidelines/Design-Guidelines-Old-Sixth-Ward.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/migrated/planning/HistoricPres/guidelines/Design-Guidelines-Old-Sixth-Ward.pdf",
         "map_key": "",
     },
     "Shadow Lawn Historic District": {
@@ -295,7 +295,7 @@ DISTRICT_MANIFEST: dict[str, dict[str, str]] = {
         "layout": "STANDARD",
         "inventory_key": "https://www.houstontx.gov/planning/HistoricPres/HistoricPreservationManual/docs_pdfs/Starkweather_Inventory.pdf",
         "designation_report_key": "",
-        "guidelines_key": "https://www.houstontx.gov/planning/HistoricPres/guidelines/Design-Guidelines-Starkweather.pdf",
+        "guidelines_key": "https://www.houstontx.gov/sites/default/files/migrated/planning/HistoricPres/guidelines/Design-Guidelines-Starkweather.pdf",
         "map_key": "",
     },
     "West Eleventh Place Historic District": {

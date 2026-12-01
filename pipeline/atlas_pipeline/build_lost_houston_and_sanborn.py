@@ -293,10 +293,6 @@ LOST_HOUSTON_PART_3 = [
         "good_brick_years": [1979],
         "good_brick_summary": "1979 Good Brick Award (Thomas Thompson)",
         "watchlist_id": "prop-kirby-mansion",
-        "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Kirby_Mansion_Houston.jpg/960px-Kirby_Mansion_Houston.jpg",
-        "photo_credit": "Wikimedia Commons (CC BY-SA 4.0) - Historic view of John Henry Kirby Mansion at 2000 Smith St.",
-        "photo_year": 2012,
-        "photo_era_label": "Pre-Demolition Photograph (2000 Smith St., 1894-2026)",
         "source_url": "https://www.tshaonline.org/handbook/entries/kirby-john-henry",
         "blurb": (
             "Built in 1894 for businessman J. S. Price and purchased in 1896 by Texas lumber magnate John Henry Kirby "

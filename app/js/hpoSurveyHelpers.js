@@ -969,10 +969,25 @@ export function resolveCohLandmarkOverlayMetadata(overlaysData, props = {}, titl
   let relocationNote = String(props.relocation_note || "");
   let histContract = props.hist_contract || null;
 
+  const isLegacyBareCohPdf = (u) =>
+    /^https?:\/\/(?:www\.)?houstontx\.gov\/planning\/.+\.pdf$/i.test(String(u || "").trim());
+  const canonicalCohPdfKey = (u) =>
+    String(u || "")
+      .trim()
+      .replace(/^https?:\/\/web\.archive\.org\/web\/\d+(?:[a-z_]+)?\//i, "")
+      .replace(
+        /^https?:\/\/(?:www\.)?houstontx\.gov(?::\d+)?\/sites\/default\/files\/migrated\//i,
+        "https://www.houstontx.gov/"
+      )
+      .replace(/^https?:\/\/(?:www\.)?houstontx\.gov(?::\d+)?\//i, "https://www.houstontx.gov/")
+      .toLowerCase();
+
   const idx = getLandmarkOverlayIndex(overlaysData);
   const needsLandmarkHydration =
     !reportPdfUrl ||
     !secondaryPdfUrl ||
+    isLegacyBareCohPdf(reportPdfUrl) ||
+    isLegacyBareCohPdf(secondaryPdfUrl) ||
     !landmarkCode ||
     !landmarkSummary ||
     !builder ||
@@ -1015,7 +1030,11 @@ export function resolveCohLandmarkOverlayMetadata(overlaysData, props = {}, titl
 
     for (const cand of candidates) {
       const { lp, lHcad, lName, lAddr, lAddrKey, lAddrKeys } = cand;
-      if (reportPdfUrl && lp.report_pdf_url && reportPdfUrl !== lp.report_pdf_url) {
+      if (
+        reportPdfUrl &&
+        lp.report_pdf_url &&
+        canonicalCohPdfKey(reportPdfUrl) !== canonicalCohPdfKey(lp.report_pdf_url)
+      ) {
         continue;
       }
       const titleMatched = Boolean(normTitle && lName && normTitle === lName);
@@ -1053,8 +1072,14 @@ export function resolveCohLandmarkOverlayMetadata(overlaysData, props = {}, titl
           (!normAddrKey || !lAddrKey || hasNormKeyOverlap)
       );
       if (titleMatched || addrMatched || singleHcadMatched) {
-        if (!reportPdfUrl && lp.report_pdf_url) reportPdfUrl = String(lp.report_pdf_url);
-        if (!secondaryPdfUrl && lp.secondary_pdf_url) secondaryPdfUrl = String(lp.secondary_pdf_url);
+        if (lp.report_pdf_url && (!reportPdfUrl || isLegacyBareCohPdf(reportPdfUrl))) {
+          reportPdfUrl = String(lp.report_pdf_url);
+        }
+        if (isLegacyBareCohPdf(secondaryPdfUrl) && Object.prototype.hasOwnProperty.call(lp, "secondary_pdf_url")) {
+          secondaryPdfUrl = lp.secondary_pdf_url ? String(lp.secondary_pdf_url) : "";
+        } else if (!secondaryPdfUrl && lp.secondary_pdf_url) {
+          secondaryPdfUrl = String(lp.secondary_pdf_url);
+        }
         if (!landmarkCode) landmarkCode = String(lp.plm_num || lp.lm_num || "");
         if (!landmarkSummary) landmarkSummary = String(lp.pdf_summary || "");
         if (!builder && lp.builder) builder = String(lp.builder);

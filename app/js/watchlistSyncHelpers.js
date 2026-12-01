@@ -1084,7 +1084,7 @@ export function buildAssistedPortalPillsModel(prop = {}, row = {}) {
       );
     }
   } else if (rowId === "chk-04") {
-    const sosUrl = "https://direct.sos.state.tx.us/acct/acct-login.asp";
+    const comptrollerUrl = "https://mycpa.cpa.state.tx.us/coa/";
     pushLink("Bizapedia Entity Lookup", "https://www.bizapedia.com/");
     const entityTargets = uniqueNonEmptyStrings([...ctx.entities, ...ctx.officers, ...ctx.dbas]);
     for (const ent of entityTargets.slice(0, 3)) {
@@ -1097,7 +1097,7 @@ export function buildAssistedPortalPillsModel(prop = {}, row = {}) {
         `https://www.google.com/search?q=${encodeURIComponent(`"${ent}" Texas LLC`)}`
       );
     }
-    pushLink("TX SOSDirect (Paid Portal)", sosUrl);
+    pushLink("TX Comptroller Entity Search (Free)", comptrollerUrl);
   } else if (rowId === "chk-05") {
     for (const id of ctx.hcadIds) {
       pushLink(

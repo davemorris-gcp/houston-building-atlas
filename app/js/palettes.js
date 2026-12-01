@@ -125,7 +125,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Landmark Report 02L097 (Gulf Building)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf"
+            "url": "https://web.archive.org/web/20170210205524/http://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf"
           }
         ]
       },
@@ -362,7 +362,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Landmark Report 02L097 (Gulf Building)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf"
+        "url": "https://web.archive.org/web/20170210205524/http://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf"
       }
     ]
   },
@@ -691,7 +691,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Landmark Report 02L097 (Gulf Building)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf"
+        "url": "https://web.archive.org/web/20170210205524/http://www.houstontx.gov/planning/HistoricPres/landmarks/02L097_Gulf_Bldg_712_Main.pdf"
       }
     ]
   },
@@ -723,7 +723,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Protected Landmark Report 06PL23 (Guese House)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/06PL23_1819_Lubbock_Heinrich_%26_Hannah_Guese_House.pdf"
+            "url": "https://web.archive.org/web/20170211133405/http://www.houstontx.gov/planning/HistoricPres/landmarks/06PL23_1819_Lubbock_Heinrich_&_Hannah_Guese_House.pdf"
           }
         ]
       },
@@ -934,7 +934,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Protected Landmark Report 06PL23 (Guese House)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/06PL23_1819_Lubbock_Heinrich_%26_Hannah_Guese_House.pdf"
+        "url": "https://web.archive.org/web/20170211133405/http://www.houstontx.gov/planning/HistoricPres/landmarks/06PL23_1819_Lubbock_Heinrich_&_Hannah_Guese_House.pdf"
       }
     ]
   },
@@ -979,7 +979,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Landmark Report 04L120 (Heights Branch Library)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/04L120_Heights_Library_1302_Heights_Blvd.pdf"
+            "url": "https://web.archive.org/web/20170211091201/http://www.houstontx.gov/planning/HistoricPres/landmarks/04L120_Heights_Library_1302_Heights_Blvd.pdf"
           }
         ]
       },
@@ -1024,7 +1024,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Protected Landmark Report 08PL65 (1548 Heights Blvd)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/08PL65_Hts_Church_of_Christ_1548_Heights.pdf"
+            "url": "https://web.archive.org/web/20200603092807/https://www.houstontx.gov/planning/HistoricPres/landmarks/08PL65_Hts_Church_of_Christ_1548_Heights.pdf"
           }
         ]
       },
@@ -1223,11 +1223,11 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Landmark Report 04L120 (Heights Branch Library)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/04L120_Heights_Library_1302_Heights_Blvd.pdf"
+        "url": "https://web.archive.org/web/20170211091201/http://www.houstontx.gov/planning/HistoricPres/landmarks/04L120_Heights_Library_1302_Heights_Blvd.pdf"
       },
       {
         "label": "COH Protected Landmark Report 08PL65 (1548 Heights Blvd)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/08PL65_Hts_Church_of_Christ_1548_Heights.pdf"
+        "url": "https://web.archive.org/web/20200603092807/https://www.houstontx.gov/planning/HistoricPres/landmarks/08PL65_Hts_Church_of_Christ_1548_Heights.pdf"
       }
     ]
   },
@@ -1285,7 +1285,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Protected Landmark Report 10PL95 (1110 Victor St)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/10PL95_House_at_1110_Victor_St.pdf"
+            "url": "https://web.archive.org/web/20170211005600/https://www.houstontx.gov/planning/HistoricPres/landmarks/10PL95_House_at_1110_Victor_St.pdf"
           }
         ]
       },
@@ -1342,7 +1342,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Protected Landmark Report 07PL44 (Rev. Ned P. Pullum House)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/07PL44_Rev_Ned_P_Pullum_House_1319_Andrews.pdf"
+            "url": "https://web.archive.org/web/20200603092843/https://www.houstontx.gov/planning/HistoricPres/landmarks/07PL44_Rev_Ned_P_Pullum_House_1319_Andrews.pdf"
           }
         ]
       }
@@ -1560,7 +1560,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Protected Landmark Report 07PL44 (Rev. Ned P. Pullum House)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/07PL44_Rev_Ned_P_Pullum_House_1319_Andrews.pdf"
+        "url": "https://web.archive.org/web/20200603092843/https://www.houstontx.gov/planning/HistoricPres/landmarks/07PL44_Rev_Ned_P_Pullum_House_1319_Andrews.pdf"
       }
     ]
   },
@@ -1605,7 +1605,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Protected Landmark Report 14PL118 (204 Travis St)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/14PL118_204_Travis.pdf"
+            "url": "https://web.archive.org/web/20170202083920/https://www.houstontx.gov/planning/HistoricPres/landmarks/14PL118_204_Travis.pdf"
           }
         ]
       },
@@ -1823,7 +1823,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Protected Landmark Report 14PL118 (204 Travis St)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/14PL118_204_Travis.pdf"
+        "url": "https://web.archive.org/web/20170202083920/https://www.houstontx.gov/planning/HistoricPres/landmarks/14PL118_204_Travis.pdf"
       }
     ]
   },
@@ -1907,7 +1907,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Protected Landmark Report 11PL100 (Edward Weil House)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/11PL100_Edward_Weil_House_308_Avondale.pdf"
+            "url": "https://web.archive.org/web/20170203072605/http://www.houstontx.gov/planning/HistoricPres/landmarks/11PL100_Edward_Weil_House_308_Avondale.pdf"
           }
         ]
       },
@@ -2062,7 +2062,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Protected Landmark Report 11PL100 (Edward Weil House)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/11PL100_Edward_Weil_House_308_Avondale.pdf"
+        "url": "https://web.archive.org/web/20170203072605/http://www.houstontx.gov/planning/HistoricPres/landmarks/11PL100_Edward_Weil_House_308_Avondale.pdf"
       }
     ]
   },
@@ -2107,7 +2107,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Landmark Report 96LD39 (Ned A. Eppes House, 5322 Institute Ln)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/96LD39_5322_Institute_Ned_A_Eppes_House.pdf"
+            "url": "https://web.archive.org/web/20170211085634/http://www.houstontx.gov/planning/HistoricPres/landmarks/96LD39_5322_Institute_Ned_A_Eppes_House.pdf"
           }
         ]
       },
@@ -2429,7 +2429,7 @@ export const CURATED_TOURS = [
       },
       {
         "label": "COH Landmark Report 96LD39 (Ned A. Eppes House, 5322 Institute Ln)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/96LD39_5322_Institute_Ned_A_Eppes_House.pdf"
+        "url": "https://web.archive.org/web/20170211085634/http://www.houstontx.gov/planning/HistoricPres/landmarks/96LD39_5322_Institute_Ned_A_Eppes_House.pdf"
       }
     ]
   },
@@ -2500,7 +2500,7 @@ export const CURATED_TOURS = [
         "citations": [
           {
             "label": "COH Landmark Report 12L271 (Muscanere House & Glenbrook Valley)",
-            "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf"
+            "url": "https://web.archive.org/web/20200603092827/https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf"
           }
         ]
       },
@@ -2715,7 +2715,7 @@ export const CURATED_TOURS = [
     "citations": [
       {
         "label": "COH Landmark Report 12L271 (Muscanere House & Glenbrook Valley)",
-        "url": "https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf"
+        "url": "https://web.archive.org/web/20200603092827/https://www.houstontx.gov/planning/HistoricPres/landmarks/12L271_Muscanere_House_7843_Santa_Elena.pdf"
       }
     ]
   }

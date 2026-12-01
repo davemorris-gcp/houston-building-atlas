@@ -109,6 +109,10 @@ export const BROWSER_CHALLENGE_PROTECTED_HOSTS = new Set([
   "www.loc.gov",
   "loc.gov",
   "hdl.loc.gov",
+  "tile.loc.gov",
+  "cdm17006.contentdm.oclc.org",
+  "www.tshaonline.org",
+  "tshaonline.org",
   "maps.lib.utexas.edu",
   "txarchives.org",
   "www.txarchives.org",
@@ -129,6 +133,8 @@ export const BROWSER_CHALLENGE_PROTECTED_HOSTS = new Set([
   "texashistory.unt.edu",
   "www.ancestry.com",
   "ancestry.com",
+  "claude.ai",
+  "gemini.google.com",
 ]);
 
 /**

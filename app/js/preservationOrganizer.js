@@ -104,12 +104,12 @@ export const HCAD_BLOCKFACE_CORE_OUT_FIELDS =
 
 export const COH_CHAPTER_42_RESOURCES = {
   hubUrl: "https://www.houstontx.gov/planning/Min-Lot_Size-Min_Bldg_Line.html",
-  brochurePdfUrl: "https://www.houstontx.gov/planning/Neighborhood/docs_pdfs/MLS_Brochure.pdf",
-  smlsBlockAppPdfUrl: "https://www.houstontx.gov/planning/docs_pdfs/MLS-MBL-Application2026/SMLS-Block-NewApp-0821.pdf",
-  smlsAreaAppPdfUrl: "https://www.houstontx.gov/planning/docs_pdfs/MLS-MBL-Application2026/SMLS-Area-NewApp-0821.pdf",
-  smblBlockAppPdfUrl: "https://www.houstontx.gov/planning/docs_pdfs/MLS-MBL-Application2026/SMBL-Block-NewApp-0821.pdf",
-  smlsOrdPdfUrl: "https://www.houstontx.gov/planning/Neighborhood/docs_pdfs/SMLS_Ord.pdf",
-  smblOrdPdfUrl: "https://www.houstontx.gov/planning/Neighborhood/docs_pdfs/SMBL_Ord.pdf",
+  brochurePdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/Neighborhood/docs_pdfs/MLS_Brochure.pdf",
+  smlsBlockAppPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/docs_pdfs/MLS-MBL-Application2026/SMLS-Block-NewApp-0821.pdf",
+  smlsAreaAppPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/docs_pdfs/MLS-MBL-Application2026/SMLS-Area-NewApp-0821.pdf",
+  smblBlockAppPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/docs_pdfs/MLS-MBL-Application2026/SMBL-Block-NewApp-0821.pdf",
+  smlsOrdPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/Neighborhood/docs_pdfs/SMLS_Ord.pdf",
+  smblOrdPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/Neighborhood/docs_pdfs/SMBL_Ord.pdf",
   councilIndexUrl: "https://www.houstontx.gov/council/index.html",
   planningIntakePhone: "(832) 393-6637",
 };

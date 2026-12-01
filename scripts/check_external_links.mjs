@@ -201,6 +201,7 @@ async function fetchOnce(url, method, timeoutMs = 16000) {
       status: resp.status,
       finalUrl: resp.url || url,
       contentType: ctype,
+      retryAfter: resp.headers.get("retry-after") || "",
       snippet,
       error: null,
     };
@@ -272,9 +273,16 @@ async function probeUrl(entry) {
     res = await fetchOnce(url, "GET", isWafHost ? 10000 : 18000);
   }
 
-  // One retry on transient network timeout or 5xx (skip redundant retry on known WAF TCP drops)
-  if ((res.status === 0 && !isWafHost) || res.status >= 500) {
-    await sleep(1400);
+  // One retry on transient network timeout, HTTP 429 rate-limit, or 5xx (skip redundant retry on known WAF TCP drops)
+  if ((res.status === 0 && !isWafHost) || res.status === 429 || res.status >= 500) {
+    const parsedRetrySec = Number.parseInt(String(res.retryAfter || ""), 10);
+    const waitMs =
+      res.status === 429
+        ? Number.isFinite(parsedRetrySec) && parsedRetrySec > 0
+          ? Math.min(parsedRetrySec * 1000, 4000)
+          : 2000
+        : 1400;
+    await sleep(waitMs);
     res = await fetchOnce(url, "GET", 16000);
   }
   if (isWafHost && res.status === 0) {
@@ -386,7 +394,7 @@ async function runPoolByHost(entries, globalConcurrency = 10) {
   let cursor = 0;
 
   async function runSerializedForHost(host, fn) {
-    const minSpacingMs = host === "web.archive.org" ? 650 : 60;
+    const minSpacingMs = host === "web.archive.org" || host === "tile.loc.gov" ? 650 : 60;
     const prevChain = hostQueues.get(host) || Promise.resolve(0);
     let release;
     const currentGate = new Promise((resolve) => {
