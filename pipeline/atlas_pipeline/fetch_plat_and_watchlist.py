@@ -759,6 +759,20 @@ _HCAD_OWNER_SHARD_CACHE: dict[str, dict] = {}
 _HCAD_PERMIT_SHARD_CACHE: dict[str, dict] = {}
 
 
+def _format_clerk_file_ref(raw_ref: str) -> str:
+    """Format compact HCAD/Clerk shard instrument codes (e.g. R2026-337784 -> RP-2026-337784)."""
+    ref = str(raw_ref or "").strip()
+    if re.match(r"^R\d{4}-\d+$", ref, re.I):
+        return f"RP-{ref[1:]}"
+    return ref
+
+
+def _normalize_owner_compare_key(name: str) -> str:
+    """Normalize an owner or grantee string for roll-vs-Clerk equality comparisons."""
+    cleaned = strip_corporate_suffix_commas(str(name or ""))
+    return re.sub(r"[^A-Z0-9]+", " ", cleaned.upper()).strip()
+
+
 def lookup_hcad_owner_and_acquisition_dates(
     hcad_ids: list[str] | tuple[str, ...] | set[str],
 ) -> dict[str, dict[str, str]]:
@@ -790,14 +804,15 @@ def lookup_hcad_owner_and_acquisition_dates(
             p_rec = _HCAD_PERMIT_SHARD_CACHE[prefix].get(hid)
             deed_chain = str((p_rec or {}).get("d") or "").strip() if isinstance(p_rec, dict) else ""
 
-            owner_name = ""
-            acq_iso = ""
-            acq_display = ""
+            roll_owner = ""
+            roll_acq_iso = ""
+            roll_acq_display = ""
+            roll_deed_ref = ""
 
             if owner_chain:
                 seg0 = owner_chain.split("|")[0]
                 parts = (seg0.split("~") + ["", "", "", ""])[:4]
-                years_str, acq_raw, _deed_ref, raw_owner = (
+                years_str, acq_raw, deed_ref_raw, raw_owner = (
                     parts[0].strip(),
                     parts[1].strip(),
                     parts[2].strip(),
@@ -805,45 +820,65 @@ def lookup_hcad_owner_and_acquisition_dates(
                 )
                 clean_owner = re.sub(r"\s*\(DBA\s+[^)]*\)\s*$", "", raw_owner, flags=re.I).strip()
                 clean_owner = re.sub(r"\bMETHODISTCHURCH\b", "METHODIST CHURCH", clean_owner, flags=re.I)
-                owner_name = strip_corporate_suffix_commas(clean_owner)
+                roll_owner = strip_corporate_suffix_commas(clean_owner)
+                roll_deed_ref = _format_clerk_file_ref(deed_ref_raw)
                 if re.match(r"^\d{8}$", acq_raw):
-                    acq_iso = f"{acq_raw[:4]}-{acq_raw[4:6]}-{acq_raw[6:8]}"
-                    acq_display = acq_iso
+                    roll_acq_iso = f"{acq_raw[:4]}-{acq_raw[4:6]}-{acq_raw[6:8]}"
+                    roll_acq_display = roll_acq_iso
                 elif acq_raw == "<=1988":
-                    acq_iso = "1988-01-01"
-                    acq_display = "<=1988"
+                    roll_acq_iso = "1988-01-01"
+                    roll_acq_display = "<=1988"
                 elif re.match(r"^\d{4}", years_str):
                     yr4 = years_str[:4]
-                    acq_iso = f"{yr4}-01-01"
-                    acq_display = yr4
+                    roll_acq_iso = f"{yr4}-01-01"
+                    roll_acq_display = yr4
+
+            owner_name = roll_owner
+            acq_iso = roll_acq_iso
+            acq_display = roll_acq_display
+            clerk_deed_iso = ""
+            clerk_deed_ref = ""
+            clerk_grantor = ""
+            clerk_grantee = ""
 
             if deed_chain:
+                # Scan strictly for explicit deed transfers (::D:grantor:grantee); skip non-deed
+                # filings such as substitute trustee appointments (::S:) so they are never treated
+                # as ownership acquisition dates.
                 for d_seg in deed_chain.split("|"):
                     d_parts = d_seg.split(":")
-                    if not d_parts:
+                    if len(d_parts) < 6:
+                        continue
+                    if d_parts[3].strip().upper() != "D":
                         continue
                     d_dt = d_parts[0].strip()
                     if not re.match(r"^\d{8}$", d_dt):
                         continue
                     d_iso = f"{d_dt[:4]}-{d_dt[4:6]}-{d_dt[6:8]}"
-                    # Check if this is an explicit deed transfer (::D:grantor:grantee) newer than acq_iso
-                    if len(d_parts) >= 6 and d_parts[3].strip().upper() == "D":
-                        grantee = strip_corporate_suffix_commas(d_parts[5].strip())
-                        if not acq_iso or d_iso >= acq_iso:
-                            acq_iso = d_iso
-                            acq_display = d_iso
-                            if grantee:
-                                owner_name = grantee
-                    elif not acq_iso:
-                        acq_iso = d_iso
-                        acq_display = d_iso
-                    break
+                    if not clerk_deed_iso or d_iso > clerk_deed_iso:
+                        clerk_deed_iso = d_iso
+                        clerk_deed_ref = _format_clerk_file_ref(d_parts[1].strip())
+                        clerk_grantor = strip_corporate_suffix_commas(d_parts[4].strip())
+                        clerk_grantee = strip_corporate_suffix_commas(d_parts[5].strip())
+
+                if clerk_deed_iso and (not acq_iso or clerk_deed_iso >= acq_iso):
+                    acq_iso = clerk_deed_iso
+                    acq_display = clerk_deed_iso
+                    if clerk_grantee:
+                        owner_name = clerk_grantee
 
             if owner_name or acq_iso:
                 out[hid] = {
                     "owner": owner_name,
                     "acquiredDate": acq_iso,
                     "acquiredDisplay": acq_display or acq_iso,
+                    "rollOwner": roll_owner,
+                    "rollAcquiredDate": roll_acq_iso,
+                    "rollDeedRef": roll_deed_ref,
+                    "clerkDeedDate": clerk_deed_iso,
+                    "clerkDeedRef": clerk_deed_ref,
+                    "clerkGrantor": clerk_grantor,
+                    "clerkGrantee": clerk_grantee,
                 }
     return out
 
@@ -5595,12 +5630,30 @@ def normalize_comptroller_records(
         if rec_id in seen_ids:
             continue
         seen_ids.add(rec_id)
-        raw_dt = str(row.get("outlet_permit_issue_date") or row.get("outlet_first_sales_date") or "")
-        iso_dt = (
-            f"{raw_dt[:4]}-{raw_dt[4:6]}-{raw_dt[6:8]}"
-            if re.match(r"^\d{8}$", raw_dt)
-            else (excel_serial_to_iso(raw_dt) or sweep_date_iso)
-        )
+        def _parse_comp_date(raw_val: object) -> str:
+            s = str(raw_val or "").strip()
+            if not s:
+                return ""
+            if re.match(r"^\d{8}$", s):
+                return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
+            return excel_serial_to_iso(s) or ""
+
+        first_sales_iso = _parse_comp_date(row.get("outlet_first_sales_date"))
+        permit_issue_iso = _parse_comp_date(row.get("outlet_permit_issue_date"))
+        # Prefer original outlet_first_sales_date over outlet_permit_issue_date because the Texas
+        # Comptroller updates outlet_permit_issue_date whenever an existing permit is reissued or
+        # amended (e.g. mailing address or DBA change), which otherwise makes legacy tenants look brand new.
+        iso_dt = first_sales_iso or permit_issue_iso or sweep_date_iso
+        if first_sales_iso and permit_issue_iso and first_sales_iso != permit_issue_iso:
+            date_note = f" (first sales {first_sales_iso}; permit issued/reissued {permit_issue_iso})"
+        elif first_sales_iso and permit_issue_iso:
+            date_note = f" (first sales & permit issued {first_sales_iso})"
+        elif first_sales_iso:
+            date_note = f" (first sales {first_sales_iso})"
+        elif permit_issue_iso:
+            date_note = f" (permit issued {permit_issue_iso})"
+        else:
+            date_note = ""
         links = (
             [
                 {
@@ -5615,10 +5668,18 @@ def normalize_comptroller_records(
             f"TX Comptroller Active Sales Tax Permit #{tp_num or 'N/A'}: "
             f"{tp_name or 'Unknown Taxpayer'}"
             f"{f' (DBA {out_name})' if out_name and out_name.upper() != tp_name.upper() else ''} "
-            f"at {out_addr or 'Houston'}."
+            f"at {out_addr or 'Houston'}{date_note}."
         )
         findings.append(
-            _make_auto_sweep_finding("chk-04", rec_id, iso_dt, summary, adverse=False, links=links)
+            _make_auto_sweep_finding(
+                "chk-04",
+                rec_id,
+                iso_dt,
+                summary,
+                adverse=False,
+                links=links,
+                discovered_at_iso=sweep_date_iso,
+            )
         )
 
     for row in franchise_rows or []:
@@ -5664,11 +5725,20 @@ def normalize_comptroller_records(
         summary = (
             f"TX Comptroller Franchise Tax Account #{tp_num or 'N/A'}: {tp_name}"
             f"{f' (SOS #{sos_num})' if sos_num else ''}"
+            f"{f', registered {iso_dt}' if raw_dt and iso_dt else ''}"
             f"{f', status {rtb}' if rtb else ''}"
             f"{f', mailing {tp_addr}' if tp_addr else ''}."
         )
         findings.append(
-            _make_auto_sweep_finding("chk-04", rec_id, iso_dt, summary, adverse=False, links=links)
+            _make_auto_sweep_finding(
+                "chk-04",
+                rec_id,
+                iso_dt,
+                summary,
+                adverse=False,
+                links=links,
+                discovered_at_iso=sweep_date_iso,
+            )
         )
 
     return findings
@@ -5714,16 +5784,51 @@ def normalize_hcad_arcgis_records(
             continue
         seen_ids.add(rec_id)
         acq_info = acq_lookup.get(hcad) or {}
-        acquired_date = (
+        explicit_acq_date = (
             excel_serial_to_iso(
                 attrs.get("deed_date")
                 or attrs.get("acquiredDate")
                 or attrs.get("purchase_date")
-                or acq_info.get("acquiredDate")
                 or ""
             )
             or ""
         )
+        roll_acq_date = excel_serial_to_iso(acq_info.get("rollAcquiredDate") or "") or ""
+        clerk_deed_date = excel_serial_to_iso(acq_info.get("clerkDeedDate") or "") or ""
+        clerk_deed_ref = str(acq_info.get("clerkDeedRef") or "").strip()
+        clerk_grantee = str(acq_info.get("clerkGrantee") or "").strip()
+        fallback_acq_date = excel_serial_to_iso(acq_info.get("acquiredDate") or "") or ""
+
+        # Distinguish a newer recorded Harris County Clerk deed from the lagging HCAD appraisal roll
+        # owner so we never label the prior roll owner as having "acquired" the parcel on the new deed date.
+        has_pending_clerk_deed = bool(
+            not explicit_acq_date
+            and clerk_deed_date
+            and clerk_grantee
+            and (not roll_acq_date or clerk_deed_date > roll_acq_date)
+            and owner
+            and _normalize_owner_compare_key(owner) != _normalize_owner_compare_key(clerk_grantee)
+        )
+        if explicit_acq_date:
+            acquired_date = explicit_acq_date
+            owner_note = f" (acquired {acquired_date})"
+        elif has_pending_clerk_deed:
+            acquired_date = clerk_deed_date
+            ref_txt = f" {clerk_deed_ref}" if clerk_deed_ref else ""
+            if roll_acq_date:
+                owner_note = (
+                    f" (acquired {roll_acq_date} per HCAD roll; newer Clerk deed{ref_txt} "
+                    f"on {clerk_deed_date} to {clerk_grantee}, pending HCAD roll update)"
+                )
+            else:
+                owner_note = (
+                    f" (HCAD roll; newer Clerk deed{ref_txt} "
+                    f"on {clerk_deed_date} to {clerk_grantee}, pending HCAD roll update)"
+                )
+        else:
+            acquired_date = fallback_acq_date
+            owner_note = f" (acquired {acquired_date})" if acquired_date else ""
+
         finding_date = acquired_date or sweep_date_iso
         val_bits: list[str] = []
         if mkt_val is not None and str(mkt_val) != "":
@@ -5735,7 +5840,7 @@ def normalize_hcad_arcgis_records(
         summary = (
             f"HCAD Account {hcad}{f' ({addr})' if addr else ''}: "
             f"Owner {owner or 'Unknown'}"
-            f"{f' (acquired {acquired_date})' if acquired_date else ''}"
+            f"{owner_note}"
             f"{f', Class {state_cls}' if state_cls else ''}"
             f"{f' ({', '.join(val_bits)})' if val_bits else ''}"
             f"{f', Legal: {legal}' if legal else ''}."
@@ -7027,6 +7132,29 @@ def merge_auto_sweep_findings_into_property(
         row["automated"] = True
         row["lastAutoSweepAt"] = sweep_timestamp_iso
         checks = row.setdefault("checks", [])
+        if check_id in ("chk-04", "chk-05"):
+            # Refresh existing auto-sweep Comptroller and HCAD entries in place when the same
+            # agencyRecordId reappears (e.g. improved date/provenance labels), preserving original
+            # discoveredAt and avoiding duplicate rows or spurious re-escalation.
+            incoming_by_rec_id = {
+                str(nf.get("agencyRecordId") or "").strip(): nf
+                for nf in (findings_by_check.get(check_id) or [])
+                if isinstance(nf, dict) and str(nf.get("agencyRecordId") or "").strip()
+            }
+            for ch in checks:
+                if not _is_auto_sweep_check(ch):
+                    continue
+                rid = str(ch.get("agencyRecordId") or "").strip()
+                fresh = incoming_by_rec_id.get(rid)
+                if not fresh:
+                    continue
+                if fresh.get("result") and ch.get("result") != fresh["result"]:
+                    ch["result"] = str(fresh["result"])
+                fresh_dt = str(fresh.get("date") or "").strip()
+                if fresh_dt and ch.get("date") != fresh_dt:
+                    if not ch.get("discoveredAt") and ch.get("date"):
+                        ch["discoveredAt"] = str(ch["date"])
+                    ch["date"] = fresh_dt
         for nf_copy in net_new_by_check.get(check_id, []):
             checks.append(dict(nf_copy))
 
@@ -7466,7 +7594,7 @@ def extract_hcad_owner_from_checklist(checklist: list[dict] | None) -> str:
         for ch in row.get("checks") or []:
             res = str((ch or {}).get("result") or "")
             m = re.search(
-                r"\bOwner\s+([^,.;(]+?)(?:\s*\(acquired[^)]*\))?(?:,\s*Class\b|,\s*Legal\b|\.\s*$|$)",
+                r"\bOwner\s+([^,.;(]+?)(?:\s*\((?:acquired|HCAD roll)[^)]*\))?(?:,\s*Class\b|,\s*Legal\b|\.\s*$|$)",
                 res,
                 re.IGNORECASE,
             )

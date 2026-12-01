@@ -4311,4 +4311,157 @@ def test_historical_spreadsheet_index_preserves_prior_cycle_pdf_when_later_cycle
     assert restored["linkedSourceCycle"] == "2026-10-15"
 
 
+def test_comptroller_dual_dates_hcad_pending_clerk_deed_and_inplace_refresh(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify sales tax first-sales date priority, HCAD roll vs pending Clerk deed wording, and in-place refresh."""
+    # 1. Sales tax permit with earlier outlet_first_sales_date and later reissued outlet_permit_issue_date
+    comp = fpw.normalize_comptroller_records(
+        sales_rows=[
+            {
+                "taxpayer_number": "32099999999",
+                "taxpayer_name": "EXAMPLE INDUSTRIAL LLC",
+                "outlet_number": "2",
+                "outlet_name": "EXAMPLE VALVE SERVICE",
+                "outlet_address": "100 EXAMPLE ST",
+                "outlet_city": "HOUSTON",
+                "outlet_county_code": "101",
+                "outlet_first_sales_date": "2016-09-01T00:00:00.000",
+                "outlet_permit_issue_date": "2026-08-28T00:00:00.000",
+            }
+        ],
+        franchise_rows=[
+            {
+                "taxpayer_number": "32099999999",
+                "taxpayer_name": "EXAMPLE INDUSTRIAL LLC",
+                "secretary_of_state_sos_or_coa_file_number": "0801234567",
+                "sos_charter_date": "2014-09-23T00:00:00.000",
+                "right_to_transact_business_code": "A",
+                "taxpayer_city": "HOUSTON",
+                "taxpayer_state": "TX",
+            }
+        ],
+        prop_addresses=["100 Example St"],
+        prop_entities=["Example Industrial LLC"],
+        sweep_date_iso="2026-12-01",
+    )
+    sales_hit = next(f for f in comp if f["agencyRecordId"] == "comptroller-sales:32099999999:2")
+    assert sales_hit["date"] == "2016-09-01"
+    assert sales_hit["discoveredAt"] == "2026-12-01"
+    assert "first sales 2016-09-01; permit issued/reissued 2026-08-28" in sales_hit["result"]
+    fran_hit = next(f for f in comp if f["agencyRecordId"] == "comptroller-franchise:32099999999")
+    assert fran_hit["date"] == "2014-09-23"
+    assert fran_hit["discoveredAt"] == "2026-12-01"
+    assert "registered 2014-09-23" in fran_hit["result"]
+
+    # 2. HCAD owner shard with lagging roll owner, newer ::S: trustee notice, and newer ::D: deed transfer
+    owners_dir = tmp_path / "owner_history"
+    permits_dir = tmp_path / "permits"
+    owners_dir.mkdir()
+    permits_dir.mkdir()
+    (owners_dir / "owners_999.json").write_text(
+        json.dumps({"9990000000001": "2017-2026~20170426~R2017-100001~PRIOR OWNER A"}),
+        encoding="utf-8",
+    )
+    (permits_dir / "permits_999.json").write_text(
+        json.dumps(
+            {
+                "9990000000001": {
+                    "d": (
+                        "20260915:R2026-400000::S:TRUSTEE A:TRUSTEE B|"
+                        "20260819:R2026-337784::D:PRIOR OWNER A:2026 EXAMPLE HOLDINGS LLC|"
+                        "20170426:R2017-100001::D:OLDER SELLER:PRIOR OWNER A"
+                    )
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(fpw, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(fpw, "_HCAD_OWNER_SHARD_CACHE", {})
+    monkeypatch.setattr(fpw, "_HCAD_PERMIT_SHARD_CACHE", {})
+
+    looked = fpw.lookup_hcad_owner_and_acquisition_dates(["9990000000001"])["9990000000001"]
+    assert looked["rollOwner"] == "PRIOR OWNER A"
+    assert looked["rollAcquiredDate"] == "2017-04-26"
+    assert looked["clerkDeedDate"] == "2026-08-19"
+    assert looked["clerkDeedRef"] == "RP-2026-337784"
+    assert looked["clerkGrantee"] == "2026 EXAMPLE HOLDINGS LLC"
+
+    hcad_hits = fpw.normalize_hcad_arcgis_records(
+        [
+            {
+                "attributes": {
+                    "HCAD_NUM": "9990000000001",
+                    "owner": "PRIOR OWNER A",
+                    "address": "200 EXAMPLE ST",
+                    "state_class": "B2",
+                    "impr_val": 75000,
+                }
+            }
+        ],
+        sweep_date_iso="2026-12-01",
+    )
+    assert len(hcad_hits) == 1
+    assert hcad_hits[0]["date"] == "2026-08-19"
+    assert "acquired 2017-04-26 per HCAD roll" in hcad_hits[0]["result"]
+    assert "newer Clerk deed RP-2026-337784 on 2026-08-19 to 2026 EXAMPLE HOLDINGS LLC" in hcad_hits[0]["result"]
+    assert "pending HCAD roll update" in hcad_hits[0]["result"]
+    assert (
+        fpw.extract_hcad_owner_from_checklist([{"id": "chk-05", "checks": [hcad_hits[0]]}])
+        == "PRIOR OWNER A"
+    )
+
+    # 3. In-place refresh of existing chk-04 and chk-05 auto-sweep entries preserves discoveredAt with zero duplicates
+    prop = {
+        "id": "prop-example",
+        "checklist": [
+            {
+                "id": "chk-04",
+                "status": "In Progress",
+                "checks": [
+                    {
+                        "date": "2026-08-28",
+                        "discoveredAt": "2026-11-20",
+                        "source": "auto-sweep",
+                        "automated": True,
+                        "agencyRecordId": "comptroller-sales:32099999999:2",
+                        "result": "TX Comptroller Active Sales Tax Permit #32099999999: EXAMPLE INDUSTRIAL LLC at 100 EXAMPLE ST.",
+                    }
+                ],
+            },
+            {
+                "id": "chk-05",
+                "status": "In Progress",
+                "checks": [
+                    {
+                        "date": "2026-08-19",
+                        "discoveredAt": "2026-11-20",
+                        "source": "auto-sweep",
+                        "automated": True,
+                        "agencyRecordId": hcad_hits[0]["agencyRecordId"],
+                        "result": "HCAD Account 9990000000001 (200 EXAMPLE ST): Owner PRIOR OWNER A (acquired 2026-08-19), Class B2.",
+                    }
+                ],
+            },
+        ],
+    }
+    fpw.merge_auto_sweep_findings_into_property(
+        prop,
+        {"findingsByCheck": {"chk-04": [sales_hit], "chk-05": hcad_hits}},
+        "2026-12-01T13:00:00Z",
+    )
+    chk04_checks = prop["checklist"][0]["checks"]
+    assert len(chk04_checks) == 1
+    assert chk04_checks[0]["date"] == "2016-09-01"
+    assert chk04_checks[0]["discoveredAt"] == "2026-11-20"
+    assert chk04_checks[0].get("historicalBaseline") is True
+    assert "first sales 2016-09-01; permit issued/reissued 2026-08-28" in chk04_checks[0]["result"]
+    chk05_checks = prop["checklist"][1]["checks"]
+    assert len(chk05_checks) == 1
+    assert chk05_checks[0]["discoveredAt"] == "2026-11-20"
+    assert "RP-2026-337784" in chk05_checks[0]["result"]
+
+
+
 
