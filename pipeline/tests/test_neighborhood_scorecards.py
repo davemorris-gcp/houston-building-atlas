@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,8 @@ from atlas_pipeline.build_neighborhood_scorecards import (
     DECADE_BINS,
     DEFAULT_TYPE_BY_LAYER,
     DEMO_YEARS,
+    MAX_TIRZ_OVERLAY_BYTES,
+    MAX_TIRZ_UNION_BYTES,
     MIN_SUBDIVISION_STANDING_STRUCTURES,
     RIBBON_SMBL_BUFFER_FT,
     RIBBON_SMBL_RATIO_THRESHOLD_FT,
@@ -27,6 +30,7 @@ from atlas_pipeline.build_neighborhood_scorecards import (
     _repair_and_simplify_polygon_geometry,
     build_council_search_entries,
     build_tirz_search_entries,
+    build_tirz_union_geometry,
     classify_parcel_ownership,
     fetch_and_cache_council_districts,
     fetch_and_cache_tirz_districts,
@@ -924,7 +928,7 @@ def test_py_2_tirz_siteno_dedup_sorting_validation_and_arcgis_errors(
     assert _parse_cli_args([]).no_network is False
     assert _parse_cli_args(["--no-network"]).no_network is True
 
-    # ArcGIS HTTP-200 error payload and exceededTransferLimit=true raise without leaving cache/.part files
+    # ArcGIS HTTP-200 error payload and exceededTransferLimit=true raise without leaving any temp files
     for label, body in (
         ("err", {"error": {"code": 500, "message": "Unable to complete operation"}}),
         ("trunc_top", {"type": "FeatureCollection", "exceededTransferLimit": True, "features": []}),
@@ -944,7 +948,7 @@ def test_py_2_tirz_siteno_dedup_sorting_validation_and_arcgis_errors(
         with pytest.raises(RuntimeError):
             fetch_and_cache_tirz_districts(target, fetch_network=True)
         assert not target.exists()
-        assert list(tmp_path.glob(f"arcgis_{label}.geojson*.part")) == []
+        assert list(tmp_path.glob(f"arcgis_{label}.geojson*")) == []
 
 
 def test_py_3_family_rollup_accumulator_deduplication_invariants() -> None:
@@ -1177,21 +1181,35 @@ def test_py_5_tirz_upsert_idempotency_and_search_entry_schema() -> None:
 
 
 def test_py_6_atomic_write_bytes_cleanup_and_tirz_union_geometry(tmp_path: Path, monkeypatch: Any) -> None:
-    """Verify atomic_write_bytes cleans up temp files on failure, MAX_TIRZ_OVERLAY_BYTES, and build_tirz_union_geometry."""
-    import os
-    from shapely.geometry import shape
-    from atlas_pipeline.build_neighborhood_scorecards import (
-        MAX_TIRZ_OVERLAY_BYTES,
-        build_tirz_union_geometry,
-    )
-    from atlas_pipeline.schema import atomic_write_bytes, serialize_compact_json
+    """Verify atomic_write_bytes/atomic_write_batch clean up temp files on failure, TIRZ byte caps, and union geometry."""
+    from atlas_pipeline.schema import atomic_write_batch, atomic_write_bytes, serialize_compact_json
 
     assert MAX_TIRZ_OVERLAY_BYTES == 500_000
+    assert MAX_TIRZ_UNION_BYTES == 350_000
     raw = serialize_compact_json({"label": "A \u2014 B"})
     assert b"\n" not in raw and "\u2014".encode("utf-8") not in raw
     out_file = tmp_path / "sample.json"
     assert atomic_write_bytes(out_file, raw) == len(raw)
     assert out_file.read_bytes() == raw
+
+    # Mid-batch staging failure (2nd file write_bytes raises) removes 1st sibling temp file too
+    batch_a = tmp_path / "nested" / "a.json"
+    batch_b = tmp_path / "nested" / "b.json"
+    real_write_bytes = Path.write_bytes
+    calls = {"n": 0}
+
+    def _fail_second_write(self: Path, data: bytes) -> int:
+        calls["n"] += 1
+        if calls["n"] == 2:
+            raise KeyboardInterrupt("simulated interrupt mid-batch")
+        return real_write_bytes(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", _fail_second_write)
+    with pytest.raises(KeyboardInterrupt, match="simulated interrupt mid-batch"):
+        atomic_write_batch([(batch_a, b'{"a":1}'), (batch_b, b'{"b":2}')], tag="staged")
+    assert not batch_a.exists() and not batch_b.exists()
+    assert list((tmp_path / "nested").glob("*.tmp")) == []
+    monkeypatch.undo()
 
     def _boom(_src: Any, _dst: Any) -> None:
         raise OSError("simulated replace failure")

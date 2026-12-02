@@ -1265,7 +1265,7 @@
           ],
           "whatItProvides": "Neighborhood context, Council District representation, active Tax Increment Reinvestment Zone (TIRZ) boundaries & scorecards, and Chapter 42 SMLS/SMBL lot-split protection status.",
           "howCrossChecked": "Flags plat applications located near or within SMLS/SMBL blocks where minimum lot size rules can block townhome replats.",
-          "pipelineScript": "pipeline/atlas_pipeline/fetch_plat_and_watchlist.py",
+          "pipelineScript": "pipeline/atlas_pipeline/build_neighborhood_scorecards.py",
           "howAndWhenPlanned": "Active in production.",
           "coverageAndFidelity": {
             "volumeCoveragePct": 100,

@@ -41,6 +41,7 @@ import {
   renderScorecardHubTableRowsHtml,
   resetNeighborhoodScorecardsCache,
   resolveCh42OrdinanceLifecycle,
+  usesCitywidePolicyBrief,
 } from "../../app/js/preservationOrganizer.js";
 import {
   DEFAULT_FILTER_STATE,
@@ -54,7 +55,12 @@ import {
   toLayerStateKey,
   toOverlayDataKey,
 } from "../../app/js/filterStore.js";
-import { buildIsolationMaskFeatureCollection } from "../../app/js/mapController.js";
+import {
+  buildIsolationMaskFeatureCollection,
+  formatTirzBadgeLabel,
+  pointInRingRay,
+  resolvePinnedRollupGeometry,
+} from "../../app/js/mapController.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
@@ -2104,8 +2110,8 @@ test("JS-5: computeLiveBoundaryThreats excludes coarse super_neighborhood fallba
   assert.equal(snRes.totalUniqueThreats, 2);
 });
 
-test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed #isolate= routing, and pinned rollup config", () => {
-  // 1. Live overlays.tirz_union_geometry -> 27 world holes + 11 nested enclaves, 0 TIRZ label points dimmed
+test("JS-7: WebGL isolation mask nesting, policy-brief export guard, unprefixed #isolate=/#bnd= routing, and pinned rollup config", () => {
+  // 1. Live overlays.tirz_union_geometry -> structural invariants, 0 TIRZ label points dimmed, exterior & empty hole dimmed
   const overlays = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "app", "public", "data", "overlays.json"), "utf8")
   );
@@ -2117,38 +2123,59 @@ test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed 
   const nestedEnclaves = maskFc.features
     .slice(1)
     .reduce((acc, f) => acc + (f.geometry.coordinates.length - 1), 0);
-  assert.equal(worldHoles, 27);
-  assert.equal(nestedEnclaves, 11);
+  assert.ok(worldHoles >= 1, "expected at least one top-level world hole");
+  assert.ok(nestedEnclaves >= 1, "expected nested enclave holes inside neighboring TIRZ donuts");
+  assert.equal(
+    worldHoles + nestedEnclaves,
+    overlays.tirz_union_geometry.coordinates.length,
+    "every dissolved TIRZ polygon part must be assigned either to worldRing or to an enclosing donut hole"
+  );
 
-  const ptInRing = (lng, lat, ring) => {
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [xi, yi] = ring[i];
-      const [xj, yj] = ring[j];
-      if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi || 1e-12) + xi) {
-        inside = !inside;
-      }
-    }
-    return inside;
-  };
-  const ptInMask = (lng, lat) =>
-    maskFc.features.some((f) => {
+  const ptInMask = (fc, lng, lat) =>
+    fc.features.some((f) => {
       const rings = f.geometry.coordinates;
-      if (!ptInRing(lng, lat, rings[0])) return false;
+      if (!pointInRingRay(lng, lat, rings[0])) return false;
       for (let k = 1; k < rings.length; k++) {
-        if (ptInRing(lng, lat, rings[k])) return false;
+        if (pointInRingRay(lng, lat, rings[k])) return false;
       }
       return true;
     });
   for (const feat of overlays.tirz_districts.features) {
     const { id, label_lng, label_lat } = feat.properties;
     assert.equal(
-      ptInMask(label_lng, label_lat),
+      ptInMask(maskFc, label_lng, label_lat),
       false,
       `Active TIRZ ${id} representative point (${label_lng}, ${label_lat}) must not be covered by WebGL isolation mask`
     );
   }
-  // 2-level nesting unit fixture: outer -> hole1 -> mid -> hole2 -> inner
+  // Exterior point far outside all TIRZs (Gulf / outside Houston) must be masked (true)
+  assert.equal(ptInMask(maskFc, -95.9, 29.3), true, "Exterior point outside Houston must be masked");
+  // Interior point of an empty donut hole (first hole feature without nested children) must be masked (true)
+  const emptyHoleFeat = maskFc.features.slice(1).find((f) => f.geometry.coordinates.length === 1);
+  assert.ok(emptyHoleFeat, "expected at least one empty interior donut hole in live TIRZ union");
+  const hRing = emptyHoleFeat.geometry.coordinates[0];
+  let hMinY = Infinity;
+  let hMaxY = -Infinity;
+  for (const [, y] of hRing) {
+    if (y < hMinY) hMinY = y;
+    if (y > hMaxY) hMaxY = y;
+  }
+  const midY = (hMinY + hMaxY) * 0.5;
+  const xs = [];
+  for (let i = 0, j = hRing.length - 1; i < hRing.length; j = i++) {
+    const [xi, yi] = hRing[i];
+    const [xj, yj] = hRing[j];
+    if (yi > midY !== yj > midY) xs.push(xi + ((midY - yi) * (xj - xi)) / (yj - yi));
+  }
+  xs.sort((a, b) => a - b);
+  assert.ok(xs.length >= 2, "expected scanline crossing across empty donut hole");
+  assert.equal(
+    ptInMask(maskFc, (xs[0] + xs[1]) * 0.5, midY),
+    true,
+    "Interior point inside an empty TIRZ donut hole must be masked"
+  );
+
+  // 2-level nesting fixture: outer -> hole1 -> mid -> hole2 -> inner, verifying alternating parity
   const sq = (c) => [[-c, -c], [c, -c], [c, c], [-c, c], [-c, -c]];
   const nestedMask = buildIsolationMaskFeatureCollection({
     type: "MultiPolygon",
@@ -2158,9 +2185,48 @@ test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed 
       [sq(2)],
     ],
   });
+  assert.equal(nestedMask.features.length, 3);
   assert.equal(nestedMask.features[0].geometry.coordinates.length, 2, "Only outer ring cuts worldRing");
   assert.equal(nestedMask.features[1].geometry.coordinates.length, 2, "mid cuts hole1");
   assert.equal(nestedMask.features[2].geometry.coordinates.length, 2, "inner cuts hole2");
+  for (const [x, expectedMasked] of [
+    [0, false],
+    [3, true],
+    [5, false],
+    [7, true],
+    [9, false],
+    [11, true],
+  ]) {
+    assert.equal(
+      ptInMask(nestedMask, x, 0),
+      expectedMasked,
+      `nestedMask parity mismatch at (${x}, 0)`
+    );
+  }
+
+  // Vertex-touching narrow sliver enclave inside a donut hole must stay un-dimmed
+  const sliverEnclave = [
+    [-8, 0],
+    [-7.99999999999, 1e-12],
+    [-7.99999999998, 0],
+    [-7.99999999999, -1e-12],
+    [-8, 0],
+  ];
+  const sliverMask = buildIsolationMaskFeatureCollection({
+    type: "MultiPolygon",
+    coordinates: [[sq(10), sq(8)], [sliverEnclave]],
+  });
+  assert.equal(sliverMask.features[1].geometry.coordinates.length, 2, "vertex-touching sliver enclave must cut its enclosing hole");
+
+  // Legacy overlapping fallback omits interior holes with single feature instead of emitting crossing hole masks
+  const overlapMask = buildIsolationMaskFeatureCollection(
+    { type: "MultiPolygon", coordinates: [[sq(10), sq(8)], [sq(9)]] },
+    { mayOverlap: true }
+  );
+  assert.equal(overlapMask.features.length, 1);
+
+  // Empty/null input returns single full-world mask polygon
+  assert.equal(buildIsolationMaskFeatureCollection(null).features.length, 1);
 
   // 2. Policy-brief text & HTML omit citywide designation table on tirz_coh_all and tirz_13
   const fakePolicyBrief = {
@@ -2179,12 +2245,17 @@ test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed 
     },
   };
   const scPayload = JSON.parse(fs.readFileSync(SCORECARDS_PATH, "utf8"));
+  const sumFam = Object.values(scPayload.family_counts || {}).reduce((a, b) => a + Number(b || 0), 0);
+  assert.equal(sumFam, scPayload.scorecards.length, "family_counts sum must equal scorecards.length");
   const tirzAll = decodeScorecardRecord(scPayload.tirz_all_scorecard, scPayload);
   const tirz13 = decodeScorecardRecord(
     scPayload.scorecards.find((r) => r.ly === "tirz_districts" && r.id === "tirz_13"),
     scPayload
   );
   const citywide = decodeScorecardRecord(scPayload.citywide_scorecard, scPayload);
+  assert.equal(usesCitywidePolicyBrief(citywide), true);
+  assert.equal(usesCitywidePolicyBrief(tirzAll), false);
+  assert.equal(usesCitywidePolicyBrief(tirz13), false);
   for (const sc of [tirzAll, tirz13]) {
     const txt = formatScorecardPolicyBriefText(sc, fakePolicyBrief);
     const html = formatScorecardPolicyBriefRichHtml(sc, fakePolicyBrief);
@@ -2199,7 +2270,7 @@ test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed 
   assert.ok(cwHtml.includes("3. Citywide Local Historic Designation Coverage"));
   assert.ok(cwHtml.includes("120 ac"));
 
-  // 3. Unprefixed #isolate= routing & toOverlayDataKey alignment
+  // 3. Unprefixed #isolate= & #bnd= routing and toOverlayDataKey alignment
   assert.equal(toOverlayDataKey("", "tirz-coh-all"), "tirz_districts");
   assert.equal(toOverlayDataKey("", "tirz-0001"), "tirz_districts");
   assert.equal(toOverlayDataKey("", "tirz0001"), "tirz_districts");
@@ -2213,13 +2284,32 @@ test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed 
   const isoAll = parseHashToState("#isolate=tirz-coh-all");
   assert.equal(isoAll.patch.isolatedBoundary?.layerKey, "tirz_districts");
   assert.equal(isoAll.patch.isolatedBoundary?.id, "tirz_coh_all");
+  const bnd13 = parseHashToState("#bnd=tirz_13");
+  assert.equal(bnd13.selection?.boundaryLayer, "tirzDistricts");
+  assert.equal(bnd13.selection?.boundaryId, "tirz_13");
+  const bndAll = parseHashToState("#bnd=tirz-coh-all");
+  assert.equal(bndAll.selection?.boundaryLayer, "tirzDistricts");
+  assert.equal(bndAll.selection?.boundaryId, "tirz_coh_all");
 
-  // 4. Declarative pinned rollup lookup never falls back to another layer on unknown keys
+  // 4. Declarative pinned rollup config, shared geometry helper, badge label, and neutral unknown-layer fallback
   assert.ok(PINNED_ROLLUP_CONFIG_BY_LAYER.council_districts);
   assert.ok(PINNED_ROLLUP_CONFIG_BY_LAYER.tirz_districts);
+  assert.equal(PINNED_ROLLUP_CONFIG_BY_LAYER.tirz_districts.unionGeomKey, "tirz_union_geometry");
+  assert.equal("mayOverlap" in PINNED_ROLLUP_CONFIG_BY_LAYER.tirz_districts, false);
+  const resolvedLive = resolvePinnedRollupGeometry(overlays, "tirz_districts", overlays.tirz_districts.features);
+  assert.equal(resolvedLive?.mayOverlap, false);
+  const resolvedFallback = resolvePinnedRollupGeometry({}, "tirz_districts", overlays.tirz_districts.features.slice(0, 2));
+  assert.equal(resolvedFallback?.mayOverlap, true);
+  assert.equal(formatTirzBadgeLabel({ tirz_number: 13 }), "COH TIRZ #13");
+  assert.equal(formatTirzBadgeLabel({ tirz_number: 0 }), "COH TIRZ Zone");
   const mockDs = { citywideScorecard: citywide, tirzAllScorecard: tirzAll };
   assert.equal(getPinnedRollupForLayer(mockDs, "COUNCIL_DISTRICTS"), citywide);
   assert.equal(getPinnedRollupForLayer(mockDs, "tirz_districts"), tirzAll);
   assert.equal(getPinnedRollupForLayer(mockDs, "neighborhoods"), null);
   assert.equal(getPinnedRollupForLayer(mockDs, "unknown_layer"), null);
+  const unknownRollupRow = renderScorecardHubTableRowsHtml([], "", {
+    pinnedRollup: { ...tirzAll, layer: "custom_layer", id: "custom_all", key: "custom_layer:custom_all", typeLabel: "" },
+  });
+  assert.ok(unknownRollupRow.includes("Layer Rollup"));
+  assert.equal(unknownRollupRow.includes("Council Districts"), false);
 });

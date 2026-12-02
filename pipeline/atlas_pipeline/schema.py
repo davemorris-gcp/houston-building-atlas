@@ -19,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -523,18 +523,42 @@ def serialize_compact_json(payload: Any) -> bytes:
     return json.dumps(clean_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
+def atomic_write_batch(
+    items: Sequence[tuple[Path | str, bytes]],
+    *,
+    tag: str = "",
+) -> list[int]:
+    """Stage all raw-byte payloads to sibling temp files, clean up all on BaseException, then replace each target.
+
+    Note: Staging and failure cleanup apply across the whole batch before any replace runs, while
+    each os.replace() call is an individually atomic POSIX rename (prior renames are not rolled back
+    if a later rename fails).
+    """
+    tag_part = f".{tag}" if tag else ""
+    suffix = f"{tag_part}.{os.getpid()}.{threading.get_ident()}.tmp"
+    staged: list[tuple[Path, Path, int]] = []
+    try:
+        for raw_target, data in items:
+            target = Path(raw_target)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            tmp_path = target.with_name(f"{target.name}{suffix}")
+            staged.append((tmp_path, target, len(data)))
+            tmp_path.write_bytes(data)
+        for tmp_path, target, _ in staged:
+            os.replace(tmp_path, target)
+    except BaseException:
+        for tmp_path, _, _ in staged:
+            try:
+                tmp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+        raise
+    return [size for _, _, size in staged]
+
+
 def atomic_write_bytes(path: Path | str, data: bytes) -> int:
     """Atomically write raw bytes to a sibling temp file, cleaning up on failure, and replace target."""
-    target = Path(path)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    try:
-        tmp_path.write_bytes(data)
-        os.replace(tmp_path, target)
-    except Exception:
-        tmp_path.unlink(missing_ok=True)
-        raise
-    return len(data)
+    return atomic_write_batch([(path, data)])[0]
 
 
 def write_compact_json(path: Path | str, payload: Any) -> None:
@@ -3376,38 +3400,18 @@ def sync_repo_tax_year_and_cache_bust(
 
     # Sweep all top-level `app/*.html` (incl. data-ecosystem.html), `app/js/*.js`, and tests for `?v=` so DF-12 never drifts
     swept_files: list[str] = []
-    app_dir = root / "app"
-    if app_dir.is_dir():
-        for html_file in sorted(app_dir.glob("*.html")):
-            rel_html = html_file.relative_to(root).as_posix()
-            abs_p, cur_txt = _load_repo_sync_target(root, rel_html, buffered, originals)
-            assert cur_txt is not None
-            next_txt, count = _CACHE_BUST_QUERY_RE.subn(rf"\g<1>{cb}", cur_txt)
-            if count > 0:
-                buffered[abs_p] = next_txt
-                swept_files.append(rel_html)
-
-    js_dir = root / "app" / "js"
-    if js_dir.is_dir():
-        for js_file in sorted(js_dir.glob("*.js")):
-            rel_js = js_file.relative_to(root).as_posix()
-            abs_p, cur_txt = _load_repo_sync_target(root, rel_js, buffered, originals)
-            assert cur_txt is not None
-            next_txt, count = _CACHE_BUST_QUERY_RE.subn(rf"\g<1>{cb}", cur_txt)
-            if count > 0:
-                buffered[abs_p] = next_txt
-                swept_files.append(rel_js)
-
-    for test_dir_rel, glob_pat in (
-        ("tests/unit", "*.mjs"),
-        ("tests/e2e", "*.py"),
+    for dir_rel, glob_pat, is_optional in (
+        ("app", "*.html", False),
+        ("app/js", "*.js", False),
+        ("tests/unit", "*.mjs", True),
+        ("tests/e2e", "*.py", True),
     ):
-        tdir = root / test_dir_rel
+        tdir = root / dir_rel
         if tdir.is_dir():
             for tf in sorted(tdir.glob(glob_pat)):
                 rel_tf = tf.relative_to(root).as_posix()
                 abs_p, cur_txt = _load_repo_sync_target(
-                    root, rel_tf, buffered, originals, optional=True
+                    root, rel_tf, buffered, originals, optional=is_optional
                 )
                 if cur_txt is None:
                     continue

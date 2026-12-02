@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -206,24 +207,43 @@ def _load_json_safe(path: Path, default: Any) -> Any:
         return default
 
 
+TIRZ_ROLLUP_ID = "tirz_coh_all"
+
+
+def _collect_layer_scorecards(
+    scorecards_doc: Any,
+    layer_key: str,
+    *,
+    exclude_ids: tuple[str, ...] = (),
+) -> dict[str, dict[str, Any]]:
+    """Collect scorecards for a boundary layer across both legacy nested `layers` and array `scorecards` schemas."""
+    if not isinstance(scorecards_doc, dict):
+        return {}
+    excluded = set(exclude_ids)
+    out: dict[str, dict[str, Any]] = {}
+    sc_layers = scorecards_doc.get("layers")
+    if isinstance(sc_layers, dict) and isinstance(sc_layers.get(layer_key), dict):
+        for cid, card in sc_layers[layer_key].items():
+            cid_s = str(cid or "").strip()
+            if cid_s and cid_s not in excluded and isinstance(card, dict):
+                out[cid_s] = card
+    for item in scorecards_doc.get("scorecards") or []:
+        if isinstance(item, dict) and item.get("ly") == layer_key:
+            cid_s = str(item.get("id") or "").strip()
+            if cid_s and cid_s not in excluded:
+                out[cid_s] = item
+    return out
+
+
 def _count_active_tirz_scorecards(scorecards_doc: Any) -> int:
     """Count unique active TIRZ zone scorecards (excluding the tirz_coh_all rollup)."""
     if not isinstance(scorecards_doc, dict):
         return 0
-    ids: set[str] = set()
-    sc_layers = scorecards_doc.get("layers")
-    if isinstance(sc_layers, dict) and isinstance(sc_layers.get("tirz_districts"), dict):
-        for tid in sc_layers["tirz_districts"]:
-            tid_s = str(tid or "").strip()
-            if tid_s and tid_s != "tirz_coh_all":
-                ids.add(tid_s)
-    for item in scorecards_doc.get("scorecards") or []:
-        if isinstance(item, dict) and item.get("ly") == "tirz_districts":
-            tid_s = str(item.get("id") or "").strip()
-            if tid_s and tid_s != "tirz_coh_all":
-                ids.add(tid_s)
-    if ids:
-        return len(ids)
+    found = _collect_layer_scorecards(
+        scorecards_doc, "tirz_districts", exclude_ids=(TIRZ_ROLLUP_ID,)
+    )
+    if found:
+        return len(found)
     fam_counts = scorecards_doc.get("family_counts")
     if isinstance(fam_counts, dict):
         try:
@@ -234,16 +254,28 @@ def _count_active_tirz_scorecards(scorecards_doc: Any) -> int:
 
 
 def _tirz_sort_key(kv: tuple[str, dict[str, Any]]) -> tuple[int, str]:
-    """Sort TIRZ scorecard entries numerically by compact `tz`/`tirz_number`, falling back to trailing ID digits."""
+    """Sort TIRZ scorecard entries numerically by positive integer `tz`/`tirz_number`, falling back to trailing ID digits."""
     tid_s, tcard = kv
-    tz_val = tcard.get("tz") if isinstance(tcard, dict) else None
-    if tz_val is None and isinstance(tcard, dict):
-        tz_val = tcard.get("tirz_number")
-    if tz_val is not None and not isinstance(tz_val, bool):
-        try:
-            return (int(tz_val), tid_s)
-        except (TypeError, ValueError):
-            pass
+    if isinstance(tcard, dict):
+        for raw_val in (tcard.get("tz"), tcard.get("tirz_number")):
+            if raw_val is None or isinstance(raw_val, bool):
+                continue
+            if isinstance(raw_val, str):
+                stripped = raw_val.strip()
+                if not stripped:
+                    continue
+                raw_val = stripped
+            try:
+                if isinstance(raw_val, float):
+                    if not (math.isfinite(raw_val) and raw_val.is_integer()):
+                        continue
+                    num = int(raw_val)
+                else:
+                    num = int(raw_val)
+            except (TypeError, ValueError, OverflowError):
+                continue
+            if num > 0:
+                return (num, tid_s)
     m_num = re.search(r"(\d+)$", tid_s)
     return (int(m_num.group(1)), tid_s) if m_num else (9999, tid_s)
 
@@ -359,9 +391,7 @@ def build_llms_txt_content(
         f"- **Open Architect or Architectural Style Portfolio:** `{base}#portfolio=arch_james_ruskin_bailey` or `{base}#portfolio=style_art_deco`",
         f"- **Open Beneficial Ownership Portfolio Monograph:** `{base}?color=ownership_tier#portfolio=owner_portfolio:port_2410_polk_200`",
         f"- **Open Neighborhood, Historic District, Council District (`A-K`), or TIRZ Scorecard:** `{base}#scorecard=historic_districts:hist_dist_old_sixth_ward`, `{base}#scorecard=council_districts:council_dist_coh_all`, `{base}#scorecard=tirz_districts:tirz_13`, or `{base}#scorecard=tirz_districts:tirz_coh_all`",
-        f"- **Overlay or Isolate a COH TIRZ Boundary:** `{base}#layers=tirz_districts`, `{base}#bnd=tirz_districts:tirz_13`, or `{base}#isolate=tirz_districts:tirz_13`"
-        if tirz_count == 0
-        else f"- **{tirz_overlay_label}:** `{base}#layers=tirz_districts`, `{base}#bnd=tirz_districts:tirz_13`, or `{base}#isolate=tirz_districts:tirz_13`",
+        f"- **{tirz_overlay_label}:** `{base}#layers=tirz_districts`, `{base}#bnd=tirz_districts:tirz_13`, or `{base}#isolate=tirz_districts:tirz_13`",
         f"- **Open Chapter 42 SMLS / SMBL Block-Face Calculator:** `{base}#hcad=0202370000031&ch42=0202370000031`",
         f"- **Open AI Research Companion Modal:** `{base}#aiCompanion=1`",
         f"- **Open Public Planning Commission Plat & Variance Monitor:** `{base}plat-monitor.html`",
@@ -724,17 +754,11 @@ def build_llms_full_txt_content(
         )
 
     # Council District Scorecards
-    sc_layers = (scorecards_doc.get("layers") if isinstance(scorecards_doc, dict) else None) or {}
-    council_cards_dict: dict[str, dict[str, Any]] = {}
-    if isinstance(sc_layers.get("council_districts"), dict):
-        council_cards_dict.update(sc_layers["council_districts"])
+    council_cards_dict = _collect_layer_scorecards(scorecards_doc, "council_districts")
     if isinstance(scorecards_doc, dict):
         cw_card = scorecards_doc.get("citywide_scorecard")
         if isinstance(cw_card, dict) and cw_card.get("id"):
             council_cards_dict[str(cw_card["id"])] = cw_card
-        for item in scorecards_doc.get("scorecards") or []:
-            if isinstance(item, dict) and item.get("ly") == "council_districts" and item.get("id"):
-                council_cards_dict[str(item["id"])] = item
     if council_cards_dict:
         _append_scorecard_markdown_table(
             sections,
@@ -746,21 +770,15 @@ def build_llms_full_txt_content(
         )
 
     # Tax Increment Reinvestment Zone (TIRZ) Scorecards (guard legacy fixtures without TIRZ data)
-    tirz_cards_dict: dict[str, dict[str, Any]] = {}
-    if isinstance(sc_layers.get("tirz_districts"), dict):
-        tirz_cards_dict.update(sc_layers["tirz_districts"])
+    tirz_cards_dict = _collect_layer_scorecards(
+        scorecards_doc, "tirz_districts", exclude_ids=(TIRZ_ROLLUP_ID,)
+    )
     tirz_all_card = scorecards_doc.get("tirz_all_scorecard") if isinstance(scorecards_doc, dict) else None
-    if isinstance(scorecards_doc, dict):
-        for item in scorecards_doc.get("scorecards") or []:
-            if isinstance(item, dict) and item.get("ly") == "tirz_districts" and item.get("id"):
-                tirz_cards_dict[str(item["id"])] = item
     if tirz_cards_dict or (isinstance(tirz_all_card, dict) and tirz_all_card.get("id")):
         ordered_tirz: list[tuple[str, dict[str, Any]]] = []
         if isinstance(tirz_all_card, dict) and tirz_all_card.get("id"):
             ordered_tirz.append((str(tirz_all_card["id"]), tirz_all_card))
-        for tid_k, tcard in sorted(tirz_cards_dict.items(), key=_tirz_sort_key):
-            if isinstance(tcard, dict) and tid_k != "tirz_coh_all":
-                ordered_tirz.append((tid_k, tcard))
+        ordered_tirz.extend(sorted(tirz_cards_dict.items(), key=_tirz_sort_key))
         _append_scorecard_markdown_table(
             sections,
             heading="### City of Houston Tax Increment Reinvestment Zone (TIRZ) Preservation Scorecards (`COH_TIRZ_2026`)",

@@ -64,7 +64,10 @@ import {
   matchHcadParcelFeaturesByAddressQuery,
   normalizeHcad13,
 } from "./hcadViewportParcels.js?v=20261202a";
-import { CH42_BLOCKFACE_ROLE_PROP } from "./preservationOrganizer.js?v=20261202a";
+import {
+  CH42_BLOCKFACE_ROLE_PROP,
+  PINNED_ROLLUP_CONFIG_BY_LAYER,
+} from "./preservationOrganizer.js?v=20261202a";
 
 /**
  * Convert Esri JSON polygon rings (clockwise exterior rings with signed shoelace area <= 0
@@ -140,7 +143,57 @@ export function buildFlattenedMultiPolygonCoords(features = []) {
   return multiCoords;
 }
 
-function _pointInRingRay(lng, lat, ring) {
+export function formatTirzBadgeLabel(props = {}) {
+  const tzNum = Number(props?.tirz_number);
+  return Number.isInteger(tzNum) && tzNum > 0 ? `COH TIRZ #${tzNum}` : "COH TIRZ Zone";
+}
+
+export function applyTirzGeoContext(target, geoCtx, { overwriteList = true } = {}) {
+  if (!target || !geoCtx) return;
+  if (
+    Array.isArray(geoCtx.tirz_districts) &&
+    geoCtx.tirz_districts.length &&
+    (overwriteList || !target._tirz_districts)
+  ) {
+    target._tirz_districts = geoCtx.tirz_districts;
+  }
+  if (geoCtx.tirz_district && !target.tirz_district) {
+    target.tirz_district = geoCtx.tirz_district;
+  }
+  if (geoCtx.tirz_district_id && !target._tirz_district_id) {
+    target._tirz_district_id = geoCtx.tirz_district_id;
+  }
+  if (geoCtx.tirz_district_props && !target._tirz_district_props) {
+    target._tirz_district_props = geoCtx.tirz_district_props;
+  }
+}
+
+/**
+ * Resolves the display/analysis GeoJSON geometry for a pinned boundary-family rollup.
+ * Prefers a precomputed dissolved union geometry declared on PINNED_ROLLUP_CONFIG_BY_LAYER
+ * (e.g., overlaysData.tirz_union_geometry) and falls back to flattening member features.
+ */
+export function resolvePinnedRollupGeometry(overlaysData, layerKey, features = []) {
+  const cleanLayer = String(layerKey || "").trim().toLowerCase();
+  const cfg = PINNED_ROLLUP_CONFIG_BY_LAYER[cleanLayer];
+  const unionKey = cfg?.unionGeomKey || null;
+  const precomputedUnion = unionKey ? overlaysData?.[unionKey] : null;
+  const hasValidUnion =
+    (precomputedUnion?.type === "Polygon" || precomputedUnion?.type === "MultiPolygon") &&
+    Array.isArray(precomputedUnion.coordinates) &&
+    precomputedUnion.coordinates.length > 0;
+  if (hasValidUnion) {
+    return { geometry: precomputedUnion, mayOverlap: false };
+  }
+  const multiCoords = buildFlattenedMultiPolygonCoords(features);
+  if (!multiCoords.length) return null;
+  return {
+    geometry: { type: "MultiPolygon", coordinates: multiCoords },
+    mayOverlap: Boolean(unionKey),
+  };
+}
+
+export function pointInRingRay(lng, lat, ring) {
   if (!Array.isArray(ring) || ring.length < 3) return false;
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -148,15 +201,18 @@ function _pointInRingRay(lng, lat, ring) {
     const yi = Number(ring[i][1]);
     const xj = Number(ring[j][0]);
     const yj = Number(ring[j][1]);
-    const intersect =
-      yi > lat !== yj > lat &&
-      lng < ((xj - xi) * (lat - yi)) / (yj - yi || 1e-12) + xi;
-    if (intersect) inside = !inside;
+    // Because (yi > lat) !== (yj > lat), yj - yi is strictly non-zero whenever reached.
+    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
   }
   return inside;
 }
 
 function _ringAbsArea2AndBBox(ring) {
+  // Translate by (ring[0][0], ring[0][1]) to avoid catastrophic cancellation in WGS84 shoelace sums.
+  const ox = Number(ring[0][0]);
+  const oy = Number(ring[0][1]);
   let s2 = 0;
   let minX = Infinity;
   let minY = Infinity;
@@ -171,14 +227,22 @@ function _ringAbsArea2AndBBox(ring) {
     if (x0 > maxX) maxX = x0;
     if (y0 > maxY) maxY = y0;
     const next = ring[(i + 1) % n];
-    s2 += x0 * Number(next[1]) - Number(next[0]) * y0;
+    const dx0 = x0 - ox;
+    const dy0 = y0 - oy;
+    const dx1 = Number(next[0]) - ox;
+    const dy1 = Number(next[1]) - oy;
+    s2 += dx0 * dy1 - dx1 * dy0;
   }
   return { absArea2: Math.abs(s2), bbox: [minX, minY, maxX, maxY] };
 }
 
+const _PROBE_DISTINCT_Y_EPS = 1e-9;
+const _PROBE_STRIDE_CAP = 48;
+const _PROBE_EARLY_EXIT_WIDTH_RATIO = 0.05;
+
 function _interiorProbePointForRing(ring, bbox) {
   // Horizontal scanline through midpoints of distinct vertex latitudes finds a point strictly
-  // inside any simple (including concave) ring without touching vertices.
+  // inside any simple (including concave) ring without landing on horizontal edges or vertices.
   const ys = [];
   for (let i = 0; i < ring.length; i++) {
     const y = Number(ring[i][1]);
@@ -187,14 +251,12 @@ function _interiorProbePointForRing(ring, bbox) {
   ys.sort((a, b) => a - b);
   const candYs = [(bbox[1] + bbox[3]) * 0.5];
   for (let i = 0; i + 1 < ys.length; i++) {
-    if (ys[i + 1] - ys[i] > 1e-9) candYs.push((ys[i] + ys[i + 1]) * 0.5);
+    if (ys[i + 1] - ys[i] > _PROBE_DISTINCT_Y_EPS) candYs.push((ys[i] + ys[i + 1]) * 0.5);
   }
   let bestPt = null;
-  let bestSpan = -1;
-  const maxProbe = Math.min(candYs.length, 48);
-  const step = Math.max(1, Math.floor(candYs.length / maxProbe));
-  for (let ci = 0; ci < candYs.length; ci += step) {
-    const y = candYs[ci];
+  let bestSpan = 0;
+  const earlyExitSpan = (bbox[2] - bbox[0]) * _PROBE_EARLY_EXIT_WIDTH_RATIO;
+  const probeY = (y) => {
     const xs = [];
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
       const xi = Number(ring[i][0]);
@@ -205,30 +267,57 @@ function _interiorProbePointForRing(ring, bbox) {
         xs.push(xi + ((y - yi) * (xj - xi)) / (yj - yi));
       }
     }
-    if (xs.length < 2) continue;
+    if (xs.length < 2) return;
     xs.sort((a, b) => a - b);
     for (let k = 0; k + 1 < xs.length; k += 2) {
       const span = xs[k + 1] - xs[k];
-      if (span > bestSpan && span > 1e-11) {
+      if (span > bestSpan) {
         const midX = (xs[k] + xs[k + 1]) * 0.5;
-        if (_pointInRingRay(midX, y, ring)) {
+        // Guard against floating-point degeneracy on razor-thin slivers where midX equals an endpoint.
+        if (pointInRingRay(midX, y, ring)) {
           bestSpan = span;
           bestPt = [midX, y];
         }
       }
     }
-    if (bestSpan > (bbox[2] - bbox[0]) * 0.05) break;
+  };
+  const step = Math.max(1, Math.ceil(candYs.length / _PROBE_STRIDE_CAP));
+  for (let ci = 0; ci < candYs.length; ci += step) {
+    probeY(candYs[ci]);
+    if (bestSpan > earlyExitSpan) return bestPt;
   }
-  return bestPt || [Number(ring[0][0]), Number(ring[0][1])];
+  if (bestPt) return bestPt;
+  // Exhaustive pass over skipped scanlines for vertex-touching or sub-1e-11 sliver rings.
+  if (step > 1) {
+    for (let ci = 0; ci < candYs.length; ci++) {
+      if (ci % step === 0) continue;
+      probeY(candYs[ci]);
+      if (bestPt) return bestPt;
+    }
+  }
+  // Degenerate fallback only if every scanline collapses to zero width under IEEE-754 rounding.
+  return [Number(ring[0][0]), Number(ring[0][1])];
+}
+
+function _bboxContains(outerBBox, innerBBox) {
+  return (
+    innerBBox[0] >= outerBBox[0] &&
+    innerBBox[1] >= outerBBox[1] &&
+    innerBBox[2] <= outerBBox[2] &&
+    innerBBox[3] <= outerBBox[3]
+  );
 }
 
 /**
- * Builds the exact planar complement GeoJSON FeatureCollection for WebGL polygon isolation masking.
- * Assigns each exterior ring to the smallest-area enclosing interior hole of another polygon (or to
- * the world exterior ring if unenclosed), so enclaves inside donut holes (e.g., TIRZ #1 inside TIRZ #16
- * and TIRZ #14 inside TIRZ #3) stay un-dimmed at arbitrary nesting depth.
+ * Builds the planar complement GeoJSON FeatureCollection for WebGL polygon isolation masking.
+ *
+ * Precondition: `isoGeom` should be an OGC-valid Polygon or MultiPolygon with pairwise-disjoint
+ * polygon interiors (such as a single boundary feature or precomputed `tirz_union_geometry`).
+ * When `options.mayOverlap` is true (legacy fallback without a dissolved union), interior holes
+ * are omitted from the mask complement with a console warning rather than emitting invalid
+ * crossing hole rings. Returns a single full-world mask polygon when `isoGeom` is null/empty.
  */
-export function buildIsolationMaskFeatureCollection(isoGeom) {
+export function buildIsolationMaskFeatureCollection(isoGeom, options = {}) {
   const worldRing = [
     [-180, -85],
     [180, -85],
@@ -242,6 +331,30 @@ export function buildIsolationMaskFeatureCollection(isoGeom) {
       : isoGeom?.type === "MultiPolygon" && Array.isArray(isoGeom.coordinates)
       ? isoGeom.coordinates
       : [];
+  const mayOverlap = Boolean(options?.mayOverlap);
+  if (mayOverlap && rawPolys.length > 1) {
+    if (typeof console !== "undefined" && typeof console.warn === "function") {
+      console.warn(
+        "[HoustonAtlas] buildIsolationMaskFeatureCollection received overlapping MultiPolygon fallback; omitting interior hole masks."
+      );
+    }
+    const outerHoles = [];
+    for (const poly of rawPolys) {
+      if (Array.isArray(poly) && Array.isArray(poly[0]) && poly[0].length >= 3) {
+        outerHoles.push(poly[0]);
+      }
+    }
+    return {
+      type: "FeatureCollection",
+      features: [
+        {
+          type: "Feature",
+          geometry: { type: "Polygon", coordinates: [worldRing, ...outerHoles] },
+          properties: {},
+        },
+      ],
+    };
+  }
   const polyEntries = [];
   const holeEntries = [];
   for (let pi = 0; pi < rawPolys.length; pi++) {
@@ -253,7 +366,7 @@ export function buildIsolationMaskFeatureCollection(isoGeom) {
       polyIdx: pi,
       outer: poly[0],
       absArea2: outerMeta.absArea2,
-      probe: _interiorProbePointForRing(poly[0], outerMeta.bbox),
+      bbox: outerMeta.bbox,
     });
     for (let h = 1; h < poly.length; h++) {
       const hRing = poly[h];
@@ -270,23 +383,28 @@ export function buildIsolationMaskFeatureCollection(isoGeom) {
     }
   }
   const worldHoles = [];
-  for (const p of polyEntries) {
-    const [px, py] = p.probe;
-    let bestHole = null;
-    for (const h of holeEntries) {
-      if (h.polyIdx === p.polyIdx) continue;
-      if (h.absArea2 <= p.absArea2) continue;
-      const [minX, minY, maxX, maxY] = h.bbox;
-      if (px < minX || px > maxX || py < minY || py > maxY) continue;
-      if (bestHole && h.absArea2 >= bestHole.absArea2) continue;
-      if (_pointInRingRay(px, py, h.ring)) {
-        bestHole = h;
-      }
-    }
-    if (bestHole) {
-      bestHole.children.push(p.outer);
-    } else {
+  if (holeEntries.length === 0) {
+    for (const p of polyEntries) {
       worldHoles.push(p.outer);
+    }
+  } else {
+    for (const p of polyEntries) {
+      const [px, py] = _interiorProbePointForRing(p.outer, p.bbox);
+      let bestHole = null;
+      for (const h of holeEntries) {
+        if (h.polyIdx === p.polyIdx) continue;
+        if (h.absArea2 <= p.absArea2) continue;
+        if (!_bboxContains(h.bbox, p.bbox)) continue;
+        if (bestHole && h.absArea2 >= bestHole.absArea2) continue;
+        if (pointInRingRay(px, py, h.ring)) {
+          bestHole = h;
+        }
+      }
+      if (bestHole) {
+        bestHole.children.push(p.outer);
+      } else {
+        worldHoles.push(p.outer);
+      }
     }
   }
   const features = [
@@ -5745,16 +5863,27 @@ export class AtlasMapController {
     };
 
     // If a polygon is isolated over a slippy basemap, dim everything outside the isolated polygon.
-    // Why: For overlapping MultiPolygons (such as synthetic tirz_coh_all across 24 overlapping TIRZ pairs),
-    // a single combined evenodd path punches dimmed cutouts inside overlap regions. Punching each polygon
-    // individually via destination-out on an offscreen canvas preserves interior donut holes without inverting overlaps.
+    // Why: Non-overlapping polygons (including precomputed tirz_union_geometry) can trace all exterior
+    // and interior rings into a single evenodd path so donut holes and nested enclaves stay accurate.
+    // Legacy overlapping MultiPolygon fallbacks (_mayOverlap === true) punch each polygon individually
+    // via destination-out on an offscreen canvas so overlapping zones do not invert to dimmed cutouts.
     if (isoGeom && !isNoMap) {
       const polys = isoGeom.type === "Polygon" ? [isoGeom.coordinates] : isoGeom.coordinates || [];
       const dimColor = isLightBg ? "rgba(244, 241, 234, 0.88)" : "rgba(13, 17, 23, 0.88)";
+      const traceRing = (targetCtx, ring) => {
+        if (!Array.isArray(ring) || ring.length < 3) return;
+        for (let i = 0; i < ring.length; i++) {
+          const [sx, sy] = this._lngLatToScreen(ring[i][0], ring[i][1], width, height);
+          if (i === 0) targetCtx.moveTo(sx, sy);
+          else targetCtx.lineTo(sx, sy);
+        }
+        targetCtx.closePath();
+      };
       const usePerPolyCutout =
-        Boolean(iso?.feature?.properties?._mayOverlap || iso?.feature?.properties?.id === "tirz_coh_all") &&
+        Boolean(iso?.feature?.properties?._mayOverlap) &&
         polys.length > 1 &&
         typeof document !== "undefined";
+      let paintedMask = false;
       if (usePerPolyCutout) {
         const maskCanvas = document.createElement("canvas");
         maskCanvas.width = Math.max(1, Math.round(width));
@@ -5769,31 +5898,23 @@ export class AtlasMapController {
             if (!Array.isArray(poly) || !poly[0] || poly[0].length < 3) continue;
             mctx.beginPath();
             for (const ring of poly) {
-              if (!Array.isArray(ring) || ring.length < 3) continue;
-              for (let i = 0; i < ring.length; i++) {
-                const [sx, sy] = this._lngLatToScreen(ring[i][0], ring[i][1], width, height);
-                if (i === 0) mctx.moveTo(sx, sy);
-                else mctx.lineTo(sx, sy);
-              }
-              mctx.closePath();
+              traceRing(mctx, ring);
             }
             mctx.fill("evenodd");
           }
           ctx.drawImage(maskCanvas, 0, 0, width, height);
+          paintedMask = true;
         }
-      } else {
+      }
+      if (!paintedMask) {
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, 0, width, height);
         for (const poly of polys) {
           if (!Array.isArray(poly) || !poly[0] || poly[0].length < 3) continue;
-          const extRing = poly[0];
-          for (let i = 0; i < extRing.length; i++) {
-            const [sx, sy] = this._lngLatToScreen(extRing[i][0], extRing[i][1], width, height);
-            if (i === 0) ctx.moveTo(sx, sy);
-            else ctx.lineTo(sx, sy);
+          for (const ring of poly) {
+            traceRing(ctx, ring);
           }
-          ctx.closePath();
         }
         ctx.fillStyle = dimColor;
         ctx.fill("evenodd");
@@ -7068,10 +7189,7 @@ export class AtlasMapController {
         const cm = p.council_member ? ` · CM ${p.council_member}` : "";
         badge = `COH Council District ${p.district_letter || p.district_code || ""}${cm}`.trim();
       } else if (p.overlay_layer === "tirz_districts") {
-        const tzNum = Number(p.tirz_number);
-        badge = Number.isInteger(tzNum) && tzNum > 0
-          ? `COH TIRZ #${tzNum}`
-          : "COH TIRZ Zone";
+        badge = formatTirzBadgeLabel(p);
       } else if (p.overlay_layer === "super_neighborhoods" && p.poly_id) {
         badge = `COH Super Neighborhood #${p.poly_id}`;
       } else if (p.overlay_layer === "historical_waterways") {
@@ -7857,7 +7975,11 @@ export class AtlasMapController {
     const maskSrc = this.map.getSource("isolation-mask-src");
     const borderSrc = this.map.getSource("isolation-border-src");
     if (isoGeom && maskSrc && borderSrc) {
-      maskSrc.setData(buildIsolationMaskFeatureCollection(isoGeom));
+      maskSrc.setData(
+        buildIsolationMaskFeatureCollection(isoGeom, {
+          mayOverlap: Boolean(iso?.feature?.properties?._mayOverlap),
+        })
+      );
       borderSrc.setData({
         type: "FeatureCollection",
         features: [iso.feature],
@@ -9793,10 +9915,6 @@ export class AtlasMapController {
 
   _normalizeBoundaryOverlayKey(rawKey) {
     const k = String(rawKey || "").trim();
-    const stripped = k.replace(/-(fill|line|label)$/i, "").replace(/-/g, "_");
-    if (toOverlayDataKey(stripped, "", "") === "tirz_districts") {
-      return "tirz_districts";
-    }
     const map = {
       lostHouston: "lost_houston",
       lost_houston: "lost_houston",
@@ -9872,7 +9990,9 @@ export class AtlasMapController {
       "historical-railroads-ties": "historical_railroads",
       "historical-railroads-depots": "historical_railroads",
     };
-    return map[k] || k;
+    if (map[k]) return map[k];
+    const stripped = k.replace(/-(fill|line|label)$/i, "").replace(/-/g, "_");
+    return toOverlayDataKey(stripped, "", "") || k;
   }
 
   _minDistanceToGeometryDeg(lng, lat, geom) {
@@ -11652,19 +11772,7 @@ export class AtlasMapController {
   }
 
   _pointInRing(lng, lat, ring) {
-    if (!Array.isArray(ring) || ring.length < 3) return false;
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const xi = Number(ring[i][0]);
-      const yi = Number(ring[i][1]);
-      const xj = Number(ring[j][0]);
-      const yj = Number(ring[j][1]);
-      const intersect =
-        yi > lat !== yj > lat &&
-        lng < ((xj - xi) * (lat - yi)) / (yj - yi || 1e-12) + xi;
-      if (intersect) inside = !inside;
-    }
-    return inside;
+    return pointInRingRay(lng, lat, ring);
   }
 
   _pointInPolygonGeometry(lng, lat, geom) {
@@ -12337,18 +12445,7 @@ export class AtlasMapController {
           if (Array.isArray(geoCtx.land_use_protections) && geoCtx.land_use_protections.length) {
             mergedProps._land_use_protections = geoCtx.land_use_protections;
           }
-          if (Array.isArray(geoCtx.tirz_districts) && geoCtx.tirz_districts.length) {
-            mergedProps._tirz_districts = geoCtx.tirz_districts;
-          }
-          if (geoCtx.tirz_district && !mergedProps.tirz_district) {
-            mergedProps.tirz_district = geoCtx.tirz_district;
-          }
-          if (geoCtx.tirz_district_id && !mergedProps._tirz_district_id) {
-            mergedProps._tirz_district_id = geoCtx.tirz_district_id;
-          }
-          if (geoCtx.tirz_district_props && !mergedProps._tirz_district_props) {
-            mergedProps._tirz_district_props = geoCtx.tirz_district_props;
-          }
+          applyTirzGeoContext(mergedProps, geoCtx, { overwriteList: true });
           if (
             (!mergedProps.historic_district ||
               String(mergedProps.historic_district).trim().toLowerCase() === "none") &&
@@ -12724,27 +12821,18 @@ export class AtlasMapController {
       ? this.overlaysData.tirz_districts.features
       : [];
     if (!feats.length) return null;
-    const precomputedUnion = this.overlaysData?.tirz_union_geometry;
-    const hasValidUnion =
-      (precomputedUnion?.type === "Polygon" || precomputedUnion?.type === "MultiPolygon") &&
-      Array.isArray(precomputedUnion.coordinates) &&
-      precomputedUnion.coordinates.length > 0;
-    let geom = null;
-    if (hasValidUnion) {
-      geom = precomputedUnion;
-    } else {
-      const multiCoords = buildFlattenedMultiPolygonCoords(feats);
-      if (!multiCoords.length) return null;
-      geom = { type: "MultiPolygon", coordinates: multiCoords };
-    }
+    const resolved = resolvePinnedRollupGeometry(this.overlaysData, "tirz_districts", feats);
+    if (!resolved) return null;
+    const geom = resolved.geometry;
     const meta = this._computeGeometryBBoxAndCentroid(geom);
     if (!meta) return null;
+    const cfg = PINNED_ROLLUP_CONFIG_BY_LAYER.tirz_districts;
     const props = {
-      id: "tirz_coh_all",
-      name: `All Active TIRZs (${feats.length} Zones)`,
+      id: cfg.id,
+      name: cfg.buildName(feats.length),
       type: `Deduplicated Rollup (All ${feats.length} Active TIRZs)`,
       overlay_layer: "tirz_districts",
-      _mayOverlap: !hasValidUnion,
+      _mayOverlap: resolved.mayOverlap,
     };
     return {
       overlayKey: "tirz_districts",

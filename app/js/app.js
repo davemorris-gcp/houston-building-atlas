@@ -32,8 +32,10 @@ import {
   VALID_INSPECTOR_TABS,
 } from "./filterStore.js?v=20261202a";
 import {
+  applyTirzGeoContext,
   AtlasMapController,
-  buildFlattenedMultiPolygonCoords,
+  formatTirzBadgeLabel,
+  resolvePinnedRollupGeometry,
 } from "./mapController.js?v=20261202a";
 import {
   buildCategorizedPortfolioCatalog,
@@ -521,16 +523,7 @@ export class HoustonAtlasApp {
           });
         } else {
           const normInitLayer = toOverlayDataKey(initBLayer, initBId, "neighborhoods");
-          const initStoreKey = toLayerStateKey(normInitLayer);
-          if (
-            initStoreKey &&
-            (normInitLayer === "holc_1937_zones" ||
-              normInitLayer === "platted_subdivisions" ||
-              normInitLayer === "council_districts" ||
-              normInitLayer === "tirz_districts")
-          ) {
-            this.filterStore.setLayerVisibility(initStoreKey, true);
-          }
+          this._ensureAutoVisibleBoundaryLayer(normInitLayer);
           this.mapController.highlightBoundaryByIdOrName({
             layerKey: normInitLayer,
             id: initBId,
@@ -854,16 +847,7 @@ export class HoustonAtlasApp {
             });
           } else {
             const normSelLayer = toOverlayDataKey(selBLayer, selBId, "neighborhoods");
-            const selStoreKey = toLayerStateKey(normSelLayer);
-            if (
-              selStoreKey &&
-              (normSelLayer === "holc_1937_zones" ||
-                normSelLayer === "platted_subdivisions" ||
-                normSelLayer === "council_districts" ||
-                normSelLayer === "tirz_districts")
-            ) {
-              this.filterStore.setLayerVisibility(selStoreKey, true);
-            }
+            this._ensureAutoVisibleBoundaryLayer(normSelLayer);
             this.mapController.highlightBoundaryByIdOrName({
               layerKey: normSelLayer,
               id: selBId,
@@ -9833,10 +9817,7 @@ export class HoustonAtlasApp {
       badgeLabel = `City Council District ${rawProps.district_letter || rawProps.district_code || ""}`.trim();
       badgeColor = "#38bdf8";
     } else if (overlayLayer === "tirz_districts") {
-      const tzNum = Number(rawProps.tirz_number);
-      badgeLabel = Number.isInteger(tzNum) && tzNum > 0
-        ? `COH TIRZ #${tzNum}`
-        : "COH TIRZ Zone";
+      badgeLabel = formatTirzBadgeLabel(rawProps);
       badgeColor = "#10b981";
     } else if (overlayLayer === "super_neighborhoods") {
       badgeLabel = `COH Super Neighborhood${rawProps.sn_id || rawProps.poly_id ? ` #${rawProps.sn_id || rawProps.poly_id}` : ""}`;
@@ -11820,16 +11801,7 @@ export class HoustonAtlasApp {
         const bName = bBtn.getAttribute("data-highlight-boundary") || "";
         const bLayer = bBtn.getAttribute("data-boundary-layer") || "";
         if (bName && this.mapController) {
-          const storeKey = toLayerStateKey(bLayer);
-          if (
-            storeKey &&
-            (bLayer === "holc_1937_zones" ||
-              bLayer === "platted_subdivisions" ||
-              bLayer === "council_districts" ||
-              bLayer === "tirz_districts")
-          ) {
-            this.filterStore.setLayerVisibility(storeKey, true);
-          }
+          this._ensureAutoVisibleBoundaryLayer(bLayer);
           this.mapController.highlightBoundaryByIdOrName(bName, {
             layerKey: bLayer,
             fitBounds: true,
@@ -14581,18 +14553,7 @@ export class HoustonAtlasApp {
       if (geoCtx.council_district_props && !props._council_district_props) {
         props._council_district_props = geoCtx.council_district_props;
       }
-      if (Array.isArray(geoCtx.tirz_districts) && geoCtx.tirz_districts.length && !props._tirz_districts) {
-        props._tirz_districts = geoCtx.tirz_districts;
-      }
-      if (geoCtx.tirz_district && !props.tirz_district) {
-        props.tirz_district = geoCtx.tirz_district;
-      }
-      if (geoCtx.tirz_district_id && !props._tirz_district_id) {
-        props._tirz_district_id = geoCtx.tirz_district_id;
-      }
-      if (geoCtx.tirz_district_props && !props._tirz_district_props) {
-        props._tirz_district_props = geoCtx.tirz_district_props;
-      }
+      applyTirzGeoContext(props, geoCtx, { overwriteList: false });
     }
 
     const hpoSurveyHit = this._resolveHpoParcelSurvey(props);
@@ -16472,16 +16433,7 @@ export class HoustonAtlasApp {
         const bLayer = bBtn.getAttribute("data-boundary-layer") || "";
         const openDossier = bBtn.hasAttribute("data-open-boundary-dossier");
         if (bName && this.mapController) {
-          const storeKey = toLayerStateKey(bLayer);
-          if (
-            storeKey &&
-            (bLayer === "holc_1937_zones" ||
-              bLayer === "platted_subdivisions" ||
-              bLayer === "council_districts" ||
-              bLayer === "tirz_districts")
-          ) {
-            this.filterStore.setLayerVisibility(storeKey, true);
-          }
+          this._ensureAutoVisibleBoundaryLayer(bLayer);
           if (openDossier) {
             this.mapController.highlightBoundaryByIdOrName(bName, {
               layerKey: bLayer,
@@ -22936,6 +22888,22 @@ export class HoustonAtlasApp {
     return hydrateFromRoleCache(base);
   }
 
+  _ensureAutoVisibleBoundaryLayer(layerKey) {
+    const cleanLayer = String(layerKey || "").trim();
+    if (
+      cleanLayer !== "holc_1937_zones" &&
+      cleanLayer !== "platted_subdivisions" &&
+      cleanLayer !== "council_districts" &&
+      cleanLayer !== "tirz_districts"
+    ) {
+      return;
+    }
+    const storeKey = toLayerStateKey(cleanLayer);
+    if (storeKey) {
+      this.filterStore.setLayerVisibility(storeKey, true);
+    }
+  }
+
   _resolveScorecardRecordByKey(ds, rawKey = "") {
     if (!ds || !rawKey) return null;
     const key = String(rawKey).trim();
@@ -22965,18 +22933,12 @@ export class HoustonAtlasApp {
     const targetName = String(boundaryName || "").trim().toLowerCase();
     const rollupCfg = PINNED_ROLLUP_CONFIG_BY_LAYER[cleanLayer];
     if (rollupCfg && targetId === rollupCfg.id && feats.length > 0) {
-      const precomputedUnion =
-        cleanLayer === "tirz_districts" ? this.mapController?.overlaysData?.tirz_union_geometry : null;
-      const geom =
-        (precomputedUnion?.type === "Polygon" || precomputedUnion?.type === "MultiPolygon") &&
-        Array.isArray(precomputedUnion.coordinates) &&
-        precomputedUnion.coordinates.length > 0
-          ? precomputedUnion
-          : (() => {
-              const multiCoords = buildFlattenedMultiPolygonCoords(feats);
-              return multiCoords.length > 0 ? { type: "MultiPolygon", coordinates: multiCoords } : null;
-            })();
-      if (geom) {
+      const resolved = resolvePinnedRollupGeometry(
+        this.mapController?.overlaysData,
+        cleanLayer,
+        feats
+      );
+      if (resolved) {
         return {
           type: "Feature",
           properties: {
@@ -22984,7 +22946,7 @@ export class HoustonAtlasApp {
             name: rollupCfg.buildName(feats.length),
             overlay_layer: cleanLayer,
           },
-          geometry: geom,
+          geometry: resolved.geometry,
         };
       }
     }

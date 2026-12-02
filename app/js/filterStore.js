@@ -964,6 +964,7 @@ registerLayerAliases(_OVERLAY_DATA_ALIAS_ENTRIES, TIRZ_LAYER_ALIASES, "tirz_dist
 const OVERLAY_DATA_ALIAS_MAP = Object.freeze(_OVERLAY_DATA_ALIAS_ENTRIES);
 
 const _UNSAFE_BOUNDARY_ID_RE = /[<>"'`\\;]/;
+const TIRZ_ROLLUP_ID_RE = /^tirz[-_]?coh[-_]?all$/i;
 
 /**
  * Canonical boundary ID normalizer shared across hash parsers (#scorecard=, #bnd=, #isolate=),
@@ -979,7 +980,7 @@ export function normalizeBoundaryId(layerKey = "", rawId = "") {
 
   const normLayer = toOverlayDataKey(layerKey, trimmed);
   if (normLayer === "tirz_districts") {
-    if (lower === "tirz_coh_all" || /^tirz[-_]?coh[-_]?all$/i.test(trimmed)) {
+    if (TIRZ_ROLLUP_ID_RE.test(trimmed)) {
       return "tirz_coh_all";
     }
     if (/^tirz[-_]?0+$/i.test(trimmed) || /^tirz[-_]-\d+$/i.test(trimmed)) {
@@ -1011,7 +1012,7 @@ export function toOverlayDataKey(rawLayer = "", rawId = "", fallback = "") {
   if (idLower.startsWith("plat_")) return "platted_subdivisions";
   if (idLower.startsWith("council_dist_") || /^cd_[a-k]$/.test(idLower)) return "council_districts";
   if (
-    /^tirz[-_]?coh[-_]?all$/.test(idLower) ||
+    TIRZ_ROLLUP_ID_RE.test(idLower) ||
     idLower.startsWith("tirz_") ||
     idLower.startsWith("tirz-") ||
     /^tirz\d+$/.test(idLower)
@@ -2022,11 +2023,17 @@ export function parseHashToState(hashString = "", searchString = "") {
   } else if (selBnd) {
     const colonIdx = selBnd.indexOf(":");
     const rawPrefix = colonIdx > 0 ? selBnd.slice(0, colonIdx).trim() : "";
-    const bndLayer =
-      colonIdx > 0
-        ? SHORT_TO_LAYER_KEY[rawPrefix.toLowerCase()] || rawPrefix
-        : "neighborhoods";
     const rawBndTarget = colonIdx > 0 ? selBnd.slice(colonIdx + 1).trim() : selBnd;
+    let bndLayer;
+    if (colonIdx > 0) {
+      bndLayer = SHORT_TO_LAYER_KEY[rawPrefix.toLowerCase()] || rawPrefix;
+    } else {
+      const inferredOverlay = toOverlayDataKey("", rawBndTarget, "");
+      bndLayer =
+        (inferredOverlay && toLayerStateKey(inferredOverlay)) ||
+        inferredOverlay ||
+        "neighborhoods";
+    }
     const bndTarget = normalizeBoundaryId(bndLayer, rawBndTarget);
     if (bndTarget) {
       selection = { boundaryLayer: bndLayer, boundaryId: bndTarget };

@@ -12,6 +12,7 @@ import pytest
 
 from atlas_pipeline import cli
 from atlas_pipeline.build_ai_companion import (
+    _tirz_sort_key,
     build_atlas_environments_payload,
     build_llms_full_txt_content,
     build_llms_txt_content,
@@ -432,19 +433,23 @@ def test_py_7_ai_companion_tirz_populated_and_legacy_absent(tmp_path: Path) -> N
     assert "COH_TIRZ_2026" not in llms_legacy
     assert "27 TIRZ" not in llms_legacy
 
-    # 3. Dynamic active TIRZ count in build_llms_txt_content & legacy _tirz_sort_key fallback without tz
-    from atlas_pipeline.build_ai_companion import _tirz_sort_key
-
+    # 3. Dynamic active TIRZ count in build_llms_txt_content & legacy _tirz_sort_key edge cases
     legacy_rows = [
         ("tirz_10", {"nm": "TIRZ 10"}),
-        ("tirz_2", {"nm": "TIRZ 2"}),
-        ("tirz_unnumbered", {"nm": "Other"}),
+        ("tirz_2", {"tz": float("inf"), "nm": "TIRZ 2"}),
+        ("tirz_unnumbered", {"tz": -1, "nm": "Other"}),
         ("tirz_28", {"tz": None, "nm": "TIRZ 28"}),
+        ("tirz_05", {"tz": "", "tirz_number": 5, "nm": "TIRZ 5"}),
+        ("tirz_07", {"tz": 0, "tirz_number": "7", "nm": "TIRZ 7"}),
+        ("tirz_09", {"tz": 1.5, "tirz_number": True, "nm": "TIRZ 9"}),
         ("tirz_1", {"tirz_number": 1, "nm": "TIRZ 1"}),
     ]
     assert [k for k, _ in sorted(legacy_rows, key=_tirz_sort_key)] == [
         "tirz_1",
         "tirz_2",
+        "tirz_05",
+        "tirz_07",
+        "tirz_09",
         "tirz_10",
         "tirz_28",
         "tirz_unnumbered",

@@ -148,27 +148,47 @@ export const DEFAULT_SCORECARD_TYPE_BY_LAYER = Object.freeze({
 export const PINNED_ROLLUP_CONFIG_BY_LAYER = Object.freeze({
   council_districts: Object.freeze({
     id: "council_dist_coh_all",
+    payloadKey: "citywide_scorecard",
     legacyProp: "citywideScorecard",
+    unionGeomKey: null,
+    hasCitywidePolicyBrief: true,
     icon: "🏛️",
     fallbackType: "All 11 Council Districts (A-K)",
     subtitlePrefix: "Pinned Citywide Rollup",
     subtitleNote: "Excludes Heritage Districts",
     searchTokens: "city of houston (all districts a-k) council_dist_coh_all pinned citywide rollup",
-    mayOverlap: false,
     buildName: () => "City of Houston (All Districts A-K)",
   }),
   tirz_districts: Object.freeze({
     id: "tirz_coh_all",
+    payloadKey: "tirz_all_scorecard",
     legacyProp: "tirzAllScorecard",
+    unionGeomKey: "tirz_union_geometry",
+    hasCitywidePolicyBrief: false,
     icon: "📊",
     fallbackType: "Deduplicated TIRZ Union",
     subtitlePrefix: "Pinned Rollup",
     subtitleNote: "Excludes Double-Counted Overlaps",
     searchTokens: "tirz_coh_all all active tirzs deduplicated rollup tax increment reinvestment zones",
-    mayOverlap: true,
     buildName: (count) => `All Active TIRZs (${count} Zones)`,
   }),
 });
+
+const DEFAULT_PINNED_ROLLUP_CONFIG = Object.freeze({
+  icon: "📊",
+  fallbackType: "Layer Rollup",
+  subtitlePrefix: "Pinned Rollup",
+  subtitleNote: "",
+});
+
+export function usesCitywidePolicyBrief(scorecard) {
+  if (!scorecard || typeof scorecard !== "object") return false;
+  const idLower = String(scorecard.id || "").trim().toLowerCase();
+  if (!idLower) return false;
+  return Object.values(PINNED_ROLLUP_CONFIG_BY_LAYER).some(
+    (cfg) => cfg.hasCitywidePolicyBrief && cfg.id === idLower
+  );
+}
 
 export function isPinnedRollupId(layer = "", id = "") {
   const cfg = PINNED_ROLLUP_CONFIG_BY_LAYER[String(layer || "").trim().toLowerCase()];
@@ -3550,9 +3570,15 @@ export function renderScorecardHubTableRowsHtml(records = [], selectedKey = "", 
     const isRollupSel = pinnedRollup.key === selectedKey;
     const rollupCfg =
       PINNED_ROLLUP_CONFIG_BY_LAYER[String(pinnedRollup.layer || "").trim().toLowerCase()] ||
-      PINNED_ROLLUP_CONFIG_BY_LAYER.council_districts;
+      DEFAULT_PINNED_ROLLUP_CONFIG;
     const rollupIcon = rollupCfg.icon;
-    const rollupSub = `${rollupCfg.subtitlePrefix} · ${pinnedRollup.typeLabel || rollupCfg.fallbackType} · ${rollupCfg.subtitleNote}`;
+    const rollupSub = [
+      rollupCfg.subtitlePrefix,
+      pinnedRollup.typeLabel || rollupCfg.fallbackType,
+      rollupCfg.subtitleNote,
+    ]
+      .filter(Boolean)
+      .join(" · ");
     pinnedRollupHtml = `
       <tr class="scorecard-citywide-rollup-row${isRollupSel ? " is-selected" : ""}"
           data-scorecard-layer="${escapeOrganizerHtml(pinnedRollup.layer)}"
@@ -3611,7 +3637,7 @@ function resolveScorecardCohortUnprotectedCounts(scorecard, citywidePolicyBrief 
   );
   // Why: Citywide policy-brief cohort tables apply strictly to the full-city council_dist_coh_all rollup (not tirz_coh_all).
   const cwAgeMap = new Map(
-    scorecard?.id === "council_dist_coh_all" && Array.isArray(citywidePolicyBrief?.standing_buildings_by_age)
+    usesCitywidePolicyBrief(scorecard) && Array.isArray(citywidePolicyBrief?.standing_buildings_by_age)
       ? citywidePolicyBrief.standing_buildings_by_age.map((r) => [r.id, Number(r.unprotected_count)])
       : []
   );
@@ -3668,7 +3694,7 @@ export function formatScorecardPolicyBriefText(scorecard, citywidePolicyBrief = 
     `- Post-2020 New Construction Footprints: ${fmtInt(scorecard.post2020InfillCount)}`,
   ];
   if (
-    scorecard.id === "council_dist_coh_all" &&
+    usesCitywidePolicyBrief(scorecard) &&
     citywidePolicyBrief?.local_designation_coverage?.rows
   ) {
     lines.push("");
@@ -3704,7 +3730,7 @@ export function formatScorecardPolicyBriefRichHtml(scorecard, citywidePolicyBrie
     "padding:6px 9px;border:1px solid #cbd5e1;text-align:right;font-variant-numeric:tabular-nums;vertical-align:top;";
 
   const desigRows =
-    scorecard.id === "council_dist_coh_all"
+    usesCitywidePolicyBrief(scorecard)
       ? citywidePolicyBrief?.local_designation_coverage?.rows || []
       : [];
 
@@ -3866,7 +3892,7 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
   const { unprot50, unprot75, unprot40, unprot100, unprot00 } =
     resolveScorecardCohortUnprotectedCounts(scorecard, citywidePolicyBrief);
   const desigRows =
-    scorecard.id === "council_dist_coh_all"
+    usesCitywidePolicyBrief(scorecard)
       ? citywidePolicyBrief?.local_designation_coverage?.rows || []
       : [];
 
@@ -4070,7 +4096,7 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
       </div>
 
       ${/* Why: Auto-expand and attach full citywide designation rows strictly on council_dist_coh_all (not tirz_coh_all). */ ""}
-      <details class="scorecard-policy-sim-details scorecard-section-block no-print"${scorecard.id === "council_dist_coh_all" ? " open" : ""} style="margin-bottom:12px;border:1px solid var(--border-color, rgba(148,163,184,0.28));border-radius:8px;padding:10px 12px;background:rgba(15,23,42,0.18);">
+      <details class="scorecard-policy-sim-details scorecard-section-block no-print"${usesCitywidePolicyBrief(scorecard) ? " open" : ""} style="margin-bottom:12px;border:1px solid var(--border-color, rgba(148,163,184,0.28));border-radius:8px;padding:10px 12px;background:rgba(15,23,42,0.18);">
         <summary style="cursor:pointer;font-weight:700;font-size:0.82rem;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <span>⚖️ Demolition Review Age-Threshold, Designation Coverage (Excl. Heritage Districts) &amp; Speculative Clearing Breakdown</span>
           <span style="font-size:0.72rem;font-weight:600;color:var(--text-secondary)">50+ Yr: ${fmtInt(scorecard.age50PlusCount)} standing (${fmtInt(scorecard.demolitions50PlusCount)} demos) &middot; 100+ Yr: ${fmtInt(scorecard.age100PlusCount)} (${fmtInt(scorecard.demolitions100PlusCount)} demos) &middot; Pre-1900: ${fmtInt(scorecard.pre1900Count)} (${fmtInt(scorecard.demolitionsPre1900Count)} demos)</span>
@@ -4138,8 +4164,8 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
             <strong>Local Historic Designation Scope Note:</strong> Strictly excludes Heritage Districts (such as Freedmen's Town Heritage District), which regulate only public infrastructure on City-owned rights-of-way and do not protect private property or any buildings.
           </div>
           ${
-            // Why: Local designation coverage table is computed citywide for council_dist_coh_all only.
-            desigRows.length > 0 && scorecard.id === "council_dist_coh_all"
+            // Why: desigRows is already gated by usesCitywidePolicyBrief(scorecard) above.
+            desigRows.length > 0
               ? `<div style="overflow-x:auto">
                   <div style="font-size:0.76rem;font-weight:700;margin-bottom:4px;color:var(--text-primary)">Citywide Local Historic Designation Coverage by Parcels &amp; Land Area (Excludes Heritage Districts)</div>
                   <table class="scorecard-hub-table" style="width:100%;font-size:0.74rem">

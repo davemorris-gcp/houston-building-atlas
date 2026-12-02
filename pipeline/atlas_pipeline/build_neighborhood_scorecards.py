@@ -70,6 +70,7 @@ from atlas_pipeline.schema import (
     ACTIVE_TAX_YEAR,
     MIN_VALID_YEAR,
     OWNERSHIP_TIER_KEYS,
+    atomic_write_batch,
     atomic_write_bytes,
     classify_account_ownership,
     classify_main_structure_demolition_permit,
@@ -88,7 +89,6 @@ from atlas_pipeline.schema import (
     sanitize_atlas_text,
     serialize_compact_json,
     upsert_search_index_slice,
-    write_compact_json,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -117,6 +117,7 @@ RIBBON_SMBL_BUFFER_FT = 26.0
 MAX_SCORECARDS_JSON_BYTES = 2_500_000
 SCORECARDS_WARN_THRESHOLD_BYTES = 2_375_000
 MAX_TIRZ_OVERLAY_BYTES = 500_000
+MAX_TIRZ_UNION_BYTES = 350_000
 MIN_ACTIVE_TIRZ_ZONES = 27
 
 # Must stay synchronized verbatim with defaultTypeByLayer in app/js/preservationOrganizer.js
@@ -881,7 +882,15 @@ def _geojson_rings_closed(geom_dict: dict[str, Any]) -> bool:
             for pt in ring:
                 if not isinstance(pt, (list, tuple)) or len(pt) != 2:
                     return False
-                if not (math.isfinite(float(pt[0])) and math.isfinite(float(pt[1]))):
+                x, y = pt[0], pt[1]
+                if (
+                    isinstance(x, bool)
+                    or isinstance(y, bool)
+                    or not isinstance(x, (int, float))
+                    or not isinstance(y, (int, float))
+                ):
+                    return False
+                if not (math.isfinite(float(x)) and math.isfinite(float(y))):
                     return False
     return True
 
@@ -938,7 +947,8 @@ def _repair_and_simplify_polygon_geometry(
             break
         sg_clean = clean_parts[0] if len(clean_parts) == 1 else MultiPolygon(clean_parts)
         trial_dict = round_coords(mapping(sg_clean), decimals)
-        if _geojson_rings_closed(trial_dict):
+        rings_ok = _geojson_rings_closed(trial_dict)
+        if rings_ok:
             trial_geom = shape(trial_dict)
             if (
                 not trial_geom.is_empty
@@ -948,10 +958,12 @@ def _repair_and_simplify_polygon_geometry(
                 rounded_dict = trial_dict
                 verified_geom = trial_geom
                 break
+        if attempt == 3:
+            break
         # Bounded recovery when Python round-half-to-even drift creates a touch/pinch after GEOS snapping.
         candidate = (
             make_valid(shape(trial_dict)).buffer(0)
-            if attempt % 2 == 0 and _geojson_rings_closed(trial_dict)
+            if attempt % 2 == 0 and rings_ok
             else make_valid(sg_clean).buffer(0)
         )
 
@@ -1107,13 +1119,17 @@ def fetch_and_cache_tirz_districts(
 
     features_out: list[dict[str, Any]] = []
     for siteno in sorted(grouped_geoms):
-        rounded_geom, rep, drift_pct = _repair_and_simplify_polygon_geometry(grouped_geoms[siteno])
+        tirz_id = format_tirz_id(siteno)
+        try:
+            rounded_geom, rep, drift_pct = _repair_and_simplify_polygon_geometry(grouped_geoms[siteno])
+        except ValueError as exc:
+            raise ValueError(f"Failed geometry repair for {tirz_id}: {exc}") from exc
         short_name = _format_tirz_short_name(siteno, grouped_names.get(siteno, ""))
         display_name = sanitize_atlas_text(f"TIRZ {siteno}: {short_name}")
         docs_url = f"{COH_TIRZ_DOCS_BASE_URL}/{siteno}"
         # Explicit attribute whitelist so raw ArcGIS editor keys (CREATED_USER/LAST_EDITED_USER) never leak.
         clean_props: dict[str, Any] = {
-            "id": format_tirz_id(siteno),
+            "id": tirz_id,
             "tirz_number": siteno,
             "tirz_code": f"TIRZ {siteno}",
             "short_name": short_name,
@@ -1140,7 +1156,7 @@ def fetch_and_cache_tirz_districts(
             ],
         }
         if drift_pct > 0.5:
-            print(f"   [tirz_{siteno:02d}] geometry simplification drift: {drift_pct:.3f}%")
+            print(f"   [{tirz_id}] geometry simplification drift: {drift_pct:.3f}%")
         features_out.append({
             "type": "Feature",
             "geometry": rounded_geom,
@@ -1307,14 +1323,15 @@ def build_tirz_search_entries(tirz_features: list[dict[str, Any]]) -> list[dict[
         ]
         if short_name:
             alt_names.append(short_name)
+        clean_name = sanitize_atlas_text(str(p["name"]))
         entries.append({
             "id": p["id"],
             "is_neighborhood_entry": True,
-            "place_type": "Tax Increment Reinvestment Zone (TIRZ)",
+            "place_type": DEFAULT_TYPE_BY_LAYER["tirz_districts"],
             "overlay_layer": "tirzDistricts",
-            "name": sanitize_atlas_text(str(p["name"])),
-            "building_name": sanitize_atlas_text(str(p["name"])),
-            "label": sanitize_atlas_text(str(p["name"])),
+            "name": clean_name,
+            "building_name": clean_name,
+            "label": clean_name,
             "alt_names": [sanitize_atlas_text(a) for a in alt_names],
             "address": sanitize_atlas_text(
                 f"COH TIRZ #{num}{cd_seg} · {bcount:,} structures ({pre40:,} pre-1940) · Median {med}"
@@ -2825,7 +2842,6 @@ def main(
             smls_ords: set[str] = set()
             smbl_ords: set[str] = set()
             cons_ords: set[str] = set()
-            cons_cnt = 0
             expiring_list: list[dict[str, Any]] = []
             expiring_keyed: list[tuple[tuple[str, str], dict[str, Any]]] = []
             seen_exp_keys: set[tuple[str, str]] = set()
@@ -2842,7 +2858,6 @@ def main(
                     pt = pr["protection_type"]
                     st = pr["sunset_status"]
                     if pt == "conservation":
-                        cons_cnt += 1
                         cons_id = f"cons_{int(pri)}"
                         cons_ords.add(cons_id)
                         if layer_key == "council_districts":
@@ -3001,7 +3016,7 @@ def main(
                 "slo": len(smls_ords),
                 "sbo": len(smbl_ords),
                 "exo": expiring_list[:16],
-                "cdo": cons_cnt,
+                "cdo": len(cons_ords),
                 "hdp": hdp,
                 "dm": dm,
                 "dmt": dmt,
@@ -3574,45 +3589,46 @@ def main(
     if tirz_all_scorecard is not None:
         payload["tirz_all_scorecard"] = tirz_all_scorecard
 
-    # Stage all three JSON artifacts to sibling .tmp files and enforce the 2,500,000-byte ceiling
-    # BEFORE committing any file with os.replace(), so an overflow never leaves partial mutations.
-    suffix = f".staged.{os.getpid()}.{threading.get_ident()}.tmp"
-    tmp_overlays = overlays_path.with_name(f"{overlays_path.name}{suffix}")
-    tmp_search = search_index_path.with_name(f"{search_index_path.name}{suffix}")
-    tmp_scorecards = scorecards_out_path.with_name(f"{scorecards_out_path.name}{suffix}")
-    try:
-        scorecards_bytes = serialize_compact_json(payload)
-        out_bytes = len(scorecards_bytes)
-        if out_bytes >= MAX_SCORECARDS_JSON_BYTES:
+    # Validate serialized payload budgets BEFORE touching any production file so an overflow aborts
+    # cleanly with zero mutations. atomic_write_batch() then stages all three sibling temp files
+    # (cleaning up all on BaseException) before committing each file via individually atomic os.replace().
+    scorecards_bytes = serialize_compact_json(payload)
+    out_bytes = len(scorecards_bytes)
+    if out_bytes >= MAX_SCORECARDS_JSON_BYTES:
+        raise RuntimeError(
+            f"neighborhood_scorecards.json exceeded {MAX_SCORECARDS_JSON_BYTES:,}-byte budget "
+            f"({out_bytes:,} bytes); aborted before modifying production JSON files"
+        )
+    if out_bytes >= SCORECARDS_WARN_THRESHOLD_BYTES:
+        print(
+            f"   WARNING: neighborhood_scorecards.json is at "
+            f"{out_bytes * 100.0 / MAX_SCORECARDS_JSON_BYTES:.1f}% of "
+            f"{MAX_SCORECARDS_JSON_BYTES:,}-byte budget ({out_bytes:,} bytes)."
+        )
+    if "tirz_districts" in overlays:
+        tirz_overlay_bytes = len(serialize_compact_json(overlays["tirz_districts"]))
+        if tirz_overlay_bytes >= MAX_TIRZ_OVERLAY_BYTES:
             raise RuntimeError(
-                f"neighborhood_scorecards.json exceeded {MAX_SCORECARDS_JSON_BYTES:,}-byte budget "
-                f"({out_bytes:,} bytes); aborted before modifying production JSON files"
+                f"overlays['tirz_districts'] exceeded {MAX_TIRZ_OVERLAY_BYTES:,}-byte budget "
+                f"({tirz_overlay_bytes:,} bytes); aborted before modifying production JSON files"
             )
-        if out_bytes >= SCORECARDS_WARN_THRESHOLD_BYTES:
-            print(
-                f"   WARNING: neighborhood_scorecards.json is at "
-                f"{out_bytes * 100.0 / MAX_SCORECARDS_JSON_BYTES:.1f}% of "
-                f"{MAX_SCORECARDS_JSON_BYTES:,}-byte budget ({out_bytes:,} bytes)."
+    if "tirz_union_geometry" in overlays:
+        tirz_union_bytes = len(serialize_compact_json(overlays["tirz_union_geometry"]))
+        if tirz_union_bytes >= MAX_TIRZ_UNION_BYTES:
+            raise RuntimeError(
+                f"overlays['tirz_union_geometry'] exceeded {MAX_TIRZ_UNION_BYTES:,}-byte budget "
+                f"({tirz_union_bytes:,} bytes); aborted before modifying production JSON files"
             )
-        if "tirz_districts" in overlays:
-            tirz_overlay_bytes = len(serialize_compact_json(overlays["tirz_districts"]))
-            if tirz_overlay_bytes >= MAX_TIRZ_OVERLAY_BYTES:
-                raise RuntimeError(
-                    f"overlays['tirz_districts'] exceeded {MAX_TIRZ_OVERLAY_BYTES:,}-byte budget "
-                    f"({tirz_overlay_bytes:,} bytes); aborted before modifying production JSON files"
-                )
-        overlays_bytes = serialize_compact_json(overlays)
-        search_bytes = serialize_compact_json(updated_search_index)
-        tmp_scorecards.write_bytes(scorecards_bytes)
-        tmp_overlays.write_bytes(overlays_bytes)
-        tmp_search.write_bytes(search_bytes)
-        os.replace(tmp_overlays, overlays_path)
-        os.replace(tmp_search, search_index_path)
-        os.replace(tmp_scorecards, scorecards_out_path)
-    except Exception:
-        for p_tmp in (tmp_overlays, tmp_search, tmp_scorecards):
-            p_tmp.unlink(missing_ok=True)
-        raise
+    overlays_bytes = serialize_compact_json(overlays)
+    search_bytes = serialize_compact_json(updated_search_index)
+    atomic_write_batch(
+        [
+            (overlays_path, overlays_bytes),
+            (search_index_path, search_bytes),
+            (scorecards_out_path, scorecards_bytes),
+        ],
+        tag="staged",
+    )
 
     print(
         f"   Updated {overlays_path.name} ({overlays_path.stat().st_size / 1e6:.2f} MB) and "
