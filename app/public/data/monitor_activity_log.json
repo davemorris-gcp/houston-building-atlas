@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-01T18:56:53Z",
-  "lastSweepAt": "2026-12-01T18:42:51Z",
+  "generatedAt": "2026-12-02T10:00:33Z",
+  "lastSweepAt": "2026-12-02T09:54:44Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-03",
+  "retentionFloorDate": "2026-09-04",
   "lastSweepHealth": {
-    "timestamp": "2026-12-01T18:42:51Z",
+    "timestamp": "2026-12-02T09:54:44Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-15"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -57,28 +59,48 @@
         "error": ""
       },
       "chk-15": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": ""
+        "error": "DSHS asbestos portal unreachable after 3 attempts (<urlopen error [Errno -2] Name or service not known>)"
       }
     }
   },
   "summary": {
-    "totalEvents": 1080,
-    "criticalCount": 456,
-    "warningCount": 261,
-    "infoCount": 363,
+    "totalEvents": 1065,
+    "criticalCount": 462,
+    "warningCount": 245,
+    "infoCount": 358,
     "byStream": {
       "watchlist": 0,
-      "agenda": 549,
+      "agenda": 526,
       "staff": 0,
-      "permits": 531
+      "permits": 539
     },
-    "operationalNoticeCount": 23,
+    "operationalNoticeCount": 24,
     "daysTracked": 90
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-02",
+      "lastRunAt": "2026-12-02T10:00:33Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 8,
+      "adverseEventCount": 8,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 8
+      }
+    },
     {
       "date": "2026-12-01",
       "lastRunAt": "2026-12-01T18:56:53Z",
@@ -1794,28 +1816,545 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-03",
-      "lastRunAt": "2026-09-03T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 23,
-      "adverseEventCount": 2,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 23,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0861730000014:26105488",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105488): 9774 WESTVIEW DR",
+      "summary": "9774 WESTVIEW DR (Built 1956): DEMO RES/ SEWER DISC issued 2026-12-02.",
+      "address": "9774 WESTVIEW DR",
+      "hcad": "0861730000014",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0861730000014",
+      "lat": 29.79208,
+      "lng": -95.53423,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "9774 WESTVIEW DR",
+        "address": "9774 WESTVIEW DR",
+        "hcad_num": "0861730000014",
+        "related_hcads": [
+          "0861730000014"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0861730000014",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79208,
+        "lng": -95.53423,
+        "record": {
+          "project_no": "26105488",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "GOMERO             WALTER",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0852000000004:26098084",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26098084): 10414 WILLOWISP DR",
+      "summary": "10414 WILLOWISP DR (Built 1956): RES DEMO/SEWER DISC issued 2026-12-02.",
+      "address": "10414 WILLOWISP DR",
+      "hcad": "0852000000004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0852000000004",
+      "lat": 29.66841,
+      "lng": -95.46148,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "10414 WILLOWISP DR",
+        "address": "10414 WILLOWISP DR",
+        "hcad_num": "0852000000004",
+        "related_hcads": [
+          "0852000000004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0852000000004",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.66841,
+        "lng": -95.46148,
+        "record": {
+          "project_no": "26098084",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "DIXON              JAMES C",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0760210010012:26105516",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105516): 4418 BROOKWOODS DR",
+      "summary": "4418 BROOKWOODS DR (Built 1952): DEMO RES/ SEWER DISC issued 2026-12-02.",
+      "address": "4418 BROOKWOODS DR",
+      "hcad": "0760210010012",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0760210010012",
+      "lat": 29.81297,
+      "lng": -95.45605,
+      "yearBuilt": 1952,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4418 BROOKWOODS DR",
+        "address": "4418 BROOKWOODS DR",
+        "hcad_num": "0760210010012",
+        "related_hcads": [
+          "0760210010012"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0760210010012",
+        "year_built": 1952,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81297,
+        "lng": -95.45605,
+        "record": {
+          "project_no": "26105516",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*KENNETH ADAM DESIGNS LLC",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0720200040009:26086345",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26086345): 4537 TETON ST",
+      "summary": "4537 TETON ST (Built 1952): DEMO RES/SEWER DISC issued 2026-12-02.",
+      "address": "4537 TETON ST",
+      "hcad": "0720200040009",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0720200040009",
+      "lat": 29.67551,
+      "lng": -95.35736,
+      "yearBuilt": 1952,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4537 TETON ST",
+        "address": "4537 TETON ST",
+        "hcad_num": "0720200040009",
+        "related_hcads": [
+          "0720200040009"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0720200040009",
+        "year_built": 1952,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.67551,
+        "lng": -95.35736,
+        "record": {
+          "project_no": "26086345",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "CURTIS             WILLIE CHAS",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0720070290028:26105497",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105497): 3750 DRUMMOND ST",
+      "summary": "3750 DRUMMOND ST (Built 1948): DEMO RES/ SEWER DISC issued 2026-12-02.",
+      "address": "3750 DRUMMOND ST",
+      "hcad": "0720070290028",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0720070290028",
+      "lat": 29.69627,
+      "lng": -95.43648,
+      "yearBuilt": 1948,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3750 DRUMMOND ST",
+        "address": "3750 DRUMMOND ST",
+        "hcad_num": "0720070290028",
+        "related_hcads": [
+          "0720070290028"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0720070290028",
+        "year_built": 1948,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69627,
+        "lng": -95.43648,
+        "record": {
+          "project_no": "26105497",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "BAIAMONTE          JOHNNIE",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0630760050009:26104377",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104377): 2141 COLQUITT ST",
+      "summary": "2141 COLQUITT ST (Built 1935): DEMO RES/SEWER DISC issued 2026-12-02.",
+      "address": "2141 COLQUITT ST",
+      "hcad": "0630760050009",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0630760050009",
+      "lat": 29.73478,
+      "lng": -95.41229,
+      "yearBuilt": 1935,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2141 COLQUITT ST",
+        "address": "2141 COLQUITT ST",
+        "hcad_num": "0630760050009",
+        "related_hcads": [
+          "0630760050009"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0630760050009",
+        "year_built": 1935,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73478,
+        "lng": -95.41229,
+        "record": {
+          "project_no": "26104377",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "PASTERNAK          ALLEN",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0511740110005:26086342",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26086342): 7915 FOUNTAIN ST",
+      "summary": "7915 FOUNTAIN ST (Built 1960): DEMO RES/SEWER DISC issued 2026-12-02.",
+      "address": "7915 FOUNTAIN ST",
+      "hcad": "0511740110005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0511740110005",
+      "lat": 29.67582,
+      "lng": -95.37603,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7915 FOUNTAIN ST",
+        "address": "7915 FOUNTAIN ST",
+        "hcad_num": "0511740110005",
+        "related_hcads": [
+          "0511740110005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0511740110005",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.67582,
+        "lng": -95.37603,
+        "record": {
+          "project_no": "26086342",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "BOLDIN             DOVIE",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0202090000013:26105567",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T10:00:33Z",
+      "discoveredAt": "2026-12-02T10:00:33Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105567): 1017 RUTLAND ST",
+      "summary": "1017 RUTLAND ST (Built 1925): DEMO RES/ SEWER DISC issued 2026-12-02.",
+      "address": "1017 RUTLAND ST",
+      "hcad": "0202090000013",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0202090000013",
+      "lat": 29.78939,
+      "lng": -95.401422,
+      "yearBuilt": 1925,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1017 RUTLAND ST",
+        "address": "1017 RUTLAND ST",
+        "hcad_num": "0202090000013",
+        "related_hcads": [
+          "0202090000013"
+        ],
+        "watchlist_id": "",
+        "building_id": "0202090000013",
+        "year_built": 1925,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78939,
+        "lng": -95.401422,
+        "record": {
+          "project_no": "26105567",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*1017 RUTLAND LLC",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-02:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-02",
+      "localDate": "2026-12-02",
+      "timestamp": "2026-12-02T09:54:44Z",
+      "discoveredAt": "2026-12-02T09:54:44Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 3 attempts (<urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:0771210050004:26104201",
       "stream": "permits",
@@ -50512,731 +51051,6 @@
         {
           "label": "Plat PDF",
           "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1440/OriginalFiles/Woodway_Drive_PRELIMINARY_PLAT_OF_BAYOU_GLEN_PARTIAL_REPLAT_NO_1__92126.pdf?sv=2021-08-06&se=2051-09-22T19%3A50%3A20Z&sr=b&sp=r&sig=s6a0uknskB%2BMe0kDG%2FTTtncjnNfi8j8Qy0LCrvAUqI8%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1398:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Reserve at Spring Branch (2026-1398)",
-      "summary": "Class 3 subdivision preliminary replat (C3R) in B. Replats | Built 1950.",
-      "address": "1817 LAVERNE ST; 1839 LAVERNE ST",
-      "hcad": "0651040000027, 0651040000025",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1398",
-      "occKey": "2026-09-03::2026-1398",
-      "buildingId": "",
-      "lat": 29.8046,
-      "lng": -95.51271,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93661/OriginalFiles/RESERVE_AT_SPRING_BRANCH_8-22-2026_PDF.pdf?sv=2021-08-06&se=2051-08-24T00%3A12%3A29Z&sr=b&sp=r&sig=fjIrbw13GaD8ewY5SsTudWDYSieVfXl7yqmPlQqdywc%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1294:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Townhomes at 21st Street (2026-1294)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1940.",
-      "address": "946 W 21ST ST",
-      "hcad": "0610190040006",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1294",
-      "occKey": "2026-09-03::2026-1294",
-      "buildingId": "",
-      "lat": 29.80456,
-      "lng": -95.41634,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93543/OriginalFiles/261053125-Model.pdf?sv=2021-08-06&se=2051-08-07T17%3A26%3A29Z&sr=b&sp=r&sig=C5TreL1CY%2FkvnQngrtbiM7ea4R2JreYCHA6rX2OS7qw%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1407:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Esplanade on Live Oak replat no 1 (2026-1407)",
-      "summary": "Class 3 subdivision final plat (C3F) in A. Consent | Built 1936.",
-      "address": "2602 ENGELKE ST",
-      "hcad": "0321950000001",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1407",
-      "occKey": "2026-09-03::2026-1407",
-      "buildingId": "",
-      "lat": 29.758219,
-      "lng": -95.342882,
-      "yearBuilt": 1936,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93589/OriginalFiles/Esplanade_On_Live_Oak_Replat_No_1.pdf?sv=2021-08-06&se=2051-08-24T12%3A58%3A09Z&sr=b&sp=r&sig=yOpu%2F%2FOQ4YIjfiTkZJqN8Sq4nF3Z0Eg%2FOGBWvnnbCic%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1397:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Floyd Street Views (2026-1397)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1932.",
-      "address": "5412 FLOYD ST",
-      "hcad": "0511060080010",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1397",
-      "occKey": "2026-09-03::2026-1397",
-      "buildingId": "",
-      "lat": 29.7684,
-      "lng": -95.41689,
-      "yearBuilt": 1932,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93657/OriginalFiles/FLOYD_STREET_VIEWS_8-21-2026_PDF.pdf?sv=2021-08-06&se=2051-08-24T00%3A04%3A04Z&sr=b&sp=r&sig=vxaUttUSuEcVN4jReoU984LeHKfMFi4UdKDTF03XIs8%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1396:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Oakcliff Park Residences (2026-1396)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1925.",
-      "address": "2715 OAKCLIFF ST",
-      "hcad": "0600580000198",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1396",
-      "occKey": "2026-09-03::2026-1396",
-      "buildingId": "",
-      "lat": 29.71142,
-      "lng": -95.31879,
-      "yearBuilt": 1925,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93639/OriginalFiles/OAKCLIFF_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-08-23T20%3A23%3A02Z&sr=b&sp=r&sig=WSGG2v6h4HfGPmyqRMdbB8cxUbcC4P9gFzoWGHM21BQ%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1394:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Napoleon Park Residences (2026-1394)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1936.",
-      "address": "3009 NAPOLEON ST",
-      "hcad": "0171520000005",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1394",
-      "occKey": "2026-09-03::2026-1394",
-      "buildingId": "",
-      "lat": 29.72976,
-      "lng": -95.35039,
-      "yearBuilt": 1936,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93641/OriginalFiles/NAPOLEON_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-08-23T19%3A57%3A48Z&sr=b&sp=r&sig=CCdpXDCT4bFs7aOQ72xgniVwkj%2F%2BSfAK8wmwPonVq2g%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1393:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Farmer Park Residences (2026-1393)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1926.",
-      "address": "3605 FARMER ST; 3617 FARMER ST",
-      "hcad": "0140790000008, 0140790000009",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1393",
-      "occKey": "2026-09-03::2026-1393",
-      "buildingId": "",
-      "lat": 29.77523,
-      "lng": -95.33356,
-      "yearBuilt": 1926,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93643/OriginalFiles/FARMER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-08-23T19%3A11%3A25Z&sr=b&sp=r&sig=WuiEfyyjG35Ywnfa5ctpS2KRfzvTNicjlPOG2wWecIw%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1316:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): MS Cube Dewberry Development (2026-1316)",
-      "summary": "Class 3 subdivision final plat (C3F) in A. Consent | Built 1940.",
-      "address": "4608 DEWBERRY ST",
-      "hcad": "0691060090004",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1316",
-      "occKey": "2026-09-03::2026-1316",
-      "buildingId": "",
-      "lat": 29.69551,
-      "lng": -95.34688,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93568/OriginalFiles/Mahavir-__Dewberry_PLAT_1.pdf?sv=2021-08-06&se=2051-08-10T03%3A29%3A08Z&sr=b&sp=r&sig=55EAxDNUwI%2B9ExEUpYtOQNBVNW1w8YjAyYbwozFvKiM%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1314:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Jutland Homes (2026-1314)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-10-29.",
-      "address": "",
-      "hcad": "0770330040011",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1314",
-      "occKey": "2026-09-03::2026-1314",
-      "buildingId": "",
-      "lat": 29.66236,
-      "lng": -95.35181,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93565/OriginalFiles/Jutland_Homes.pdf?sv=2021-08-06&se=2051-08-10T01%3A56%3A27Z&sr=b&sp=r&sig=3AeyFQgz5gVfYgaGvxHFdd5RmJ6jpXTik7yg5tHRfps%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1481-Jutland-Homes-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1284:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): OST Acres Second Addition partial replat no 2 (2026-1284)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1936.",
-      "address": "3009 NAPOLEON ST",
-      "hcad": "0171520000005",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1284",
-      "occKey": "2026-09-03::2026-1284",
-      "buildingId": "",
-      "lat": 29.72976,
-      "lng": -95.35039,
-      "yearBuilt": 1936,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1284/OriginalFiles/25-0046-001_PLAT1.pdf?sv=2021-08-06&se=2051-08-27T19%3A05%3A13Z&sr=b&sp=r&sig=vGCzbD57iu4KGi9MV3QJWUqR%2BI3pEmOVjKmLiRvhh80%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1274:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Upper Brays Bayou Wastewater Treatment Plant (2026-1274)",
-      "summary": "Class 3 subdivision final plat (C3F) in A. Consent | Built 1940.",
-      "address": "13315 OLD WESTHEIMER",
-      "hcad": "0250460000324",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1274",
-      "occKey": "2026-09-03::2026-1274",
-      "buildingId": "",
-      "lat": 29.718649,
-      "lng": -95.590939,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93375/OriginalFiles/Upper_Brays_Bayou_WWTP_FINAL_PLAT.pdf?sv=2021-08-06&se=2051-08-03T14%3A59%3A24Z&sr=b&sp=r&sig=2rsxzqZLYNg24bTCxvBOmLf18eLhEMYFYM5PVstk4yA%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1215:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Alabama Commons (2026-1215)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1940.",
-      "address": "2412 ALABAMA ST",
-      "hcad": "0611460000004",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1215",
-      "occKey": "2026-09-03::2026-1215",
-      "buildingId": "",
-      "lat": 29.73011,
-      "lng": -95.36756,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93443/OriginalFiles/ALABAMA_COMMONS_7-24-2026_PDF.pdf?sv=2021-08-06&se=2051-07-26T18%3A28%3A27Z&sr=b&sp=r&sig=cam2MY9fBUJsoA%2BXnzxUE%2BYaXPAblcCj55ED4TX0zuQ%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1204:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice PDF Posted: Liberty Green (2026-1204)",
-      "summary": "Official Public Hearing Notice PDF posted for Liberty Green (Hearing 2026-12-03).",
-      "address": "4705 LIBERTY RD",
-      "hcad": "0040570000008",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1204",
-      "occKey": "2026-09-03::2026-1204",
-      "buildingId": "",
-      "lat": 29.78786,
-      "lng": -95.32275,
-      "yearBuilt": 1925,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93433/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-07-24T21%3A35%3A56Z&sr=b&sp=r&sig=8TOCcY0JcNnW1ghHe%2BNEIfwpCgj0nuoqJANb1CqMh8c%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1204:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Liberty Green (2026-1204)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1925.",
-      "address": "4705 LIBERTY RD",
-      "hcad": "0040570000008",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1204",
-      "occKey": "2026-09-03::2026-1204",
-      "buildingId": "",
-      "lat": 29.78786,
-      "lng": -95.32275,
-      "yearBuilt": 1925,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93433/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-07-24T21%3A35%3A56Z&sr=b&sp=r&sig=8TOCcY0JcNnW1ghHe%2BNEIfwpCgj0nuoqJANb1CqMh8c%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1071:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice PDF Posted: Cruz Auto Shop (2026-1071)",
-      "summary": "Official Public Hearing Notice PDF posted for Cruz Auto Shop (Hearing 2026-12-03).",
-      "address": "954 SALTER DR",
-      "hcad": "0902600000527",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1071",
-      "occKey": "2026-09-03::2026-1071",
-      "buildingId": "",
-      "lat": 29.94325,
-      "lng": -95.3762,
-      "yearBuilt": 2013,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93162/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-06-19T19%3A52%3A00Z&sr=b&sp=r&sig=05GoxCcmsvUvaSuGR4pkLfffU%2FNKJsPbQSJa96YT7z0%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1069:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Enclave at Saint Charles (2026-1069)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 1930.",
-      "address": "3716 SAINT CHARLES ST",
-      "hcad": "0192080000017, 0192080000010",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1069",
-      "occKey": "2026-09-03::2026-1069",
-      "buildingId": "bld_013383",
-      "lat": 29.7306,
-      "lng": -95.36708,
-      "yearBuilt": 1930,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1069/OriginalFiles/Enclave_at_St_Charles_1-10.pdf?sv=2021-08-06&se=2051-08-19T19%3A47%3A44Z&sr=b&sp=r&sig=rq7fhQlULEC6R6mtGiFtmjX7MUP9jNhqAQyLGfdo2%2FM%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1020:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Maxroys Corner (2026-1020)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 1928.",
-      "address": "5936 PETTY ST",
-      "hcad": "0102420000654",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1020",
-      "occKey": "2026-09-03::2026-1020",
-      "buildingId": "",
-      "lat": 29.7807,
-      "lng": -95.43091,
-      "yearBuilt": 1928,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1020/OriginalFiles/45-2630_PLAT-Layout1_REVISED.pdf?sv=2021-08-06&se=2051-08-27T18%3A02%3A51Z&sr=b&sp=r&sig=6CYmknvFwddu5JvPgZ5mW70b3GvnseA01U4j%2BYqIKQo%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:cycle:2026-09-03",
-      "stream": "agenda",
-      "kind": "agenda_cycle_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Planning Commission Agenda Posted: 2026-09-03",
-      "summary": "Ingested 122 agenda items (61 flagged for historic review, 0 Section K Development Plat Variance(s), 25 Public Hearing Notice(s)).",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Agenda Spreadsheet (.xlsx)",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-09-03-2026.xlsx"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1211:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Sul Ross Views (2026-1211)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1950.",
-      "address": "2038 SUL ROSS ST",
-      "hcad": "0561210000025",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1211",
-      "occKey": "2026-09-03::2026-1211",
-      "buildingId": "",
-      "lat": 29.73792,
-      "lng": -95.40969,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93439/OriginalFiles/SUL_ROSS_VIEWS_7-24-2026_PDF.pdf?sv=2021-08-06&se=2051-07-25T21%3A05%3A31Z&sr=b&sp=r&sig=rzhTa9C1%2BD9A9eos3spnRkAyVp5%2FgXhHPQ6PNGBKlxU%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1120:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Westheimer Subdivision partial replat no 1 (2026-1120)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 2017.",
-      "address": "2531 KUESTER ST",
-      "hcad": "1211140020001",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1120",
-      "occKey": "2026-09-03::2026-1120",
-      "buildingId": "",
-      "lat": 29.74344,
-      "lng": -95.40029,
-      "yearBuilt": 2017,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1120/OriginalFiles/Plat-24x36_rev.pdf?sv=2021-08-06&se=2051-08-11T16%3A40%3A05Z&sr=b&sp=r&sig=WimGekwiRuEgyo%2BaRuuTIJtrUD8Bk1zvsL%2FiXIhGVO8%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1097:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Eleanor Enclave (2026-1097)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1949.",
-      "address": "407 ELEANOR ST",
-      "hcad": "0660640410042",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1097",
-      "occKey": "2026-09-03::2026-1097",
-      "buildingId": "",
-      "lat": 29.81258,
-      "lng": -95.36659,
-      "yearBuilt": 1949,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93283/OriginalFiles/260202_-_Eleanor_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-07-10T15%3A02%3A10Z&sr=b&sp=r&sig=J%2FkrTFGxMp%2BClg9iyv57mjtkKPAnFK%2FltQzsNZtH%2BSA%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1083:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Ali Plaza (2026-1083)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 1955.",
-      "address": "7859 BOY ST",
-      "hcad": "0790770030013",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1083",
-      "occKey": "2026-09-03::2026-1083",
-      "buildingId": "",
-      "lat": 29.81872,
-      "lng": -95.28476,
-      "yearBuilt": 1955,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1083/OriginalFiles/Ali_Plaza-Replat-25ftBL.pdf?sv=2021-08-06&se=2051-08-11T18%3A21%3A03Z&sr=b&sp=r&sig=30LV52%2BBXdxJDyvR0hacpjkvKzIpVyOzfxmwZV6oLH8%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-03:2026-1045:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-03",
-      "localDate": "2026-09-03",
-      "timestamp": "2026-09-03T12:00:00Z",
-      "discoveredAt": "2026-09-03T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-03): Schurmier Residences (2026-1045)",
-      "summary": "Class 3 subdivision preliminary replat (C3R) in F. Reconsideration Of Req | Built 1950.",
-      "address": "5025 SCHURMIER RD",
-      "hcad": "0261200000288",
-      "checkId": "",
-      "cycleKey": "2026-09-03",
-      "appNo": "2026-1045",
-      "occKey": "2026-09-03::2026-1045",
-      "buildingId": "",
-      "lat": 29.60841,
-      "lng": -95.33642,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1045/OriginalFiles/REV_SCHURMIER_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-08-24T18%3A26%3A51Z&sr=b&sp=r&sig=IDfF7yN834V%2FUOj2ewprlYnilUL%2BNkoO%2F7V%2BjnySsTY%3D"
         }
       ]
     }

@@ -2,9 +2,41 @@
   "schemaVersion": "2.0",
   "description": "Public Approved_Edits historical map overrides backup (private monitoring and Staff-Only snapshots are stored separately in the restricted Google Drive Atlas_Monitoring_Backups vault).",
   "counts": {
-    "approvedOverrides": 158
+    "approvedOverrides": 161
   },
   "approvedOverrides": {
+    "0011150000020": {
+      "hcad_num": "0011150000020",
+      "address": "1717 CONGRESS ST",
+      "year_built": "1972",
+      "original_hcad_year": "2012",
+      "historic_district": "",
+      "contributing": "Outside Historic District",
+      "source_type": "Preservation Houston Staff Polygon Editor + Footprint Issue (Reshaped building footprint (0011150000020))",
+      "source_citation": "[BUILDING NAME / HISTORICAL ALIAS]: Salvation Army Headquarters | [FOOTPRINT / SHAPE ISSUE - Reshaped building footprint (0011150000020)]: Flagged for building footprint review. | Staff satellite footprint curation (9,025 sq ft, 12 vertices) [GEOMETRY_GEOJSON:{\"type\":\"Polygon\",\"coordinates\":[[[-95.353765,29.758642],[-95.353795,29.758661],[-95.353842,29.758689],[-95.353842,29.758687],[-95.353949,29.758545],[-95.353864,29.758496],[-95.35388,29.758472],[-95.353982,29.758535],[-95.354073,29.758414],[-95.353877,29.758291],[-95.35365,29.758575],[-95.353722,29.758619],[-95.353765,29.758642]]]}]",
+      "source_url": "",
+      "building_name": "Salvation Army Headquarters",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": "{\"type\":\"Polygon\",\"coordinates\":[[[-95.353765,29.758642],[-95.353795,29.758661],[-95.353842,29.758689],[-95.353842,29.758687],[-95.353949,29.758545],[-95.353864,29.758496],[-95.35388,29.758472],[-95.353982,29.758535],[-95.354073,29.758414],[-95.353877,29.758291],[-95.35365,29.758575],[-95.353722,29.758619],[-95.353765,29.758642]]]}"
+    },
+    "0011150000020#aux_1": {
+      "hcad_num": "0011150000020#aux_1",
+      "address": "1717 CONGRESS ST",
+      "year_built": "1999",
+      "original_hcad_year": "1972",
+      "historic_district": "",
+      "contributing": "Outside Historic District",
+      "source_type": "Houston City Directory",
+      "source_citation": "[BUILDING NAME / HISTORICAL ALIAS]: Sally's House | [BUILDING NAME / HISTORICAL ALIAS]: Salvation Army Headquarters | [FOOTPRINT / SHAPE ISSUE - Added secondary building footprint (0011150000020#aux_1)]: Flagged for building footprint review. | [BUILDING NAME / HISTORICAL ALIAS]: Salvation Army Headquarters | [FOOTPRINT / SHAPE ISSUE - Reshaped building footprint (0011150000020)]: Flagged for building footprint review. | Staff satellite footprint curation (9,025 sq ft, 12 vertices)",
+      "source_url": "https://www.google.com/maps/@?api=1&map_action=map&center=29.758749,-95.353682&zoom=20&basemap=satellite",
+      "building_name": "Sally's House",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": "{\"type\":\"Polygon\",\"coordinates\":[[[-95.353822,29.75868],[-95.353673,29.758592],[-95.353474,29.758852],[-95.353619,29.75894],[-95.353822,29.75868]]]}"
+    },
     "0031860000004": {
       "hcad_num": "0031860000004",
       "address": "1808 CHESTNUT ST",
@@ -1682,6 +1714,22 @@
       "building_name": "1940 Air Terminal Museum & Hobby West Ramp",
       "alt_names": "",
       "bld_style": "Art Deco Aviation Terminal & Hangars",
+      "architect": "",
+      "geometry_geojson": ""
+    },
+    "0760510010040": {
+      "hcad_num": "0760510010040",
+      "address": "5617 ANNUNCIATION ST",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
       "architect": "",
       "geometry_geojson": ""
     },

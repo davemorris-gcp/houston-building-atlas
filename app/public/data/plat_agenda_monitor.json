@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-01T18:42:51Z",
+  "generatedAt": "2026-12-02T09:54:44Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -4624,7 +4624,7 @@
         "pcDateIso": "2026-12-03",
         "submittedIso": "2026-11-16",
         "uploadDateIso": "2026-11-16",
-        "lotCount": 2,
+        "lotCount": 3,
         "reserveCount": 0,
         "acreage": 1.5619,
         "centroid": [
@@ -6011,7 +6011,7 @@
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
         "submittedIso": "2026-11-16",
-        "uploadDateIso": "2026-11-10",
+        "uploadDateIso": "2026-12-01",
         "lotCount": 0,
         "reserveCount": 1,
         "acreage": 2.228,
@@ -22538,8 +22538,8 @@
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
         "submittedIso": "2026-11-01",
-        "uploadDateIso": "2026-11-10",
-        "lotCount": 4,
+        "uploadDateIso": "2026-12-01",
+        "lotCount": 3,
         "reserveCount": 1,
         "acreage": 0.3414,
         "centroid": [
@@ -42538,7 +42538,7 @@
             "designations": [],
             "smlsProtections": [],
             "hasActivePermit": true,
-            "activePermitHeadline": "Both required City of Houston demolition permits issued (#26099101, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-11-21: DEMO RES/SEWER DISC).",
+            "activePermitHeadline": "Both required City of Houston demolition permits issued (#26099101, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-11-22: DEMO RES/SEWER DISC).",
             "suggestedTier": "2"
           },
           "_c": {
@@ -56750,7 +56750,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-20",
             "pcDateIso": "2026-10-01",
             "submittedIso": "2026-08-24",
@@ -98743,7 +98743,7 @@
             "designations": [],
             "smlsProtections": [],
             "hasActivePermit": true,
-            "activePermitHeadline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26102089, issued 2026-11-25: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+            "activePermitHeadline": "Both required City of Houston demolition permits issued (#26102089, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-12-02: DEMO RES/SEWER DISC).",
             "suggestedTier": "2"
           },
           "_c": {
@@ -108493,7 +108493,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-16",
@@ -140239,8 +140239,8 @@
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-01",
-            "uploadDateIso": "2026-11-10",
-            "lotCount": 4,
+            "uploadDateIso": "2026-12-01",
+            "lotCount": 3,
             "reserveCount": 1,
             "acreage": 0.3414,
             "centroid": [
@@ -168268,7 +168268,7 @@
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
             "uploadDateIso": "2026-11-16",
-            "lotCount": 2,
+            "lotCount": 3,
             "reserveCount": 0,
             "acreage": 1.5619,
             "centroid": [
@@ -169655,7 +169655,7 @@
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
-            "uploadDateIso": "2026-11-10",
+            "uploadDateIso": "2026-12-01",
             "lotCount": 0,
             "reserveCount": 1,
             "acreage": 2.228,
@@ -186182,8 +186182,8 @@
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-01",
-            "uploadDateIso": "2026-11-10",
-            "lotCount": 4,
+            "uploadDateIso": "2026-12-01",
+            "lotCount": 3,
             "reserveCount": 1,
             "acreage": 0.3414,
             "centroid": [
