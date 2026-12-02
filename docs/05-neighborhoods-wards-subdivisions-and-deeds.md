@@ -123,4 +123,19 @@ Every building and subdivision in the atlas is cross-referenced against three ti
 
 ---
 
+## 5. City of Houston Tax Increment Reinvestment Zones (`COH_TIRZ_2026`, `27` Active Zones)
+
+Tax Increment Reinvestment Zones (**TIRZs**) capture incremental municipal property tax growth inside statutory reinvestment boundaries to finance infrastructure, redevelopment, and eligible civic/historic improvements. The atlas ingests all **`27` active COH TIRZ boundaries** from City of Houston ArcGIS Online (`COH_TIRZ_2026/FeatureServer/0`, last edited `2026-06-22`; `SITENO` `1-3` and `5-28`, noting that `SITENO` `4` / Village Enclaves is inactive and absent from the active GIS layer):
+
+- **Geometry Repair & Payload Size (`build_neighborhood_scorecards.py`):** Raw ArcGIS export (`2.05 MB`, `15` initially invalid self-touching rings) is repaired via `_repair_and_simplify_polygon_geometry` (recursive 2D extraction, `make_valid` prior to duplicate-`SITENO` unioning, `simplify(0.00004, preserve_topology=True)`, `set_precision(grid_size=1e-5)`, multi-part `unary_union` dissolution, and post-rounding OGC validity verification) and written to `overlays.json["tirz_districts"]` (`292,185` bytes), paired with a precomputed dissolved `overlays.json["tirz_union_geometry"]` (`MultiPolygon`, `254,113` bytes, `tolerance=0.0`) for overlap-free WebGL isolation masking (`overlays.json` contains `26` top-level keys = `24` GeoJSON vector overlay FeatureCollections + `1` `holc_1937_grade_summary` metadata list + `1` `tirz_union_geometry` raw geometry). Map labels anchor to the representative point of each zone's largest polygon part, and raw ArcGIS attributes are strictly whitelisted before passing through `sanitize_atlas_text()`.
+- **Overlap-Safe Deduplicated Rollup (`tirz_coh_all`):** Because `24` adjacent TIRZ pairs have small boundary overlaps (largest: TIRZ #16 Uptown / TIRZ #1 St. George Place and TIRZ #3 Market Square / TIRZ #24 Greater Houston), the pinned **`All Active TIRZs (27 Zones)`** rollup (`payload["tirz_all_scorecard"]`) uses deduplicated boolean building/parcel masks, index sets for landmarks/Good Brick/NRHP/Lost Houston/Ch. 42 ordinances, and `EPSG:2278` `unary_union` acreage (`65,749.24` ac vs. `65,776.23` ac naive sum = `26.99` ac overlap removed; `58,220` standing buildings, `5,435` pre-1940, `81,024` unique parcels, `174` standing COH Landmarks including `99` PLMs, `305` *Lost Houston* sites, and `1,006` 2020-2026 YTD structural demolitions).
+- **Sample Deep Links (Shorthand `tirz_1`/`tirz1` and Mixed-Case Prefixes Normalized Automatically):**
+  - Overlay all 27 TIRZs: [`#layers=tirz_districts`](https://davemorris-gcp.github.io/houston-building-atlas/#layers=tirz_districts)
+  - TIRZ #13 (Old Sixth Ward) Boundary Dossier: [`#bnd=tirz_districts:tirz_13`](https://davemorris-gcp.github.io/houston-building-atlas/#bnd=tirz_districts:tirz_13)
+  - Isolate TIRZ #13: [`#isolate=tirz_districts:tirz_13`](https://davemorris-gcp.github.io/houston-building-atlas/#isolate=tirz_districts:tirz_13)
+  - TIRZ #13 Preservation Scorecard: [`#scorecard=tirz_districts:tirz_13`](https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=tirz_districts:tirz_13)
+  - Deduplicated All-TIRZ Rollup Scorecard: [`#scorecard=tirz_districts:tirz_coh_all`](https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=tirz_districts:tirz_coh_all)
+
+---
+
 [← Chapter 4: Landmarks, Good Brick, HAIF & Photos](04-landmarks-good-brick-haif-and-photos.md) | [Back to Master README](../README.md) | [Next: Chapter 6 - Sanborn Maps & Lost Houston →](06-sanborn-maps-and-lost-houston.md)

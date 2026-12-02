@@ -38,6 +38,7 @@ from __future__ import annotations
 import json
 import struct
 import zlib
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -1470,16 +1471,19 @@ def test_e2e6_mobile_walk_the_block_field_survey_viewports_gps_daylight_photos_a
         wait_for_atlas_ready(page)
         page.wait_for_selector("#field-survey-sheet:not(.hidden)", timeout=10000)
 
+        manifest_path = Path(__file__).resolve().parents[2] / "app" / "public" / "data" / "pmtiles_manifest.json"
+        cache_bust = json.loads(manifest_path.read_text(encoding="utf-8"))["cache_bust"]
         csv_and_queue = page.evaluate(
-            """async () => {
-                const mod = await import('/js/curatedEdits.js?v=20261113c');
+            """async (ver) => {
+                const mod = await import(`/js/curatedEdits.js?v=${encodeURIComponent(ver)}`);
                 const list = mod.getLocalFieldSurveys();
                 return {
                     count: list.length,
                     allQueued: list.every(r => r.sync_status === 'queued'),
                     csv: mod.exportFieldSurveysToCsv(list),
                 };
-            }"""
+            }""",
+            cache_bust,
         )
         assert csv_and_queue["count"] == 5
         assert csv_and_queue["allQueued"] is True

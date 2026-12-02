@@ -206,6 +206,82 @@ def _load_json_safe(path: Path, default: Any) -> Any:
         return default
 
 
+def _count_active_tirz_scorecards(scorecards_doc: Any) -> int:
+    """Count unique active TIRZ zone scorecards (excluding the tirz_coh_all rollup)."""
+    if not isinstance(scorecards_doc, dict):
+        return 0
+    ids: set[str] = set()
+    sc_layers = scorecards_doc.get("layers")
+    if isinstance(sc_layers, dict) and isinstance(sc_layers.get("tirz_districts"), dict):
+        for tid in sc_layers["tirz_districts"]:
+            tid_s = str(tid or "").strip()
+            if tid_s and tid_s != "tirz_coh_all":
+                ids.add(tid_s)
+    for item in scorecards_doc.get("scorecards") or []:
+        if isinstance(item, dict) and item.get("ly") == "tirz_districts":
+            tid_s = str(item.get("id") or "").strip()
+            if tid_s and tid_s != "tirz_coh_all":
+                ids.add(tid_s)
+    if ids:
+        return len(ids)
+    fam_counts = scorecards_doc.get("family_counts")
+    if isinstance(fam_counts, dict):
+        try:
+            return max(0, int(fam_counts.get("tirz_districts") or 0))
+        except (TypeError, ValueError):
+            return 0
+    return 0
+
+
+def _tirz_sort_key(kv: tuple[str, dict[str, Any]]) -> tuple[int, str]:
+    """Sort TIRZ scorecard entries numerically by compact `tz`/`tirz_number`, falling back to trailing ID digits."""
+    tid_s, tcard = kv
+    tz_val = tcard.get("tz") if isinstance(tcard, dict) else None
+    if tz_val is None and isinstance(tcard, dict):
+        tz_val = tcard.get("tirz_number")
+    if tz_val is not None and not isinstance(tz_val, bool):
+        try:
+            return (int(tz_val), tid_s)
+        except (TypeError, ValueError):
+            pass
+    m_num = re.search(r"(\d+)$", tid_s)
+    return (int(m_num.group(1)), tid_s) if m_num else (9999, tid_s)
+
+
+def _append_scorecard_markdown_table(
+    sections: list[str],
+    *,
+    heading: str,
+    id_col_label: str,
+    layer_key: str,
+    rows: list[tuple[str, dict[str, Any]]],
+    base_url: str,
+) -> None:
+    """Append a standardized preservation scorecard Markdown table for a boundary family."""
+    sections.extend([
+        "",
+        heading,
+        "",
+        f"| {id_col_label} | Name | Total Structures | Pre-1940 Stock | Protected Buildings | 2020-2026 Demolitions | Scorecard Link |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ])
+    for cid, card in rows:
+        if not isinstance(card, dict):
+            continue
+        cname = _clean_dash_text(card.get("name") or card.get("nm") or cid)
+        tot = int(card.get("total_buildings") or card.get("total") or card.get("bc") or 0)
+        pre40 = int(card.get("pre_1940_count") or card.get("pre1940") or card.get("p40") or 0)
+        prot = int(
+            card.get("protected_count")
+            or card.get("protected")
+            or ((int(card.get("plm") or 0)) + (int(card.get("hdp") or 0)))
+        )
+        demos = int(card.get("demolitions_2020_2026") or card.get("demo_count") or card.get("dmt") or 0)
+        sections.append(
+            f"| `{cid}` | {cname} | {tot:,} | {pre40:,} | {prot:,} | {demos:,} | [Scorecard]({base_url}#scorecard={layer_key}:{cid}) |"
+        )
+
+
 def build_llms_txt_content(
     *,
     base_url: str = DEFAULT_ATLAS_BASE_URL,
@@ -215,6 +291,18 @@ def build_llms_txt_content(
     base = _ensure_trailing_slash(base_url)
     d_dir = data_dir or DATA_DIR
     stats = _load_json_safe(d_dir / "stats_summary.json", {})
+    scorecards_doc = _load_json_safe(d_dir / "neighborhood_scorecards.json", {})
+    tirz_count = _count_active_tirz_scorecards(scorecards_doc)
+    tirz_summary_clause = (
+        f"23 Historic District, 11 Council District & {tirz_count} TIRZ scorecards"
+        if tirz_count > 0
+        else "23 Historic District & 11 Council District scorecards"
+    )
+    tirz_overlay_label = (
+        f"Overlay or Isolate a COH TIRZ Boundary (`{tirz_count}` Active Zones)"
+        if tirz_count > 0
+        else "Overlay or Isolate a COH TIRZ Boundary"
+    )
     total_bld = int(stats.get("total_buildings") or 1507897)
     min_yr = int(stats.get("min_year") or 1823)
     max_yr = int(stats.get("max_year") or ACTIVE_TAX_YEAR)
@@ -229,7 +317,7 @@ def build_llms_txt_content(
         f"- [Live Interactive Web Application]({base}): Main MapLibre GL JS + PMTiles historical map, 4-tab Property Inspector, and 1-click THC Historic Resources Survey Form generator.",
         f"- [Companion Plat & Property Monitor]({base}plat-monitor.html): Biweekly Planning Commission Plat Review, 15-Point Property Watchlist, and 90-day Multi-Agency Demolition Activity Log.",
         f"- [Environment & Vanity URL Discovery Manifest]({base}public/data/atlas_environments.json): Canonical `production` and `sandbox` base URLs.",
-        f"- [Full Self-Contained LLM Knowledge Corpus (llms-full.txt)]({base}llms-full.txt): Complete tables of all 623 Lost Houston demolished landmarks, 500+ designated landmarks/NRHP/Good Brick winners, top unprotected HAHC Landmark Candidates, 23 Historic District & 11 Council District scorecards, Architect/Style portfolios, and permit shorthand glossary.",
+        f"- [Full Self-Contained LLM Knowledge Corpus (llms-full.txt)]({base}llms-full.txt): Complete tables of all 623 Lost Houston demolished landmarks, 500+ designated landmarks/NRHP/Good Brick winners, top unprotected HAHC Landmark Candidates, {tirz_summary_clause}, Architect/Style portfolios, and permit shorthand glossary.",
         "",
         "## AI Research Companion Skill & Scripts (ChatGPT, Claude, Gemini, CLI)",
         "",
@@ -270,7 +358,10 @@ def build_llms_txt_content(
         f"- **Inspect Demolished *Lost Houston* Building:** `{base}?id=lost_kirby_mansion_1894&layers=lost_houston`",
         f"- **Open Architect or Architectural Style Portfolio:** `{base}#portfolio=arch_james_ruskin_bailey` or `{base}#portfolio=style_art_deco`",
         f"- **Open Beneficial Ownership Portfolio Monograph:** `{base}?color=ownership_tier#portfolio=owner_portfolio:port_2410_polk_200`",
-        f"- **Open Neighborhood, Historic District, or Council District (`A-K`) Scorecard:** `{base}#scorecard=historic_districts:hist_dist_old_sixth_ward` or `{base}#scorecard=council_districts:council_dist_coh_all`",
+        f"- **Open Neighborhood, Historic District, Council District (`A-K`), or TIRZ Scorecard:** `{base}#scorecard=historic_districts:hist_dist_old_sixth_ward`, `{base}#scorecard=council_districts:council_dist_coh_all`, `{base}#scorecard=tirz_districts:tirz_13`, or `{base}#scorecard=tirz_districts:tirz_coh_all`",
+        f"- **Overlay or Isolate a COH TIRZ Boundary:** `{base}#layers=tirz_districts`, `{base}#bnd=tirz_districts:tirz_13`, or `{base}#isolate=tirz_districts:tirz_13`"
+        if tirz_count == 0
+        else f"- **{tirz_overlay_label}:** `{base}#layers=tirz_districts`, `{base}#bnd=tirz_districts:tirz_13`, or `{base}#isolate=tirz_districts:tirz_13`",
         f"- **Open Chapter 42 SMLS / SMBL Block-Face Calculator:** `{base}#hcad=0202370000031&ch42=0202370000031`",
         f"- **Open AI Research Companion Modal:** `{base}#aiCompanion=1`",
         f"- **Open Public Planning Commission Plat & Variance Monitor:** `{base}plat-monitor.html`",
@@ -645,28 +736,39 @@ def build_llms_full_txt_content(
             if isinstance(item, dict) and item.get("ly") == "council_districts" and item.get("id"):
                 council_cards_dict[str(item["id"])] = item
     if council_cards_dict:
-        sections.extend([
-            "",
-            "### City of Houston Council District Preservation Scorecards (`A-K` + Citywide)",
-            "",
-            "| District ID | Name | Total Structures | Pre-1940 Stock | Protected Buildings | 2020-2026 Demolitions | Scorecard Link |",
-            "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
-        ])
-        for cid, card in sorted(council_cards_dict.items()):
-            if not isinstance(card, dict):
-                continue
-            cname = _clean_dash_text(card.get("name") or card.get("nm") or cid)
-            tot = int(card.get("total_buildings") or card.get("total") or card.get("bc") or 0)
-            pre40 = int(card.get("pre_1940_count") or card.get("pre1940") or card.get("p40") or 0)
-            prot = int(
-                card.get("protected_count")
-                or card.get("protected")
-                or ((int(card.get("plm") or 0)) + (int(card.get("hdp") or 0)))
-            )
-            demos = int(card.get("demolitions_2020_2026") or card.get("demo_count") or card.get("dmt") or 0)
-            sections.append(
-                f"| `{cid}` | {cname} | {tot:,} | {pre40:,} | {prot:,} | {demos:,} | [Scorecard]({base}#scorecard=council_districts:{cid}) |"
-            )
+        _append_scorecard_markdown_table(
+            sections,
+            heading="### City of Houston Council District Preservation Scorecards (`A-K` + Citywide)",
+            id_col_label="District ID",
+            layer_key="council_districts",
+            rows=sorted(council_cards_dict.items()),
+            base_url=base,
+        )
+
+    # Tax Increment Reinvestment Zone (TIRZ) Scorecards (guard legacy fixtures without TIRZ data)
+    tirz_cards_dict: dict[str, dict[str, Any]] = {}
+    if isinstance(sc_layers.get("tirz_districts"), dict):
+        tirz_cards_dict.update(sc_layers["tirz_districts"])
+    tirz_all_card = scorecards_doc.get("tirz_all_scorecard") if isinstance(scorecards_doc, dict) else None
+    if isinstance(scorecards_doc, dict):
+        for item in scorecards_doc.get("scorecards") or []:
+            if isinstance(item, dict) and item.get("ly") == "tirz_districts" and item.get("id"):
+                tirz_cards_dict[str(item["id"])] = item
+    if tirz_cards_dict or (isinstance(tirz_all_card, dict) and tirz_all_card.get("id")):
+        ordered_tirz: list[tuple[str, dict[str, Any]]] = []
+        if isinstance(tirz_all_card, dict) and tirz_all_card.get("id"):
+            ordered_tirz.append((str(tirz_all_card["id"]), tirz_all_card))
+        for tid_k, tcard in sorted(tirz_cards_dict.items(), key=_tirz_sort_key):
+            if isinstance(tcard, dict) and tid_k != "tirz_coh_all":
+                ordered_tirz.append((tid_k, tcard))
+        _append_scorecard_markdown_table(
+            sections,
+            heading="### City of Houston Tax Increment Reinvestment Zone (TIRZ) Preservation Scorecards (`COH_TIRZ_2026`)",
+            id_col_label="TIRZ ID",
+            layer_key="tirz_districts",
+            rows=ordered_tirz,
+            base_url=base,
+        )
 
     # Section 8: Archival Collections Summary
     collections = (archival_doc.get("collections") if isinstance(archival_doc, dict) else None) or {}

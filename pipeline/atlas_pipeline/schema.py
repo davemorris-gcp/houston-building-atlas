@@ -28,7 +28,7 @@ ACTIVE_TAX_YEAR = 2026
 MAX_VALID_CAMA_DATE_YEAR = ACTIVE_TAX_YEAR
 MAX_VALID_YEAR = ACTIVE_TAX_YEAR + 1
 MAX_STANDING_OVERRIDE_YEAR = 2035
-ACTIVE_CACHE_BUST = "20261113c"
+ACTIVE_CACHE_BUST = "20261202a"
 PERMIT_ENRICHMENT_SOFT_MAX_BYTES = 948 * 1024 * 1024
 SOFT_MAX_APP_BYTES = 968 * 1024 * 1024
 HARD_MAX_APP_BYTES = 980 * 1024 * 1024
@@ -517,14 +517,29 @@ def _sanitize_payload_strings(value: Any) -> Any:
     return value
 
 
+def serialize_compact_json(payload: Any) -> bytes:
+    """Sanitize dashes and encode payload as single-line compact UTF-8 JSON bytes."""
+    clean_payload = _sanitize_payload_strings(payload)
+    return json.dumps(clean_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
+def atomic_write_bytes(path: Path | str, data: bytes) -> int:
+    """Atomically write raw bytes to a sibling temp file, cleaning up on failure, and replace target."""
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    try:
+        tmp_path.write_bytes(data)
+        os.replace(tmp_path, target)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
+    return len(data)
+
+
 def write_compact_json(path: Path | str, payload: Any) -> None:
     """Serialize payload as single-line compact UTF-8 JSON to keep data bundles within budget."""
-    target = Path(path)
-    tmp_path = target.with_name(f"{target.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    clean_payload = _sanitize_payload_strings(payload)
-    serialized = json.dumps(clean_payload, ensure_ascii=False, separators=(",", ":"))
-    tmp_path.write_text(serialized, encoding="utf-8")
-    tmp_path.replace(target)
+    atomic_write_bytes(path, serialize_compact_json(payload))
 
 
 def sanitize_atlas_text(val: str) -> str:
@@ -3228,16 +3243,6 @@ REPO_SYNC_ANCHOR_RULES: tuple[AnchorRule, ...] = (
         render_replacement=lambda m, _yr, cb: f"{m.group(1)}{cb}{m.group(2)}{cb}{m.group(3)}",
         optional=True,
     ),
-    AnchorRule(
-        rel_path="tests/unit/milestone5_ownership_stewardship.test.mjs",
-        description="milestone5_ownership_stewardship.test.mjs manifest.cache_bust assertion",
-        pattern=re.compile(
-            r'(assert\.equal\(\s*manifest\.cache_bust,\s*["\'])\d{8}[a-z]?(["\']\s*\))'
-        ),
-        expected_min_matches=1,
-        render_replacement=lambda m, _yr, cb: f"{m.group(1)}{cb}{m.group(2)}",
-        optional=True,
-    ),
 )
 
 _CACHE_BUST_QUERY_RE = re.compile(r"(\?v=)\d{8}[a-z]?\b")
@@ -3369,9 +3374,20 @@ def sync_repo_tax_year_and_cache_bust(
     idx_updated, inserted_decades = _ensure_index_html_decades(idx_txt, yr)
     buffered[idx_abs] = idx_updated
 
-    # Sweep all remaining `app/js/*.js` modules + test `?v=` imports so DF-12 never drifts
-    js_dir = root / "app" / "js"
+    # Sweep all top-level `app/*.html` (incl. data-ecosystem.html), `app/js/*.js`, and tests for `?v=` so DF-12 never drifts
     swept_files: list[str] = []
+    app_dir = root / "app"
+    if app_dir.is_dir():
+        for html_file in sorted(app_dir.glob("*.html")):
+            rel_html = html_file.relative_to(root).as_posix()
+            abs_p, cur_txt = _load_repo_sync_target(root, rel_html, buffered, originals)
+            assert cur_txt is not None
+            next_txt, count = _CACHE_BUST_QUERY_RE.subn(rf"\g<1>{cb}", cur_txt)
+            if count > 0:
+                buffered[abs_p] = next_txt
+                swept_files.append(rel_html)
+
+    js_dir = root / "app" / "js"
     if js_dir.is_dir():
         for js_file in sorted(js_dir.glob("*.js")):
             rel_js = js_file.relative_to(root).as_posix()

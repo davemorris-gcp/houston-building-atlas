@@ -13,9 +13,9 @@
 import {
   decodeCompactOwnerHistory,
   isConfidentialOwnerName,
-} from "./clerkSearchHelpers.js?v=20261113c";
-import { DEFAULT_ATLAS_BASE_URL, resolveAtlasBaseOriginPath } from "./filterStore.js?v=20261113c";
-import { decodeAppraiserNote } from "./permitPlainEnglish.js?v=20261113c";
+} from "./clerkSearchHelpers.js?v=20261202a";
+import { DEFAULT_ATLAS_BASE_URL, resolveAtlasBaseOriginPath } from "./filterStore.js?v=20261202a";
+import { decodeAppraiserNote } from "./permitPlainEnglish.js?v=20261202a";
 
 const SAMPLE_AI_RESEARCH_PROMPTS_SEED_QUESTION =
   "Using The Houston Building Atlas, explain what happened to the 1894 John Henry Kirby Mansion at 2000 Smith St (HCAD 0152300000001), including the October 28, 2026 Smith Street Plaza replat (#RP-2026-435651), the 2-stage City of Houston demolition permits, and the Texas DSHS asbestos filings that preceded its November 2, 2026 loss. Which buildings by its 1928 Tudor Revival remodel architect James Ruskin Bailey are still standing in Houston? Include clickable Atlas links for each.";
@@ -200,6 +200,16 @@ export const SAMPLE_AI_RESEARCH_PROMPTS = Object.freeze([
     atlasHash: "#scorecard=council_districts:council_dist_coh_all",
     deepLink: "#scorecard=council_districts:council_dist_coh_all",
     linkLabel: "Open Citywide Scorecard",
+  },
+  {
+    id: "tirz_preservation_scorecard",
+    category: "Preservation Scorecards & Ch. 42",
+    title: "Compare COH TIRZ Zones & Pre-1940 Demolition Exposure",
+    prompt:
+      "Using The Houston Building Atlas TIRZ Preservation Scorecards (27 active COH_TIRZ_2026 zones plus the deduplicated All Active TIRZs rollup), compare TIRZ 13 (Old Sixth Ward) and TIRZ 27 (Montrose) on standing pre-1940 structures, Chapter 33/42 protection coverage, and 2020-2026 demolitions, with links to their scorecards and official City of Houston TIRZ document pages.",
+    atlasHash: "#scorecard=tirz_districts:tirz_coh_all",
+    deepLink: "#scorecard=tirz_districts:tirz_coh_all",
+    linkLabel: "Open TIRZ Scorecards",
   },
 ]);
 

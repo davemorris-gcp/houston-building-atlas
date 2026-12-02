@@ -170,13 +170,23 @@ test("UT-AI-3: AI_COMPANION_PLATFORMS, SAMPLE_AI_RESEARCH_PROMPTS, and buildPlat
     }
   }
 
-  assert.equal(SAMPLE_AI_RESEARCH_PROMPTS.length, 6);
+  assert.equal(SAMPLE_AI_RESEARCH_PROMPTS.length, 7);
   for (const item of SAMPLE_AI_RESEARCH_PROMPTS) {
     assert.ok(item.id && item.category && item.title && item.prompt && item.linkLabel);
     assert.ok(item.atlasHash && item.deepLink);
     assert.equal(item.atlasHash, item.deepLink);
     assert.ok(!/[\u2013\u2014]/.test(item.prompt), `Sample prompt ${item.id} contains forbidden dashes`);
   }
+  const tirzPrompt = SAMPLE_AI_RESEARCH_PROMPTS.find((p) => p.id === "tirz_preservation_scorecard");
+  assert.ok(tirzPrompt, "Expected tirz_preservation_scorecard starter prompt");
+  assert.equal(tirzPrompt.atlasHash, "#scorecard=tirz_districts:tirz_coh_all");
+  assert.equal(tirzPrompt.deepLink, "#scorecard=tirz_districts:tirz_coh_all");
+  assert.equal(tirzPrompt.linkLabel, "Open TIRZ Scorecards");
+  const parsedTirzPrompt = parseHashToState(tirzPrompt.atlasHash);
+  assert.deepEqual(parsedTirzPrompt.activeScorecard, {
+    layer: "tirz_districts",
+    id: "tirz_coh_all",
+  });
 });
 
 test("UT-AI-4: buildPropertyAiResearchDossier supports dual signatures, fail-closed TX Tax Code Sec. 25.025 redaction, and dash sanitization", () => {

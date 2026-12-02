@@ -15,6 +15,7 @@ from conftest import (
 
 EXACT_FAMILY_COUNTS: dict[str, int] = {
     "council_districts": 11,
+    "tirz_districts": 27,
     "super_neighborhoods": 88,
     "historic_districts": 23,
     "potential_historic_districts": 60,
@@ -1237,3 +1238,366 @@ def test_it_e2e_7_responsive_modal_widths_mobile_tabs_and_ch42_cards(
         assert not console_errors, f"Console errors: {console_errors}"
     finally:
         ctx.close()
+
+
+def test_it_e2e_8_tirz_overlay_deeplinks_overlaps_hub_export_and_ai(
+    browser: Any,
+    atlas_base_url: str,
+) -> None:
+    """Verify full-stack COH TIRZ integration (E2E-1..E2E-7):
+    - E2E-1: Layer toggle (#chk-layer-tirz-districts) & Solo button, isolation hiding, basemap reload
+    - E2E-2: 2D Canvas renderer draw pass with tirzDistricts & tirz_coh_all isolation without dash leak or error
+    - E2E-3: Deep links (#layers=tirz_districts, #scorecard=tirz_districts:tirz_13, #scorecard=tirz:tirz_1,
+             #scorecard=tirz:tirz1, #scorecard=tirz_districts:tirz_coh_all, #bnd=tirz_districts:tirz_13,
+             #bnd=TIRZ:tirz_1, #isolate=tirz_districts:tirz_13, #isolate=tirz_districts:tirz_coh_all)
+    - E2E-4: Inactive TIRZ #4 graceful UX (#scorecard=tirz_districts:tirz_04, #scorecard=tirz:tirz4,
+             #bnd=tirz_districts:tirz_04, #isolate=tirz_districts:tirz_04)
+    - E2E-5: Overlap-zone multi-TIRZ chips (#16/#1 and #3/#24) & outside-TIRZ fallback
+    - E2E-6: Scorecard Hub pinned rollup, multi-column sort, search (tirz #13 / tirz 01 / council),
+             Fly-to, reopen while tirz_coh_all selected, COH official links
+    - E2E-7: Instant search, Boundary Dossier, Export Studio numeric ordering (1..3, 5..28), AI Companion prompt
+    """
+    ctx = browser.new_context(viewport=DEFAULT_E2E_VIEWPORT)
+    try:
+        configure_fast_e2e_context(ctx, atlas_base_url)
+        page = ctx.new_page()
+        page_errors, console_errors, local_http_errors = attach_error_monitors(page, atlas_base_url)
+
+        async_nav = """async (hashStr) => {
+            window.atlasApp._lastHandledUrlKey = null;
+            window.location.hash = hashStr;
+            await window.atlasApp._handleUrlChange();
+        }"""
+
+        # E2E-3a: Direct cold load with #layers=tirz_districts
+        page.goto(f"{atlas_base_url}/index.html#layers=tirz_districts", wait_until="domcontentloaded")
+        _wait_for_atlas_ready(page)
+
+        init_layer = page.evaluate(
+            """() => {
+                const st = window.atlasApp.filterStore.getState();
+                const chk = document.getElementById('chk-layer-tirz-districts');
+                const pill = document.querySelector('#scorecard-family-tabs button[data-sc-family="tirz_districts"]');
+                const mc = window.atlasApp.mapController;
+                const hasSrc = Boolean(mc.map && typeof mc.map.getSource === 'function' && mc.map.getSource('tirz-districts-src'));
+                const labelLayer = mc.map && typeof mc.map.getLayer === 'function' ? mc.map.getLayer('tirz-districts-label') : null;
+                return {
+                    stateOn: Boolean(st.layers?.tirzDistricts),
+                    checked: Boolean(chk?.checked),
+                    pillText: pill ? pill.textContent.trim() : '',
+                    featCount: mc.overlaysData?.tirz_districts?.features?.length || 0,
+                    hasSrc,
+                    labelMinZoom: labelLayer ? labelLayer.minzoom : null,
+                    mode: mc.mode || (mc.useCanvas2D ? 'canvas2d' : 'webgl'),
+                };
+            }"""
+        )
+        assert init_layer["stateOn"] is True, f"#layers=tirz_districts failed: {init_layer}"
+        assert init_layer["checked"] is True
+        assert init_layer["pillText"] == "TIRZ Zones (27)"
+        assert init_layer["featCount"] == 27
+        if init_layer["hasSrc"]:
+            assert init_layer["labelMinZoom"] == 10.2
+
+        # E2E-1: Solo button isolates tirzDistricts when multiple layers are active, and toggle-off restores prior state
+        page.evaluate(
+            """() => {
+                window.atlasApp.filterStore.setLayerVisibility('landmarks', true);
+                window.atlasApp.filterStore.setLayerVisibility('councilDistricts', true);
+                document.querySelector('button.layer-solo-btn[data-solo-layer="tirzDistricts"]').click();
+            }"""
+        )
+        after_solo = page.evaluate(
+            """() => {
+                const layers = window.atlasApp.filterStore.getState().layers;
+                return {
+                    tirz: Boolean(layers.tirzDistricts),
+                    council: Boolean(layers.councilDistricts),
+                    landmarks: Boolean(layers.landmarks),
+                };
+            }"""
+        )
+        assert after_solo == {"tirz": True, "council": False, "landmarks": False}
+
+        # Toggle Solo off -> restores prior landmarks & councilDistricts; then uncheck checkbox
+        page.evaluate(
+            """() => {
+                document.querySelector('button.layer-solo-btn[data-solo-layer="tirzDistricts"]').click();
+            }"""
+        )
+        restored = page.evaluate(
+            """() => {
+                const layers = window.atlasApp.filterStore.getState().layers;
+                return {
+                    landmarks: Boolean(layers.landmarks),
+                    council: Boolean(layers.councilDistricts),
+                };
+            }"""
+        )
+        assert restored == {"landmarks": True, "council": True}
+        page.evaluate(
+            """() => {
+                const chk = document.getElementById('chk-layer-tirz-districts');
+                chk.checked = false;
+                chk.dispatchEvent(new Event('change', { bubbles: true }));
+            }"""
+        )
+        assert page.evaluate("() => window.atlasApp.filterStore.getState().layers.tirzDistricts") is False
+
+        # E2E-2: Exercise 2D Canvas draw pass (if canvas exists or via synthetic canvas ctx) & verify lineDash reset + no errors
+        canvas_check = page.evaluate(
+            """() => {
+                const mc = window.atlasApp.mapController;
+                window.atlasApp.filterStore.setLayerVisibility('tirzDistricts', true);
+                if (typeof mc._renderCanvas2D === 'function' && mc.canvas) {
+                    mc._renderCanvas2D();
+                    const ctx = mc.canvas.getContext('2d');
+                    return { ran: true, dashAfter: ctx ? ctx.getLineDash() : [] };
+                }
+                return { ran: false, dashAfter: [] };
+            }"""
+        )
+        if canvas_check["ran"]:
+            assert canvas_check["dashAfter"] == [], f"2D Canvas lineDash leaked: {canvas_check}"
+
+        # E2E-3b: Scorecard deep links (canonical, shorthand tirz:tirz_1 & tirz:tirz1, and tirz_coh_all)
+        for hash_str, expected_key, expected_href in [
+            ("#scorecard=tirz_districts:tirz_13", "tirz_districts:tirz_13", "https://www.houstontx.gov/ecodev/tirz/13"),
+            ("#scorecard=tirz:tirz_1", "tirz_districts:tirz_01", "https://www.houstontx.gov/ecodev/tirz/1"),
+            ("#scorecard=tirz:tirz1", "tirz_districts:tirz_01", "https://www.houstontx.gov/ecodev/tirz/1"),
+            ("#scorecard=tirz_districts:tirz_coh_all", "tirz_districts:tirz_coh_all", "https://www.houstontx.gov/ecodev/tirz_info.html"),
+        ]:
+            page.evaluate(async_nav, hash_str)
+            page.wait_for_selector(
+                f'#scorecard-detail-pane [data-scorecard-key="{expected_key}"]',
+                timeout=10000,
+            )
+            detail_html = page.locator("#scorecard-detail-pane").inner_html()
+            assert expected_href in detail_html, f"{hash_str} missing official link {expected_href}"
+            assert "/ecodev/tirz/0" not in detail_html, f"{hash_str} leaked broken /ecodev/tirz/0 link"
+
+        # E2E-6: Scorecard Hub pinned rollup, reopen preservation, sorting, search & Fly-to
+        page.evaluate("() => window.atlasApp.closeScorecardModal()")
+        page.evaluate("() => window.atlasApp.openScorecardModal()")
+        page.wait_for_selector(
+            '#scorecard-detail-pane [data-scorecard-key="tirz_districts:tirz_coh_all"]',
+            timeout=10000,
+        )
+
+        # Verify pinned row stays first across multiple sort modes and carries zero council-district copy
+        hub_sort = page.evaluate(
+            """() => {
+                const collect = () => {
+                    const rows = Array.from(document.querySelectorAll('#scorecard-hub-tbody tr'));
+                    return {
+                        count: rows.length,
+                        firstId: rows[0]?.getAttribute('data-scorecard-id') || '',
+                        firstClass: rows[0]?.className || '',
+                        firstText: rows[0]?.textContent || '',
+                        secondId: rows[1]?.getAttribute('data-scorecard-id') || '',
+                    };
+                };
+                const initial = collect();
+                const sel = document.getElementById('scorecard-sort-select');
+                const afterSorts = [];
+                for (const mode of ['pre1940', 'demos_total', 'name']) {
+                    sel.value = mode;
+                    sel.dispatchEvent(new Event('change', { bubbles: true }));
+                    afterSorts.push({ mode, snap: collect() });
+                }
+                return { initial, afterSorts };
+            }"""
+        )
+        assert hub_sort["initial"]["count"] == 28, f"Expected 1 pinned + 27 TIRZ rows: {hub_sort['initial']}"
+        assert hub_sort["initial"]["firstId"] == "tirz_coh_all"
+        assert "All 11 Council Districts" not in hub_sort["initial"]["firstText"]
+        assert len(hub_sort["afterSorts"]) == 3
+        for entry in hub_sort["afterSorts"]:
+            assert entry["snap"]["firstId"] == "tirz_coh_all", f"Pinned row moved on sort {entry}"
+            assert entry["snap"]["count"] == 28
+        assert len({e["snap"]["secondId"] for e in hub_sort["afterSorts"]}) >= 2
+        assert page.locator("#scorecard-detail-pane .btn-scorecard-copy-gmail, #btn-scorecard-copy-gmail").count() >= 1
+
+        # Search filtering: tirz #13, tirz 01, tirz_coh_all, council (must hide tirz_coh_all!)
+        for q, expect_ids, forbid_ids in [
+            ("tirz #13", ["tirz_13"], ["tirz_coh_all"]),
+            ("tirz 01", ["tirz_01"], ["tirz_coh_all"]),
+            ("Old Sixth Ward", ["tirz_13"], []),
+            ("tirz_coh_all", ["tirz_coh_all"], []),
+            ("council", [], ["tirz_coh_all"]),
+        ]:
+            page.fill("#scorecard-search-input", q)
+            row_ids = page.evaluate(
+                "() => Array.from(document.querySelectorAll('#scorecard-hub-tbody tr[data-scorecard-id]')).map(r => r.getAttribute('data-scorecard-id'))"
+            )
+            for eid in expect_ids:
+                assert eid in row_ids, f"Search '{q}' missing {eid}; got {row_ids}"
+            for fid in forbid_ids:
+                assert fid not in row_ids, f"Search '{q}' unexpectedly included {fid}; got {row_ids}"
+        page.fill("#scorecard-search-input", "")
+
+        # Fly-to on tirz_coh_all activates tirzDistricts (not councilDistricts)
+        page.evaluate(
+            """() => {
+                window.atlasApp.filterStore.setLayerVisibility('tirzDistricts', false);
+                window.atlasApp.filterStore.setLayerVisibility('councilDistricts', false);
+                const btn = document.querySelector('#scorecard-detail-pane .btn-scorecard-fly');
+                if (!btn) throw new Error('Missing .btn-scorecard-fly button on tirz_coh_all detail pane');
+                btn.click();
+            }"""
+        )
+        assert page.evaluate("() => window.atlasApp.filterStore.getState().layers.tirzDistricts") is True
+        assert page.evaluate("() => window.atlasApp.filterStore.getState().layers.councilDistricts") is False
+
+        # E2E-4: Inactive TIRZ #4 graceful UX (no exception, no silent swap to another zone)
+        for bad_hash in ("#scorecard=tirz_districts:tirz_04", "#scorecard=tirz:tirz4"):
+            page.evaluate(async_nav, bad_hash)
+            page.wait_for_function(
+                "() => (document.getElementById('scorecard-detail-pane')?.textContent || '').includes('tirz_04')",
+                timeout=10000,
+            )
+            pane_txt = page.locator("#scorecard-detail-pane").inner_text()
+            assert "not found" in pane_txt.lower()
+            assert "inactive" in pane_txt.lower()
+            assert page.locator('#scorecard-detail-pane [data-scorecard-key]').count() == 0
+
+        page.evaluate("() => window.atlasApp.closeScorecardModal()")
+
+        # E2E-3c: Mixed-case #bnd=TIRZ:tirz_1 & canonical #bnd=tirz_districts:tirz_13, plus #bnd=tirz_districts:tirz_04
+        page.evaluate(async_nav, "#bnd=TIRZ:tirz_1")
+        page.wait_for_function(
+            "() => !document.getElementById('inspector-drawer')?.classList.contains('hidden') && (document.getElementById('inspector-drawer')?.textContent || '').includes('St. George Place')",
+            timeout=10000,
+        )
+        dossier_txt = page.locator("#inspector-drawer").inner_text()
+        assert "COH TIRZ #1" in dossier_txt
+        assert "COH_TIRZ_2026" in dossier_txt
+
+        page.evaluate(async_nav, "#bnd=tirz_districts:tirz_04")
+        page.evaluate(async_nav, "#isolate=tirz_districts:tirz_04")
+
+        # E2E-3d: #isolate=tirz_districts:tirz_13 and synthetic flattened #isolate=tirz_districts:tirz_coh_all
+        page.evaluate(async_nav, "#isolate=tirz_districts:tirz_13")
+        iso_13 = page.evaluate(
+            """() => ({
+                id: window.atlasApp.filterStore.getState().isolatedBoundary?.id || '',
+                layerKey: window.atlasApp.filterStore.getState().isolatedBoundary?.layerKey || '',
+            })"""
+        )
+        assert iso_13 == {"id": "tirz_13", "layerKey": "tirz_districts"}
+
+        page.evaluate(async_nav, "#isolate=tirz_districts:tirz_coh_all")
+        iso_all = page.evaluate(
+            """() => {
+                const mc = window.atlasApp.mapController;
+                const iso = window.atlasApp.filterStore.getState().isolatedBoundary;
+                const feat = window.atlasApp._findOverlayFeatureForBoundary('tirz_districts', 'tirz_coh_all');
+                if (typeof mc._renderCanvas2D === 'function' && mc.canvas) {
+                    mc._renderCanvas2D();
+                }
+                return {
+                    id: iso?.id || '',
+                    geomType: feat?.geometry?.type || '',
+                    polyCount: feat?.geometry?.coordinates?.length || 0,
+                    firstDepthIsRing: Array.isArray(feat?.geometry?.coordinates?.[0]?.[0]?.[0]),
+                    firstCoordIsNum: typeof feat?.geometry?.coordinates?.[0]?.[0]?.[0]?.[0] === 'number',
+                };
+            }"""
+        )
+        assert iso_all["id"] == "tirz_coh_all"
+        assert iso_all["geomType"] == "MultiPolygon"
+        assert iso_all["polyCount"] >= 27
+        assert iso_all["firstDepthIsRing"] is True and iso_all["firstCoordIsNum"] is True
+        page.evaluate("() => window.atlasApp.filterStore.setState({ isolatedBoundary: null })")
+
+        # E2E-5: Overlap-zone multi-TIRZ resolution (#16/#1 & #3/#24) + Building Inspector chips & outside-TIRZ fallback
+        geo_checks = page.evaluate(
+            """() => {
+                const mc = window.atlasApp.mapController;
+                const hit16_1 = mc.resolveGeographicContextAtPoint(-95.476926, 29.73151);
+                const hit3_24 = mc.resolveGeographicContextAtPoint(-95.368205, 29.751206);
+                const outside = mc.resolveGeographicContextAtPoint(-95.387199, 29.791728);
+                return {
+                    ids16_1: (hit16_1.tirz_districts || []).map(p => p.id),
+                    ids3_24: (hit3_24.tirz_districts || []).map(p => p.id),
+                    outsideLen: (outside.tirz_districts || []).length,
+                };
+            }"""
+        )
+        assert set(geo_checks["ids16_1"]) == {"tirz_01", "tirz_16"}, f"Expected both tirz_01 & tirz_16: {geo_checks}"
+        assert len(geo_checks["ids16_1"]) == 2
+        assert set(geo_checks["ids3_24"]) == {"tirz_03", "tirz_24"}, f"Expected both tirz_03 & tirz_24: {geo_checks}"
+        assert len(geo_checks["ids3_24"]) == 2
+        assert geo_checks["outsideLen"] == 0
+
+        # Render a building inside #16/#1 overlap and confirm BOTH clickable TIRZ dossier chips + Isolate buttons appear
+        overlap_chips = page.evaluate(
+            """() => {
+                window.atlasApp.mapController.selectedFeatureGeometry = {
+                    type: 'Point',
+                    coordinates: [-95.476926, 29.73151],
+                };
+                window.atlasApp.renderInspectorDrawer({
+                    id: 'test_overlap_bldg',
+                    name: 'Test Overlap Building',
+                    address: '5000 Overlap Way',
+                    year_built: 1965,
+                    lng: -95.476926,
+                    lat: 29.73151,
+                });
+                const drawer = document.getElementById('inspector-drawer');
+                const chips = Array.from(drawer.querySelectorAll('button.inspector-boundary-btn[data-boundary-layer="tirz_districts"]'))
+                    .map(b => b.getAttribute('data-highlight-boundary'));
+                const isoBtns = Array.from(drawer.querySelectorAll('button.inline-isolate-btn[data-boundary-layer="tirz_districts"]'))
+                    .map(b => b.getAttribute('data-isolate-boundary'));
+                return { chips, isoBtns };
+            }"""
+        )
+        assert set(overlap_chips["chips"]) == {"tirz_01", "tirz_16"}, f"Inspector chips: {overlap_chips}"
+        assert set(overlap_chips["isoBtns"]) == {"tirz_01", "tirz_16"}, f"Inspector isolate btns: {overlap_chips}"
+
+        # Outside all TIRZs: renders fallback copy with zero TIRZ Isolate buttons
+        page.evaluate(async_nav, "#hcad=0621100000014")
+        page.wait_for_function(
+            "() => (document.getElementById('inspector-drawer')?.textContent || '').includes('Outside City of Houston TIRZ Boundary')",
+            timeout=10000,
+        )
+        assert page.locator('#inspector-drawer button.inline-isolate-btn[data-boundary-layer="tirz_districts"]').count() == 0
+
+        # E2E-7: Instant search, Export Studio optgroup numeric ordering (1..3, 5..28) & AI Companion TIRZ starter prompt
+        page.fill("#search-input", "TIRZ #13")
+        page.wait_for_function(
+            "() => (document.getElementById('search-results')?.textContent || '').includes('Old Sixth Ward')",
+            timeout=10000,
+        )
+        page.fill("#search-input", "")
+
+        export_opts = page.evaluate(
+            """() => {
+                window.atlasApp._populateExportTargetAreaSelect();
+                const sel = document.getElementById('select-export-target-area');
+                if (!sel) return null;
+                const grp = Array.from(sel.querySelectorAll('optgroup')).find(g => g.label.includes('COH TIRZ Zones'));
+                if (!grp) return { label: null, vals: [] };
+                return {
+                    label: grp.label,
+                    vals: Array.from(grp.querySelectorAll('option')).map(o => o.value),
+                };
+            }"""
+        )
+        assert export_opts is not None and export_opts["label"] == "COH TIRZ Zones (All 27)", f"Export optgroup: {export_opts}"
+        expected_export_vals = [f"tirz_districts::tirz_{n:02d}" for n in range(1, 29) if n != 4]
+        assert export_opts["vals"] == expected_export_vals
+
+        page.evaluate("() => window.atlasApp.openAiCompanionModal('chatgpt', { updateUrl: false })")
+        page.wait_for_selector("#ai-sample-prompts-grid", timeout=10000)
+        ai_html = page.locator("#ai-sample-prompts-grid").inner_html()
+        assert "Compare COH TIRZ Zones" in ai_html
+        assert "#scorecard=tirz_districts:tirz_coh_all" in ai_html
+
+        assert not page_errors, f"Page errors: {page_errors}"
+        assert not local_http_errors, f"HTTP errors: {local_http_errors}"
+        assert not console_errors, f"Console errors: {console_errors}"
+    finally:
+        ctx.close()
+

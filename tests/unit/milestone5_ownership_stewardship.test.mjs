@@ -392,7 +392,12 @@ test("RP-3: active pmtiles_manifest.json cache-bust parity and zero U+2014/U+201
     fs.readFileSync(path.join(DATA_DIR, "pmtiles_manifest.json"), "utf8")
   );
   assert.equal(manifest.version, 3);
-  assert.equal(manifest.cache_bust, "20261113c");
+  const expectedVer = String(manifest.cache_bust || "").trim();
+  assert.match(
+    expectedVer,
+    /^\d{8}[a-z0-9]*$/i,
+    `Expected non-empty pmtiles_manifest.json cache_bust token, got '${expectedVer}'`
+  );
 
   for (const relPath of [
     "app/index.html",

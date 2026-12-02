@@ -101,7 +101,8 @@ python3 scripts/query_atlas.py --watchlist
 | **Inspect Demolished *Lost Houston* Structure** | `?id=<lost_houston_id>&layers=lost_houston` |
 | **Open Architect or Architectural Style Portfolio** | `#portfolio=arch_<snake_case_name>` or `#portfolio=style_<snake_case_style>` |
 | **Open Beneficial Ownership Portfolio Monograph** | `?color=ownership_tier#portfolio=owner_portfolio:<port_id>` |
-| **Open Preservation Scorecard (District / Neighborhood)** | `#scorecard=historic_districts:<id>` or `#scorecard=council_districts:<id>` |
+| **Open Preservation Scorecard (District / TIRZ / Neighborhood)** | `#scorecard=historic_districts:<id>`, `#scorecard=council_districts:<id>`, `#scorecard=tirz_districts:tirz_13`, or `#scorecard=tirz_districts:tirz_coh_all` |
+| **Overlay or Isolate a COH TIRZ Boundary (27 Active Zones)** | `#layers=tirz_districts`, `#bnd=tirz_districts:tirz_13`, or `#isolate=tirz_districts:tirz_13` |
 | **Open Chapter 42 Block-Face Calculator** | `#hcad=<13-digit-hcad>&ch42=<13-digit-hcad>` |
 | **Open Plat & Property Monitor Watchlist Item** | `plat-monitor.html#tab=watchlist&watch=<watchlist_id>` |
 

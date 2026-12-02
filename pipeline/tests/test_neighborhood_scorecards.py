@@ -13,15 +13,24 @@ from shapely.geometry import MultiPolygon, Point, Polygon, shape
 
 from atlas_pipeline.build_neighborhood_scorecards import (
     COH_COUNCIL_ROSTER_2024_2028,
+    COH_TIRZ_DOCS_BASE_URL,
     COUNCIL_TERM_EXPIRES,
     DECADE_BINS,
+    DEFAULT_TYPE_BY_LAYER,
     DEMO_YEARS,
     MIN_SUBDIVISION_STANDING_STRUCTURES,
     RIBBON_SMBL_BUFFER_FT,
     RIBBON_SMBL_RATIO_THRESHOLD_FT,
+    FamilyRollupAccumulator,
+    _parse_cli_args,
+    _parse_positive_tirz_number,
+    _repair_and_simplify_polygon_geometry,
     build_council_search_entries,
+    build_tirz_search_entries,
     classify_parcel_ownership,
     fetch_and_cache_council_districts,
+    fetch_and_cache_tirz_districts,
+    format_tirz_id,
     hydrate_land_use_protections_lifecycle,
     is_main_structure_demolition_desc,
     match_ch42_protected_parcels,
@@ -29,6 +38,7 @@ from atlas_pipeline.build_neighborhood_scorecards import (
     normalize_situs_compare_key,
     parse_demolition_permit_row,
     reconcile_standing_buildings,
+    upsert_boundary_family_in_overlays_and_search,
     upsert_council_districts_in_overlays_and_search,
 )
 from atlas_pipeline.schema import (
@@ -665,12 +675,13 @@ def test_ut_py_5_production_scorecards_overlays_and_compact_json_invariants(tmp_
         pt = Point(float(p["label_lng"]), float(p["label_lat"]))
         assert sg.covers(pt), f"{p['id']} label point lies outside geometry!"
 
-    # Every boundary polygon in the 8 non-subdivision families must have an exact 1:1 scorecard
+    # Every boundary polygon in the 9 non-subdivision families must have an exact 1:1 scorecard
     sc_ids_by_layer: dict[str, set[str]] = {}
     for rec in records:
         sc_ids_by_layer.setdefault(rec["ly"], set()).add(rec["id"])
     for fam_layer in (
         "council_districts",
+        "tirz_districts",
         "historic_districts",
         "heritage_districts",
         "nrhp_districts",
@@ -681,6 +692,12 @@ def test_ut_py_5_production_scorecards_overlays_and_compact_json_invariants(tmp_
     ):
         ov_ids = {str(f["properties"]["id"]) for f in overlays[fam_layer]["features"]}
         assert sc_ids_by_layer.get(fam_layer, set()) == ov_ids, f"ID drift in {fam_layer}"
+
+    tirz_feats = overlays["tirz_districts"]["features"]
+    assert len(tirz_feats) == 27
+    assert len(json.dumps(overlays["tirz_districts"], separators=(",", ":")).encode("utf-8")) < 500_000
+    assert "tirz_all_scorecard" in payload and payload["tirz_all_scorecard"]["id"] == "tirz_coh_all"
+    assert "tz" not in payload["tirz_all_scorecard"]
 
     # Standing Protected Landmarks (is_protected_landmark / legal_tier == 'plm', excluding demolished) must conserve cleanly
     standing_plms = [
@@ -702,3 +719,504 @@ def test_ut_py_5_production_scorecards_overlays_and_compact_json_invariants(tmp_
     idx_list = sidx["items"] if isinstance(sidx, dict) and "items" in sidx else sidx
     cd_sidx = [r for r in idx_list if isinstance(r, dict) and r.get("overlay_layer") == "councilDistricts"]
     assert len(cd_sidx) == 11
+    tz_sidx = [r for r in idx_list if isinstance(r, dict) and r.get("overlay_layer") == "tirzDistricts"]
+    assert len(tz_sidx) == 27
+
+
+# ==============================================================================
+# PY-1..PY-5: Hermetic Offline TIRZ Geometry, SITENO, Rollup & Upsert Tests
+# ==============================================================================
+
+
+def _make_tirz_box_coords(x0: float, y0: float, x1: float, y1: float) -> list[list[list[float]]]:
+    return [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]]
+
+
+def test_py_1_tirz_geometry_repair_and_sanitization(tmp_path: Path) -> None:
+    """Verify _repair_and_simplify_polygon_geometry & fetch_and_cache_tirz_districts on adversarial rings and metadata."""
+    # (a) Bow-tie / self-intersecting ring splitting into two parts
+    bowtie = {
+        "type": "Polygon",
+        "coordinates": [[
+            [-95.40, 29.76],
+            [-95.38, 29.78],
+            [-95.38, 29.76],
+            [-95.40, 29.78],
+            [-95.40, 29.76],
+        ]],
+    }
+    geom_bt, pt_bt, _ = _repair_and_simplify_polygon_geometry(bowtie)
+    sg_bt = shape(geom_bt)
+    assert sg_bt.is_valid and not sg_bt.is_empty and sg_bt.geom_type in ("Polygon", "MultiPolygon")
+    assert sg_bt.contains(pt_bt)
+
+    # (b) Nested GeometryCollection with stray LineString & Point + (c) 3D Z-coordinates
+    nested_3d = {
+        "type": "GeometryCollection",
+        "geometries": [
+            {"type": "Point", "coordinates": [-95.39, 29.77, 42.0]},
+            {"type": "LineString", "coordinates": [[-95.39, 29.77, 10.0], [-95.38, 29.77, 12.0]]},
+            {
+                "type": "GeometryCollection",
+                "geometries": [
+                    {
+                        "type": "Polygon",
+                        "coordinates": [[
+                            [-95.41, 29.75, 5.0],
+                            [-95.39, 29.75, 5.0],
+                            [-95.39, 29.77, 5.0],
+                            [-95.41, 29.77, 5.0],
+                            [-95.41, 29.75, 5.0],
+                        ]],
+                    }
+                ],
+            },
+        ],
+    }
+    geom_3d, _, _ = _repair_and_simplify_polygon_geometry(nested_3d)
+    assert geom_3d["type"] == "Polygon"
+    assert all(len(pt) == 2 for ring in geom_3d["coordinates"] for pt in ring)
+    assert shape(geom_3d).is_valid
+
+    # (d) Narrow highway-corridor ring with borderline .xxxx5 coordinates
+    corridor = {
+        "type": "Polygon",
+        "coordinates": [[
+            [-95.400005, 29.760005],
+            [-95.380015, 29.760005],
+            [-95.380015, 29.760225],
+            [-95.400005, 29.760225],
+            [-95.400005, 29.760005],
+        ]],
+    }
+    geom_cor, _, _ = _repair_and_simplify_polygon_geometry(corridor)
+    sg_cor = shape(geom_cor)
+    assert sg_cor.is_valid and not sg_cor.is_empty
+    for ring in geom_cor["coordinates"]:
+        assert len(ring) >= 4 and ring[0] == ring[-1]
+
+    # (e) MultiPolygon where first part is a tiny detached sliver and second part is large main polygon
+    tiny_sliver = _make_tirz_box_coords(-95.50, 29.70, -95.4995, 29.7005)
+    main_body = _make_tirz_box_coords(-95.40, 29.75, -95.36, 29.79)
+    mp_raw = {"type": "MultiPolygon", "coordinates": [tiny_sliver, main_body]}
+    geom_mp, pt_mp, _ = _repair_and_simplify_polygon_geometry(mp_raw)
+    assert shape(geom_mp).is_valid
+    assert Polygon(main_body[0]).contains(pt_mp), "Label point must lie strictly inside largest MultiPolygon part"
+
+    # (f) Strip raw ArcGIS editor keys (CREATED_USER / LAST_EDITED_USER) and sanitize em-dashes / curly quotes
+    sitenos = [n for n in range(1, 29) if n != 4] + [29]
+    feats = []
+    for idx, sn in enumerate(sitenos):
+        x0 = -95.55 + idx * 0.015
+        y0 = 29.70
+        feats.append({
+            "type": "Feature",
+            "properties": {
+                "SITENO": sn,
+                "NAME": "WESTPARK \u2014 \u201cEAST\u201d / CORRIDOR" if sn == 29 else f"RAW {sn}",
+                "CREATED_USER": "GIS_ADMIN_USER",
+                "LAST_EDITED_USER": "EDITOR_42",
+                "CONTACT_EMAIL": "private@example.com",
+            },
+            "geometry": {"type": "Polygon", "coordinates": _make_tirz_box_coords(x0, y0, x0 + 0.01, y0 + 0.01)},
+        })
+    cache_path = tmp_path / "coh_tirz_2026.geojson"
+    cache_path.write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
+    loaded = fetch_and_cache_tirz_districts(cache_path, fetch_network=False)
+    assert len(loaded) == 28
+    for f in loaded:
+        props = f["properties"]
+        assert "CREATED_USER" not in props
+        assert "LAST_EDITED_USER" not in props
+        assert "CONTACT_EMAIL" not in props
+        serialized = json.dumps(props, ensure_ascii=False)
+        assert "\u2014" not in serialized and "\u2013" not in serialized
+        assert "\u201c" not in serialized and "\u201d" not in serialized
+    z29 = next(f for f in loaded if f["properties"]["tirz_number"] == 29)
+    assert z29["properties"]["id"] == "tirz_29"
+    assert z29["properties"]["short_name"] == 'Westpark - "East" / Corridor'
+
+
+def test_py_2_tirz_siteno_dedup_sorting_validation_and_arcgis_errors(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify duplicate SITENO invalid-ring unioning, numeric sort, malformed SITENO filtering, <27 error & ArcGIS errors."""
+    import io
+    import urllib.request
+
+    # Strict parser checks
+    assert _parse_positive_tirz_number(13) == 13
+    assert _parse_positive_tirz_number("13") == 13
+    assert _parse_positive_tirz_number(13.0) == 13
+    assert _parse_positive_tirz_number("13.0") == 13
+    for bad in (None, "", " ", "abc", 0, "0", -1, "-5", True, False, 13.5, float("nan"), float("inf")):
+        assert _parse_positive_tirz_number(bad) is None
+    assert format_tirz_id(1) == "tirz_01"
+    assert format_tirz_id(13) == "tirz_13"
+    assert format_tirz_id(100) == "tirz_100"
+
+    # Build 27 active zones in scrambled order with string/float SITENO, duplicate invalid-part SITENO=13, and bad rows
+    sitenos = [28, 10, 2, 1, 3] + [n for n in range(5, 28) if n != 10]
+    feats: list[dict[str, Any]] = []
+    for idx, sn in enumerate(sitenos):
+        x0 = -95.60 + idx * 0.015
+        y0 = 29.65
+        if sn == 13:
+            # Two duplicate SITENO=13 rows: one string "13" bow-tie (invalid) + one float 13.0 adjacent box
+            feats.append({
+                "type": "Feature",
+                "properties": {"SITENO": "13", "NAME": "OLD SIXTH WARD"},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[x0, y0], [x0 + 0.01, y0 + 0.01], [x0 + 0.01, y0], [x0, y0 + 0.01], [x0, y0]]],
+                },
+            })
+            feats.append({
+                "type": "Feature",
+                "properties": {"SITENO": 13.0, "NAME": "OLD SIXTH WARD ANNEX"},
+                "geometry": {"type": "Polygon", "coordinates": _make_tirz_box_coords(x0 + 0.008, y0, x0 + 0.018, y0 + 0.01)},
+            })
+        else:
+            raw_sn: Any = str(sn) if sn == 1 else (float(sn) if sn == 2 else sn)
+            feats.append({
+                "type": "Feature",
+                "properties": {"SITENO": raw_sn, "NAME": f"ZONE {sn}"},
+                "geometry": {"type": "Polygon", "coordinates": _make_tirz_box_coords(x0, y0, x0 + 0.01, y0 + 0.01)},
+            })
+
+    # Add malformed / non-positive SITENO rows that must be ignored cleanly
+    for bad_sn in (None, "INVALID", 0, -4, True):
+        feats.append({
+            "type": "Feature",
+            "properties": {"SITENO": bad_sn, "NAME": "BAD"},
+            "geometry": {"type": "Polygon", "coordinates": _make_tirz_box_coords(-95.30, 29.70, -95.29, 29.71)},
+        })
+
+    cache_ok = tmp_path / "tirz_ok.geojson"
+    cache_ok.write_text(json.dumps({"type": "FeatureCollection", "features": feats}), encoding="utf-8")
+    loaded = fetch_and_cache_tirz_districts(cache_ok, fetch_network=False)
+    nums = [f["properties"]["tirz_number"] for f in loaded]
+    assert nums == [n for n in range(1, 29) if n != 4]
+    assert "tirz_04" not in {f["properties"]["id"] for f in loaded}
+    z13 = next(f for f in loaded if f["properties"]["id"] == "tirz_13")
+    assert shape(z13["geometry"]).is_valid
+    assert z13["properties"]["tirz_url"] == f"{COH_TIRZ_DOCS_BASE_URL}/13"
+    assert z13["properties"]["type"] == DEFAULT_TYPE_BY_LAYER["tirz_districts"]
+
+    # < 27 distinct active zones raises RuntimeError
+    cache_short = tmp_path / "tirz_short.geojson"
+    cache_short.write_text(
+        json.dumps({"type": "FeatureCollection", "features": feats[:10]}),
+        encoding="utf-8",
+    )
+    with pytest.raises(RuntimeError, match="Expected at least 27"):
+        fetch_and_cache_tirz_districts(cache_short, fetch_network=False)
+
+    # Direct fetch_network=False on missing cache raises FileNotFoundError without network
+    def _boom(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("urlopen must not be called when fetch_network=False")
+
+    monkeypatch.setattr(urllib.request, "urlopen", _boom)
+    with pytest.raises(FileNotFoundError):
+        fetch_and_cache_tirz_districts(tmp_path / "missing_tirz.geojson", fetch_network=False)
+
+    # CLI --no-network flag parsing
+    assert _parse_cli_args([]).no_network is False
+    assert _parse_cli_args(["--no-network"]).no_network is True
+
+    # ArcGIS HTTP-200 error payload and exceededTransferLimit=true raise without leaving cache/.part files
+    for label, body in (
+        ("err", {"error": {"code": 500, "message": "Unable to complete operation"}}),
+        ("trunc_top", {"type": "FeatureCollection", "exceededTransferLimit": True, "features": []}),
+        ("trunc_prop", {"type": "FeatureCollection", "properties": {"exceededTransferLimit": True}, "features": []}),
+    ):
+        raw_bytes = json.dumps(body).encode("utf-8")
+
+        class _FakeResp(io.BytesIO):
+            def __enter__(self) -> "_FakeResp":
+                return self
+
+            def __exit__(self, *exc: Any) -> None:
+                self.close()
+
+        monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout=30, b=raw_bytes: _FakeResp(b))
+        target = tmp_path / f"arcgis_{label}.geojson"
+        with pytest.raises(RuntimeError):
+            fetch_and_cache_tirz_districts(target, fetch_network=True)
+        assert not target.exists()
+        assert list(tmp_path.glob(f"arcgis_{label}.geojson*.part")) == []
+
+
+def test_py_3_family_rollup_accumulator_deduplication_invariants() -> None:
+    """Verify FamilyRollupAccumulator deduplicates 2-way & 3-way overlapping TIRZs exactly and handles empty state."""
+    # Empty state returns None cleanly without ValueError
+    empty_acc = FamilyRollupAccumulator(num_buildings=0, num_parcels=0)
+    assert (
+        empty_acc.build_scorecard(
+            record_id="tirz_coh_all",
+            layer_key="tirz_districts",
+            name_template="All Active TIRZs ({count} Zones)",
+            type_template="Deduplicated Rollup (All {count} Active TIRZs)",
+            eff_year=2026,
+            decade_bins=list(DECADE_BINS),
+            demo_years=list(DEMO_YEARS),
+            bldg_years=np.array([], dtype=np.int32),
+            bldg_in_coh_hd=np.array([], dtype=bool),
+            pcl_res_mask=np.array([], dtype=bool),
+            pcl_sfr_mask=np.array([], dtype=bool),
+            pcl_occ_mask=np.array([], dtype=bool),
+            pcl_trust_mask=np.array([], dtype=bool),
+            pcl_corp_mask=np.array([], dtype=bool),
+            pcl_abs_mask=np.array([], dtype=bool),
+            pcl_ch42_mask=np.array([], dtype=bool),
+            pcl_smls_mask=np.array([], dtype=bool),
+            pcl_smbl_mask=np.array([], dtype=bool),
+            pcl_ch42_exp_mask=np.array([], dtype=bool),
+            pcl_demo_masks={yr: np.array([], dtype=bool) for yr in DEMO_YEARS},
+            pcl_demo_any_mask=np.array([], dtype=bool),
+            pcl_demo_pre40_mask=np.array([], dtype=bool),
+            pcl_demo_50yr_mask=np.array([], dtype=bool),
+            pcl_demo_100yr_mask=np.array([], dtype=bool),
+            pcl_demo_pre1900_mask=np.array([], dtype=bool),
+            pcl_demo_2020_2024_mask=np.array([], dtype=bool),
+            pcl_demo_vacant_2024_mask=np.array([], dtype=bool),
+            pcl_demo_before_nb_mask=np.array([], dtype=bool),
+            pcl_tier_arr=np.array([], dtype=np.int8),
+            uniq_port_ids=[],
+        )
+        is None
+    )
+
+    # 3 overlapping squares in EPSG:2278 feet (each 200x200 ft = 40,000 sq ft; sum = 120,000 sq ft)
+    g1 = Polygon([(0, 0), (200, 0), (200, 200), (0, 200)])
+    g2 = Polygon([(100, 0), (300, 0), (300, 200), (100, 200)])  # 2-way overlap with g1
+    g3 = Polygon([(100, 100), (300, 100), (300, 300), (100, 300)])  # 3-way overlap with g1 & g2
+    expected_union_acres = round(float(g1.union(g2).union(g3).area) / 43560.0, 2)
+    naive_sum_acres = round((g1.area + g2.area + g3.area) / 43560.0, 2)
+    assert expected_union_acres < naive_sum_acres
+
+    wgs1 = Polygon([(-95.40, 29.76), (-95.38, 29.76), (-95.38, 29.78), (-95.40, 29.78)])
+    wgs2 = Polygon([(-95.39, 29.76), (-95.37, 29.76), (-95.37, 29.78), (-95.39, 29.78)])
+    wgs3 = Polygon([(-95.39, 29.77), (-95.37, 29.77), (-95.37, 29.79), (-95.39, 29.79)])
+
+    # 6 unique buildings; zone medians: z1=[1895,1910,1920]->1910, z2=[1920,1925,2022]->1925, z3=[1920,2022,2024]->2022
+    # Mean of zone medians = 1952.3, median of zone medians = 1925, while POOLED unique median of [1895,1910,1920,1925,2022,2024] = 1922.5 -> 1922!
+    bldg_years = np.array([1895, 1910, 1920, 1925, 2022, 2024], dtype=np.int32)
+    bldg_in_coh_hd = np.array([True, True, False, False, False, False], dtype=bool)
+
+    # 7 unique parcels across tiers 0..5 + beneficial portfolios (p_shared in all 3 zones must be counted ONCE)
+    n_pcl = 7
+    pcl_res = np.array([True, True, True, True, True, False, False], dtype=bool)
+    pcl_sfr = np.array([True, True, True, False, False, False, False], dtype=bool)
+    pcl_occ = np.array([True, False, False, False, False, False, False], dtype=bool)
+    pcl_trust = np.array([False, True, False, False, False, False, False], dtype=bool)
+    pcl_corp = np.array([False, False, True, True, False, False, False], dtype=bool)
+    pcl_abs = np.array([False, True, True, True, True, False, False], dtype=bool)
+    pcl_ch42 = np.array([True, True, False, False, False, False, False], dtype=bool)
+    pcl_smls = np.array([True, False, False, False, False, False, False], dtype=bool)
+    pcl_smbl = np.array([False, True, False, False, False, False, False], dtype=bool)
+    pcl_ch42_exp = np.array([True, False, False, False, False, False, False], dtype=bool)
+    pcl_demo_masks = {yr: np.zeros(n_pcl, dtype=bool) for yr in DEMO_YEARS}
+    pcl_demo_masks[DEMO_YEARS[0]][2] = True  # shared 3-way parcel demolished in 2020
+    pcl_demo_masks[DEMO_YEARS[-1]][4] = True  # unique parcel in z3
+    pcl_demo_any = np.array([False, False, True, False, True, False, False], dtype=bool)
+    pcl_demo_pre40 = np.array([False, False, True, False, False, False, False], dtype=bool)
+    pcl_demo_50yr = np.array([False, False, True, False, True, False, False], dtype=bool)
+    pcl_demo_100yr = np.array([False, False, True, False, False, False, False], dtype=bool)
+    pcl_demo_pre1900 = np.array([False, False, False, False, False, False, False], dtype=bool)
+    pcl_demo_20_24 = np.array([False, False, True, False, False, False, False], dtype=bool)
+    pcl_demo_vac = np.array([False, False, True, False, False, False, False], dtype=bool)
+    pcl_demo_bn = np.array([False, False, True, False, True, False, False], dtype=bool)
+    pcl_tier = np.array([0, 1, 2, 3, 4, 5, 2], dtype=np.int8)
+    uniq_port_ids = ["port_a", "port_a", "port_a", "port_b", "port_b", "port_c", "port_d"]
+
+    # 18 expiring ordinances across zones (>16) including two DISTINCT unnumbered ordinances (idx_101, idx_102)
+    exp_z1 = [(("smls", f"Ord-2027-{i:02d}"), {"o": f"Ord-2027-{i:02d}", "t": "SMLS", "y": 2027, "est": False}) for i in range(10)]
+    exp_z1.append((("smls", "idx_101"), {"o": "Unnumbered", "t": "SMLS", "y": 2026, "est": True}))
+    exp_z2 = [(("smbl", f"Ord-2028-{i:02d}"), {"o": f"Ord-2028-{i:02d}", "t": "SMBL", "y": 2028, "est": False}) for i in range(7)]
+    exp_z2.append((("smls", "idx_101"), {"o": "Unnumbered", "t": "SMLS", "y": 2026, "est": True}))  # duplicate across overlap
+    exp_z3 = [(("smls", "idx_102"), {"o": "Unnumbered", "t": "SMLS", "y": 2026, "est": True})]  # distinct unnumbered!
+
+    acc = FamilyRollupAccumulator(num_buildings=len(bldg_years), num_parcels=n_pcl)
+    acc.record_feature(
+        sg_wgs=wgs1, sg_2278=g1, b_hits=[0, 1, 2], p_hits=[0, 1, 2],
+        lm_ids=[10, 11], plm_ids=[10], vlm_ids=[11],
+        gb_ids=[1], nrp_ids=[1], lh_ids=[1],
+        smls_ords={"S1", "idx_101"}, smbl_ords={"B1"}, cons_ords={"cons_1"},
+        expiring_entries=exp_z1, cd_str="H, C",
+    )
+    acc.record_feature(
+        sg_wgs=wgs2, sg_2278=g2, b_hits=[2, 3, 4], p_hits=[2, 3, 5],
+        lm_ids=[10, 12], plm_ids=[10], vlm_ids=[10, 12],  # intentionally overlap id=10 in plm & vlm to test disjoint guard
+        gb_ids=[1, 2], nrp_ids=[1], lh_ids=[1, 2],
+        smls_ords={"S1", "S2", "idx_101"}, smbl_ords={"B1", "B2"}, cons_ords={"cons_1"},
+        expiring_entries=exp_z2, cd_str="C, D",
+    )
+    acc.record_feature(
+        sg_wgs=wgs3, sg_2278=g3, b_hits=[2, 4, 5], p_hits=[2, 4, 6],
+        lm_ids=[12, 13], plm_ids=[999], vlm_ids=[13],  # id=999 not in lm_ids (e.g. demolished) must be excluded!
+        gb_ids=[2], nrp_ids=[2], lh_ids=[2, 3],
+        smls_ords={"idx_102"}, smbl_ords={"B2"}, cons_ords={"cons_2"},
+        expiring_entries=exp_z3, cd_str="A",
+    )
+
+    rec = acc.build_scorecard(
+        record_id="tirz_coh_all",
+        layer_key="tirz_districts",
+        name_template="All Active TIRZs ({count} Zones)",
+        type_template="Deduplicated Rollup (All {count} Active TIRZs)",
+        eff_year=2026,
+        decade_bins=list(DECADE_BINS),
+        demo_years=list(DEMO_YEARS),
+        bldg_years=bldg_years,
+        bldg_in_coh_hd=bldg_in_coh_hd,
+        pcl_res_mask=pcl_res,
+        pcl_sfr_mask=pcl_sfr,
+        pcl_occ_mask=pcl_occ,
+        pcl_trust_mask=pcl_trust,
+        pcl_corp_mask=pcl_corp,
+        pcl_abs_mask=pcl_abs,
+        pcl_ch42_mask=pcl_ch42,
+        pcl_smls_mask=pcl_smls,
+        pcl_smbl_mask=pcl_smbl,
+        pcl_ch42_exp_mask=pcl_ch42_exp,
+        pcl_demo_masks=pcl_demo_masks,
+        pcl_demo_any_mask=pcl_demo_any,
+        pcl_demo_pre40_mask=pcl_demo_pre40,
+        pcl_demo_50yr_mask=pcl_demo_50yr,
+        pcl_demo_100yr_mask=pcl_demo_100yr,
+        pcl_demo_pre1900_mask=pcl_demo_pre1900,
+        pcl_demo_2020_2024_mask=pcl_demo_20_24,
+        pcl_demo_vacant_2024_mask=pcl_demo_vac,
+        pcl_demo_before_nb_mask=pcl_demo_bn,
+        pcl_tier_arr=pcl_tier,
+        uniq_port_ids=uniq_port_ids,
+    )
+    assert rec is not None
+    assert rec["nm"] == "All Active TIRZs (3 Zones)"
+    assert rec["ac"] == expected_union_acres
+    assert rec["bc"] == 6  # naive sum = 9
+    assert rec["ey"] == 1895
+    assert rec["my"] == int(round(float(np.median(bldg_years))))  # exact pooled median (1922)
+    assert rec["p00"] == 1 and rec["p20"] == 2 and rec["p40"] == 4 and rec["n20"] == 2
+    assert rec["hdp"] == 2
+    assert sum(rec["dh"]) == 6
+    assert rec["pc"] == 7  # naive sum = 9
+    assert rec["rpc"] == 5 and rec["sfc"] == 3 and rec["occ"] == 1 and rec["ftc"] == 1
+    assert rec["llc"] == 2 and rec["abs"] == 4 and rec["chp"] == 2 and rec["slp"] == 1 and rec["sbp"] == 1 and rec["chx"] == 1
+    assert rec["dmt"] == 2 and rec["dmp40"] == 1 and rec["dm50"] == 2 and rec["dm26"] == 1
+    assert rec["dm00"] == 0 and rec["dmt24"] == 1 and rec["dmv"] == 1 and rec["dbn"] == 2
+    assert sum(rec["dm"]) == 2
+    assert rec["ot"] == [1, 1, 2, 1, 1, 1]
+    assert rec["tps"] == [["port_a", 3], ["port_b", 2]]
+    assert rec["lm"] == 4 and rec["plm"] == 1 and rec["vlm"] == 3  # id=10 disjoint, id=999 dropped
+    assert rec["plm"] + rec["vlm"] <= rec["lm"]
+    assert rec["gb"] == 2 and rec["nrp"] == 2 and rec["lhc"] == 3
+    assert rec["slo"] == 4 and rec["sbo"] == 2 and rec["cdo"] == 2
+    # Earliest 16 of 19 total unique expiring entries -> BOTH distinct 2026 unnumbered ordinances kept first!
+    assert len(rec["exo"]) == 16
+    assert sum(1 for e in rec["exo"] if e["o"] == "Unnumbered" and e["y"] == 2026) == 2
+    assert rec["cd"] == "A, C, D, H"
+    assert rec["bb"] == [-95.4, 29.76, -95.37, 29.79]
+    assert rec["cx"] == -95.385 and rec["cy"] == 29.775
+    assert "tz" not in rec
+
+
+def test_py_5_tirz_upsert_idempotency_and_search_entry_schema() -> None:
+    """Verify double invocation of upsert_boundary_family_in_overlays_and_search for 27 TIRZs is idempotent & schema-valid."""
+    sitenos = [n for n in range(1, 29) if n != 4]
+    tirz_feats = []
+    for idx, sn in enumerate(sitenos):
+        x0 = -95.55 + idx * 0.015
+        y0 = 29.70
+        tirz_feats.append({
+            "type": "Feature",
+            "geometry": {"type": "Polygon", "coordinates": _make_tirz_box_coords(x0, y0, x0 + 0.01, y0 + 0.01)},
+            "properties": {
+                "id": format_tirz_id(sn),
+                "tirz_number": sn,
+                "name": f"TIRZ {sn}: Zone {sn}",
+                "short_name": f"Zone {sn}",
+                "label_lng": round(x0 + 0.005, 5),
+                "label_lat": round(y0 + 0.005, 5),
+                "building_count": 100 + sn,
+                "pre_1940_count": 10 + sn,
+                "median_year": 1955,
+                "earliest_year": 1912,
+                "council_districts": "C, H",
+            },
+        })
+    entries = build_tirz_search_entries(tirz_feats)
+    assert len(entries) == 27
+    for entry in entries:
+        assert is_boundary_search_entry(entry) is True
+        assert entry["overlay_layer"] == "tirzDistricts"
+        assert entry["building_count"] > 100
+        assert "Dist. C, H" in entry["address"]
+
+    seed_index = [
+        {"id": "council_dist_c", "is_neighborhood_entry": True, "overlay_layer": "councilDistricts", "name": "District C"},
+        {"id": "0621100000014", "name": "1127 Key St", "hcad_num": "0621100000014"},
+    ]
+    overlays_obj: dict[str, Any] = {}
+    run1 = upsert_boundary_family_in_overlays_and_search(
+        overlays_obj, seed_index,
+        overlay_key="tirz_districts", search_overlay_layer="tirzDistricts",
+        id_prefix="tirz_", features=tirz_feats, entries=entries, prepend=True,
+    )
+    run2 = upsert_boundary_family_in_overlays_and_search(
+        overlays_obj, run1,
+        overlay_key="tirz_districts", search_overlay_layer="tirzDistricts",
+        id_prefix="tirz_", features=tirz_feats, entries=entries, prepend=True,
+    )
+    assert run1 == run2
+    assert len(overlays_obj["tirz_districts"]["features"]) == 27
+    assert len(run2) == 27 + len(seed_index)
+    assert len({r["id"] for r in run2 if r.get("overlay_layer") == "tirzDistricts"}) == 27
+    assert {"council_dist_c", "0621100000014"}.issubset({r["id"] for r in run2})
+
+
+def test_py_6_atomic_write_bytes_cleanup_and_tirz_union_geometry(tmp_path: Path, monkeypatch: Any) -> None:
+    """Verify atomic_write_bytes cleans up temp files on failure, MAX_TIRZ_OVERLAY_BYTES, and build_tirz_union_geometry."""
+    import os
+    from shapely.geometry import shape
+    from atlas_pipeline.build_neighborhood_scorecards import (
+        MAX_TIRZ_OVERLAY_BYTES,
+        build_tirz_union_geometry,
+    )
+    from atlas_pipeline.schema import atomic_write_bytes, serialize_compact_json
+
+    assert MAX_TIRZ_OVERLAY_BYTES == 500_000
+    raw = serialize_compact_json({"label": "A \u2014 B"})
+    assert b"\n" not in raw and "\u2014".encode("utf-8") not in raw
+    out_file = tmp_path / "sample.json"
+    assert atomic_write_bytes(out_file, raw) == len(raw)
+    assert out_file.read_bytes() == raw
+
+    def _boom(_src: Any, _dst: Any) -> None:
+        raise OSError("simulated replace failure")
+
+    monkeypatch.setattr(os, "replace", _boom)
+    fail_file = tmp_path / "fail.json"
+    with pytest.raises(OSError, match="simulated replace failure"):
+        atomic_write_bytes(fail_file, b'{"ok":true}')
+    assert not fail_file.exists()
+    assert list(tmp_path.glob("*.tmp")) == []
+
+    # Donut polygon with an inner enclave polygon plus overlapping neighbor -> valid dissolved union
+    outer_ring = [[-95.40, 29.70], [-95.30, 29.70], [-95.30, 29.80], [-95.40, 29.80], [-95.40, 29.70]]
+    hole_ring = [[-95.38, 29.72], [-95.38, 29.78], [-95.32, 29.78], [-95.32, 29.72], [-95.38, 29.72]]
+    enclave_ring = [[-95.36, 29.74], [-95.34, 29.74], [-95.34, 29.76], [-95.36, 29.76], [-95.36, 29.74]]
+    overlap_ring = [[-95.31, 29.70], [-95.28, 29.70], [-95.28, 29.80], [-95.31, 29.80], [-95.31, 29.70]]
+    feats = [
+        {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [outer_ring, hole_ring]}, "properties": {}},
+        {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [enclave_ring]}, "properties": {}},
+        {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [overlap_ring]}, "properties": {}},
+    ]
+    union_geom = build_tirz_union_geometry(feats)
+    assert union_geom is not None
+    sg = shape(union_geom)
+    assert sg.is_valid and sg.geom_type == "MultiPolygon" and len(sg.geoms) == 2
+    assert build_tirz_union_geometry([]) is None
+
+

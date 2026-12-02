@@ -1,49 +1,57 @@
 #!/usr/bin/env python3
 """
-Builds Shareable Neighborhood & Council District Preservation Scorecards for The Houston Building Atlas.
+Builds Shareable Neighborhood, Council District & TIRZ Preservation Scorecards for The Houston Building Atlas.
 
 Responsibilities:
   1. Fetches and caches official City of Houston 2024 Council District boundaries
      (`pipeline/cache/coh_council_districts_2024.geojson`, 11 districts A-K) and enriches
-     them with verified January 2024 - January 2028 Council Member roster & contact metadata.
+     them with verified January 2024 - January 2028 Council Member roster & contact metadata,
+     plus official City of Houston 2026 TIRZ boundaries (`pipeline/cache/coh_tirz_2026.geojson`,
+     27 active zones; TIRZ 4 is inactive/absent).
   2. Hydrates `overlays.json["land_use_protections"]` with statutory Chapter 42 ordinance
-     sunset lifecycle metadata (`resolve_ch42_ordinance_lifecycle`, DF-1) so pre-July 24, 2015
+     sunset lifecycle metadata (`resolve_ch42_ordinance_lifecycle`) so pre-July 24, 2015
      SMBL and SMLS ordinances with null GIS Expiration_Date receive derived 20-year statutory
-     sunsets (`is_estimated_sunset: True`), and idempotently upserts `overlays.json["council_districts"]`
-     and `search_index.json` (`council_dist_*`, DF-7).
-  3. Builds explicit two-grain spatial indices (DF-4):
+     sunsets (`is_estimated_sunset: True`), and idempotently upserts `overlays.json["council_districts"]`,
+     `overlays.json["tirz_districts"]`, and corresponding entries in `search_index.json`.
+  3. Builds explicit two-grain spatial indices:
        - `StandingBuildingIndex`: active footprints across all 5 `aligned_ndjson/*.geojsonseq`
          shards reconciled with `curated_overrides.json`, excluding `suppress_only: True`
          and `year_built <= 0`.
        - `UniqueParcelIndex`: unique normalized 13-digit HCAD parcels from `Parcels.gdb`
          (`EPSG:2278`) joined to `Real_acct_owner.zip/real_acct.txt` for situs-matched
          resident occupancy, family trust/estate vs. corporate LLC ownership, SFR share,
-         and dual-mode SMLS/SMBL protection coverage (DF-3).
+         and dual-mode SMLS/SMBL protection coverage.
   4. Aggregates 2020-2026 demolition & infill velocity from `Real_acct_owner.zip/permits.txt`
      (Types 13/33/43, rejecting 1899/1900 SQL/OLE null-date sentinels and non-main-building
      pool/garage/interior scopes) merged & deduplicated by `(hcad13, year)` with cached 2026
      YTD City of Houston structural demolition permits (`SD`/`4D`).
-  5. Writes compact single-line `app/public/data/neighborhood_scorecards.json` (`< 2.5 MB`)
-     across 9 boundary families (`council_districts`, `historic_districts`, `heritage_districts`,
-     `nrhp_districts`, `potential_historic_districts`, `super_neighborhoods`, `holc_1937_zones`,
-     `neighborhoods`, and `platted_subdivisions` with >= 10 standing structures).
+  5. Writes compact single-line `app/public/data/neighborhood_scorecards.json` (`< 2,500,000` B)
+     across 10 boundary families (`council_districts`, `tirz_districts`, `historic_districts`,
+     `heritage_districts`, `nrhp_districts`, `potential_historic_districts`, `super_neighborhoods`,
+     `holc_1937_zones`, `neighborhoods`, and `platted_subdivisions` with >= 10 standing structures),
+     plus top-level `citywide_scorecard` and deduplicated `tirz_all_scorecard` rollups.
 """
 
 from __future__ import annotations
 
+import argparse
 import ast
 import concurrent.futures
 import datetime
 import glob
 import json
+import math
+import os
 import re
 import ssl
+import threading
 import time
 import urllib.parse
 import urllib.request
 import zipfile
 from collections import Counter
 from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +62,7 @@ import shapely
 from pyproj import Transformer
 from shapely import STRtree
 from shapely.geometry import MultiPolygon, Point, Polygon, mapping, shape
+from shapely.ops import unary_union
 from shapely.validation import make_valid
 
 import atlas_pipeline.schema as _schema
@@ -61,6 +70,7 @@ from atlas_pipeline.schema import (
     ACTIVE_TAX_YEAR,
     MIN_VALID_YEAR,
     OWNERSHIP_TIER_KEYS,
+    atomic_write_bytes,
     classify_account_ownership,
     classify_main_structure_demolition_permit,
     compute_decade_bins,
@@ -76,6 +86,7 @@ from atlas_pipeline.schema import (
     normalize_year,
     resolve_ch42_ordinance_lifecycle,
     sanitize_atlas_text,
+    serialize_compact_json,
     upsert_search_index_slice,
     write_compact_json,
 )
@@ -88,6 +99,12 @@ COUNCIL_GEOJSON_URL = (
     "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/"
     "Council_District_2024/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
 )
+TIRZ_GEOJSON_URL = (
+    "https://services.arcgis.com/NummVBqZSIJKUeVR/ArcGIS/rest/services/"
+    "COH_TIRZ_2026/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+)
+COH_TIRZ_DOCS_BASE_URL = "https://www.houstontx.gov/ecodev/tirz"
+COH_TIRZ_INDEX_URL = "https://www.houstontx.gov/ecodev/tirz_info.html"
 COH_WFSERVLET_URL = "http://cohtora.houstontx.gov/ibi_apps/WFServlet"
 
 SCORECARD_SCHEMA_VERSION = "1.0"
@@ -95,6 +112,59 @@ COUNCIL_TERM_EXPIRES = "2028-01"
 MIN_SUBDIVISION_STANDING_STRUCTURES = 10
 RIBBON_SMBL_RATIO_THRESHOLD_FT = 20.0
 RIBBON_SMBL_BUFFER_FT = 26.0
+# Strict decimal byte ceiling enforced on single-line compact neighborhood_scorecards.json.
+# Note: update_annual_hcad_roll.py uses binary 2.5 MiB (2,621,440 B) as its coarser staged ceiling.
+MAX_SCORECARDS_JSON_BYTES = 2_500_000
+SCORECARDS_WARN_THRESHOLD_BYTES = 2_375_000
+MAX_TIRZ_OVERLAY_BYTES = 500_000
+MIN_ACTIVE_TIRZ_ZONES = 27
+
+# Must stay synchronized verbatim with defaultTypeByLayer in app/js/preservationOrganizer.js
+# so omitted default `tp` labels decode losslessly across all 10 boundary families.
+DEFAULT_TYPE_BY_LAYER: dict[str, str] = {
+    "council_districts": "City of Houston Council District",
+    "tirz_districts": "Tax Increment Reinvestment Zone (TIRZ)",
+    "historic_districts": "City of Houston Historic District",
+    "heritage_districts": "City of Houston Heritage District",
+    "nrhp_districts": "National Register of Historic Places District",
+    "potential_historic_districts": "Surveyed Potential Historic District",
+    "super_neighborhoods": "Super Neighborhood",
+    "holc_1937_zones": "1937 HOLC Redlining Zone",
+    "neighborhoods": "Neighborhood",
+    "platted_subdivisions": "Platted Subdivision (HCAD)",
+}
+
+# Canonical Title Case display names for active City of Houston TIRZ zones (COH_TIRZ_2026).
+# Note: SITENO 4 (Village Enclaves) is inactive/terminated and absent from the active COH GIS layer.
+COH_TIRZ_DISPLAY_NAMES: dict[int, str] = {
+    1: "St. George Place",
+    2: "Midtown",
+    3: "Market Square",
+    5: "Memorial Heights",
+    6: "Eastside",
+    7: "O.S.T. / Almeda",
+    8: "Gulfgate",
+    9: "South Post Oak",
+    10: "Lake Houston",
+    11: "Greenspoint",
+    12: "City Park",
+    13: "Old Sixth Ward",
+    14: "Fourth Ward",
+    15: "East Downtown",
+    16: "Uptown",
+    17: "Memorial City",
+    18: "Fifth Ward",
+    19: "Upper Kirby",
+    20: "Southwest Houston",
+    21: "Hardy / Near Northside",
+    22: "Leland Woods",
+    23: "Harrisburg",
+    24: "Greater Houston",
+    25: "Hiram Clarke / Fort Bend Houston",
+    26: "Sunnyside",
+    27: "Montrose",
+    28: "Medical Center Area",
+}
 
 # Verified sitting Houston City Council roster (January 2024 - January 2028 term).
 # Note: District C seat filled via special election by Council Member Joe Panzarella
@@ -177,7 +247,7 @@ def __getattr__(name: str) -> Any:
 
 SCORECARD_FIELD_LEGEND: dict[str, str] = {
     "id": "Canonical boundary feature ID matching overlays.json",
-    "ly": "Boundary overlay layer key (e.g. council_districts, historic_districts, neighborhoods)",
+    "ly": "Boundary overlay layer key (e.g. council_districts, tirz_districts, historic_districts, neighborhoods)",
     "nm": "Human-readable boundary display name",
     "tp": "Boundary classification label",
     "cx": "Representative interior point longitude (WGS84)",
@@ -232,6 +302,7 @@ SCORECARD_FIELD_LEGEND: dict[str, str] = {
     "cd": "Overlapping City Council District letter(s) (e.g. 'C' or 'C, H')",
     "cc": "Overlapping registered Civic Club / HOA name (where applicable)",
     "cm": "Council District metadata {letter, member, phone, email, url, term_expires}",
+    "tz": "Active COH TIRZ zone number (positive integer, e.g. 13 for TIRZ 13; omitted on tirz_all_scorecard rollup). Official COH docs URL derives as https://www.houstontx.gov/ecodev/tirz/<tz>",
     "hl": "1937 HOLC Redlining metadata {grade, code, temp_f, delta_vs_a}",
     "pl": "Historic Plat metadata {year_label, citation, deed_citation, has_deed_docs}",
     "ad": "Boolean true when a surveyed potential historic district has since been designated as a COH Historic District",
@@ -737,19 +808,175 @@ def match_ch42_protected_parcels(
     }
 
 
-def fetch_and_cache_council_districts(cache_path: Path) -> list[dict[str, Any]]:
-    """Fetch or read cached COH 2024 City Council Districts and attach verified 2024-2028 roster."""
-    if not cache_path.exists():
-        print(f"   Fetching COH City Council Districts (2024) -> {cache_path.name}...")
-        req = urllib.request.Request(
-            COUNCIL_GEOJSON_URL,
-            headers={"User-Agent": "HoustonBuildingAtlas/1.0"},
+def _load_or_fetch_geojson(
+    url: str,
+    cache_path: Path,
+    *,
+    label: str,
+    fetch_network: bool = True,
+    timeout: int = 30,
+) -> dict[str, Any]:
+    """Read cached ArcGIS GeoJSON or fetch and atomically persist it after payload validation."""
+    if cache_path.exists():
+        raw_fc = json.loads(cache_path.read_text(encoding="utf-8"))
+        if not isinstance(raw_fc, dict) or not isinstance(raw_fc.get("features"), list):
+            raise RuntimeError(f"Cached {label} GeoJSON at {cache_path} is missing a valid 'features' list")
+        return raw_fc
+    if not fetch_network:
+        raise FileNotFoundError(
+            f"Cached {label} GeoJSON missing at {cache_path} with fetch_network=False"
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            raw_bytes = resp.read()
-        cache_path.write_bytes(raw_bytes)
+    print(f"   Fetching {label} -> {cache_path.name}...")
+    req = urllib.request.Request(url, headers={"User-Agent": "HoustonBuildingAtlas/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw_bytes = resp.read()
+    raw_fc = json.loads(raw_bytes.decode("utf-8"))
+    if not isinstance(raw_fc, dict):
+        raise RuntimeError(f"ArcGIS response for {label} was not a JSON object")
+    if "error" in raw_fc:
+        raise RuntimeError(f"ArcGIS error payload for {label}: {raw_fc['error']}")
+    if raw_fc.get("exceededTransferLimit") is True or (
+        isinstance(raw_fc.get("properties"), dict)
+        and raw_fc["properties"].get("exceededTransferLimit") is True
+    ):
+        raise RuntimeError(f"ArcGIS response for {label} truncated (exceededTransferLimit=true)")
+    if not isinstance(raw_fc.get("features"), list):
+        raise RuntimeError(f"ArcGIS response for {label} is missing 'features' list")
+    atomic_write_bytes(cache_path, raw_bytes)
+    return raw_fc
 
-    raw_fc = json.loads(cache_path.read_text(encoding="utf-8"))
+
+def _extract_2d_polygons(geom: Any) -> list[Polygon]:
+    """Recursively flatten Polygon/MultiPolygon/GeometryCollection to non-empty 2D Polygons."""
+    if geom is None or geom.is_empty:
+        return []
+    gtype = getattr(geom, "geom_type", "")
+    if gtype == "Polygon":
+        poly_2d = shapely.force_2d(geom)
+        return [poly_2d] if (not poly_2d.is_empty and float(poly_2d.area) > 0.0) else []
+    if gtype in ("MultiPolygon", "GeometryCollection"):
+        out: list[Polygon] = []
+        for child in geom.geoms:
+            out.extend(_extract_2d_polygons(child))
+        return out
+    return []
+
+
+def _geojson_rings_closed(geom_dict: dict[str, Any]) -> bool:
+    """Return True if every ring in a Polygon/MultiPolygon GeoJSON dict is closed with >= 4 vertices."""
+    gtype = geom_dict.get("type")
+    coords = geom_dict.get("coordinates")
+    if gtype == "Polygon" and isinstance(coords, list) and coords:
+        polys = [coords]
+    elif gtype == "MultiPolygon" and isinstance(coords, list) and coords:
+        polys = coords
+    else:
+        return False
+    for poly in polys:
+        if not isinstance(poly, list) or not poly:
+            return False
+        for ring in poly:
+            if not isinstance(ring, list) or len(ring) < 4 or ring[0] != ring[-1]:
+                return False
+            for pt in ring:
+                if not isinstance(pt, (list, tuple)) or len(pt) != 2:
+                    return False
+                if not (math.isfinite(float(pt[0])) and math.isfinite(float(pt[1]))):
+                    return False
+    return True
+
+
+def _repair_and_simplify_polygon_geometry(
+    raw_geoms: Any,
+    *,
+    tolerance: float = 0.00004,
+    grid_size: float = 1e-5,
+    decimals: int = 5,
+) -> tuple[dict[str, Any], Point, float]:
+    """Repair invalid ArcGIS rings, simplify/snap to grid, dissolve parts, and verify post-rounding validity.
+
+    Why: COH GIS exports (including 15 of 27 raw COH_TIRZ_2026 rings) contain self-touching bow-ties,
+    multi-part edge shares, and high-precision vertices where Python round-half-to-even (round_coords)
+    can differ from GEOS set_precision rounding on narrow corridors and re-introduce invalid rings.
+    Repairing per-part before unary_union avoids GEOS TopologyException on duplicate-SITENO rows,
+    and picking the largest polygon part keeps map labels off small detached annex slivers.
+    """
+    items = raw_geoms if isinstance(raw_geoms, (list, tuple)) else [raw_geoms]
+    repaired_parts: list[Polygon] = []
+    for item in items:
+        if item is None:
+            continue
+        sg = shape(item) if isinstance(item, dict) else item
+        sg = shapely.force_2d(sg)
+        if not sg.is_valid:
+            sg = make_valid(sg)
+        repaired_parts.extend(_extract_2d_polygons(sg))
+    if not repaired_parts:
+        raise ValueError("No valid non-empty 2D polygon parts found")
+
+    raw_union = repaired_parts[0] if len(repaired_parts) == 1 else unary_union(repaired_parts)
+    if not raw_union.is_valid:
+        raw_union = make_valid(raw_union)
+    raw_area = float(raw_union.area)
+
+    candidate = raw_union.simplify(tolerance, preserve_topology=True)
+    rounded_dict: dict[str, Any] | None = None
+    verified_geom: Any = None
+    for attempt in range(4):
+        snapped = shapely.set_precision(candidate, grid_size=grid_size)
+        if not snapped.is_valid:
+            snapped = make_valid(snapped)
+        parts = _extract_2d_polygons(snapped)
+        if not parts:
+            break
+        # Dissolve multi-part splits with unary_union so edge-sharing polygons cannot form invalid MultiPolygons.
+        dissolved = parts[0] if len(parts) == 1 else unary_union(parts)
+        if not dissolved.is_valid:
+            dissolved = make_valid(dissolved)
+        clean_parts = _extract_2d_polygons(dissolved)
+        if not clean_parts:
+            break
+        sg_clean = clean_parts[0] if len(clean_parts) == 1 else MultiPolygon(clean_parts)
+        trial_dict = round_coords(mapping(sg_clean), decimals)
+        if _geojson_rings_closed(trial_dict):
+            trial_geom = shape(trial_dict)
+            if (
+                not trial_geom.is_empty
+                and trial_geom.is_valid
+                and trial_geom.geom_type in ("Polygon", "MultiPolygon")
+            ):
+                rounded_dict = trial_dict
+                verified_geom = trial_geom
+                break
+        # Bounded recovery when Python round-half-to-even drift creates a touch/pinch after GEOS snapping.
+        candidate = (
+            make_valid(shape(trial_dict)).buffer(0)
+            if attempt % 2 == 0 and _geojson_rings_closed(trial_dict)
+            else make_valid(sg_clean).buffer(0)
+        )
+
+    if rounded_dict is None or verified_geom is None:
+        raise ValueError("Failed post-rounding OGC polygon validation after repair attempts")
+
+    final_parts = _extract_2d_polygons(verified_geom)
+    largest_part = max(final_parts, key=lambda poly: float(poly.area))
+    rep_pt = largest_part.representative_point()
+    drift_pct = (abs(float(verified_geom.area) - raw_area) * 100.0 / raw_area) if raw_area > 0.0 else 0.0
+    return rounded_dict, rep_pt, drift_pct
+
+
+def fetch_and_cache_council_districts(
+    cache_path: Path,
+    *,
+    fetch_network: bool = True,
+) -> list[dict[str, Any]]:
+    """Fetch or read cached COH 2024 City Council Districts and attach verified 2024-2028 roster."""
+    raw_fc = _load_or_fetch_geojson(
+        COUNCIL_GEOJSON_URL,
+        cache_path,
+        label="COH City Council Districts (2024)",
+        fetch_network=fetch_network,
+    )
     features_out: list[dict[str, Any]] = []
     seen_letters: set[str] = set()
 
@@ -763,26 +990,10 @@ def fetch_and_cache_council_districts(cache_path: Path) -> list[dict[str, Any]]:
             continue
         seen_letters.add(letter)
 
-        sg = shape(geom_raw)
-        if not sg.is_valid:
-            sg = make_valid(sg)
-        sg_simp = sg.simplify(0.00004, preserve_topology=True)
-        # Snap to the same 1e-5 (~1.1 m) grid used by round_coords(..., 5) so
-        # narrow COH highway/waterway annexation ribbons cannot self-intersect
-        # or collapse into <4-point degenerate rings after rounding (DF-5).
-        sg_grid = shapely.set_precision(sg_simp, grid_size=1e-5)
-        if not sg_grid.is_valid:
-            sg_grid = shapely.set_precision(make_valid(sg_grid), grid_size=1e-5)
-        poly_parts: list[Polygon] = []
-        for part in getattr(sg_grid, "geoms", (sg_grid,)):
-            if isinstance(part, Polygon) and not part.is_empty:
-                poly_parts.append(part)
-            elif isinstance(part, MultiPolygon) and not part.is_empty:
-                poly_parts.extend(p for p in part.geoms if not p.is_empty)
-        if not poly_parts:
+        try:
+            rounded_geom, rep, _ = _repair_and_simplify_polygon_geometry(geom_raw)
+        except ValueError:
             continue
-        sg_clean = poly_parts[0] if len(poly_parts) == 1 else MultiPolygon(poly_parts)
-        rep = sg_clean.representative_point()
         roster = COH_COUNCIL_ROSTER_2024_2028[letter]
 
         clean_props = {
@@ -813,7 +1024,7 @@ def fetch_and_cache_council_districts(cache_path: Path) -> list[dict[str, Any]]:
         }
         features_out.append({
             "type": "Feature",
-            "geometry": round_coords(mapping(sg_clean), 5),
+            "geometry": rounded_geom,
             "properties": clean_props,
         })
 
@@ -821,6 +1032,144 @@ def fetch_and_cache_council_districts(cache_path: Path) -> list[dict[str, Any]]:
     if len(features_out) != 11:
         raise RuntimeError(f"Expected 11 COH Council Districts (A-K), found {len(features_out)}")
     return features_out
+
+
+def _parse_positive_tirz_number(raw_val: Any) -> int | None:
+    """Strictly parse a positive integer TIRZ SITENO (rejecting bool, None, non-numeric, <= 0)."""
+    if raw_val is None or isinstance(raw_val, bool):
+        return None
+    if isinstance(raw_val, int):
+        return raw_val if raw_val > 0 else None
+    if isinstance(raw_val, float):
+        if math.isfinite(raw_val) and raw_val.is_integer() and int(raw_val) > 0:
+            return int(raw_val)
+        return None
+    s = str(raw_val).strip()
+    if not s:
+        return None
+    if re.fullmatch(r"\d+", s):
+        n = int(s)
+        return n if n > 0 else None
+    if re.fullmatch(r"\d+\.0+", s):
+        n = int(s.split(".", 1)[0])
+        return n if n > 0 else None
+    return None
+
+
+def _format_tirz_short_name(siteno: int, raw_name: Any) -> str:
+    """Return canonical sanitized Title Case name for a COH TIRZ zone with future-zone fallback."""
+    if siteno in COH_TIRZ_DISPLAY_NAMES:
+        return sanitize_atlas_text(COH_TIRZ_DISPLAY_NAMES[siteno])
+    cleaned = sanitize_atlas_text(
+        re.sub(r"\s+", " ", str(raw_name or "").strip())
+        .replace("\u201c", '"')
+        .replace("\u201d", '"')
+        .replace("\u2018", "'")
+        .replace("\u2019", "'")
+    )
+    if not cleaned:
+        return f"Zone {siteno}"
+    parts = [seg.strip().title() for seg in cleaned.split("/") if seg.strip()]
+    return sanitize_atlas_text(" / ".join(parts))
+
+
+def format_tirz_id(siteno: int) -> str:
+    """Format canonical zero-padded TIRZ boundary ID (tirz_01..tirz_99, tirz_100+)."""
+    return f"tirz_{siteno:02d}" if siteno < 100 else f"tirz_{siteno}"
+
+
+def fetch_and_cache_tirz_districts(
+    cache_path: Path,
+    *,
+    fetch_network: bool = True,
+    min_zones: int = MIN_ACTIVE_TIRZ_ZONES,
+) -> list[dict[str, Any]]:
+    """Fetch or read cached COH 2026 TIRZ boundaries with strict attribute whitelisting and OGC repair."""
+    raw_fc = _load_or_fetch_geojson(
+        TIRZ_GEOJSON_URL,
+        cache_path,
+        label="COH Tax Increment Reinvestment Zones (COH_TIRZ_2026)",
+        fetch_network=fetch_network,
+    )
+    grouped_geoms: dict[int, list[dict[str, Any]]] = {}
+    grouped_names: dict[int, str] = {}
+    for feat in raw_fc.get("features", []):
+        if not isinstance(feat, dict):
+            continue
+        props = feat.get("properties") or {}
+        geom_raw = feat.get("geometry")
+        siteno = _parse_positive_tirz_number(props.get("SITENO"))
+        if siteno is None or not isinstance(geom_raw, dict):
+            continue
+        grouped_geoms.setdefault(siteno, []).append(geom_raw)
+        if siteno not in grouped_names and props.get("NAME"):
+            grouped_names[siteno] = str(props.get("NAME"))
+
+    features_out: list[dict[str, Any]] = []
+    for siteno in sorted(grouped_geoms):
+        rounded_geom, rep, drift_pct = _repair_and_simplify_polygon_geometry(grouped_geoms[siteno])
+        short_name = _format_tirz_short_name(siteno, grouped_names.get(siteno, ""))
+        display_name = sanitize_atlas_text(f"TIRZ {siteno}: {short_name}")
+        docs_url = f"{COH_TIRZ_DOCS_BASE_URL}/{siteno}"
+        # Explicit attribute whitelist so raw ArcGIS editor keys (CREATED_USER/LAST_EDITED_USER) never leak.
+        clean_props: dict[str, Any] = {
+            "id": format_tirz_id(siteno),
+            "tirz_number": siteno,
+            "tirz_code": f"TIRZ {siteno}",
+            "short_name": short_name,
+            "name": display_name,
+            "type": DEFAULT_TYPE_BY_LAYER["tirz_districts"],
+            "tirz_url": docs_url,
+            "label_lng": round(float(rep.x), 5),
+            "label_lat": round(float(rep.y), 5),
+            "description": sanitize_atlas_text(
+                f"City of Houston Tax Increment Reinvestment Zone No. {siteno} ({short_name}). "
+                f"Source: COH ArcGIS Online COH_TIRZ_2026. TIRZ boards capture incremental municipal "
+                f"property tax revenue inside the zone boundary to fund public infrastructure, "
+                f"redevelopment, and eligible historic/civic improvements."
+            ),
+            "citations": [
+                {
+                    "label": f"COH TIRZ #{siteno} Documents, Budgets & Ordinances",
+                    "url": docs_url,
+                },
+                {
+                    "label": "COH Economic Development TIRZ Directory",
+                    "url": COH_TIRZ_INDEX_URL,
+                },
+            ],
+        }
+        if drift_pct > 0.5:
+            print(f"   [tirz_{siteno:02d}] geometry simplification drift: {drift_pct:.3f}%")
+        features_out.append({
+            "type": "Feature",
+            "geometry": rounded_geom,
+            "properties": clean_props,
+        })
+
+    if len(features_out) < min_zones:
+        raise RuntimeError(
+            f"Expected at least {min_zones} active COH TIRZ zones, found {len(features_out)}"
+        )
+    return features_out
+
+
+def build_tirz_union_geometry(tirz_features: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Dissolve active TIRZ polygons into a single OGC-valid 2D GeoJSON geometry for isolation masking.
+
+    Why: 24 adjacent TIRZ pairs have small overlaps and several zones sit inside neighboring donut holes.
+    Precomputing a dissolved union at tolerance=0.0 lets WebGL isolation masking build non-overlapping
+    exterior/hole complements without inflating overlays['tirz_districts'] past MAX_TIRZ_OVERLAY_BYTES.
+    """
+    raw_geoms = [
+        f["geometry"]
+        for f in tirz_features
+        if isinstance(f, dict) and isinstance(f.get("geometry"), dict)
+    ]
+    if not raw_geoms:
+        return None
+    union_dict, _, _ = _repair_and_simplify_polygon_geometry(raw_geoms, tolerance=0.0)
+    return union_dict
 
 
 def hydrate_land_use_protections_lifecycle(
@@ -906,29 +1255,359 @@ def build_council_search_entries(council_features: list[dict[str, Any]]) -> list
     return entries
 
 
-def upsert_council_districts_in_overlays_and_search(
+def upsert_boundary_family_in_overlays_and_search(
     overlays: dict[str, Any],
     search_index_list: list[dict[str, Any]],
-    council_features: list[dict[str, Any]],
+    *,
+    overlay_key: str,
+    search_overlay_layer: str,
+    id_prefix: str,
+    features: list[dict[str, Any]],
+    entries: list[dict[str, Any]],
+    prepend: bool = True,
 ) -> list[dict[str, Any]]:
-    """Idempotently upsert `overlays['council_districts']` and `council_dist_*` in search index (DF-7)."""
-    overlays["council_districts"] = {
+    """Idempotently upsert a boundary FeatureCollection in overlays.json and its slice in search_index.json."""
+    overlays[overlay_key] = {
         "type": "FeatureCollection",
-        "features": council_features,
+        "features": features,
     }
-    council_entries = build_council_search_entries(council_features)
     return upsert_search_index_slice(
         search_index_list,
         slice_predicate=lambda it: (
             is_boundary_search_entry(it)
             and (
-                str(it.get("overlay_layer") or "") == "councilDistricts"
-                or str(it.get("id") or "").startswith("council_dist_")
+                str(it.get("overlay_layer") or "") in (search_overlay_layer, overlay_key)
+                or str(it.get("id") or "").startswith(id_prefix)
             )
         ),
-        new_entries=council_entries,
+        new_entries=entries,
+        prepend=prepend,
+    )
+
+
+def build_tirz_search_entries(tirz_features: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Build search_index.json entries for active COH TIRZ zones (run AFTER stat backfill)."""
+    entries: list[dict[str, Any]] = []
+    for feat in tirz_features:
+        p = feat["properties"]
+        geom = shape(feat["geometry"])
+        num = int(p["tirz_number"])
+        short_name = sanitize_atlas_text(str(p.get("short_name") or ""))
+        bcount = int(p.get("building_count") or 0)
+        pre40 = int(p.get("pre_1940_count") or 0)
+        med = p.get("median_year") or "N/A"
+        cd_str = sanitize_atlas_text(str(p.get("council_districts") or ""))
+        cd_seg = f" · Dist. {cd_str}" if cd_str else ""
+        alt_names = [
+            f"TIRZ {num}",
+            f"TIRZ #{num}",
+            f"TIRZ {num:02d}",
+            f"Zone {num}",
+            f"Tax Increment Reinvestment Zone {num}",
+        ]
+        if short_name:
+            alt_names.append(short_name)
+        entries.append({
+            "id": p["id"],
+            "is_neighborhood_entry": True,
+            "place_type": "Tax Increment Reinvestment Zone (TIRZ)",
+            "overlay_layer": "tirzDistricts",
+            "name": sanitize_atlas_text(str(p["name"])),
+            "building_name": sanitize_atlas_text(str(p["name"])),
+            "label": sanitize_atlas_text(str(p["name"])),
+            "alt_names": [sanitize_atlas_text(a) for a in alt_names],
+            "address": sanitize_atlas_text(
+                f"COH TIRZ #{num}{cd_seg} · {bcount:,} structures ({pre40:,} pre-1940) · Median {med}"
+            ),
+            "sublabel": sanitize_atlas_text(
+                f"COH TIRZ #{num}{cd_seg} · {bcount:,} structures"
+            ),
+            "category": "TIRZ Zone",
+            "year_built": int(p.get("median_year") or 1960),
+            "earliest_year": int(p.get("earliest_year") or 0),
+            "building_count": bcount,
+            "pre_1940_count": pre40,
+            "lng": p["label_lng"],
+            "lon": p["label_lng"],
+            "lat": p["label_lat"],
+            "bbox": [round(float(v), 5) for v in geom.bounds],
+            "zoom": 12.6,
+        })
+    return entries
+
+
+def upsert_council_districts_in_overlays_and_search(
+    overlays: dict[str, Any],
+    search_index_list: list[dict[str, Any]],
+    council_features: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Idempotently upsert `overlays['council_districts']` and `council_dist_*` in search index."""
+    return upsert_boundary_family_in_overlays_and_search(
+        overlays,
+        search_index_list,
+        overlay_key="council_districts",
+        search_overlay_layer="councilDistricts",
+        id_prefix="council_dist_",
+        features=council_features,
+        entries=build_council_search_entries(council_features),
         prepend=True,
     )
+
+
+@dataclass
+class FamilyRollupAccumulator:
+    """Deduplicated rollup accumulator for boundary families whose polygons overlap (e.g. COH TIRZs).
+
+    Why: Unlike City Council Districts A-K (disjoint polygons whose `council_dist_coh_all` rollup
+    retains disjoint summation), 24 adjacent COH_TIRZ_2026 pairs overlap (largest: TIRZ 16 Uptown /
+    TIRZ 1 St. George Place at ~15.7 ac; TIRZ 3 Market Square / TIRZ 24 Greater Houston at ~5.0 ac).
+    Unioning masks, index sets, and EPSG:2278 polygons prevents double-counting buildings, parcels,
+    landmarks, demolitions, expiring Ch. 42 ordinances, and acreage.
+    """
+
+    num_buildings: int
+    num_parcels: int
+    bldg_mask: np.ndarray = field(init=False)
+    pcl_mask: np.ndarray = field(init=False)
+    geoms_2278: list[Any] = field(default_factory=list)
+    lm_ids: set[int] = field(default_factory=set)
+    plm_ids: set[int] = field(default_factory=set)
+    vlm_ids: set[int] = field(default_factory=set)
+    gb_ids: set[int] = field(default_factory=set)
+    nrp_ids: set[int] = field(default_factory=set)
+    lh_ids: set[int] = field(default_factory=set)
+    smls_ords: set[str] = field(default_factory=set)
+    smbl_ords: set[str] = field(default_factory=set)
+    cons_ords: set[str] = field(default_factory=set)
+    expiring_map: dict[tuple[str, str], dict[str, Any]] = field(default_factory=dict)
+    council_letters: set[str] = field(default_factory=set)
+    bbox: list[float] | None = None
+    zone_count: int = 0
+
+    def __post_init__(self) -> None:
+        self.bldg_mask = np.zeros(self.num_buildings, dtype=bool)
+        self.pcl_mask = np.zeros(self.num_parcels, dtype=bool)
+
+    def record_feature(
+        self,
+        *,
+        sg_wgs: Any,
+        sg_2278: Any,
+        b_hits: Iterable[int],
+        p_hits: Iterable[int],
+        lm_ids: Iterable[int],
+        plm_ids: Iterable[int],
+        vlm_ids: Iterable[int],
+        gb_ids: Iterable[int],
+        nrp_ids: Iterable[int],
+        lh_ids: Iterable[int],
+        smls_ords: Iterable[str],
+        smbl_ords: Iterable[str],
+        cons_ords: Iterable[str],
+        expiring_entries: Iterable[tuple[tuple[str, str], dict[str, Any]]],
+        cd_str: str = "",
+    ) -> None:
+        self.zone_count += 1
+        b_arr = np.asarray(list(b_hits), dtype=np.intp)
+        if b_arr.size > 0:
+            self.bldg_mask[b_arr] = True
+        p_arr = np.asarray(list(p_hits), dtype=np.intp)
+        if p_arr.size > 0:
+            self.pcl_mask[p_arr] = True
+        if sg_2278 is not None and not sg_2278.is_empty:
+            valid_2278 = sg_2278 if sg_2278.is_valid else make_valid(sg_2278)
+            if not valid_2278.is_empty:
+                self.geoms_2278.append(valid_2278)
+        self.lm_ids.update(int(i) for i in lm_ids)
+        self.plm_ids.update(int(i) for i in plm_ids)
+        self.vlm_ids.update(int(i) for i in vlm_ids)
+        self.gb_ids.update(int(i) for i in gb_ids)
+        self.nrp_ids.update(int(i) for i in nrp_ids)
+        self.lh_ids.update(int(i) for i in lh_ids)
+        self.smls_ords.update(smls_ords)
+        self.smbl_ords.update(smbl_ords)
+        self.cons_ords.update(cons_ords)
+        for ek, exp_obj in expiring_entries:
+            if ek not in self.expiring_map:
+                self.expiring_map[ek] = exp_obj
+        for tok in str(cd_str or "").split(","):
+            letter = tok.strip().upper()
+            if letter:
+                self.council_letters.add(letter)
+        if sg_wgs is not None and not sg_wgs.is_empty:
+            minx, miny, maxx, maxy = sg_wgs.bounds
+            if all(math.isfinite(float(v)) for v in (minx, miny, maxx, maxy)):
+                if self.bbox is None:
+                    self.bbox = [float(minx), float(miny), float(maxx), float(maxy)]
+                else:
+                    self.bbox[0] = min(self.bbox[0], float(minx))
+                    self.bbox[1] = min(self.bbox[1], float(miny))
+                    self.bbox[2] = max(self.bbox[2], float(maxx))
+                    self.bbox[3] = max(self.bbox[3], float(maxy))
+
+    def build_scorecard(
+        self,
+        *,
+        record_id: str,
+        layer_key: str,
+        name_template: str,
+        type_template: str,
+        eff_year: int,
+        decade_bins: list[int],
+        demo_years: list[int],
+        bldg_years: np.ndarray,
+        bldg_in_coh_hd: np.ndarray,
+        pcl_res_mask: np.ndarray,
+        pcl_sfr_mask: np.ndarray,
+        pcl_occ_mask: np.ndarray,
+        pcl_trust_mask: np.ndarray,
+        pcl_corp_mask: np.ndarray,
+        pcl_abs_mask: np.ndarray,
+        pcl_ch42_mask: np.ndarray,
+        pcl_smls_mask: np.ndarray,
+        pcl_smbl_mask: np.ndarray,
+        pcl_ch42_exp_mask: np.ndarray,
+        pcl_demo_masks: dict[int, np.ndarray],
+        pcl_demo_any_mask: np.ndarray,
+        pcl_demo_pre40_mask: np.ndarray,
+        pcl_demo_50yr_mask: np.ndarray,
+        pcl_demo_100yr_mask: np.ndarray,
+        pcl_demo_pre1900_mask: np.ndarray,
+        pcl_demo_2020_2024_mask: np.ndarray,
+        pcl_demo_vacant_2024_mask: np.ndarray,
+        pcl_demo_before_nb_mask: np.ndarray,
+        pcl_tier_arr: np.ndarray,
+        uniq_port_ids: list[str],
+    ) -> dict[str, Any] | None:
+        """Build deduplicated rollup scorecard dict, or None when zero zones were recorded."""
+        if self.zone_count <= 0:
+            return None
+
+        if self.geoms_2278:
+            union_2278 = self.geoms_2278[0] if len(self.geoms_2278) == 1 else unary_union(self.geoms_2278)
+            area_acres = round(float(union_2278.area) / 43560.0, 2)
+        else:
+            area_acres = 0.0
+
+        yrs_sub = bldg_years[self.bldg_mask]
+        bc = int(len(yrs_sub))
+        if bc > 0:
+            ey = int(yrs_sub.min())
+            my = int(round(float(np.median(yrs_sub))))
+            p00 = int(np.sum(yrs_sub < 1900))
+            p20 = int(np.sum(yrs_sub < 1920))
+            p26 = int(np.sum(yrs_sub <= (eff_year - 100)))
+            p40 = int(np.sum(yrs_sub < 1940))
+            p50 = int(np.sum(yrs_sub <= (eff_year - 75)))
+            p60 = int(np.sum(yrs_sub < 1960))
+            p75 = int(np.sum(yrs_sub < 1975))
+            p76 = int(np.sum(yrs_sub <= (eff_year - 50)))
+            n20 = int(np.sum(yrs_sub >= 2020))
+            hdp = int(np.sum(bldg_in_coh_hd[self.bldg_mask]))
+            dec_vals = np.clip((yrs_sub // 10) * 10, decade_bins[0], decade_bins[-1])
+            dh = [int(np.sum(dec_vals == db)) for db in decade_bins]
+        else:
+            ey = my = p00 = p20 = p26 = p40 = p50 = p60 = p75 = p76 = n20 = hdp = 0
+            dh = [0] * len(decade_bins)
+
+        p_indices = np.flatnonzero(self.pcl_mask)
+        pc = int(len(p_indices))
+        rpc = int(np.sum(pcl_res_mask[self.pcl_mask])) if pc > 0 else 0
+        sfc = int(np.sum(pcl_sfr_mask[self.pcl_mask])) if pc > 0 else 0
+        occ = int(np.sum(pcl_occ_mask[self.pcl_mask])) if pc > 0 else 0
+        ftc = int(np.sum(pcl_trust_mask[self.pcl_mask])) if pc > 0 else 0
+        llc = int(np.sum(pcl_corp_mask[self.pcl_mask])) if pc > 0 else 0
+        abs_c = int(np.sum(pcl_abs_mask[self.pcl_mask])) if pc > 0 else 0
+        chp = int(np.sum(pcl_ch42_mask[self.pcl_mask])) if pc > 0 else 0
+        slp = int(np.sum(pcl_smls_mask[self.pcl_mask])) if pc > 0 else 0
+        sbp = int(np.sum(pcl_smbl_mask[self.pcl_mask])) if pc > 0 else 0
+        chx = int(np.sum(pcl_ch42_exp_mask[self.pcl_mask])) if pc > 0 else 0
+        dm = [int(np.sum(pcl_demo_masks[yr][self.pcl_mask])) if pc > 0 else 0 for yr in demo_years]
+        dmt = int(np.sum(pcl_demo_any_mask[self.pcl_mask])) if pc > 0 else 0
+        dmp40 = int(np.sum(pcl_demo_pre40_mask[self.pcl_mask])) if pc > 0 else 0
+        dm50 = int(np.sum(pcl_demo_50yr_mask[self.pcl_mask])) if pc > 0 else 0
+        dm26 = int(np.sum(pcl_demo_100yr_mask[self.pcl_mask])) if pc > 0 else 0
+        dm00 = int(np.sum(pcl_demo_pre1900_mask[self.pcl_mask])) if pc > 0 else 0
+        dmt24 = int(np.sum(pcl_demo_2020_2024_mask[self.pcl_mask])) if pc > 0 else 0
+        dmv = int(np.sum(pcl_demo_vacant_2024_mask[self.pcl_mask])) if pc > 0 else 0
+        dbn = int(np.sum(pcl_demo_before_nb_mask[self.pcl_mask])) if pc > 0 else 0
+        ot = [int(np.sum(pcl_tier_arr[self.pcl_mask] == ti)) if pc > 0 else 0 for ti in range(6)]
+        port_cnt: Counter[str] = Counter()
+        for pi in p_indices:
+            pid_val = uniq_port_ids[int(pi)]
+            if pid_val:
+                port_cnt[pid_val] += 1
+        tps = [[pid_k, int(cnt_v)] for pid_k, cnt_v in port_cnt.most_common(3) if cnt_v >= 2]
+
+        expiring_sorted = sorted(self.expiring_map.values(), key=lambda x: (x["y"], x["t"], x["o"]))
+        bb = [round(v, 5) for v in self.bbox] if self.bbox is not None else [-95.90974, 29.52362, -95.0145, 30.11073]
+        cx = round((bb[0] + bb[2]) / 2.0, 5) if math.isfinite(bb[0]) and math.isfinite(bb[2]) else -95.3698
+        cy = round((bb[1] + bb[3]) / 2.0, 5) if math.isfinite(bb[1]) and math.isfinite(bb[3]) else 29.7604
+
+        # Keep plm/vlm strictly subsetted to active lm_ids and disjoint.
+        plm_clean = self.plm_ids & self.lm_ids
+        vlm_clean = (self.vlm_ids & self.lm_ids) - plm_clean
+
+        rec: dict[str, Any] = {
+            "id": record_id,
+            "ly": layer_key,
+            "nm": sanitize_atlas_text(name_template.format(count=self.zone_count)),
+            "tp": sanitize_atlas_text(type_template.format(count=self.zone_count)),
+            "cx": cx,
+            "cy": cy,
+            "bb": bb,
+            "ac": area_acres,
+            "bc": bc,
+            "ey": ey,
+            "my": my,
+            "p00": p00,
+            "p20": p20,
+            "p26": p26,
+            "p40": p40,
+            "p50": p50,
+            "p60": p60,
+            "p75": p75,
+            "p76": p76,
+            "n20": n20,
+            "dh": dh,
+            "lm": len(self.lm_ids),
+            "plm": len(plm_clean),
+            "vlm": len(vlm_clean),
+            "gb": len(self.gb_ids),
+            "nrp": len(self.nrp_ids),
+            "lhc": len(self.lh_ids),
+            "pc": pc,
+            "rpc": rpc,
+            "sfc": sfc,
+            "occ": occ,
+            "ftc": ftc,
+            "llc": llc,
+            "abs": abs_c,
+            "chp": chp,
+            "slp": slp,
+            "sbp": sbp,
+            "chx": chx,
+            "slo": len(self.smls_ords),
+            "sbo": len(self.smbl_ords),
+            "exo": expiring_sorted[:16],
+            "cdo": len(self.cons_ords),
+            "hdp": hdp,
+            "dm": dm,
+            "dmt": dmt,
+            "dmp40": dmp40,
+            "dm50": dm50,
+            "dm26": dm26,
+            "dm00": dm00,
+            "dmt24": dmt24,
+            "dmv": dmv,
+            "dbn": dbn,
+            "ot": ot,
+            "tps": tps,
+        }
+        if self.council_letters:
+            rec["cd"] = ", ".join(sorted(self.council_letters))
+        # Explicitly do NOT emit numeric `tz` on rollups so JS never builds a broken /ecodev/tirz/0 link.
+        return rec
 
 
 def _make_ssl_ctx() -> ssl.SSLContext:
@@ -1117,10 +1796,17 @@ def main(
 
     council_cache_path = cdir / "coh_council_districts_2024.geojson"
     if council_cache_path.exists() or fetch_network:
-        council_features = fetch_and_cache_council_districts(council_cache_path)
+        council_features = fetch_and_cache_council_districts(council_cache_path, fetch_network=fetch_network)
     else:
         council_features = list(overlays.get("council_districts", {}).get("features", []))
     print(f"   Loaded {len(council_features)} COH Council Districts (A-K).")
+
+    tirz_cache_path = cdir / "coh_tirz_2026.geojson"
+    if tirz_cache_path.exists() or fetch_network:
+        tirz_features = fetch_and_cache_tirz_districts(tirz_cache_path, fetch_network=fetch_network)
+    else:
+        tirz_features = list(overlays.get("tirz_districts", {}).get("features", []))
+    print(f"   Loaded {len(tirz_features)} active COH TIRZ zones (COH_TIRZ_2026).")
 
     to_2278 = Transformer.from_crs("EPSG:4326", "EPSG:2278", always_xy=True)
 
@@ -1948,21 +2634,22 @@ def main(
     sn_names = [str(f["properties"].get("name") or "") for f in sn_feats]
     sn_tree_wgs = STRtree(sn_geoms_wgs) if sn_geoms_wgs else None
 
-    # 7. Compute scorecards across all 9 boundary families
+    # 7. Compute scorecards across all 10 boundary families using decoder-aligned default `tp` labels.
     boundary_families: list[tuple[str, str, list[dict[str, Any]]]] = [
-        ("council_districts", "City Council District", council_features),
-        ("historic_districts", "COH Historic District", overlays.get("historic_districts", {}).get("features", [])),
-        ("heritage_districts", "COH Heritage District", overlays.get("heritage_districts", {}).get("features", [])),
-        ("nrhp_districts", "National Register District", overlays.get("nrhp_districts", {}).get("features", [])),
+        ("council_districts", DEFAULT_TYPE_BY_LAYER["council_districts"], council_features),
+        ("tirz_districts", DEFAULT_TYPE_BY_LAYER["tirz_districts"], tirz_features),
+        ("historic_districts", DEFAULT_TYPE_BY_LAYER["historic_districts"], overlays.get("historic_districts", {}).get("features", [])),
+        ("heritage_districts", DEFAULT_TYPE_BY_LAYER["heritage_districts"], overlays.get("heritage_districts", {}).get("features", [])),
+        ("nrhp_districts", DEFAULT_TYPE_BY_LAYER["nrhp_districts"], overlays.get("nrhp_districts", {}).get("features", [])),
         (
             "potential_historic_districts",
-            "Surveyed Potential Historic District",
+            DEFAULT_TYPE_BY_LAYER["potential_historic_districts"],
             overlays.get("potential_historic_districts", {}).get("features", []),
         ),
-        ("super_neighborhoods", "Super Neighborhood", sn_feats),
-        ("holc_1937_zones", "1937 HOLC Redlining Zone", overlays.get("holc_1937_zones", {}).get("features", [])),
-        ("neighborhoods", "Neighborhood", overlays.get("neighborhoods", {}).get("features", [])),
-        ("platted_subdivisions", "Platted Subdivision", overlays.get("platted_subdivisions", {}).get("features", [])),
+        ("super_neighborhoods", DEFAULT_TYPE_BY_LAYER["super_neighborhoods"], sn_feats),
+        ("holc_1937_zones", DEFAULT_TYPE_BY_LAYER["holc_1937_zones"], overlays.get("holc_1937_zones", {}).get("features", [])),
+        ("neighborhoods", DEFAULT_TYPE_BY_LAYER["neighborhoods"], overlays.get("neighborhoods", {}).get("features", [])),
+        ("platted_subdivisions", DEFAULT_TYPE_BY_LAYER["platted_subdivisions"], overlays.get("platted_subdivisions", {}).get("features", [])),
     ]
 
     scorecards: list[dict[str, Any]] = []
@@ -1976,6 +2663,7 @@ def main(
     coh_cons_ords: set[str] = set()
     coh_total_poly_acres = 0.0
     coh_hd_poly_acres = 0.0
+    tirz_rollup = FamilyRollupAccumulator(num_buildings=len(bldg_years), num_parcels=len(uniq_hcads))
 
     for layer_key, default_type_label, feat_list in boundary_families:
         t_fam = time.time()
@@ -2101,14 +2789,15 @@ def main(
 
             # Designation point counts (exclude demolished former landmarks; separate Protected vs 90-day waiver vs COA-protected HD landmarks)
             lm_hits = lm_tree.query(sg_wgs, predicate="intersects") if lm_tree else []
-            lm_total = 0
-            plm_cnt = 0
-            vlm_cnt = 0
+            lm_active_ids: list[int] = []
+            plm_hit_ids: list[int] = []
+            vlm_hit_ids: list[int] = []
             for li in lm_hits:
-                lp = lm_props[int(li)]
+                li_int = int(li)
+                lp = lm_props[li_int]
                 if lp.get("demolished"):
                     continue
-                lm_total += 1
+                lm_active_ids.append(li_int)
                 tier = str(lp.get("protection_tier") or "").strip().lower()
                 desig = str(lp.get("designation") or lp.get("landmark_type") or lp.get("type") or "").strip()
                 if (
@@ -2117,18 +2806,28 @@ def main(
                     or "protected" in desig.lower()
                     or desig == "PLM"
                 ):
-                    plm_cnt += 1
+                    plm_hit_ids.append(li_int)
                 elif tier == "lm_waiver_vulnerable" or (not tier and not lp.get("in_historic_district")):
-                    vlm_cnt += 1
-            gb_cnt = int(len(gb_tree.query(sg_wgs, predicate="intersects"))) if gb_tree else 0
-            nrp_cnt = int(len(nrp_tree.query(sg_wgs, predicate="intersects"))) if nrp_tree else 0
-            lh_cnt = int(len(lh_tree.query(sg_wgs, predicate="intersects"))) if lh_tree else 0
+                    vlm_hit_ids.append(li_int)
+            lm_total = len(lm_active_ids)
+            plm_cnt = len(plm_hit_ids)
+            vlm_cnt = len(vlm_hit_ids)
+            gb_hits = gb_tree.query(sg_wgs, predicate="intersects") if gb_tree else []
+            nrp_hits = nrp_tree.query(sg_wgs, predicate="intersects") if nrp_tree else []
+            lh_hits = lh_tree.query(sg_wgs, predicate="intersects") if lh_tree else []
+            gb_cnt = int(len(gb_hits))
+            nrp_cnt = int(len(nrp_hits))
+            lh_cnt = int(len(lh_hits))
 
             # Intersecting enacted Ch. 42 & Conservation District ordinances
+            # Why: Retaining the per-zone 250 sq ft sliver filter for TIRZs keeps rollup.slo <= sum(slo_i)
+            # consistent with individual TIRZ scorecards.
             smls_ords: set[str] = set()
             smbl_ords: set[str] = set()
+            cons_ords: set[str] = set()
             cons_cnt = 0
             expiring_list: list[dict[str, Any]] = []
+            expiring_keyed: list[tuple[tuple[str, str], dict[str, Any]]] = []
             seen_exp_keys: set[tuple[str, str]] = set()
             if prot_tree_wgs is not None:
                 pr_hits = prot_tree_wgs.query(sg_wgs, predicate="intersects")
@@ -2144,11 +2843,14 @@ def main(
                     st = pr["sunset_status"]
                     if pt == "conservation":
                         cons_cnt += 1
+                        cons_id = f"cons_{int(pri)}"
+                        cons_ords.add(cons_id)
                         if layer_key == "council_districts":
-                            coh_cons_ords.add(f"cons_{int(pri)}")
+                            coh_cons_ords.add(cons_id)
                         continue
                     if st in ("pending", "inactive", "expired"):
                         continue
+                    # Include index fallback so distinct unnumbered ordinances never collide in dedup maps.
                     ord_id = pr["ordinance"] or f"idx_{int(pri)}"
                     if pt == "smls":
                         smls_ords.add(ord_id)
@@ -2169,6 +2871,7 @@ def main(
                                 "est": bool(pr["is_estimated_sunset"]),
                             }
                             expiring_list.append(exp_obj)
+                            expiring_keyed.append((ek, exp_obj))
                             if layer_key == "council_districts" and ek not in coh_expiring_map:
                                 coh_expiring_map[ek] = exp_obj
             expiring_list.sort(key=lambda x: (x["y"], x["t"], x["o"]))
@@ -2212,6 +2915,41 @@ def main(
                     for cdi in cd_tree_wgs.query(rep_pt, predicate="intersects"):
                         hit_letters.append(cd_letters[int(cdi)])
                 cd_str = ", ".join(sorted(set(hit_letters)))
+                if layer_key == "tirz_districts":
+                    # Unconditionally overwrite all backfilled TIRZ stats (including 0) so offline rebuilds never leave stale values.
+                    p["council_districts"] = cd_str
+                    p["building_count"] = bc
+                    p["earliest_year"] = ey
+                    p["median_year"] = my
+                    p["pre_1940_count"] = p40
+                    p["pre_1960_count"] = p60
+                    p["landmark_count"] = lm_total
+                    p["plm_count"] = plm_cnt
+                    p["good_brick_count"] = gb_cnt
+                    p["smls_block_count"] = len(smls_ords)
+                    p["smbl_block_count"] = len(smbl_ords)
+                    p["expiring_ch42_count"] = len(expiring_list)
+                    p["area_acres"] = area_acres
+                    p["area_sq_mi"] = round(area_acres / 640.0, 2)
+                    p["ch42_protected_count"] = chp
+                    p["ch42_protected_pct"] = round((chp * 100.0 / rpc), 1) if rpc > 0 else 0.0
+                    tirz_rollup.record_feature(
+                        sg_wgs=sg_wgs,
+                        sg_2278=sg_2278,
+                        b_hits=b_hits,
+                        p_hits=p_hits,
+                        lm_ids=lm_active_ids,
+                        plm_ids=plm_hit_ids,
+                        vlm_ids=vlm_hit_ids,
+                        gb_ids=gb_hits,
+                        nrp_ids=nrp_hits,
+                        lh_ids=lh_hits,
+                        smls_ords=smls_ords,
+                        smbl_ords=smbl_ords,
+                        cons_ords=cons_ords,
+                        expiring_entries=expiring_keyed,
+                        cd_str=cd_str,
+                    )
 
             sn_name = sanitize_atlas_text(str(p.get("super_neighborhood") or "").strip())
             if not sn_name and layer_key == "holc_1937_zones":
@@ -2299,6 +3037,10 @@ def main(
                     "url": p["council_url"],
                     "term_expires": COUNCIL_TERM_EXPIRES,
                 }
+            elif layer_key == "tirz_districts":
+                tz_num = _parse_positive_tirz_number(p.get("tirz_number"))
+                if tz_num is not None:
+                    rec["tz"] = tz_num
             elif layer_key == "holc_1937_zones":
                 rec["hl"] = {
                     "grade": str(p.get("holc_grade") or ""),
@@ -2756,21 +3498,63 @@ def main(
     }
     del acct_acres_map
 
-    # 8. Upsert council_districts into overlays.json and search_index.json AFTER backfilling council feature stats
+    # 7c. Build deduplicated TIRZ rollup ("All Active TIRZs (27 Zones)") via FamilyRollupAccumulator
+    # (kept strictly at top-level payload["tirz_all_scorecard"], never inside payload["scorecards"]).
+    tirz_all_scorecard = tirz_rollup.build_scorecard(
+        record_id="tirz_coh_all",
+        layer_key="tirz_districts",
+        name_template="All Active TIRZs ({count} Zones)",
+        type_template="Deduplicated Rollup (All {count} Active TIRZs)",
+        eff_year=eff_year,
+        decade_bins=list(decade_bins),
+        demo_years=list(demo_years),
+        bldg_years=bldg_years,
+        bldg_in_coh_hd=bldg_in_coh_hd,
+        pcl_res_mask=pcl_res_mask,
+        pcl_sfr_mask=pcl_sfr_mask,
+        pcl_occ_mask=pcl_occ_mask,
+        pcl_trust_mask=pcl_trust_mask,
+        pcl_corp_mask=pcl_corp_mask,
+        pcl_abs_mask=pcl_abs_mask,
+        pcl_ch42_mask=pcl_ch42_mask,
+        pcl_smls_mask=pcl_smls_mask,
+        pcl_smbl_mask=pcl_smbl_mask,
+        pcl_ch42_exp_mask=pcl_ch42_exp_mask,
+        pcl_demo_masks=pcl_demo_masks,
+        pcl_demo_any_mask=pcl_demo_any_mask,
+        pcl_demo_pre40_mask=pcl_demo_pre40_mask,
+        pcl_demo_50yr_mask=pcl_demo_50yr_mask,
+        pcl_demo_100yr_mask=pcl_demo_100yr_mask,
+        pcl_demo_pre1900_mask=pcl_demo_pre1900_mask,
+        pcl_demo_2020_2024_mask=pcl_demo_2020_2024_mask,
+        pcl_demo_vacant_2024_mask=pcl_demo_vacant_2024_mask,
+        pcl_demo_before_nb_mask=pcl_demo_before_nb_mask,
+        pcl_tier_arr=pcl_tier_arr,
+        uniq_port_ids=uniq_port_ids,
+    )
+
+    # 8. Upsert council_districts (and tirz_districts when non-empty) AFTER backfilling feature stats.
     updated_search_index = upsert_council_districts_in_overlays_and_search(
         overlays,
         search_index,
         council_features,
     )
+    if tirz_features:
+        updated_search_index = upsert_boundary_family_in_overlays_and_search(
+            overlays,
+            updated_search_index,
+            overlay_key="tirz_districts",
+            search_overlay_layer="tirzDistricts",
+            id_prefix="tirz_",
+            features=tirz_features,
+            entries=build_tirz_search_entries(tirz_features),
+            prepend=True,
+        )
+        tirz_union_geom = build_tirz_union_geometry(tirz_features)
+        if tirz_union_geom is not None:
+            overlays["tirz_union_geometry"] = tirz_union_geom
 
-    write_compact_json(overlays_path, overlays)
-    write_compact_json(search_index_path, updated_search_index)
-    print(
-        f"   Updated {overlays_path.name} ({overlays_path.stat().st_size / 1e6:.2f} MB) and "
-        f"{search_index_path.name} ({len(updated_search_index):,} entries, {search_index_path.stat().st_size / 1e6:.2f} MB)."
-    )
-
-    payload = {
+    payload: dict[str, Any] = {
         "schema_version": SCORECARD_SCHEMA_VERSION,
         "generated_at": datetime.date.today().isoformat(),
         "data_tax_year": eff_year,
@@ -2787,19 +3571,74 @@ def main(
         "citywide_policy_brief": citywide_policy_brief,
         "scorecards": scorecards,
     }
-    write_compact_json(scorecards_out_path, payload)
-    out_bytes = scorecards_out_path.stat().st_size
+    if tirz_all_scorecard is not None:
+        payload["tirz_all_scorecard"] = tirz_all_scorecard
+
+    # Stage all three JSON artifacts to sibling .tmp files and enforce the 2,500,000-byte ceiling
+    # BEFORE committing any file with os.replace(), so an overflow never leaves partial mutations.
+    suffix = f".staged.{os.getpid()}.{threading.get_ident()}.tmp"
+    tmp_overlays = overlays_path.with_name(f"{overlays_path.name}{suffix}")
+    tmp_search = search_index_path.with_name(f"{search_index_path.name}{suffix}")
+    tmp_scorecards = scorecards_out_path.with_name(f"{scorecards_out_path.name}{suffix}")
+    try:
+        scorecards_bytes = serialize_compact_json(payload)
+        out_bytes = len(scorecards_bytes)
+        if out_bytes >= MAX_SCORECARDS_JSON_BYTES:
+            raise RuntimeError(
+                f"neighborhood_scorecards.json exceeded {MAX_SCORECARDS_JSON_BYTES:,}-byte budget "
+                f"({out_bytes:,} bytes); aborted before modifying production JSON files"
+            )
+        if out_bytes >= SCORECARDS_WARN_THRESHOLD_BYTES:
+            print(
+                f"   WARNING: neighborhood_scorecards.json is at "
+                f"{out_bytes * 100.0 / MAX_SCORECARDS_JSON_BYTES:.1f}% of "
+                f"{MAX_SCORECARDS_JSON_BYTES:,}-byte budget ({out_bytes:,} bytes)."
+            )
+        if "tirz_districts" in overlays:
+            tirz_overlay_bytes = len(serialize_compact_json(overlays["tirz_districts"]))
+            if tirz_overlay_bytes >= MAX_TIRZ_OVERLAY_BYTES:
+                raise RuntimeError(
+                    f"overlays['tirz_districts'] exceeded {MAX_TIRZ_OVERLAY_BYTES:,}-byte budget "
+                    f"({tirz_overlay_bytes:,} bytes); aborted before modifying production JSON files"
+                )
+        overlays_bytes = serialize_compact_json(overlays)
+        search_bytes = serialize_compact_json(updated_search_index)
+        tmp_scorecards.write_bytes(scorecards_bytes)
+        tmp_overlays.write_bytes(overlays_bytes)
+        tmp_search.write_bytes(search_bytes)
+        os.replace(tmp_overlays, overlays_path)
+        os.replace(tmp_search, search_index_path)
+        os.replace(tmp_scorecards, scorecards_out_path)
+    except Exception:
+        for p_tmp in (tmp_overlays, tmp_search, tmp_scorecards):
+            p_tmp.unlink(missing_ok=True)
+        raise
+
+    print(
+        f"   Updated {overlays_path.name} ({overlays_path.stat().st_size / 1e6:.2f} MB) and "
+        f"{search_index_path.name} ({len(updated_search_index):,} entries, {search_index_path.stat().st_size / 1e6:.2f} MB)."
+    )
     out_mb = out_bytes / (1024 * 1024)
+    headroom = MAX_SCORECARDS_JSON_BYTES - out_bytes
     print(
         f"=== Wrote {len(scorecards):,} scorecards to {scorecards_out_path.name} "
-        f"({out_mb:.2f} MB / {out_bytes:,} bytes) in {time.time() - t0:.1f}s ==="
+        f"({out_mb:.2f} MB / {out_bytes:,} bytes; {headroom:,} B headroom) in {time.time() - t0:.1f}s ==="
     )
-    if out_bytes >= 2_500_000:
-        raise RuntimeError(
-            f"neighborhood_scorecards.json exceeded 2,500,000-byte budget ({out_bytes:,} bytes)"
-        )
     return payload
 
 
+def _parse_cli_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Build Houston Neighborhood, Council District & TIRZ Preservation Scorecards."
+    )
+    parser.add_argument(
+        "--no-network",
+        action="store_true",
+        help="Disable live HTTP fetches and reuse cached GIS/permit inputs only.",
+    )
+    return parser.parse_args(argv)
+
+
 if __name__ == "__main__":
-    main()
+    cli_args = _parse_cli_args()
+    main(fetch_network=not cli_args.no_network)

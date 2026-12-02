@@ -253,6 +253,7 @@ CURATED_CAMPUS_SLUG_PREFIXES: tuple[str, ...] = (
 )
 
 MAX_OVERRIDES_BYTES = 8 * 1024 * 1024
+# Binary 2.5 MiB (2,621,440 B) coarse staged gate; build_neighborhood_scorecards.py enforces the tighter decimal 2,500,000 B ceiling.
 MAX_SCORECARDS_BYTES = int(2.5 * 1024 * 1024)
 MAX_AUDIT_QUEUE_BYTES = 1 * 1024 * 1024
 
@@ -4917,6 +4918,7 @@ class StagedRollPromotion:
             _link_or_copy_readonly(cama_pkl, self.staged_cache_view / cama_pkl.name)
         for aux_name in (
             "coh_council_districts_2024.geojson",
+            "coh_tirz_2026.geojson",
             "coh_landmarks.json",
             "coh_landmarks_enriched.json",
             "thc_markers_harris.json",

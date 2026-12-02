@@ -19,7 +19,7 @@
     rel="stylesheet"
     href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
   />
-  <link rel="stylesheet" href="styles/index.css?v=20261113c" />
+  <link rel="stylesheet" href="styles/index.css?v=20261202a" />
 </head>
 <body>
   <div class="atlas-shell">
@@ -202,7 +202,7 @@
           type="button"
           class="action-pill scorecards-pill"
           id="btn-open-scorecards-hub"
-          title="Open Shareable Neighborhood &amp; City Council District Preservation Scorecards (4,242 Boundaries)"
+          title="Open Shareable Neighborhood, Council District &amp; TIRZ Preservation Scorecards (4,284 Boundaries)"
         >
           <span>&#128202; Scorecards</span>
         </button>
@@ -234,9 +234,9 @@
               type="button"
               class="action-pill scorecards-pill mobile-only-more-item"
               id="btn-more-scorecards"
-              title="Open Shareable Neighborhood &amp; City Council District Preservation Scorecards (4,242 Boundaries)"
+              title="Open Shareable Neighborhood, Council District &amp; TIRZ Preservation Scorecards (4,284 Boundaries)"
             >
-              &#128202; Preservation Scorecards (4,242)
+              &#128202; Preservation Scorecards (4,284)
             </button>
 
             <button
@@ -1403,14 +1403,30 @@
                 </button>
               </div>
 
+              <div class="layer-item-row" data-layer-key="tirzDistricts">
+                <label class="check-row layer-row-main">
+                  <input type="checkbox" id="chk-layer-tirz-districts" />
+                  <span class="swatch-line dashed" style="border-color:#10B981;"></span>
+                  <span class="layer-name">TIRZ Zones (27)</span>
+                </label>
+                <button
+                  type="button"
+                  class="layer-solo-btn"
+                  data-solo-layer="tirzDistricts"
+                  title="Show only City of Houston Tax Increment Reinvestment Zones (click again to restore)"
+                >
+                  Solo
+                </button>
+              </div>
+
               <div class="sidebar-scorecard-cta-row">
                 <button
                   type="button"
                   class="action-pill subtle sidebar-scorecard-cta-btn"
                   id="btn-open-scorecards-sidebar"
-                  title="Compare standing historic stock, Chapter 42 protection gaps, expiring ordinances, LLC ownership, and 2020-2026 demolitions across 4,242 boundaries"
+                  title="Compare standing historic stock, Chapter 42 protection gaps, expiring ordinances, LLC ownership, and 2020-2026 demolitions across 4,284 boundaries"
                 >
-                  &#128202; Compare Neighborhood &amp; Council Scorecards (4,242)
+                  &#128202; Compare Neighborhood, Council &amp; TIRZ Scorecards (4,284)
                 </button>
               </div>
 
@@ -2296,7 +2312,7 @@
           <p>
             <strong>The Houston Building Atlas</strong> is an open-source historical cartography, house-history research, and preservation advocacy platform created by
             <a href="https://www.preservationhouston.org" target="_blank" rel="noopener noreferrer">Preservation Houston</a>.
-            It maps <strong>1,507,897 dated structures (1823-2026)</strong> across Harris County alongside live countywide HCAD tax parcels and vacant-lot search, <strong>23 preservation, social-history, and civic overlays</strong>, <strong>18 georeferenced historical maps (1869-1969)</strong>, <strong>4,242 shareable Neighborhood &amp; Council District Preservation Scorecards</strong>, an interactive <strong>Chapter 42 SMLS / SMBL Block-Face Calculator</strong>, and automated early-warning feeds for endangered historic buildings.
+            It maps <strong>1,507,897 dated structures (1823-2026)</strong> across Harris County alongside live countywide HCAD tax parcels and vacant-lot search, <strong>24 preservation, social-history, and civic overlays</strong>, <strong>18 georeferenced historical maps (1869-1969)</strong>, <strong>4,284 shareable Neighborhood, Council District &amp; TIRZ Preservation Scorecards</strong>, an interactive <strong>Chapter 42 SMLS / SMBL Block-Face Calculator</strong>, and automated early-warning feeds for endangered historic buildings.
           </p>
 
           <h3>Key Capabilities</h3>
@@ -2308,7 +2324,7 @@
               <strong>6-Tier Ownership Lens, Multi-LLC Unmasking, 22-Year (2005-2026) Named HCAD Chains &amp; 1836-2026 Chain of Stewardship:</strong> Switch the Cartographic Lens to <em>Ownership</em> (<code>?color=ownership_tier</code>) to color all <strong>1,507,897 structures</strong> across 6 ownership tiers (Resident Homesteads, Local Landlords, Regional Multi-LLC Portfolios, Institutional / Private Equity 100+ Parcel Platforms, Anonymity / Masked Trusts, and Civic / Non-Profit Stewards), filter by tier or <code>Multi-LLC / Investor Portfolios Only</code> (<code>#portfolioOnly=1</code>), inspect the <strong>Ownership &amp; Beneficial Portfolio X-Ray</strong> card (unmasking shell LLCs sharing a billing suite across <strong>195 beneficial portfolios</strong> with 1-click <code>#portfolio=owner_portfolio:&lt;id&gt;</code> monographs, <code>2005-2026</code> named prior HCAD owners, and Texas Comptroller / SOSDirect lookups), and trace every parcel's <strong>1836-2026 Historical Chain of Stewardship</strong> (unifying original subdivision dedicators, 1866-1926 City Directory &amp; 1915 <em>Red Book</em> residents, 1911-1929 contractors, <strong>1,214,414 standing/referenced accounts across 22 annual HCAD certified rolls [2005-2026]</strong> with 845,850 multi-tenure chains and 816,718 pre-2005/<code>&lt;=1988</code> acquisition dates, and 1988-2026 County Clerk deed transfers with pre-demolition flip warnings).
             </li>
             <li>
-              <strong>4,242 Shareable Neighborhood &amp; City Council Preservation Scorecards:</strong> Compare standing pre-1940 / pre-1960 housing stock, Chapter 42 lot-split protection coverage, active vs. expiring 20-year ordinances (2026-2031 sunset watch), 6-tier ownership breakdown &amp; top beneficial portfolios, and verified 2020-2026 demolition counts across all 11 City Council Districts (A-K, term through January 2028), 88 Super Neighborhoods, 23 COH Historic Districts, Freedmen's Town Heritage District, 12 NRHP Districts, 60 Surveyed Potential Historic Districts, 47 HOLC Zones, 1,387 Vernacular Neighborhoods, and 2,613 Historic Platted Subdivisions.
+              <strong>4,284 Shareable Neighborhood, City Council &amp; TIRZ Preservation Scorecards:</strong> Compare standing pre-1940 / pre-1960 housing stock, Chapter 42 lot-split protection coverage, active vs. expiring 20-year ordinances (2026-2031 sunset watch), 6-tier ownership breakdown &amp; top beneficial portfolios, and verified 2020-2026 demolition counts across all 11 City Council Districts (A-K, term through January 2028), 27 active Tax Increment Reinvestment Zones (TIRZ, COH_TIRZ_2026, plus a pinned deduplicated All-TIRZ rollup), 88 Super Neighborhoods, 23 COH Historic Districts, Freedmen's Town Heritage District, 12 NRHP Districts, 60 Surveyed Potential Historic Districts, 47 HOLC Zones, 1,387 Vernacular Neighborhoods, and 2,628 Historic Platted Subdivisions.
             </li>
             <li>
               <strong>One-Click 5-Step House History Research Kit, COH Historic District Surveys &amp; Archival Drawings:</strong> Pre-matches every parcel to <strong>all 23 City of Houston Historic District parcel survey inventories (6,169 rows across 5,537 HCAD parcels + 757 secondary structures, Design Guidelines, and Boundary Maps)</strong>, <strong>16 digitized Sanborn Fire Insurance Atlas volumes (1877-1955, 878 sheets)</strong> across the Library of Congress and UT Austin Perry-Castaneda Library, <strong>39 Houston City Directories (1866-1926)</strong> with historic street-name equivalences plus <strong>verified 1927-1963 US Copyright Office public-domain clearance guidance (37 years, 0 renewals)</strong>, <strong>595 parcel-linked architectural drawings, renderings, and Box/Folder finding-aid citations</strong> across 65 TARO 2.0 and HPL ContentDM collections, <strong>65 mirrored Subdivision Deed Restriction PDFs</strong>, <strong>2005-2026 named HCAD prior-owner &amp; County Clerk File # / Film Code search pills</strong>, 1917-1929 contractor records, and <strong>1.30M HCAD building permits &amp; 915K appraiser inspection notes</strong> (decoded into Plain English with 1-tap verbatim public-record disclosures).
@@ -2884,7 +2900,7 @@
                     <strong>Supported Parameters:</strong>
                     <code>base=light|dark|satellite|solid_dark|solid_light</code> &middot;
                     <code>buildings=off|buildings|both|parcels</code> &middot;
-                    <code>layers=good_brick,landmarks,historic_districts,heritage_districts,nrhp_districts,nrhp_properties,potential_districts,cultural_districts,thc_markers,land_use_protections,platted_subdivisions,council_districts,super_neighborhoods,annexations,none,all</code> &middot;
+                    <code>layers=good_brick,landmarks,historic_districts,heritage_districts,nrhp_districts,nrhp_properties,potential_districts,cultural_districts,thc_markers,land_use_protections,platted_subdivisions,council_districts,tirz_districts,super_neighborhoods,annexations,none,all</code> &middot;
                     <code>lmFilter=all|protected|waiver_lm</code> &middot;
                     <code>minY=1836</code> &middot; <code>maxY=2026</code> &middot;
                     <code>color=year_built|preservation_status|use_category|ownership_tier</code> &middot;
@@ -3517,6 +3533,7 @@
           <div class="scorecard-hub-toolbar">
             <div class="scorecard-family-tabs" id="scorecard-family-tabs" role="tablist" aria-label="Scorecard Boundary Families">
               <button type="button" class="scorecard-family-pill active" data-sc-family="council_districts">Council Districts (11)</button>
+              <button type="button" class="scorecard-family-pill" data-sc-family="tirz_districts">TIRZ Zones (27)</button>
               <button type="button" class="scorecard-family-pill" data-sc-family="super_neighborhoods">Super Neighborhoods (88)</button>
               <button type="button" class="scorecard-family-pill" data-sc-family="historic_districts">COH Historic Districts (23)</button>
               <button type="button" class="scorecard-family-pill" data-sc-family="potential_historic_districts">Surveyed Potential HDs (60)</button>
@@ -3524,14 +3541,14 @@
               <button type="button" class="scorecard-family-pill" data-sc-family="heritage_districts">Heritage District (1)</button>
               <button type="button" class="scorecard-family-pill" data-sc-family="holc_1937_zones">1937 HOLC Zones (47)</button>
               <button type="button" class="scorecard-family-pill" data-sc-family="neighborhoods">Neighborhoods (1,387)</button>
-              <button type="button" class="scorecard-family-pill" data-sc-family="platted_subdivisions">Historic Plats (2,613)</button>
+              <button type="button" class="scorecard-family-pill" data-sc-family="platted_subdivisions">Historic Plats (2,628)</button>
             </div>
             <div class="scorecard-filter-row">
               <input
                 type="search"
                 id="scorecard-search-input"
                 class="scorecard-search-input"
-                placeholder="Filter by neighborhood, Council Member, subdivision, or HOLC zone..."
+                placeholder="Filter by neighborhood, TIRZ zone, Council Member, subdivision, or HOLC zone..."
                 autocomplete="off"
                 aria-label="Filter scorecards"
               />
@@ -3585,7 +3602,7 @@
                 </thead>
                 <tbody id="scorecard-hub-tbody">
                   <tr>
-                    <td colspan="7" class="scorecard-empty-cell">Loading 4,242 preservation scorecards...</td>
+                    <td colspan="7" class="scorecard-empty-cell">Loading 4,284 preservation scorecards...</td>
                   </tr>
                 </tbody>
               </table>
@@ -3866,6 +3883,6 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="https://unpkg.com/pmtiles@3.2.0/dist/pmtiles.js"></script>
-  <script type="module" src="js/app.js?v=20261113c"></script>
+  <script type="module" src="js/app.js?v=20261202a"></script>
 </body>
 </html>

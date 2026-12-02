@@ -259,6 +259,7 @@ export const DEFAULT_FILTER_STATE = {
     landUseProtections: false,
     superNeighborhoods: false,
     councilDistricts: false,
+    tirzDistricts: false,
     historicWards: false,
     annexations: false,
     historicalWaterways: false,
@@ -674,6 +675,7 @@ const LAYER_KEY_TO_SHORT = {
   plattedSubdivisions: "platted_subdivisions",
   landUseProtections: "land_use_protections",
   councilDistricts: "council_districts",
+  tirzDistricts: "tirz_districts",
   superNeighborhoods: "super_neighborhoods",
   historicWards: "historic_wards",
   annexations: "annexations",
@@ -853,7 +855,7 @@ const SCORECARD_LAYER_ALIASES = {
   plat: "platted_subdivisions",
 };
 
-const OVERLAY_DATA_ALIAS_MAP = Object.freeze({
+const _OVERLAY_DATA_ALIAS_ENTRIES = {
   historicwards: "historic_wards",
   historic_wards: "historic_wards",
   historic_ward: "historic_wards",
@@ -935,13 +937,87 @@ const OVERLAY_DATA_ALIAS_MAP = Object.freeze({
   annexations: "annexations",
   relocatedstructures: "relocated_structures",
   relocated_structures: "relocated_structures",
-});
+};
+
+// Single canonical list of TIRZ aliases shared across layer state, scorecard, and overlay maps.
+export const TIRZ_LAYER_ALIASES = Object.freeze([
+  "tirz",
+  "tirzs",
+  "tirz_districts",
+  "tirzdistricts",
+  "tirz_district",
+  "tirz_zones",
+  "tirz_zone",
+  "reinvestment_zones",
+]);
+
+function registerLayerAliases(targetMap, aliases, canonicalValue) {
+  for (const alias of aliases) {
+    targetMap[alias] = canonicalValue;
+  }
+}
+
+registerLayerAliases(SHORT_TO_LAYER_KEY, TIRZ_LAYER_ALIASES, "tirzDistricts");
+registerLayerAliases(SCORECARD_LAYER_ALIASES, TIRZ_LAYER_ALIASES, "tirz_districts");
+registerLayerAliases(_OVERLAY_DATA_ALIAS_ENTRIES, TIRZ_LAYER_ALIASES, "tirz_districts");
+
+const OVERLAY_DATA_ALIAS_MAP = Object.freeze(_OVERLAY_DATA_ALIAS_ENTRIES);
+
+const _UNSAFE_BOUNDARY_ID_RE = /[<>"'`\\;]/;
+
+/**
+ * Canonical boundary ID normalizer shared across hash parsers (#scorecard=, #bnd=, #isolate=),
+ * mapController boundary lookups, and app.js scorecard/dossier routes.
+ * Rejects zero/negative/unsafe TIRZ inputs (returning "") and keeps inactive TIRZ 4 syntactically
+ * normalized to "tirz_04" without remapping to another zone.
+ */
+export function normalizeBoundaryId(layerKey = "", rawId = "") {
+  const trimmed = String(rawId || "").trim();
+  if (!trimmed || _UNSAFE_BOUNDARY_ID_RE.test(trimmed)) return "";
+  const lower = trimmed.toLowerCase();
+  if (lower === "__hub__") return "__hub__";
+
+  const normLayer = toOverlayDataKey(layerKey, trimmed);
+  if (normLayer === "tirz_districts") {
+    if (lower === "tirz_coh_all" || /^tirz[-_]?coh[-_]?all$/i.test(trimmed)) {
+      return "tirz_coh_all";
+    }
+    if (/^tirz[-_]?0+$/i.test(trimmed) || /^tirz[-_]-\d+$/i.test(trimmed)) {
+      return "";
+    }
+    if (trimmed.includes("#")) {
+      return "";
+    }
+    const mTirz = trimmed.match(/^tirz[-_]?0*([1-9]\d{0,2})$/i);
+    if (mTirz) {
+      const num = Number(mTirz[1]);
+      return num < 100 ? `tirz_${String(num).padStart(2, "0")}` : `tirz_${num}`;
+    }
+    return trimmed;
+  }
+
+  if (normLayer === "council_districts") {
+    if (lower === "council_dist_coh_all") return "council_dist_coh_all";
+    const mCd = trimmed.match(/^(?:cd|council_dist)_([a-k])$/i);
+    if (mCd) return `council_dist_${mCd[1].toLowerCase()}`;
+  }
+
+  return trimmed;
+}
 
 export function toOverlayDataKey(rawLayer = "", rawId = "", fallback = "") {
   const idLower = String(rawId || "").trim().toLowerCase();
   if (idLower.startsWith("holc_1937_")) return "holc_1937_zones";
   if (idLower.startsWith("plat_")) return "platted_subdivisions";
   if (idLower.startsWith("council_dist_") || /^cd_[a-k]$/.test(idLower)) return "council_districts";
+  if (
+    /^tirz[-_]?coh[-_]?all$/.test(idLower) ||
+    idLower.startsWith("tirz_") ||
+    idLower.startsWith("tirz-") ||
+    /^tirz\d+$/.test(idLower)
+  ) {
+    return "tirz_districts";
+  }
   const cleanLayer = String(rawLayer || "").trim();
   const mapped = OVERLAY_DATA_ALIAS_MAP[cleanLayer.toLowerCase()];
   if (mapped) return mapped;
@@ -961,7 +1037,7 @@ function normalizeScorecardSpec(spec) {
   if (!spec || typeof spec !== "object") return null;
   const rawLayer = String(spec.layer || spec.layerKey || "").trim().toLowerCase();
   const layer = SCORECARD_LAYER_ALIASES[rawLayer] || "";
-  const id = String(spec.id || "").trim();
+  const id = normalizeBoundaryId(layer, spec.id);
   if (!layer || !id || !/^[A-Za-z0-9_.:-]+$/.test(id)) return null;
   return { layer, id };
 }
@@ -1819,11 +1895,13 @@ export function parseHashToState(hashString = "", searchString = "") {
       rawIsoMode === "footprints_only" || rawIsoMode === "border_only"
         ? rawIsoMode
         : "contents";
-    if (isoTarget) {
+    const resolvedIsoLayer = toOverlayDataKey(isoLayer, isoTarget, isoLayer || "neighborhoods");
+    const normalizedIsoTarget = normalizeBoundaryId(resolvedIsoLayer, isoTarget);
+    if (normalizedIsoTarget) {
       patch.isolatedBoundary = {
-        layerKey: isoLayer || "neighborhoods",
-        id: isoTarget,
-        name: isoTarget,
+        layerKey: resolvedIsoLayer,
+        id: normalizedIsoTarget,
+        name: normalizedIsoTarget,
         mode: validIsoMode,
       };
     }
@@ -1943,11 +2021,13 @@ export function parseHashToState(hashString = "", searchString = "") {
     };
   } else if (selBnd) {
     const colonIdx = selBnd.indexOf(":");
+    const rawPrefix = colonIdx > 0 ? selBnd.slice(0, colonIdx).trim() : "";
     const bndLayer =
       colonIdx > 0
-        ? SHORT_TO_LAYER_KEY[selBnd.slice(0, colonIdx)] || selBnd.slice(0, colonIdx)
+        ? SHORT_TO_LAYER_KEY[rawPrefix.toLowerCase()] || rawPrefix
         : "neighborhoods";
-    const bndTarget = colonIdx > 0 ? selBnd.slice(colonIdx + 1).trim() : selBnd;
+    const rawBndTarget = colonIdx > 0 ? selBnd.slice(colonIdx + 1).trim() : selBnd;
+    const bndTarget = normalizeBoundaryId(bndLayer, rawBndTarget);
     if (bndTarget) {
       selection = { boundaryLayer: bndLayer, boundaryId: bndTarget };
     }

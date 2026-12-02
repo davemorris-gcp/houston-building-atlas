@@ -661,10 +661,10 @@ def test_it1_it2_it3_live_artifacts_rollups_idempotency_and_audit(tmp_path: Path
     assert zone_total == grade_total == 393
 
     sc_rows = scorecards_doc["scorecards"]
-    assert len(sc_rows) == 4242
+    assert len(sc_rows) == 4284
     by_id = {r["id"]: r for r in sc_rows}
-    assert by_id["council_dist_d"]["lhc"] == 73
-    assert by_id["council_dist_c"]["lhc"] == 178
+    assert by_id["council_dist_d"]["lhc"] == 75
+    assert by_id["council_dist_c"]["lhc"] == 179
     assert len(by_id["council_dist_d"]["dm"]) == 7
 
     # IT-3: Re-running reconcile_holc_lost_houston_rollups on an isolated copy is byte-identical

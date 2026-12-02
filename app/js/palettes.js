@@ -9,7 +9,7 @@ import {
   OWNERSHIP_TIER_ITEMS,
   resolveEffectiveOwnershipTier,
   buildEffectiveOwnershipTierExpression,
-} from "./filterStore.js?v=20261113c";
+} from "./filterStore.js?v=20261202a";
 
 export {
   OWNERSHIP_TIER_ITEMS,

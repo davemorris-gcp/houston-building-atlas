@@ -7,7 +7,7 @@
 - [Live Interactive Web Application](https://davemorris-gcp.github.io/houston-building-atlas/): Main MapLibre GL JS + PMTiles historical map, 4-tab Property Inspector, and 1-click THC Historic Resources Survey Form generator.
 - [Companion Plat & Property Monitor](https://davemorris-gcp.github.io/houston-building-atlas/plat-monitor.html): Biweekly Planning Commission Plat Review, 15-Point Property Watchlist, and 90-day Multi-Agency Demolition Activity Log.
 - [Environment & Vanity URL Discovery Manifest](https://davemorris-gcp.github.io/houston-building-atlas/public/data/atlas_environments.json): Canonical `production` and `sandbox` base URLs.
-- [Full Self-Contained LLM Knowledge Corpus (llms-full.txt)](https://davemorris-gcp.github.io/houston-building-atlas/llms-full.txt): Complete tables of all 623 Lost Houston demolished landmarks, 500+ designated landmarks/NRHP/Good Brick winners, top unprotected HAHC Landmark Candidates, 23 Historic District & 11 Council District scorecards, Architect/Style portfolios, and permit shorthand glossary.
+- [Full Self-Contained LLM Knowledge Corpus (llms-full.txt)](https://davemorris-gcp.github.io/houston-building-atlas/llms-full.txt): Complete tables of all 623 Lost Houston demolished landmarks, 500+ designated landmarks/NRHP/Good Brick winners, top unprotected HAHC Landmark Candidates, 23 Historic District, 11 Council District & 27 TIRZ scorecards, Architect/Style portfolios, and permit shorthand glossary.
 
 ## AI Research Companion Skill & Scripts (ChatGPT, Claude, Gemini, CLI)
 
@@ -48,7 +48,8 @@
 - **Inspect Demolished *Lost Houston* Building:** `https://davemorris-gcp.github.io/houston-building-atlas/?id=lost_kirby_mansion_1894&layers=lost_houston`
 - **Open Architect or Architectural Style Portfolio:** `https://davemorris-gcp.github.io/houston-building-atlas/#portfolio=arch_james_ruskin_bailey` or `https://davemorris-gcp.github.io/houston-building-atlas/#portfolio=style_art_deco`
 - **Open Beneficial Ownership Portfolio Monograph:** `https://davemorris-gcp.github.io/houston-building-atlas/?color=ownership_tier#portfolio=owner_portfolio:port_2410_polk_200`
-- **Open Neighborhood, Historic District, or Council District (`A-K`) Scorecard:** `https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=historic_districts:hist_dist_old_sixth_ward` or `https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=council_districts:council_dist_coh_all`
+- **Open Neighborhood, Historic District, Council District (`A-K`), or TIRZ Scorecard:** `https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=historic_districts:hist_dist_old_sixth_ward`, `https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=council_districts:council_dist_coh_all`, `https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=tirz_districts:tirz_13`, or `https://davemorris-gcp.github.io/houston-building-atlas/#scorecard=tirz_districts:tirz_coh_all`
+- **Overlay or Isolate a COH TIRZ Boundary (`27` Active Zones):** `https://davemorris-gcp.github.io/houston-building-atlas/#layers=tirz_districts`, `https://davemorris-gcp.github.io/houston-building-atlas/#bnd=tirz_districts:tirz_13`, or `https://davemorris-gcp.github.io/houston-building-atlas/#isolate=tirz_districts:tirz_13`
 - **Open Chapter 42 SMLS / SMBL Block-Face Calculator:** `https://davemorris-gcp.github.io/houston-building-atlas/#hcad=0202370000031&ch42=0202370000031`
 - **Open AI Research Companion Modal:** `https://davemorris-gcp.github.io/houston-building-atlas/#aiCompanion=1`
 - **Open Public Planning Commission Plat & Variance Monitor:** `https://davemorris-gcp.github.io/houston-building-atlas/plat-monitor.html`

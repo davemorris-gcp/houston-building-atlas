@@ -25,8 +25,8 @@ import {
   resolveCanonicalParcelId,
   resolveEffectiveAreaContext,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261113c";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261113c";
+} from "./parcelMonitoringModel.js?v=20261202a";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261202a";
 
 export { MODERATION_CATEGORIES };
 

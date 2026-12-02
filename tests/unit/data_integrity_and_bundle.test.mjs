@@ -692,8 +692,8 @@ test("UT-4, MOD-3 & MOD-4: compact curated_overrides.json schema, shard-primary 
   const expectedVer = String(manifest.cache_bust || "").trim();
   assert.equal(
     expectedVer,
-    "20261113c",
-    `Expected active pmtiles_manifest.json cache_bust '20261113c', got '${expectedVer}'`
+    "20261202a",
+    `Expected active pmtiles_manifest.json cache_bust '20261202a', got '${expectedVer}'`
   );
   assert.equal(
     ORGANIZER_CACHE_BUST,
@@ -721,9 +721,17 @@ test("UT-4, MOD-3 & MOD-4: compact curated_overrides.json schema, shard-primary 
     `pipeline/atlas_pipeline/schema.py ACTIVE_CACHE_BUST ('${schemaVerMatch[1]}') must match pmtiles_manifest.json ('${expectedVer}')`
   );
 
+  const topLevelHtmlFiles = fs
+    .readdirSync(APP_DIR)
+    .filter((f) => f.endsWith(".html"))
+    .sort()
+    .map((f) => path.join(APP_DIR, f));
+  assert.ok(
+    topLevelHtmlFiles.some((f) => path.basename(f) === "data-ecosystem.html"),
+    "Expected auto-discovered top-level app/*.html list to include data-ecosystem.html"
+  );
   const sourceFiles = [
-    path.join(APP_DIR, "index.html"),
-    path.join(APP_DIR, "plat-monitor.html"),
+    ...topLevelHtmlFiles,
     ...fs
       .readdirSync(path.join(APP_DIR, "js"))
       .filter((f) => f.endsWith(".js"))
@@ -1089,6 +1097,22 @@ test("UT-4, MOD-3 & MOD-4: compact curated_overrides.json schema, shard-primary 
     rawSc.trimEnd().includes("\n"),
     false,
     "neighborhood_scorecards.json must remain single-line compact JSON"
+  );
+
+  const overlaysDoc = readDataJson("overlays.json");
+  assert.ok(
+    overlaysDoc?.tirz_districts && Array.isArray(overlaysDoc.tirz_districts.features),
+    "overlays.json must include a tirz_districts FeatureCollection"
+  );
+  assert.equal(
+    overlaysDoc.tirz_districts.features.length,
+    27,
+    `Expected 27 active tirz_districts features in overlays.json, found ${overlaysDoc.tirz_districts.features.length}`
+  );
+  const tirzOverlayBytes = Buffer.byteLength(JSON.stringify(overlaysDoc.tirz_districts), "utf8");
+  assert.ok(
+    tirzOverlayBytes < 500_000,
+    `overlays.json["tirz_districts"] (${tirzOverlayBytes} bytes) must stay below 500,000-byte ceiling`
   );
 
   // SA-3: Print Stylesheet & Media-Query Cascade Ordering in app/styles/index.css

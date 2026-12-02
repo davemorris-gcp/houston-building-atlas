@@ -12,7 +12,7 @@ import {
   normalizeHcad13,
   sanitizeMonitoringText,
   stripEmbeddedGeometryTag,
-} from "./parcelMonitoringModel.js?v=20261113c";
+} from "./parcelMonitoringModel.js?v=20261202a";
 
 function validHistoricYearOrZero(val) {
   if (val === null || val === undefined || val === "") return null;

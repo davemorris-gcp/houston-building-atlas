@@ -6,8 +6,11 @@ import { fileURLToPath } from "node:url";
 
 import {
   CH42_BLOCKFACE_ROLE_PROP,
+  COH_CHAPTER_42_RESOURCES,
   COH_COUNCIL_ROSTER_2024_2028,
+  DEFAULT_SCORECARD_TYPE_BY_LAYER,
   ORGANIZER_CACHE_BUST,
+  PINNED_ROLLUP_CONFIG_BY_LAYER,
   SCORECARD_FAMILIES,
   VALID_SCORECARD_LAYERS,
   assembleBlockfaceFromSeedParcel,
@@ -25,6 +28,8 @@ import {
   formatScorecardPolicyBriefRichHtml,
   formatScorecardPolicyBriefText,
   getHoustonSurveyFeetScale,
+  getPinnedRollupForLayer,
+  isPinnedRollupId,
   loadNeighborhoodScorecards,
   matchCh42OverlaysToBlockface,
   normalizeBlockfaceParcel,
@@ -38,13 +43,18 @@ import {
   resolveCh42OrdinanceLifecycle,
 } from "../../app/js/preservationOrganizer.js";
 import {
+  DEFAULT_FILTER_STATE,
+  SHARE_VIEW_PRESETS,
+  TIRZ_LAYER_ALIASES,
   buildShareableUrl,
   createFilterStore,
+  normalizeBoundaryId,
   parseHashToState,
   serializeStateToHash,
   toLayerStateKey,
   toOverlayDataKey,
 } from "../../app/js/filterStore.js";
+import { buildIsolationMaskFeatureCollection } from "../../app/js/mapController.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..", "..");
@@ -1318,30 +1328,34 @@ test("UT-JS-5: computeLiveBoundaryThreats deduplicates 4 streams into 1 property
 });
 
 // ============================================================================
-// UT-JS-6: Compact Scorecard Schema Decoder & 4,242-Boundary Lookup Integrity
+// UT-JS-6: Compact Scorecard Schema Decoder & 4,284-Boundary Lookup Integrity
 // ============================================================================
 
-test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 9 families with zero NaN fields", async () => {
+test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 10 families with zero NaN fields", async () => {
   const rawPayload = JSON.parse(fs.readFileSync(SCORECARDS_PATH, "utf8"));
   const overlaysPayload = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "app", "public", "data", "overlays.json"), "utf8")
   );
-  assert.ok(ORGANIZER_CACHE_BUST >= "20261030a");
+  assert.ok(ORGANIZER_CACHE_BUST >= "20261202a");
   resetNeighborhoodScorecardsCache();
   const ds = await loadNeighborhoodScorecards({
     url: `public/data/neighborhood_scorecards.json?v=${ORGANIZER_CACHE_BUST}`,
     fetchImpl: async () => ({ ok: true, status: 200, json: async () => rawPayload }),
   });
 
-  assert.ok(ds.records.length >= 4200);
+  assert.equal(ds.records.length, 4284);
   assert.equal(ds.byKey.size, ds.records.length);
-  assert.equal(SCORECARD_FAMILIES.length, 9);
-  assert.equal(VALID_SCORECARD_LAYERS.size, 9);
+  assert.equal(SCORECARD_FAMILIES.length, 10);
+  assert.equal(SCORECARD_FAMILIES[0].key, "council_districts");
+  assert.equal(SCORECARD_FAMILIES[1].key, "tirz_districts");
+  assert.equal(VALID_SCORECARD_LAYERS.size, 10);
+  assert.equal(VALID_SCORECARD_LAYERS.has("tirz_districts"), true);
   assert.equal(ds.councilTermExpires, "2028-01");
   assert.equal(ds.minSubdivisionStandingStructures, 10);
 
   const exactFamilyCounts = {
     council_districts: 11,
+    tirz_districts: 27,
     super_neighborhoods: 88,
     historic_districts: 23,
     potential_historic_districts: 60,
@@ -1360,9 +1374,10 @@ test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 9 fami
   assert.ok((ds.byLayer.get("neighborhoods") || []).length >= 1380);
   assert.ok((ds.byLayer.get("platted_subdivisions") || []).length >= 2500);
 
-  // Exact 1:1 ID-set parity against overlays.json for all 8 non-subdivision boundary families
+  // Exact 1:1 ID-set parity against overlays.json for all 9 non-subdivision boundary families
   for (const famLayer of [
     "council_districts",
+    "tirz_districts",
     "historic_districts",
     "heritage_districts",
     "nrhp_districts",
@@ -1377,6 +1392,27 @@ test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 9 fami
     );
     assert.deepEqual(scIds, ovIds, `Scorecard ID drift against overlays.json[${famLayer}]`);
   }
+
+  // Verify Python DEFAULT_TYPE_BY_LAYER matches JS DEFAULT_SCORECARD_TYPE_BY_LAYER verbatim across all 10 families
+  const pySrc = fs.readFileSync(
+    path.join(REPO_ROOT, "pipeline", "atlas_pipeline", "build_neighborhood_scorecards.py"),
+    "utf8"
+  );
+  const pyMapMatch = pySrc.match(/DEFAULT_TYPE_BY_LAYER\s*:\s*dict\[str,\s*str\]\s*=\s*\{([\s\S]*?)\n\}/);
+  assert.ok(pyMapMatch, "Expected DEFAULT_TYPE_BY_LAYER dict in build_neighborhood_scorecards.py");
+  const pyTypeMap = {};
+  for (const m of pyMapMatch[1].matchAll(/"([a-z0-9_]+)"\s*:\s*"([^"]+)"/g)) {
+    pyTypeMap[m[1]] = m[2];
+  }
+  assert.deepEqual(
+    pyTypeMap,
+    { ...DEFAULT_SCORECARD_TYPE_BY_LAYER },
+    "Python DEFAULT_TYPE_BY_LAYER must match JS DEFAULT_SCORECARD_TYPE_BY_LAYER verbatim"
+  );
+  assert.equal(
+    DEFAULT_SCORECARD_TYPE_BY_LAYER.tirz_districts,
+    "Tax Increment Reinvestment Zone (TIRZ)"
+  );
 
   // Verify COH_COUNCIL_ROSTER_2024_2028 matches all 11 Council District scorecards and District C metadata
   assert.equal(Object.keys(COH_COUNCIL_ROSTER_2024_2028).length, 11);
@@ -1393,7 +1429,7 @@ test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 9 fami
   assert.equal(distC.councilMemberMeta?.term_expires, "2028-01");
   assert.ok(distC.protectedLandmarkCount > 50, "District C must record standing Protected Landmarks");
 
-  // Every single one of the 4,242 decoded records must have finite numbers and mathematically bounded invariants
+  // Every single one of the 4,284 decoded records must have finite numbers and mathematically bounded invariants
   for (const rec of ds.records) {
     for (const numField of [
       "buildingCount",
@@ -1486,19 +1522,33 @@ test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 9 fami
   assert.ok(ds.citywideScorecard, "neighborhood_scorecards.json must decode citywideScorecard");
   assert.equal(ds.citywideScorecard.id, "council_dist_coh_all");
   assert.equal(ds.citywideScorecard.key, "council_districts:council_dist_coh_all");
-  assert.equal(ds.citywideScorecard.buildingCount, 629101);
-  assert.equal(ds.citywideScorecard.age50PlusCount, 354251);
-  assert.equal(ds.citywideScorecard.age75PlusCount, 133593);
-  assert.equal(ds.citywideScorecard.pre1940Count, 46076);
-  assert.equal(ds.citywideScorecard.age100PlusCount, 13686);
-  assert.equal(ds.citywideScorecard.pre1900Count, 319);
+  assert.equal(ds.citywideScorecard.buildingCount, 629069);
+  assert.equal(ds.citywideScorecard.age50PlusCount, 354229);
+  assert.equal(ds.citywideScorecard.age75PlusCount, 133578);
+  assert.equal(ds.citywideScorecard.pre1940Count, 46128);
+  assert.equal(ds.citywideScorecard.age100PlusCount, 13983);
+  assert.equal(ds.citywideScorecard.pre1900Count, 369);
   assert.equal(ds.citywideScorecard.demolitionsVacant2026Count, 2126);
   assert.equal(ds.citywideScorecard.demolitionsBeforeNewBuildPct, 99.6);
 
+  assert.ok(ds.tirzAllScorecard, "neighborhood_scorecards.json must decode tirzAllScorecard");
+  assert.equal(ds.tirzAllScorecard.id, "tirz_coh_all");
+  assert.equal(ds.tirzAllScorecard.key, "tirz_districts:tirz_coh_all");
+  assert.equal(ds.tirzAllScorecard.tirzNumber, null);
+  assert.equal(ds.tirzAllScorecard.tirzMeta, null);
+  assert.equal(ds.byKey.has("tirz_districts:tirz_coh_all"), false);
+  assert.equal(ds.byKey.has("tirz_districts:tirz_04"), false);
+  assert.equal(ds.pinnedRollupsByLayer instanceof Map, true);
+  assert.equal(ds.pinnedRollupsByLayer.get("council_districts"), ds.citywideScorecard);
+  assert.equal(ds.pinnedRollupsByLayer.get("tirz_districts"), ds.tirzAllScorecard);
+  assert.equal(isPinnedRollupId("council_districts", "council_dist_coh_all"), true);
+  assert.equal(isPinnedRollupId("tirz_districts", "tirz_coh_all"), true);
+  assert.equal(isPinnedRollupId("tirz_districts", "tirz_13"), false);
+
   assert.ok(ds.citywidePolicyBrief, "neighborhood_scorecards.json must include citywidePolicyBrief");
   assert.equal(ds.citywidePolicyBrief.local_designation_coverage.excludes_heritage_districts, true);
-  assert.equal(ds.citywidePolicyBrief.local_designation_coverage.rows[3].unique_parcels, 6938);
-  assert.equal(ds.citywidePolicyBrief.local_designation_coverage.rows[4].unique_parcels, 6780);
+  assert.equal(ds.citywidePolicyBrief.local_designation_coverage.rows[3].unique_parcels, 7055);
+  assert.equal(ds.citywidePolicyBrief.local_designation_coverage.rows[4].unique_parcels, 6850);
 
   const hubWithRollupHtml = renderScorecardHubTableRowsHtml(
     ds.byLayer.get("council_districts") || [],
@@ -1515,19 +1565,19 @@ test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 9 fami
   assert.equal(citywideDetailHtml.includes("\u2014"), false, "renderScorecardDetailHtml must contain zero em-dashes");
   assert.ok(citywideDetailHtml.includes("btn-scorecard-copy-gmail"));
   assert.ok(citywideDetailHtml.includes("scorecard-policy-sim-details"));
-  assert.ok(citywideDetailHtml.includes("354,251"));
-  assert.ok(citywideDetailHtml.includes("13,686"));
+  assert.ok(citywideDetailHtml.includes("354,229"));
+  assert.ok(citywideDetailHtml.includes("13,983"));
   assert.ok(citywideDetailHtml.includes("Excl. Heritage Districts"));
 
   const scRichHtml = formatScorecardPolicyBriefRichHtml(ds.citywideScorecard, ds.citywidePolicyBrief);
   const scPlainTxt = formatScorecardPolicyBriefText(ds.citywideScorecard, ds.citywidePolicyBrief);
   assert.equal(scRichHtml.includes("\u2014"), false);
   assert.equal(scPlainTxt.includes("\u2014"), false);
-  assert.ok(scRichHtml.includes("<table") && scRichHtml.includes("354,251"));
-  assert.ok(scPlainTxt.includes("354,251") && scPlainTxt.includes("Heritage Districts"));
+  assert.ok(scRichHtml.includes("<table") && scRichHtml.includes("354,229"));
+  assert.ok(scPlainTxt.includes("354,229") && scPlainTxt.includes("Heritage Districts"));
   assert.ok(
-    scPlainTxt.includes("Est. Unprotected: 86") && scPlainTxt.includes("Est. Unprotected: 10,065"),
-    "Citywide scorecard policy brief must report exact cohort unprotected counts (86 Pre-1900 and 10,065 100+ yr)"
+    scPlainTxt.includes("Est. Unprotected: 82") && scPlainTxt.includes("Est. Unprotected: 10,104"),
+    "Citywide scorecard policy brief must report exact cohort unprotected counts (82 Pre-1900 and 10,104 100+ yr)"
   );
 
   resetNeighborhoodScorecardsCache();
@@ -1743,6 +1793,433 @@ test("UT-JS-8: filterStore round-trips #council=1, #bnd=council_districts:..., #
   assert.equal(toOverlayDataKey("neighborhoods", "holc_1937_d1"), "holc_1937_zones");
   assert.equal(toOverlayDataKey("potentialHistoricDistricts"), "potential_historic_districts");
   assert.equal(toLayerStateKey("council_districts"), "councilDistricts");
+  assert.equal(toLayerStateKey("tirz_districts"), "tirzDistricts");
   assert.equal(toLayerStateKey("holc_1937_zones"), "holc1937");
   assert.equal(toLayerStateKey("platted_subdivisions"), "plattedSubdivisions");
+});
+
+// ============================================================================
+// JS-1 & JS-2 & JS-6: TIRZ Default Layer State, Alias Registry, Presets & ID Normalization
+// ============================================================================
+
+test("JS-1 & JS-6: TIRZ default layer state, unified TIRZ_LAYER_ALIASES registry, and full_atlas_default preset", () => {
+  assert.equal(DEFAULT_FILTER_STATE.layers.tirzDistricts, false);
+
+  // Default state serializes with zero layers=... hash churn (layersMatchDefault === true)
+  const defaultHash = serializeStateToHash(DEFAULT_FILTER_STATE, null, { includeViewport: false });
+  assert.equal(defaultHash.includes("layers="), false, `Default hash unexpectedly included layers=: ${defaultHash}`);
+
+  // Turning tirzDistricts on serializes canonical short token tirz_districts
+  const withTirzHash = serializeStateToHash(
+    { ...DEFAULT_FILTER_STATE, layers: { ...DEFAULT_FILTER_STATE.layers, tirzDistricts: true } },
+    null,
+    { includeViewport: false }
+  );
+  assert.ok(withTirzHash.includes("tirz_districts"), `Expected tirz_districts in hash: ${withTirzHash}`);
+
+  const expectedAliases = [
+    "tirz",
+    "tirzs",
+    "tirz_districts",
+    "tirzdistricts",
+    "tirz_district",
+    "tirz_zones",
+    "tirz_zone",
+    "reinvestment_zones",
+  ];
+  for (const alias of expectedAliases) {
+    assert.equal(TIRZ_LAYER_ALIASES.includes(alias), true, `Missing alias '${alias}' in TIRZ_LAYER_ALIASES`);
+    assert.equal(toLayerStateKey(alias), "tirzDistricts", `toLayerStateKey('${alias}') must map to tirzDistricts`);
+    assert.equal(toOverlayDataKey(alias), "tirz_districts", `toOverlayDataKey('${alias}') must map to tirz_districts`);
+
+    const parsedLayer = parseHashToState(`#layers=${alias}`);
+    assert.equal(parsedLayer.patch?.layers?.tirzDistricts, true, `#layers=${alias} must enable tirzDistricts`);
+
+    const parsedSc = parseHashToState(`#scorecard=${alias}:tirz_13`);
+    assert.deepEqual(parsedSc.activeScorecard, { layer: "tirz_districts", id: "tirz_13" });
+
+    const parsedBnd = parseHashToState(`#bnd=${alias}:tirz_13`);
+    assert.deepEqual(parsedBnd.selection, { boundaryLayer: "tirzDistricts", boundaryId: "tirz_13" });
+  }
+
+  for (const idToken of ["tirz_01", "tirz_1", "tirz1", "tirz-1", "tirz100", "tirz_coh_all"]) {
+    assert.equal(
+      toOverlayDataKey("", idToken),
+      "tirz_districts",
+      `toOverlayDataKey('', '${idToken}') must infer tirz_districts`
+    );
+  }
+
+  // JS-6: SHARE_VIEW_PRESETS full_atlas_default resets tirzDistricts to false
+  const fullDefault = SHARE_VIEW_PRESETS.find((p) => p.id === "full_atlas_default");
+  assert.ok(fullDefault, "Expected full_atlas_default preset in SHARE_VIEW_PRESETS");
+  assert.equal(fullDefault.statePatch?.layers?.tirzDistricts, false);
+});
+
+test("JS-2: normalizeBoundaryId across #scorecard=, #bnd= (incl. mixed-case), #isolate=, and invalid/inactive IDs", () => {
+  const canonicalCases = [
+    ["tirz_1", "tirz_01"],
+    ["tirz1", "tirz_01"],
+    ["tirz-1", "tirz_01"],
+    ["TIRZ_1", "tirz_01"],
+    ["tirz_001", "tirz_01"],
+    ["tirz_13", "tirz_13"],
+    ["tirz13", "tirz_13"],
+    ["tirz100", "tirz_100"],
+    ["TIRZ_COH_ALL", "tirz_coh_all"],
+    // Inactive TIRZ #4 stays syntactically normalized to tirz_04 (never remapped to #3/#5/tirz_coh_all)
+    ["tirz_4", "tirz_04"],
+    ["tirz4", "tirz_04"],
+  ];
+  for (const [rawId, expectedId] of canonicalCases) {
+    assert.equal(normalizeBoundaryId("tirz_districts", rawId), expectedId, `normalizeBoundaryId(${rawId})`);
+    assert.deepEqual(parseHashToState(`#scorecard=tirz:${rawId}`).activeScorecard, {
+      layer: "tirz_districts",
+      id: expectedId,
+    });
+    assert.deepEqual(parseHashToState(`#bnd=tirz_districts:${rawId}`).selection, {
+      boundaryLayer: "tirzDistricts",
+      boundaryId: expectedId,
+    });
+    const isoParsed = parseHashToState(`#isolate=tirz:${rawId}`);
+    assert.equal(isoParsed.patch?.isolatedBoundary?.layerKey, "tirz_districts");
+    assert.equal(isoParsed.patch?.isolatedBoundary?.id, expectedId);
+  }
+
+  // Mixed-case #bnd= prefix normalization (DF-6 fix)
+  const mixedBnd = parseHashToState("#bnd=TIRZ:tirz_13");
+  assert.deepEqual(mixedBnd.selection, { boundaryLayer: "tirzDistricts", boundaryId: "tirz_13" });
+  const mixedBndShort = parseHashToState("#bnd=TIRZ:tirz1");
+  assert.deepEqual(mixedBndShort.selection, { boundaryLayer: "tirzDistricts", boundaryId: "tirz_01" });
+
+  // Canonical serialization round-trip
+  const rtHash = serializeStateToHash(DEFAULT_FILTER_STATE, null, {
+    includeViewport: false,
+    activeScorecard: { layer: "tirz", id: "tirz1" },
+  });
+  assert.ok(rtHash.includes("scorecard=tirz_districts%3Atirz_01"), `Expected canonical scorecard hash, got ${rtHash}`);
+
+  // Zero, negative, hash-sign, and unsafe script inputs reject cleanly
+  for (const badId of ["tirz_0", "tirz_00", "tirz-0", "tirz_-1", "tirz_#13", "<script>alert(1)</script>"]) {
+    assert.equal(normalizeBoundaryId("tirz_districts", badId), "", `Expected empty string for invalid TIRZ ID '${badId}'`);
+    assert.equal(parseHashToState(`#scorecard=tirz:${badId}`).activeScorecard, null);
+    assert.equal(parseHashToState(`#bnd=tirz:${badId}`).selection, null);
+    assert.equal(parseHashToState(`#isolate=tirz:${badId}`).patch?.isolatedBoundary, undefined);
+  }
+});
+
+// ============================================================================
+// JS-3, JS-4 & JS-5: TIRZ Decoder, Pinned Rollup Rendering & Live Threat Filtering
+// ============================================================================
+
+test("JS-3 & JS-4: TIRZ tz decoding, null/zero guard, dynamic pinned-row rendering, and policy-brief isolation", () => {
+  // Omitted default tp restores verbatim from DEFAULT_SCORECARD_TYPE_BY_LAYER
+  const tirz13 = decodeScorecardRecord({
+    ly: "tirz_districts",
+    id: "tirz_13",
+    nm: "TIRZ 13: Old Sixth Ward",
+    tz: 13,
+    cd: "C, H",
+    sn: "Washington Avenue Coalition / Memorial Park",
+    bc: 420,
+    p40: 210,
+    p50: 260,
+    p26: 120,
+    p00: 15,
+    p76: 310,
+    pc: 380,
+    rpc: 300,
+    dmt: 4,
+  });
+  assert.equal(tirz13.typeLabel, "Tax Increment Reinvestment Zone (TIRZ)");
+  assert.equal(tirz13.tirzNumber, 13);
+  assert.deepEqual(tirz13.tirzMeta, {
+    number: 13,
+    docsUrl: `${COH_CHAPTER_42_RESOURCES.tirzDocsBaseUrl}/13`,
+  });
+
+  // Null, undefined, zero, empty string, negative, float, and boolean tz MUST NOT synthesize /tirz/0
+  for (const badTz of [null, undefined, 0, "", -2, 1.5, true]) {
+    const rec = decodeScorecardRecord({
+      ly: "tirz_districts",
+      id: "tirz_coh_all",
+      nm: "All Active TIRZs (27 Zones)",
+      tp: "Deduplicated Rollup (All 27 Active TIRZs)",
+      tz: badTz,
+    });
+    assert.equal(rec.tirzNumber, null, `tz=${JSON.stringify(badTz)} must yield tirzNumber=null`);
+    assert.equal(rec.tirzMeta, null, `tz=${JSON.stringify(badTz)} must yield tirzMeta=null`);
+  }
+
+  const tirzAll = decodeScorecardRecord({
+    ly: "tirz_districts",
+    id: "tirz_coh_all",
+    nm: "All Active TIRZs (27 Zones)",
+    tp: "Deduplicated Rollup (All 27 Active TIRZs)",
+    cd: "A, B, C",
+    bc: 58220,
+    p40: 5435,
+    p50: 12000,
+    p26: 1500,
+    p00: 40,
+    p76: 25000,
+    pc: 81024,
+    rpc: 40000,
+    dmt: 1006,
+  });
+
+  // Hub table pinned row for tirz_coh_all: dynamic subtitle, zero council-district copy, individual TIRZ row metadata
+  const tirzHubHtml = renderScorecardHubTableRowsHtml([tirz13], "tirz_districts:tirz_coh_all", {
+    pinnedRollup: tirzAll,
+  });
+  assert.ok(tirzHubHtml.includes("All Active TIRZs (27 Zones)"));
+  assert.ok(tirzHubHtml.includes("Deduplicated Rollup (All 27 Active TIRZs)"));
+  assert.ok(tirzHubHtml.includes("Excludes Double-Counted Overlaps"));
+  assert.equal(tirzHubHtml.includes("All 11 Council Districts"), false, "TIRZ pinned row must not leak council copy");
+  assert.ok(tirzHubHtml.includes("TIRZ #13"));
+  assert.ok(tirzHubHtml.includes("Washington Avenue Coalition / Memorial Park"));
+  assert.ok(tirzHubHtml.includes("Dist. C, H"));
+
+  // Inline scorecard header HTML: tirz_coh_all links to tirz_info.html (never /tirz/0), tirz_13 links to /tirz/13
+  const inlineAllHtml = renderBoundaryInlineScorecardHtml(tirzAll);
+  assert.ok(inlineAllHtml.includes(COH_CHAPTER_42_RESOURCES.tirzIndexUrl));
+  assert.equal(inlineAllHtml.includes("/tirz/0"), false);
+
+  const inline13Html = renderBoundaryInlineScorecardHtml(tirz13);
+  assert.ok(inline13Html.includes("https://www.houstontx.gov/ecodev/tirz/13"));
+  assert.ok(inline13Html.includes("COH TIRZ #13 Documents &amp; Budgets"));
+
+  // Detail HTML: council_dist_coh_all-only policy-brief blocks stay strictly isolated from tirz_coh_all
+  const fakePolicyBrief = {
+    standing_buildings_by_age: [
+      { id: "50_plus", unprotected_count: 999999 },
+      { id: "75_plus", unprotected_count: 888888 },
+      { id: "pre_1940", unprotected_count: 777777 },
+      { id: "100_plus", unprotected_count: 666666 },
+      { id: "pre_1900", unprotected_count: 555555 },
+    ],
+    local_designation_coverage: {
+      excludes_heritage_districts: true,
+      rows: [
+        {
+          id: "combined_local_designation",
+          category: "Combined Local Historic Designation",
+          protection_strength: "All",
+          unique_parcels: 7055,
+          pct_all_parcels: 1.03,
+          pct_improved_parcels: 1.25,
+          parcel_acres: 1353.6,
+          pct_city_boundary_area: 0.42,
+        },
+      ],
+    },
+  };
+  const detailAllHtml = renderScorecardDetailHtml(tirzAll, null, {
+    citywidePolicyBrief: fakePolicyBrief,
+  });
+  assert.ok(detailAllHtml.includes(COH_CHAPTER_42_RESOURCES.tirzIndexUrl));
+  assert.equal(detailAllHtml.includes("/tirz/0"), false);
+  assert.equal(
+    detailAllHtml.includes("Citywide Local Historic Designation Coverage by Parcels"),
+    false,
+    "tirz_coh_all must not render council_dist_coh_all-only local designation coverage table"
+  );
+  assert.equal(
+    detailAllHtml.includes("999,999"),
+    false,
+    "tirz_coh_all must not inherit council_dist_coh_all-only policy brief unprotected counts"
+  );
+  assert.equal(
+    /<details[^>]*class="[^"]*scorecard-policy-sim-details[^"]*"[^>]*\bopen\b/.test(detailAllHtml),
+    false,
+    "tirz_coh_all must not auto-open council_dist_coh_all policy-sim details drawer"
+  );
+
+  const detail13Html = renderScorecardDetailHtml(tirz13, null, {
+    citywidePolicyBrief: fakePolicyBrief,
+  });
+  assert.ok(detail13Html.includes("https://www.houstontx.gov/ecodev/tirz/13"));
+  assert.ok(detail13Html.includes("COH TIRZ #13 Documents &amp; Budgets"));
+});
+
+test("JS-5: computeLiveBoundaryThreats excludes coarse super_neighborhood fallback plats on both individual TIRZ and tirz_coh_all", () => {
+  const tirzBox = {
+    type: "Polygon",
+    coordinates: [
+      [
+        [-95.39, 29.76],
+        [-95.37, 29.76],
+        [-95.37, 29.78],
+        [-95.39, 29.78],
+        [-95.39, 29.76],
+      ],
+    ],
+  };
+  const liveDatasets = {
+    platAgendaMonitor: {
+      items: [
+        {
+          app: "RP-2026-EXACT-1",
+          name: "Exact Parcel Plat",
+          address: "1900 Lubbock St",
+          hcad: "0202370000031",
+          atlas: { coordSource: "hcad_parcel", lng: -95.38, lat: 29.77 },
+        },
+        {
+          app: "RP-2026-COARSE-1",
+          name: "Coarse Super Neighborhood Fallback Plat",
+          address: "2000 Fallback Way",
+          hcad: "0202370000099",
+          atlas: { coordSource: "super_neighborhood", lng: -95.38, lat: 29.77 },
+        },
+      ],
+    },
+  };
+
+  // (a) Individual TIRZ polygon
+  const singleRes = computeLiveBoundaryThreats(
+    { type: "Feature", properties: { overlay_layer: "tirz_districts", id: "tirz_13" }, geometry: tirzBox },
+    liveDatasets
+  );
+  assert.equal(singleRes.totalUniqueThreats, 1);
+  assert.equal(singleRes.items[0].hcadNum, "0202370000031");
+
+  // (b) Synthetic tirz_coh_all MultiPolygon union
+  const rollupRes = computeLiveBoundaryThreats(
+    {
+      type: "Feature",
+      properties: { overlay_layer: "tirz_districts", id: "tirz_coh_all" },
+      geometry: { type: "MultiPolygon", coordinates: [tirzBox.coordinates] },
+    },
+    liveDatasets
+  );
+  assert.equal(rollupRes.totalUniqueThreats, 1);
+  assert.equal(rollupRes.items[0].hcadNum, "0202370000031");
+
+  // Control: super_neighborhoods still accepts super_neighborhood fallback points
+  const snRes = computeLiveBoundaryThreats(
+    { type: "Feature", properties: { overlay_layer: "super_neighborhoods", id: "sn_22" }, geometry: tirzBox },
+    liveDatasets
+  );
+  assert.equal(snRes.totalUniqueThreats, 2);
+});
+
+test("JS-6: WebGL isolation mask nesting, policy-brief export guard, unprefixed #isolate= routing, and pinned rollup config", () => {
+  // 1. Live overlays.tirz_union_geometry -> 27 world holes + 11 nested enclaves, 0 TIRZ label points dimmed
+  const overlays = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "app", "public", "data", "overlays.json"), "utf8")
+  );
+  assert.ok(overlays.tirz_union_geometry, "overlays.tirz_union_geometry must exist");
+  const maskFc = buildIsolationMaskFeatureCollection(overlays.tirz_union_geometry);
+  assert.equal(maskFc.type, "FeatureCollection");
+  const worldPoly = maskFc.features[0].geometry.coordinates;
+  const worldHoles = worldPoly.length - 1;
+  const nestedEnclaves = maskFc.features
+    .slice(1)
+    .reduce((acc, f) => acc + (f.geometry.coordinates.length - 1), 0);
+  assert.equal(worldHoles, 27);
+  assert.equal(nestedEnclaves, 11);
+
+  const ptInRing = (lng, lat, ring) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i];
+      const [xj, yj] = ring[j];
+      if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi || 1e-12) + xi) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  };
+  const ptInMask = (lng, lat) =>
+    maskFc.features.some((f) => {
+      const rings = f.geometry.coordinates;
+      if (!ptInRing(lng, lat, rings[0])) return false;
+      for (let k = 1; k < rings.length; k++) {
+        if (ptInRing(lng, lat, rings[k])) return false;
+      }
+      return true;
+    });
+  for (const feat of overlays.tirz_districts.features) {
+    const { id, label_lng, label_lat } = feat.properties;
+    assert.equal(
+      ptInMask(label_lng, label_lat),
+      false,
+      `Active TIRZ ${id} representative point (${label_lng}, ${label_lat}) must not be covered by WebGL isolation mask`
+    );
+  }
+  // 2-level nesting unit fixture: outer -> hole1 -> mid -> hole2 -> inner
+  const sq = (c) => [[-c, -c], [c, -c], [c, c], [-c, c], [-c, -c]];
+  const nestedMask = buildIsolationMaskFeatureCollection({
+    type: "MultiPolygon",
+    coordinates: [
+      [sq(10), sq(8)],
+      [sq(6), sq(4)],
+      [sq(2)],
+    ],
+  });
+  assert.equal(nestedMask.features[0].geometry.coordinates.length, 2, "Only outer ring cuts worldRing");
+  assert.equal(nestedMask.features[1].geometry.coordinates.length, 2, "mid cuts hole1");
+  assert.equal(nestedMask.features[2].geometry.coordinates.length, 2, "inner cuts hole2");
+
+  // 2. Policy-brief text & HTML omit citywide designation table on tirz_coh_all and tirz_13
+  const fakePolicyBrief = {
+    local_designation_coverage: {
+      rows: [
+        {
+          category: "Protected Landmarks (PLM)",
+          unique_parcels: 292,
+          pct_all_parcels: 0.05,
+          pct_improved_parcels: 0.06,
+          parcel_acres: 120.4,
+          pct_parcel_area: 0.04,
+          pct_city_boundary_area: 0.03,
+        },
+      ],
+    },
+  };
+  const scPayload = JSON.parse(fs.readFileSync(SCORECARDS_PATH, "utf8"));
+  const tirzAll = decodeScorecardRecord(scPayload.tirz_all_scorecard, scPayload);
+  const tirz13 = decodeScorecardRecord(
+    scPayload.scorecards.find((r) => r.ly === "tirz_districts" && r.id === "tirz_13"),
+    scPayload
+  );
+  const citywide = decodeScorecardRecord(scPayload.citywide_scorecard, scPayload);
+  for (const sc of [tirzAll, tirz13]) {
+    const txt = formatScorecardPolicyBriefText(sc, fakePolicyBrief);
+    const html = formatScorecardPolicyBriefRichHtml(sc, fakePolicyBrief);
+    assert.equal(txt.includes("CITYWIDE LOCAL HISTORIC DESIGNATION COVERAGE"), false, `${sc.id} text must omit citywide designation table`);
+    assert.equal(html.includes("3. Citywide Local Historic Designation Coverage"), false, `${sc.id} html must omit citywide designation table`);
+    assert.equal(html.includes("120 ac"), false, `${sc.id} html must omit citywide designation acreage`);
+  }
+  assert.ok(
+    formatScorecardPolicyBriefText(citywide, fakePolicyBrief).includes("CITYWIDE LOCAL HISTORIC DESIGNATION COVERAGE")
+  );
+  const cwHtml = formatScorecardPolicyBriefRichHtml(citywide, fakePolicyBrief);
+  assert.ok(cwHtml.includes("3. Citywide Local Historic Designation Coverage"));
+  assert.ok(cwHtml.includes("120 ac"));
+
+  // 3. Unprefixed #isolate= routing & toOverlayDataKey alignment
+  assert.equal(toOverlayDataKey("", "tirz-coh-all"), "tirz_districts");
+  assert.equal(toOverlayDataKey("", "tirz-0001"), "tirz_districts");
+  assert.equal(toOverlayDataKey("", "tirz0001"), "tirz_districts");
+  assert.equal(normalizeBoundaryId("", "tirz-0001"), "tirz_01");
+  assert.equal(normalizeBoundaryId("", "tirz-coh-all"), "tirz_coh_all");
+  assert.equal(normalizeBoundaryId("", "tirz-0"), "");
+  assert.equal(normalizeBoundaryId("", "tirz--1"), "");
+  const iso13 = parseHashToState("#isolate=tirz_13");
+  assert.equal(iso13.patch.isolatedBoundary?.layerKey, "tirz_districts");
+  assert.equal(iso13.patch.isolatedBoundary?.id, "tirz_13");
+  const isoAll = parseHashToState("#isolate=tirz-coh-all");
+  assert.equal(isoAll.patch.isolatedBoundary?.layerKey, "tirz_districts");
+  assert.equal(isoAll.patch.isolatedBoundary?.id, "tirz_coh_all");
+
+  // 4. Declarative pinned rollup lookup never falls back to another layer on unknown keys
+  assert.ok(PINNED_ROLLUP_CONFIG_BY_LAYER.council_districts);
+  assert.ok(PINNED_ROLLUP_CONFIG_BY_LAYER.tirz_districts);
+  const mockDs = { citywideScorecard: citywide, tirzAllScorecard: tirzAll };
+  assert.equal(getPinnedRollupForLayer(mockDs, "COUNCIL_DISTRICTS"), citywide);
+  assert.equal(getPinnedRollupForLayer(mockDs, "tirz_districts"), tirzAll);
+  assert.equal(getPinnedRollupForLayer(mockDs, "neighborhoods"), null);
+  assert.equal(getPinnedRollupForLayer(mockDs, "unknown_layer"), null);
 });

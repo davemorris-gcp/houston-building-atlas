@@ -11,11 +11,11 @@
  *     while leaving pre-July 24, 2015 ordinances on their 20-year statutory sunset clock.
  */
 
-import { isEntitySuppressedByOverrides } from "./curatedEdits.js?v=20261113c";
-import { getAtlasMaxYear } from "./filterStore.js?v=20261113c";
-import { HCAD_PUBLIC_QUERY_URL, normalizeHcad13 } from "./hcadViewportParcels.js?v=20261113c";
+import { isEntitySuppressedByOverrides } from "./curatedEdits.js?v=20261202a";
+import { getAtlasMaxYear } from "./filterStore.js?v=20261202a";
+import { HCAD_PUBLIC_QUERY_URL, normalizeHcad13 } from "./hcadViewportParcels.js?v=20261202a";
 
-export const ORGANIZER_CACHE_BUST = "20261113c";
+export const ORGANIZER_CACHE_BUST = "20261202a";
 export const NEIGHBORHOOD_SCORECARDS_URL = `public/data/neighborhood_scorecards.json?v=${ORGANIZER_CACHE_BUST}`;
 
 export const ORD_2015_639_CUTOFF_ISO = "2015-07-24";
@@ -111,11 +111,14 @@ export const COH_CHAPTER_42_RESOURCES = {
   smlsOrdPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/Neighborhood/docs_pdfs/SMLS_Ord.pdf",
   smblOrdPdfUrl: "https://www.houstontx.gov/sites/default/files/migrated/planning/Neighborhood/docs_pdfs/SMBL_Ord.pdf",
   councilIndexUrl: "https://www.houstontx.gov/council/index.html",
+  tirzIndexUrl: "https://www.houstontx.gov/ecodev/tirz_info.html",
+  tirzDocsBaseUrl: "https://www.houstontx.gov/ecodev/tirz",
   planningIntakePhone: "(832) 393-6637",
 };
 
 export const SCORECARD_FAMILIES = [
   { key: "council_districts", label: "City Council Districts (A-K)", shortLabel: "Council Districts" },
+  { key: "tirz_districts", label: "Tax Increment Reinvestment Zones (TIRZ)", shortLabel: "TIRZ Zones" },
   { key: "historic_districts", label: "COH Historic Districts", shortLabel: "COH Historic" },
   { key: "heritage_districts", label: "COH Heritage Districts", shortLabel: "Heritage" },
   { key: "nrhp_districts", label: "National Register Districts", shortLabel: "NRHP Districts" },
@@ -127,6 +130,59 @@ export const SCORECARD_FAMILIES = [
 ];
 
 export const VALID_SCORECARD_LAYERS = new Set(SCORECARD_FAMILIES.map((f) => f.key));
+
+// Must stay synchronized verbatim with DEFAULT_TYPE_BY_LAYER in pipeline/atlas_pipeline/build_neighborhood_scorecards.py.
+export const DEFAULT_SCORECARD_TYPE_BY_LAYER = Object.freeze({
+  council_districts: "City of Houston Council District",
+  tirz_districts: "Tax Increment Reinvestment Zone (TIRZ)",
+  historic_districts: "City of Houston Historic District",
+  heritage_districts: "City of Houston Heritage District",
+  nrhp_districts: "National Register of Historic Places District",
+  potential_historic_districts: "Surveyed Potential Historic District",
+  super_neighborhoods: "Super Neighborhood",
+  holc_1937_zones: "1937 HOLC Redlining Zone",
+  neighborhoods: "Neighborhood",
+  platted_subdivisions: "Platted Subdivision (HCAD)",
+});
+
+export const PINNED_ROLLUP_CONFIG_BY_LAYER = Object.freeze({
+  council_districts: Object.freeze({
+    id: "council_dist_coh_all",
+    legacyProp: "citywideScorecard",
+    icon: "🏛️",
+    fallbackType: "All 11 Council Districts (A-K)",
+    subtitlePrefix: "Pinned Citywide Rollup",
+    subtitleNote: "Excludes Heritage Districts",
+    searchTokens: "city of houston (all districts a-k) council_dist_coh_all pinned citywide rollup",
+    mayOverlap: false,
+    buildName: () => "City of Houston (All Districts A-K)",
+  }),
+  tirz_districts: Object.freeze({
+    id: "tirz_coh_all",
+    legacyProp: "tirzAllScorecard",
+    icon: "📊",
+    fallbackType: "Deduplicated TIRZ Union",
+    subtitlePrefix: "Pinned Rollup",
+    subtitleNote: "Excludes Double-Counted Overlaps",
+    searchTokens: "tirz_coh_all all active tirzs deduplicated rollup tax increment reinvestment zones",
+    mayOverlap: true,
+    buildName: (count) => `All Active TIRZs (${count} Zones)`,
+  }),
+});
+
+export function isPinnedRollupId(layer = "", id = "") {
+  const cfg = PINNED_ROLLUP_CONFIG_BY_LAYER[String(layer || "").trim().toLowerCase()];
+  if (!cfg) return false;
+  return String(id || "").trim().toLowerCase() === cfg.id;
+}
+
+export function getPinnedRollupForLayer(dataset, layer = "") {
+  if (!dataset) return null;
+  const cleanLayer = String(layer || "").trim().toLowerCase();
+  const cfg = PINNED_ROLLUP_CONFIG_BY_LAYER[cleanLayer];
+  if (!cfg) return null;
+  return dataset.pinnedRollupsByLayer?.get?.(cleanLayer) || dataset[cfg.legacyProp] || null;
+}
 
 // ============================================================================
 // 1. Domain-Neutral Houston Planar Geometry Primitives (DF-12, DF-6)
@@ -874,17 +930,16 @@ export function decodeScorecardRecord(raw, meta = {}) {
 
   const layer = String(raw["ly"] || "");
   const id = String(raw["id"] || "");
-  const defaultTypeByLayer = {
-    council_districts: "City of Houston Council District",
-    historic_districts: "City of Houston Historic District",
-    heritage_districts: "City of Houston Heritage District",
-    nrhp_districts: "National Register of Historic Places District",
-    potential_historic_districts: "Surveyed Potential Historic District",
-    super_neighborhoods: "Super Neighborhood",
-    holc_1937_zones: "1937 HOLC Redlining Zone",
-    neighborhoods: "Neighborhood",
-    platted_subdivisions: "Platted Subdivision (HCAD)",
-  };
+  const defaultTypeByLayer = DEFAULT_SCORECARD_TYPE_BY_LAYER;
+  const rawTz = raw["tz"];
+  const parsedTz =
+    rawTz !== null && rawTz !== undefined && rawTz !== "" && typeof rawTz !== "boolean"
+      ? Number(rawTz)
+      : NaN;
+  const tirzNumber = Number.isInteger(parsedTz) && parsedTz > 0 ? parsedTz : null;
+  const tirzMeta = tirzNumber
+    ? { number: tirzNumber, docsUrl: `${COH_CHAPTER_42_RESOURCES.tirzDocsBaseUrl}/${tirzNumber}` }
+    : null;
 
   return {
     key: `${layer}:${id}`,
@@ -969,6 +1024,8 @@ export function decodeScorecardRecord(raw, meta = {}) {
     councilDistricts: String(raw["cd"] || ""),
     civicClub: String(raw["cc"] || ""),
     councilMemberMeta: raw["cm"] ? { ...raw["cm"] } : null,
+    tirzNumber,
+    tirzMeta,
     holcMeta: raw["hl"] ? { ...raw["hl"] } : null,
     platMeta: raw["pl"]
       ? { ...raw["pl"], has_deed_docs: Boolean(raw["pl"].has_deed_docs) }
@@ -1100,6 +1157,13 @@ export async function loadNeighborhoodScorecards({
       );
     }
 
+    const tirzAllScorecard = payload?.tirz_all_scorecard
+      ? decodeScorecardRecord(payload.tirz_all_scorecard, payload)
+      : null;
+    const pinnedRollupsByLayer = new Map();
+    if (citywideScorecard) pinnedRollupsByLayer.set("council_districts", citywideScorecard);
+    if (tirzAllScorecard) pinnedRollupsByLayer.set("tirz_districts", tirzAllScorecard);
+
     const result = {
       schemaVersion: String(payload?.schema_version || "1.0"),
       generatedAt: String(payload?.generated_at || ""),
@@ -1111,6 +1175,8 @@ export async function loadNeighborhoodScorecards({
       familyCounts: payload?.family_counts || {},
       councilRoster: payload?.council_roster || {},
       citywideScorecard,
+      tirzAllScorecard,
+      pinnedRollupsByLayer,
       citywidePolicyBrief: payload?.citywide_policy_brief || null,
       records,
       byKey,
@@ -1353,6 +1419,8 @@ export function computeLiveBoundaryThreats(boundaryInput, liveDatasets = {}) {
       if (String(rev.threatCategory || "").trim().toLowerCase() === "no historic impact") continue;
     }
     const coordSource = String(it.atlas?.coordSource || "");
+    // Why: Exclude coarse super_neighborhood-fallback centroids from narrower/irregular boundaries,
+    // including both individual TIRZ polygons and the synthetic tirz_coh_all union.
     if (
       coordSource === "super_neighborhood" &&
       bLayer &&
@@ -3415,6 +3483,16 @@ export function renderBoundaryInlineScorecardHtml(scorecard, liveThreats = null)
                <a href="mailto:${escapeOrganizerHtml(cm.email)}" class="inline-ext-link">${escapeOrganizerHtml(cm.email)}</a> &middot;
                <a href="${escapeOrganizerHtml(cm.url)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">District Office &#8599;</a>
              </div>`
+          : scorecard.tirzMeta
+          ? `<div class="scorecard-council-strip">
+               <strong>COH TIRZ #${escapeOrganizerHtml(scorecard.tirzMeta.number)}</strong>${scorecard.councilDistricts ? ` &middot; Council Dist. <strong>${escapeOrganizerHtml(scorecard.councilDistricts)}</strong>` : ""}${scorecard.superNeighborhood ? ` &middot; ${escapeOrganizerHtml(scorecard.superNeighborhood)}` : ""} &middot;
+               <a href="${escapeOrganizerHtml(scorecard.tirzMeta.docsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">COH TIRZ #${escapeOrganizerHtml(scorecard.tirzMeta.number)} Documents &amp; Budgets &#8599;</a>
+             </div>`
+          : scorecard.layer === "tirz_districts" && isPinnedRollupId(scorecard.layer, scorecard.id)
+          ? `<div class="scorecard-council-strip">
+               <strong>${escapeOrganizerHtml(scorecard.typeLabel || "Deduplicated TIRZ Rollup")}</strong> &middot;
+               <a href="${escapeOrganizerHtml(COH_CHAPTER_42_RESOURCES.tirzIndexUrl)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">COH TIRZ Directory &amp; Budgets &#8599;</a>
+             </div>`
           : scorecard.councilDistricts
           ? `<div style="font-size:0.76rem;color:var(--text-secondary);margin-bottom:8px">
                City Council District${scorecard.councilDistricts.includes(",") ? "s" : ""}: <strong>${escapeOrganizerHtml(scorecard.councilDistricts)}</strong>
@@ -3463,29 +3541,34 @@ export function renderBoundaryInlineScorecardHtml(scorecard, liveThreats = null)
 }
 
 export function renderScorecardHubTableRowsHtml(records = [], selectedKey = "", options = {}) {
-  const citywideRollup = options?.citywideRollup || null;
-  if ((!Array.isArray(records) || records.length === 0) && !citywideRollup) {
+  const pinnedRollup = options?.pinnedRollup ?? options?.citywideRollup ?? null;
+  if ((!Array.isArray(records) || records.length === 0) && !pinnedRollup) {
     return `<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--text-secondary)">No boundaries match your current search/filter.</td></tr>`;
   }
   let pinnedRollupHtml = "";
-  if (citywideRollup && citywideRollup.id) {
-    const isRollupSel = citywideRollup.key === selectedKey;
+  if (pinnedRollup && pinnedRollup.id) {
+    const isRollupSel = pinnedRollup.key === selectedKey;
+    const rollupCfg =
+      PINNED_ROLLUP_CONFIG_BY_LAYER[String(pinnedRollup.layer || "").trim().toLowerCase()] ||
+      PINNED_ROLLUP_CONFIG_BY_LAYER.council_districts;
+    const rollupIcon = rollupCfg.icon;
+    const rollupSub = `${rollupCfg.subtitlePrefix} · ${pinnedRollup.typeLabel || rollupCfg.fallbackType} · ${rollupCfg.subtitleNote}`;
     pinnedRollupHtml = `
       <tr class="scorecard-citywide-rollup-row${isRollupSel ? " is-selected" : ""}"
-          data-scorecard-layer="${escapeOrganizerHtml(citywideRollup.layer)}"
-          data-scorecard-id="${escapeOrganizerHtml(citywideRollup.id)}"
+          data-scorecard-layer="${escapeOrganizerHtml(pinnedRollup.layer)}"
+          data-scorecard-id="${escapeOrganizerHtml(pinnedRollup.id)}"
           tabindex="0"
           style="background:rgba(14,116,144,0.12);border-bottom:2px solid var(--border-color, rgba(148,163,184,0.35));">
         <td class="sc-col-name">
-          <div class="sc-row-title">🏛️ ${escapeOrganizerHtml(citywideRollup.name)}</div>
-          <div class="sc-row-sub">Pinned Citywide Rollup &middot; All 11 Council Districts (A-K) &middot; Excludes Heritage Districts</div>
+          <div class="sc-row-title">${rollupIcon} ${escapeOrganizerHtml(pinnedRollup.name)}</div>
+          <div class="sc-row-sub">${escapeOrganizerHtml(rollupSub)}</div>
         </td>
-        <td class="sc-col-num"><strong>${fmtInt(citywideRollup.buildingCount)}</strong></td>
-        <td class="sc-col-num"><strong>${fmtInt(citywideRollup.pre1940Count)}</strong> <span class="sc-num-sub">(${citywideRollup.pre1940Pct}%)</span></td>
-        <td class="sc-col-num">${citywideRollup.cohChapter33Pct}% / <strong>${citywideRollup.ch42ProtectedPct}%</strong></td>
-        <td class="sc-col-num">${citywideRollup.expiringOrdinances.length > 0 ? `<span class="scorecard-warn-pill">${fmtInt(citywideRollup.expiringOrdinances.length)} (${fmtInt(citywideRollup.expiringCh42ParcelCount)})</span>` : `<span class="sc-muted-zero">0</span>`}</td>
-        <td class="sc-col-num">${citywideRollup.ownerOccupiedPct}% / ${citywideRollup.corporateLlcPct}%</td>
-        <td class="sc-col-num"><strong>${fmtInt(citywideRollup.demolitionsTotal2020To2026)}</strong></td>
+        <td class="sc-col-num"><strong>${fmtInt(pinnedRollup.buildingCount)}</strong></td>
+        <td class="sc-col-num"><strong>${fmtInt(pinnedRollup.pre1940Count)}</strong> <span class="sc-num-sub">(${pinnedRollup.pre1940Pct}%)</span></td>
+        <td class="sc-col-num">${pinnedRollup.cohChapter33Pct}% / <strong>${pinnedRollup.ch42ProtectedPct}%</strong></td>
+        <td class="sc-col-num">${pinnedRollup.expiringOrdinances.length > 0 ? `<span class="scorecard-warn-pill">${fmtInt(pinnedRollup.expiringOrdinances.length)} (${fmtInt(pinnedRollup.expiringCh42ParcelCount)})</span>` : `<span class="sc-muted-zero">0</span>`}</td>
+        <td class="sc-col-num">${pinnedRollup.ownerOccupiedPct}% / ${pinnedRollup.corporateLlcPct}%</td>
+        <td class="sc-col-num"><strong>${fmtInt(pinnedRollup.demolitionsTotal2020To2026)}</strong></td>
       </tr>
     `;
   }
@@ -3494,6 +3577,8 @@ export function renderScorecardHubTableRowsHtml(records = [], selectedKey = "", 
       const isSel = r.key === selectedKey;
       const cmNote = r.councilMemberMeta
         ? `CM ${r.councilMemberMeta.member}`
+        : r.tirzMeta
+        ? `TIRZ #${r.tirzMeta.number}${r.superNeighborhood ? ` · ${r.superNeighborhood}` : ""}`
         : r.alreadyDesignatedCohHd
         ? "Now Designated COH HD"
         : r.superNeighborhood || r.typeLabel;
@@ -3524,6 +3609,7 @@ function resolveScorecardCohortUnprotectedCounts(scorecard, citywidePolicyBrief 
     Number(scorecard?.buildingCount) || 0,
     (Number(scorecard?.cohDistrictProtectedBuildings) || 0) + (Number(scorecard?.landmarkCount) || 0)
   );
+  // Why: Citywide policy-brief cohort tables apply strictly to the full-city council_dist_coh_all rollup (not tirz_coh_all).
   const cwAgeMap = new Map(
     scorecard?.id === "council_dist_coh_all" && Array.isArray(citywidePolicyBrief?.standing_buildings_by_age)
       ? citywidePolicyBrief.standing_buildings_by_age.map((r) => [r.id, Number(r.unprotected_count)])
@@ -3581,7 +3667,10 @@ export function formatScorecardPolicyBriefText(scorecard, citywidePolicyBrief = 
     `- 2020-${demoEndYr - 2} Teardowns Still Sitting as Vacant Lots ($0 Improvement Value) in ${demoEndYr}: ${fmtInt(scorecard.demolitionsVacant2026Count)} of ${fmtInt(scorecard.demolitions2020To2024Count)} (${scorecard.demolitionsVacant2026Pct}%)`,
     `- Post-2020 New Construction Footprints: ${fmtInt(scorecard.post2020InfillCount)}`,
   ];
-  if (citywidePolicyBrief?.local_designation_coverage?.rows) {
+  if (
+    scorecard.id === "council_dist_coh_all" &&
+    citywidePolicyBrief?.local_designation_coverage?.rows
+  ) {
     lines.push("");
     lines.push("4. CITYWIDE LOCAL HISTORIC DESIGNATION COVERAGE BY PARCELS & LAND AREA (Excludes Heritage Districts):");
     for (const r of citywidePolicyBrief.local_designation_coverage.rows) {
@@ -3614,7 +3703,10 @@ export function formatScorecardPolicyBriefRichHtml(scorecard, citywidePolicyBrie
   const tdNumStyle =
     "padding:6px 9px;border:1px solid #cbd5e1;text-align:right;font-variant-numeric:tabular-nums;vertical-align:top;";
 
-  const desigRows = citywidePolicyBrief?.local_designation_coverage?.rows || [];
+  const desigRows =
+    scorecard.id === "council_dist_coh_all"
+      ? citywidePolicyBrief?.local_designation_coverage?.rows || []
+      : [];
 
   return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1e293b;line-height:1.45;max-width:900px;">
   <h3 style="margin:0 0 6px 0;font-size:16px;color:#0f172a;">Preservation &amp; Demolition Policy Brief: ${escapeOrganizerHtml(scorecard.name)}</h3>
@@ -3773,7 +3865,10 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
   const nYears = Math.max(1, (scorecard.demolitionsByYear || []).length || 7);
   const { unprot50, unprot75, unprot40, unprot100, unprot00 } =
     resolveScorecardCohortUnprotectedCounts(scorecard, citywidePolicyBrief);
-  const desigRows = citywidePolicyBrief?.local_designation_coverage?.rows || [];
+  const desigRows =
+    scorecard.id === "council_dist_coh_all"
+      ? citywidePolicyBrief?.local_designation_coverage?.rows || []
+      : [];
 
   const histBarsHtml = scorecard.decadeHistogram
     .filter((d) => d.decade >= 1860 || d.count > 0)
@@ -3832,6 +3927,25 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
                      <a href="tel:${escapeOrganizerHtml(cm.phone)}" class="inline-ext-link">${escapeOrganizerHtml(cm.phone)}</a>
                      <a href="mailto:${escapeOrganizerHtml(cm.email)}" class="inline-ext-link">${escapeOrganizerHtml(cm.email)}</a>
                      <a href="${escapeOrganizerHtml(cm.url)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">Official Council Page &#8599;</a>
+                   </div>
+                 </div>`
+              : scorecard.tirzMeta
+              ? `<div class="scorecard-cm-banner">
+                   <div>
+                     <strong>COH Tax Increment Reinvestment Zone #${escapeOrganizerHtml(scorecard.tirzMeta.number)}</strong> &middot; Official COH_TIRZ_2026 Boundary
+                   </div>
+                   <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem">
+                     <a href="${escapeOrganizerHtml(scorecard.tirzMeta.docsUrl)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">COH TIRZ #${escapeOrganizerHtml(scorecard.tirzMeta.number)} Documents &amp; Budgets &#8599;</a>
+                     <a href="${escapeOrganizerHtml(COH_CHAPTER_42_RESOURCES.tirzIndexUrl)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">All TIRZ Boards &#8599;</a>
+                   </div>
+                 </div>`
+              : scorecard.layer === "tirz_districts" && isPinnedRollupId(scorecard.layer, scorecard.id)
+              ? `<div class="scorecard-cm-banner">
+                   <div>
+                     <strong>${escapeOrganizerHtml(scorecard.typeLabel || "Deduplicated TIRZ Rollup")}</strong> &middot; Overlapping zones counted once across buildings, parcels &amp; acreage
+                   </div>
+                   <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem">
+                     <a href="${escapeOrganizerHtml(COH_CHAPTER_42_RESOURCES.tirzIndexUrl)}" target="_blank" rel="noopener noreferrer" class="inline-ext-link">COH TIRZ Directory &amp; Budgets &#8599;</a>
                    </div>
                  </div>`
               : ""
@@ -3955,6 +4069,7 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
         </div>
       </div>
 
+      ${/* Why: Auto-expand and attach full citywide designation rows strictly on council_dist_coh_all (not tirz_coh_all). */ ""}
       <details class="scorecard-policy-sim-details scorecard-section-block no-print"${scorecard.id === "council_dist_coh_all" ? " open" : ""} style="margin-bottom:12px;border:1px solid var(--border-color, rgba(148,163,184,0.28));border-radius:8px;padding:10px 12px;background:rgba(15,23,42,0.18);">
         <summary style="cursor:pointer;font-weight:700;font-size:0.82rem;color:var(--text-primary);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
           <span>⚖️ Demolition Review Age-Threshold, Designation Coverage (Excl. Heritage Districts) &amp; Speculative Clearing Breakdown</span>
@@ -4023,6 +4138,7 @@ export function renderScorecardDetailHtml(scorecard, liveThreats = null, options
             <strong>Local Historic Designation Scope Note:</strong> Strictly excludes Heritage Districts (such as Freedmen's Town Heritage District), which regulate only public infrastructure on City-owned rights-of-way and do not protect private property or any buildings.
           </div>
           ${
+            // Why: Local designation coverage table is computed citywide for council_dist_coh_all only.
             desigRows.length > 0 && scorecard.id === "council_dist_coh_all"
               ? `<div style="overflow-x:auto">
                   <div style="font-size:0.76rem;font-weight:700;margin-bottom:4px;color:var(--text-primary)">Citywide Local Historic Designation Coverage by Parcels &amp; Land Area (Excludes Heritage Districts)</div>

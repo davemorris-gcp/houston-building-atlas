@@ -861,16 +861,17 @@ class AtlasDataClient:
         }
 
     def lookup_scorecard(self, query: str) -> dict[str, Any]:
-        """Look up a neighborhood, historic district, or council district preservation scorecard."""
+        """Look up a neighborhood, historic district, council district, or TIRZ preservation scorecard."""
         q_low = str(query or "").strip().lower()
         sc_doc = self.load_json("neighborhood_scorecards.json", {}) or {}
         matches: list[dict[str, Any]] = []
         seen_keys: set[str] = set()
 
-        # 1. Array schema (`scorecards` + `citywide_scorecard` in neighborhood_scorecards.json)
+        # 1. Array schema (`scorecards` + pinned top-level rollups in neighborhood_scorecards.json)
         card_items: list[dict[str, Any]] = []
-        if isinstance(sc_doc.get("citywide_scorecard"), dict):
-            card_items.append(sc_doc["citywide_scorecard"])
+        for rollup_key in ("citywide_scorecard", "tirz_all_scorecard"):
+            if isinstance(sc_doc.get(rollup_key), dict):
+                card_items.append(sc_doc[rollup_key])
         if isinstance(sc_doc.get("scorecards"), list):
             card_items.extend(c for c in sc_doc["scorecards"] if isinstance(c, dict))
         for card in card_items:

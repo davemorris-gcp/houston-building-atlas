@@ -14,7 +14,7 @@ import {
   resolveSanbornMaterialColors,
   SANBORN_MATERIAL_ITEMS,
   USE_CATEGORY_ITEMS,
-} from "./palettes.js?v=20261113c";
+} from "./palettes.js?v=20261202a";
 import {
   buildAnnexationFilterExpression,
   buildFeatureFilterExpression,
@@ -28,10 +28,12 @@ import {
   featureMatchesLostHoustonFilter,
   getAtlasMaxDecade,
   getAtlasMaxYear,
+  normalizeBoundaryId,
   normalizeComparableAddress,
   resolveActiveAnnexationDecade,
   resolveActiveWardEra,
-} from "./filterStore.js?v=20261113c";
+  toOverlayDataKey,
+} from "./filterStore.js?v=20261202a";
 import {
   METERS_PER_DEGREE_LAT,
   OVERRIDE_MODE_ADDITIVE_POLYGON,
@@ -51,8 +53,8 @@ import {
   isSingleShardReplaceOverride,
   isEntitySuppressedByOverrides,
   loadCuratedOverrides,
-} from "./curatedEdits.js?v=20261113c";
-import { fetchHcadLiveRecord } from "./hcadLink.js?v=20261113c";
+} from "./curatedEdits.js?v=20261202a";
+import { fetchHcadLiveRecord } from "./hcadLink.js?v=20261202a";
 import {
   buildUnifiedParcelCollection,
   collectMinBuildingYearsByHcad,
@@ -61,8 +63,8 @@ import {
   mapHcadStateClassToUseCategory,
   matchHcadParcelFeaturesByAddressQuery,
   normalizeHcad13,
-} from "./hcadViewportParcels.js?v=20261113c";
-import { CH42_BLOCKFACE_ROLE_PROP } from "./preservationOrganizer.js?v=20261113c";
+} from "./hcadViewportParcels.js?v=20261202a";
+import { CH42_BLOCKFACE_ROLE_PROP } from "./preservationOrganizer.js?v=20261202a";
 
 /**
  * Convert Esri JSON polygon rings (clockwise exterior rings with signed shoelace area <= 0
@@ -88,6 +90,226 @@ export function buildPlatPolygonGeometry(rings) {
   return polys.length === 1
     ? { type: "Polygon", coordinates: polys[0] }
     : { type: "MultiPolygon", coordinates: polys };
+}
+
+// Single source of rendering tokens shared by MapLibre WebGL and 2D Canvas TIRZ layers.
+export const TIRZ_OVERLAY_STYLE = Object.freeze({
+  fillColor: "#059669",
+  fillOpacity: 0.07,
+  canvasFillRgba: "rgba(5, 150, 105, 0.07)",
+  lineColor: "#10B981",
+  canvasLineRgba: "rgba(16, 185, 129, 0.88)",
+  lineWidth: 2.1,
+  lineDash: Object.freeze([6, 2, 2, 2]),
+  lineOpacity: 0.88,
+  labelColor: "#6EE7B7",
+  labelHaloColor: "rgba(11, 15, 23, 0.94)",
+  labelMinZoom: 10.2,
+  badgeText: "TIRZ",
+});
+
+function dedupeSortedTirzHits(entries = []) {
+  const sorted = [...entries].sort(
+    (a, b) =>
+      (Number(a.areaDeg2) || 0) - (Number(b.areaDeg2) || 0) ||
+      (Number(a.props?.tirz_number) || 0) - (Number(b.props?.tirz_number) || 0)
+  );
+  const seen = new Set();
+  const out = [];
+  for (const entry of sorted) {
+    const canonId =
+      normalizeBoundaryId("tirz_districts", entry.props?.id) ||
+      String(entry.props?.id || entry.props?.name || "").trim().toLowerCase();
+    if (!canonId || seen.has(canonId)) continue;
+    seen.add(canonId);
+    out.push(entry);
+  }
+  return out;
+}
+
+export function buildFlattenedMultiPolygonCoords(features = []) {
+  const multiCoords = [];
+  for (const f of features) {
+    const g = f?.geometry;
+    if (g?.type === "Polygon" && Array.isArray(g.coordinates)) {
+      multiCoords.push(g.coordinates);
+    } else if (g?.type === "MultiPolygon" && Array.isArray(g.coordinates)) {
+      multiCoords.push(...g.coordinates);
+    }
+  }
+  return multiCoords;
+}
+
+function _pointInRingRay(lng, lat, ring) {
+  if (!Array.isArray(ring) || ring.length < 3) return false;
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = Number(ring[i][0]);
+    const yi = Number(ring[i][1]);
+    const xj = Number(ring[j][0]);
+    const yj = Number(ring[j][1]);
+    const intersect =
+      yi > lat !== yj > lat &&
+      lng < ((xj - xi) * (lat - yi)) / (yj - yi || 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function _ringAbsArea2AndBBox(ring) {
+  let s2 = 0;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  const n = ring.length;
+  for (let i = 0; i < n; i++) {
+    const x0 = Number(ring[i][0]);
+    const y0 = Number(ring[i][1]);
+    if (x0 < minX) minX = x0;
+    if (y0 < minY) minY = y0;
+    if (x0 > maxX) maxX = x0;
+    if (y0 > maxY) maxY = y0;
+    const next = ring[(i + 1) % n];
+    s2 += x0 * Number(next[1]) - Number(next[0]) * y0;
+  }
+  return { absArea2: Math.abs(s2), bbox: [minX, minY, maxX, maxY] };
+}
+
+function _interiorProbePointForRing(ring, bbox) {
+  // Horizontal scanline through midpoints of distinct vertex latitudes finds a point strictly
+  // inside any simple (including concave) ring without touching vertices.
+  const ys = [];
+  for (let i = 0; i < ring.length; i++) {
+    const y = Number(ring[i][1]);
+    if (Number.isFinite(y)) ys.push(y);
+  }
+  ys.sort((a, b) => a - b);
+  const candYs = [(bbox[1] + bbox[3]) * 0.5];
+  for (let i = 0; i + 1 < ys.length; i++) {
+    if (ys[i + 1] - ys[i] > 1e-9) candYs.push((ys[i] + ys[i + 1]) * 0.5);
+  }
+  let bestPt = null;
+  let bestSpan = -1;
+  const maxProbe = Math.min(candYs.length, 48);
+  const step = Math.max(1, Math.floor(candYs.length / maxProbe));
+  for (let ci = 0; ci < candYs.length; ci += step) {
+    const y = candYs[ci];
+    const xs = [];
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = Number(ring[i][0]);
+      const yi = Number(ring[i][1]);
+      const xj = Number(ring[j][0]);
+      const yj = Number(ring[j][1]);
+      if ((yi > y) !== (yj > y)) {
+        xs.push(xi + ((y - yi) * (xj - xi)) / (yj - yi));
+      }
+    }
+    if (xs.length < 2) continue;
+    xs.sort((a, b) => a - b);
+    for (let k = 0; k + 1 < xs.length; k += 2) {
+      const span = xs[k + 1] - xs[k];
+      if (span > bestSpan && span > 1e-11) {
+        const midX = (xs[k] + xs[k + 1]) * 0.5;
+        if (_pointInRingRay(midX, y, ring)) {
+          bestSpan = span;
+          bestPt = [midX, y];
+        }
+      }
+    }
+    if (bestSpan > (bbox[2] - bbox[0]) * 0.05) break;
+  }
+  return bestPt || [Number(ring[0][0]), Number(ring[0][1])];
+}
+
+/**
+ * Builds the exact planar complement GeoJSON FeatureCollection for WebGL polygon isolation masking.
+ * Assigns each exterior ring to the smallest-area enclosing interior hole of another polygon (or to
+ * the world exterior ring if unenclosed), so enclaves inside donut holes (e.g., TIRZ #1 inside TIRZ #16
+ * and TIRZ #14 inside TIRZ #3) stay un-dimmed at arbitrary nesting depth.
+ */
+export function buildIsolationMaskFeatureCollection(isoGeom) {
+  const worldRing = [
+    [-180, -85],
+    [180, -85],
+    [180, 85],
+    [-180, 85],
+    [-180, -85],
+  ];
+  const rawPolys =
+    isoGeom?.type === "Polygon"
+      ? [isoGeom.coordinates]
+      : isoGeom?.type === "MultiPolygon" && Array.isArray(isoGeom.coordinates)
+      ? isoGeom.coordinates
+      : [];
+  const polyEntries = [];
+  const holeEntries = [];
+  for (let pi = 0; pi < rawPolys.length; pi++) {
+    const poly = rawPolys[pi];
+    if (!Array.isArray(poly) || !Array.isArray(poly[0]) || poly[0].length < 3) continue;
+    const outerMeta = _ringAbsArea2AndBBox(poly[0]);
+    if (!(outerMeta.absArea2 > 0)) continue;
+    polyEntries.push({
+      polyIdx: pi,
+      outer: poly[0],
+      absArea2: outerMeta.absArea2,
+      probe: _interiorProbePointForRing(poly[0], outerMeta.bbox),
+    });
+    for (let h = 1; h < poly.length; h++) {
+      const hRing = poly[h];
+      if (!Array.isArray(hRing) || hRing.length < 3) continue;
+      const hMeta = _ringAbsArea2AndBBox(hRing);
+      if (!(hMeta.absArea2 > 0)) continue;
+      holeEntries.push({
+        polyIdx: pi,
+        ring: hRing,
+        absArea2: hMeta.absArea2,
+        bbox: hMeta.bbox,
+        children: [],
+      });
+    }
+  }
+  const worldHoles = [];
+  for (const p of polyEntries) {
+    const [px, py] = p.probe;
+    let bestHole = null;
+    for (const h of holeEntries) {
+      if (h.polyIdx === p.polyIdx) continue;
+      if (h.absArea2 <= p.absArea2) continue;
+      const [minX, minY, maxX, maxY] = h.bbox;
+      if (px < minX || px > maxX || py < minY || py > maxY) continue;
+      if (bestHole && h.absArea2 >= bestHole.absArea2) continue;
+      if (_pointInRingRay(px, py, h.ring)) {
+        bestHole = h;
+      }
+    }
+    if (bestHole) {
+      bestHole.children.push(p.outer);
+    } else {
+      worldHoles.push(p.outer);
+    }
+  }
+  const features = [
+    {
+      type: "Feature",
+      geometry: {
+        type: "Polygon",
+        coordinates: [worldRing, ...worldHoles],
+      },
+      properties: {},
+    },
+  ];
+  for (const h of holeEntries) {
+    features.push({
+      type: "Feature",
+      geometry: {
+        type: "Polygon",
+        coordinates: [h.ring, ...h.children],
+      },
+      properties: {},
+    });
+  }
+  return { type: "FeatureCollection", features };
 }
 
 export const LOST_HOUSTON_RANK_EXPR = ["coalesce", ["to-number", ["get", "symbol_rank"]], 4];
@@ -396,14 +618,14 @@ export class AtlasMapController {
       platWatchRes,
       hahcTrackerRes,
     ] = await Promise.all([
-      fetch("public/data/buildings.geojson?v=20261113c"),
-      fetch("public/data/parcels.geojson?v=20261113c"),
-      fetch("public/data/overlays.json?v=20261113c"),
-      fetch("public/data/pmtiles_manifest.json?v=20261113c").catch(() => null),
+      fetch("public/data/buildings.geojson?v=20261202a"),
+      fetch("public/data/parcels.geojson?v=20261202a"),
+      fetch("public/data/overlays.json?v=20261202a"),
+      fetch("public/data/pmtiles_manifest.json?v=20261202a").catch(() => null),
       loadCuratedOverrides(),
-      fetch("public/data/active_permit_alerts.json?v=20261113c").catch(() => null),
-      fetch("public/data/plat_agenda_monitor.json?v=20261113c").catch(() => null),
-      fetch("public/data/hahc_coa_tracker.json?v=20261113c").catch(() => null),
+      fetch("public/data/active_permit_alerts.json?v=20261202a").catch(() => null),
+      fetch("public/data/plat_agenda_monitor.json?v=20261202a").catch(() => null),
+      fetch("public/data/hahc_coa_tracker.json?v=20261202a").catch(() => null),
     ]);
 
     const buildingsFC = await buildingsRes.json();
@@ -1596,7 +1818,7 @@ export class AtlasMapController {
   _addMapLibreSourcesAndLayers() {
     const overlays = this.overlaysData;
     const cacheBust =
-      (this.pmtilesManifest && this.pmtilesManifest.cache_bust) || "20261113c";
+      (this.pmtilesManifest && this.pmtilesManifest.cache_bust) || "20261202a";
     const pmtilesUrl = new URL(
       `public/data/houston_atlas.pmtiles?v=${encodeURIComponent(cacheBust)}`,
       window.location.href
@@ -1656,6 +1878,14 @@ export class AtlasMapController {
     this.map.addSource("council-districts-labels-src", {
       type: "geojson",
       data: this._buildLabelPointsFeatureCollection(overlays.council_districts),
+    });
+    this.map.addSource("tirz-districts-src", {
+      type: "geojson",
+      data: overlays.tirz_districts || { type: "FeatureCollection", features: [] },
+    });
+    this.map.addSource("tirz-districts-labels-src", {
+      type: "geojson",
+      data: this._buildLabelPointsFeatureCollection(overlays.tirz_districts),
     });
     this.map.addSource("super-neighborhoods-src", {
       type: "geojson",
@@ -1950,6 +2180,28 @@ export class AtlasMapController {
         "line-width": 2.2,
         "line-dasharray": [4, 2],
         "line-opacity": 0.88,
+      },
+    });
+    this.map.addLayer({
+      id: "tirz-districts-fill",
+      type: "fill",
+      source: "tirz-districts-src",
+      layout: { visibility: state.layers?.tirzDistricts ? "visible" : "none" },
+      paint: {
+        "fill-color": TIRZ_OVERLAY_STYLE.fillColor,
+        "fill-opacity": TIRZ_OVERLAY_STYLE.fillOpacity,
+      },
+    });
+    this.map.addLayer({
+      id: "tirz-districts-line",
+      type: "line",
+      source: "tirz-districts-src",
+      layout: { visibility: state.layers?.tirzDistricts ? "visible" : "none" },
+      paint: {
+        "line-color": TIRZ_OVERLAY_STYLE.lineColor,
+        "line-width": TIRZ_OVERLAY_STYLE.lineWidth,
+        "line-dasharray": [...TIRZ_OVERLAY_STYLE.lineDash],
+        "line-opacity": TIRZ_OVERLAY_STYLE.lineOpacity,
       },
     });
     this.map.addLayer({
@@ -3546,6 +3798,26 @@ export class AtlasMapController {
         "text-color": "#7DD3FC",
         "text-halo-color": "rgba(11, 15, 23, 0.94)",
         "text-halo-width": 2.0,
+      },
+    });
+    this.map.addLayer({
+      id: "tirz-districts-label",
+      type: "symbol",
+      source: "tirz-districts-labels-src",
+      minzoom: TIRZ_OVERLAY_STYLE.labelMinZoom,
+      layout: {
+        visibility: state.layers?.tirzDistricts ? "visible" : "none",
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 10.2, 10.2, 14.0, 13.0],
+        "text-letter-spacing": 0.04,
+        "text-max-width": 11,
+        "text-padding": 6,
+      },
+      paint: {
+        "text-color": TIRZ_OVERLAY_STYLE.labelColor,
+        "text-halo-color": TIRZ_OVERLAY_STYLE.labelHaloColor,
+        "text-halo-width": 2.1,
       },
     });
     this.map.addLayer({
@@ -5472,25 +5744,61 @@ export class AtlasMapController {
       return isPointInIsolated(sumLng / n, sumLat / n);
     };
 
-    // If a polygon is isolated over a slippy basemap, dim everything outside the isolated polygon
+    // If a polygon is isolated over a slippy basemap, dim everything outside the isolated polygon.
+    // Why: For overlapping MultiPolygons (such as synthetic tirz_coh_all across 24 overlapping TIRZ pairs),
+    // a single combined evenodd path punches dimmed cutouts inside overlap regions. Punching each polygon
+    // individually via destination-out on an offscreen canvas preserves interior donut holes without inverting overlaps.
     if (isoGeom && !isNoMap) {
       const polys = isoGeom.type === "Polygon" ? [isoGeom.coordinates] : isoGeom.coordinates || [];
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(0, 0, width, height);
-      for (const poly of polys) {
-        if (!Array.isArray(poly) || !poly[0] || poly[0].length < 3) continue;
-        const extRing = poly[0];
-        for (let i = 0; i < extRing.length; i++) {
-          const [sx, sy] = this._lngLatToScreen(extRing[i][0], extRing[i][1], width, height);
-          if (i === 0) ctx.moveTo(sx, sy);
-          else ctx.lineTo(sx, sy);
+      const dimColor = isLightBg ? "rgba(244, 241, 234, 0.88)" : "rgba(13, 17, 23, 0.88)";
+      const usePerPolyCutout =
+        Boolean(iso?.feature?.properties?._mayOverlap || iso?.feature?.properties?.id === "tirz_coh_all") &&
+        polys.length > 1 &&
+        typeof document !== "undefined";
+      if (usePerPolyCutout) {
+        const maskCanvas = document.createElement("canvas");
+        maskCanvas.width = Math.max(1, Math.round(width));
+        maskCanvas.height = Math.max(1, Math.round(height));
+        const mctx = maskCanvas.getContext("2d");
+        if (mctx) {
+          mctx.fillStyle = dimColor;
+          mctx.fillRect(0, 0, width, height);
+          mctx.globalCompositeOperation = "destination-out";
+          mctx.fillStyle = "#000";
+          for (const poly of polys) {
+            if (!Array.isArray(poly) || !poly[0] || poly[0].length < 3) continue;
+            mctx.beginPath();
+            for (const ring of poly) {
+              if (!Array.isArray(ring) || ring.length < 3) continue;
+              for (let i = 0; i < ring.length; i++) {
+                const [sx, sy] = this._lngLatToScreen(ring[i][0], ring[i][1], width, height);
+                if (i === 0) mctx.moveTo(sx, sy);
+                else mctx.lineTo(sx, sy);
+              }
+              mctx.closePath();
+            }
+            mctx.fill("evenodd");
+          }
+          ctx.drawImage(maskCanvas, 0, 0, width, height);
         }
-        ctx.closePath();
+      } else {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, width, height);
+        for (const poly of polys) {
+          if (!Array.isArray(poly) || !poly[0] || poly[0].length < 3) continue;
+          const extRing = poly[0];
+          for (let i = 0; i < extRing.length; i++) {
+            const [sx, sy] = this._lngLatToScreen(extRing[i][0], extRing[i][1], width, height);
+            if (i === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+        }
+        ctx.fillStyle = dimColor;
+        ctx.fill("evenodd");
+        ctx.restore();
       }
-      ctx.fillStyle = isLightBg ? "rgba(244, 241, 234, 0.88)" : "rgba(13, 17, 23, 0.88)";
-      ctx.fill("evenodd");
-      ctx.restore();
     }
 
     if (!isoGeom) {
@@ -5633,6 +5941,20 @@ export class AtlasMapController {
             [5, 3]
           );
         }
+      }
+      if (state.layers.tirzDistricts && this.overlaysData?.tirz_districts) {
+        ctx.save();
+        for (const feat of this.overlaysData.tirz_districts.features || []) {
+          drawPolygonFeature(
+            feat.geometry,
+            TIRZ_OVERLAY_STYLE.canvasFillRgba,
+            TIRZ_OVERLAY_STYLE.canvasLineRgba,
+            TIRZ_OVERLAY_STYLE.lineWidth,
+            [...TIRZ_OVERLAY_STYLE.lineDash]
+          );
+        }
+        ctx.setLineDash([]);
+        ctx.restore();
       }
       if (state.layers.superNeighborhoods && this.overlaysData?.super_neighborhoods) {
         for (const feat of this.overlaysData.super_neighborhoods.features || []) {
@@ -6415,6 +6737,13 @@ export class AtlasMapController {
     if (state.layers.councilDistricts && this.overlaysData?.council_districts) {
       drawBoundaryLabels(this.overlaysData.council_districts.features, 9.8, "#7DD3FC");
     }
+    if (!isoGeom && state.layers.tirzDistricts && this.overlaysData?.tirz_districts) {
+      drawBoundaryLabels(
+        this.overlaysData.tirz_districts.features,
+        TIRZ_OVERLAY_STYLE.labelMinZoom,
+        TIRZ_OVERLAY_STYLE.labelColor
+      );
+    }
     if (state.layers.superNeighborhoods && this.overlaysData?.super_neighborhoods) {
       drawBoundaryLabels(this.overlaysData.super_neighborhoods.features, 10.6, "#BFDBFE");
     }
@@ -6649,6 +6978,7 @@ export class AtlasMapController {
       p.overlay_layer === "platted_subdivisions" ||
       p.overlay_layer === "land_use_protections" ||
       p.overlay_layer === "council_districts" ||
+      p.overlay_layer === "tirz_districts" ||
       p.overlay_layer === "super_neighborhoods" ||
       p.overlay_layer === "historic_wards" ||
       p.overlay_layer === "historic_districts" ||
@@ -6737,6 +7067,11 @@ export class AtlasMapController {
       } else if (p.overlay_layer === "council_districts") {
         const cm = p.council_member ? ` · CM ${p.council_member}` : "";
         badge = `COH Council District ${p.district_letter || p.district_code || ""}${cm}`.trim();
+      } else if (p.overlay_layer === "tirz_districts") {
+        const tzNum = Number(p.tirz_number);
+        badge = Number.isInteger(tzNum) && tzNum > 0
+          ? `COH TIRZ #${tzNum}`
+          : "COH TIRZ Zone";
       } else if (p.overlay_layer === "super_neighborhoods" && p.poly_id) {
         badge = `COH Super Neighborhood #${p.poly_id}`;
       } else if (p.overlay_layer === "historical_waterways") {
@@ -7457,6 +7792,10 @@ export class AtlasMapController {
       !isoGeom && Boolean(state.layers?.councilDistricts)
     );
     setVis(
+      ["tirz-districts-fill", "tirz-districts-line", "tirz-districts-label"],
+      !isoGeom && Boolean(state.layers?.tirzDistricts)
+    );
+    setVis(
       ["super-neighborhoods-fill", "super-neighborhoods-line", "super-neighborhoods-label"],
       !isoGeom && Boolean(state.layers?.superNeighborhoods)
     );
@@ -7518,43 +7857,7 @@ export class AtlasMapController {
     const maskSrc = this.map.getSource("isolation-mask-src");
     const borderSrc = this.map.getSource("isolation-border-src");
     if (isoGeom && maskSrc && borderSrc) {
-      const worldRing = [
-        [-180, -85],
-        [180, -85],
-        [180, 85],
-        [-180, 85],
-        [-180, -85],
-      ];
-      const polys = isoGeom.type === "Polygon" ? [isoGeom.coordinates] : isoGeom.coordinates || [];
-      const outerHoles = [];
-      const islandFeatures = [];
-      for (const poly of polys) {
-        if (!Array.isArray(poly) || !poly[0]) continue;
-        outerHoles.push(poly[0]);
-        for (let h = 1; h < poly.length; h++) {
-          if (Array.isArray(poly[h]) && poly[h].length >= 3) {
-            islandFeatures.push({
-              type: "Feature",
-              geometry: { type: "Polygon", coordinates: [poly[h]] },
-              properties: {},
-            });
-          }
-        }
-      }
-      maskSrc.setData({
-        type: "FeatureCollection",
-        features: [
-          {
-            type: "Feature",
-            geometry: {
-              type: "Polygon",
-              coordinates: [worldRing, ...outerHoles],
-            },
-            properties: {},
-          },
-          ...islandFeatures,
-        ],
-      });
+      maskSrc.setData(buildIsolationMaskFeatureCollection(isoGeom));
       borderSrc.setData({
         type: "FeatureCollection",
         features: [iso.feature],
@@ -7622,6 +7925,7 @@ export class AtlasMapController {
         platted_subdivisions: Boolean(state.layers?.plattedSubdivisions),
         land_use_protections: Boolean(state.layers?.landUseProtections),
         council_districts: Boolean(state.layers?.councilDistricts),
+        tirz_districts: Boolean(state.layers?.tirzDistricts),
         super_neighborhoods: Boolean(state.layers?.superNeighborhoods),
         historic_wards: showWards,
         annexations: showAnnex,
@@ -9474,6 +9778,7 @@ export class AtlasMapController {
     indexLayer(this.overlaysData?.neighborhoods, "neighborhoods");
     indexLayer(this.overlaysData?.super_neighborhoods, "super_neighborhoods");
     indexLayer(this.overlaysData?.council_districts, "council_districts");
+    indexLayer(this.overlaysData?.tirz_districts, "tirz_districts");
     indexLayer(this.overlaysData?.historic_wards, "historic_wards");
     indexLayer(this.overlaysData?.historic_districts, "historic_districts");
     indexLayer(this.overlaysData?.heritage_districts, "heritage_districts");
@@ -9488,6 +9793,10 @@ export class AtlasMapController {
 
   _normalizeBoundaryOverlayKey(rawKey) {
     const k = String(rawKey || "").trim();
+    const stripped = k.replace(/-(fill|line|label)$/i, "").replace(/-/g, "_");
+    if (toOverlayDataKey(stripped, "", "") === "tirz_districts") {
+      return "tirz_districts";
+    }
     const map = {
       lostHouston: "lost_houston",
       lost_houston: "lost_houston",
@@ -10445,6 +10754,12 @@ export class AtlasMapController {
           typeBadge: "Super Nbhd",
           swatchColor: "#818cf8",
         },
+        tirz_districts: {
+          enabled: Boolean(state.layers?.tirzDistricts),
+          priority: 52,
+          typeBadge: TIRZ_OVERLAY_STYLE.badgeText,
+          swatchColor: TIRZ_OVERLAY_STYLE.lineColor,
+        },
         council_districts: {
           enabled: Boolean(state.layers?.councilDistricts),
           priority: 55,
@@ -11387,6 +11702,7 @@ export class AtlasMapController {
     const potentialHdMatches = [];
     const culturalDistMatches = [];
     const holcMatches = [];
+    const tirzMatches = [];
     let snMatch = null;
     let councilMatch = null;
     let wardMatch1903 = null;
@@ -11417,6 +11733,8 @@ export class AtlasMapController {
         snMatch = entry;
       } else if (entry.overlayKey === "council_districts" && !councilMatch) {
         councilMatch = entry;
+      } else if (entry.overlayKey === "tirz_districts") {
+        tirzMatches.push(entry);
       } else if (
         entry.overlayKey === "historic_wards" &&
         Number(entry.props.era || entry.props.ward_era || entry.props.era_year) === 1903 &&
@@ -11435,6 +11753,7 @@ export class AtlasMapController {
     potentialHdMatches.sort((a, b) => a.areaDeg2 - b.areaDeg2);
     culturalDistMatches.sort((a, b) => a.areaDeg2 - b.areaDeg2);
     holcMatches.sort((a, b) => a.areaDeg2 - b.areaDeg2);
+    const dedupedTirzMatches = dedupeSortedTirzHits(tirzMatches);
     const primaryNh = nhMatches[0]?.props?.name || "";
     const primaryPlat = platMatches[0]?.props?.name || "";
     const historicParentMatch =
@@ -11502,6 +11821,10 @@ export class AtlasMapController {
       council_district_code:
         councilMatch?.props?.district_letter || councilMatch?.props?.district_code || "",
       council_district_props: councilMatch?.props || null,
+      tirz_districts: dedupedTirzMatches.map((m) => m.props),
+      tirz_district: dedupedTirzMatches[0]?.props?.name || "",
+      tirz_district_id: dedupedTirzMatches[0]?.props?.id || "",
+      tirz_district_props: dedupedTirzMatches[0]?.props || null,
       historic_ward_id: wardMatch1903?.props?.id || "",
     };
   }
@@ -11633,9 +11956,9 @@ export class AtlasMapController {
     if (!Array.isArray(this.boundarySpatialIndex) || !this.boundarySpatialIndex.length) {
       this._buildBoundarySpatialIndex();
     }
-    const targetId = String(id || "").trim();
-    const targetName = String(name || "").trim().toLowerCase();
     const targetLayer = this._normalizeBoundaryOverlayKey(layerKey);
+    const targetId = normalizeBoundaryId(targetLayer, id);
+    const targetName = String(name || "").trim().toLowerCase();
 
     let matchEntry = null;
     if (targetId) {
@@ -11644,6 +11967,9 @@ export class AtlasMapController {
           String(e.props.id || "") === targetId &&
           (!targetLayer || e.overlayKey === targetLayer)
       );
+      if (!matchEntry && targetId === "tirz_coh_all" && (!targetLayer || targetLayer === "tirz_districts")) {
+        matchEntry = this._buildSyntheticTirzRollupEntry();
+      }
     }
     if (!matchEntry && targetName) {
       // Exact primary name match first
@@ -12010,6 +12336,18 @@ export class AtlasMapController {
           }
           if (Array.isArray(geoCtx.land_use_protections) && geoCtx.land_use_protections.length) {
             mergedProps._land_use_protections = geoCtx.land_use_protections;
+          }
+          if (Array.isArray(geoCtx.tirz_districts) && geoCtx.tirz_districts.length) {
+            mergedProps._tirz_districts = geoCtx.tirz_districts;
+          }
+          if (geoCtx.tirz_district && !mergedProps.tirz_district) {
+            mergedProps.tirz_district = geoCtx.tirz_district;
+          }
+          if (geoCtx.tirz_district_id && !mergedProps._tirz_district_id) {
+            mergedProps._tirz_district_id = geoCtx.tirz_district_id;
+          }
+          if (geoCtx.tirz_district_props && !mergedProps._tirz_district_props) {
+            mergedProps._tirz_district_props = geoCtx.tirz_district_props;
           }
           if (
             (!mergedProps.historic_district ||
@@ -12381,15 +12719,53 @@ export class AtlasMapController {
     });
   }
 
+  _buildSyntheticTirzRollupEntry() {
+    const feats = Array.isArray(this.overlaysData?.tirz_districts?.features)
+      ? this.overlaysData.tirz_districts.features
+      : [];
+    if (!feats.length) return null;
+    const precomputedUnion = this.overlaysData?.tirz_union_geometry;
+    const hasValidUnion =
+      (precomputedUnion?.type === "Polygon" || precomputedUnion?.type === "MultiPolygon") &&
+      Array.isArray(precomputedUnion.coordinates) &&
+      precomputedUnion.coordinates.length > 0;
+    let geom = null;
+    if (hasValidUnion) {
+      geom = precomputedUnion;
+    } else {
+      const multiCoords = buildFlattenedMultiPolygonCoords(feats);
+      if (!multiCoords.length) return null;
+      geom = { type: "MultiPolygon", coordinates: multiCoords };
+    }
+    const meta = this._computeGeometryBBoxAndCentroid(geom);
+    if (!meta) return null;
+    const props = {
+      id: "tirz_coh_all",
+      name: `All Active TIRZs (${feats.length} Zones)`,
+      type: `Deduplicated Rollup (All ${feats.length} Active TIRZs)`,
+      overlay_layer: "tirz_districts",
+      _mayOverlap: !hasValidUnion,
+    };
+    return {
+      overlayKey: "tirz_districts",
+      feature: { type: "Feature", properties: props, geometry: geom },
+      props,
+      bbox: meta.bbox,
+      centroid: [meta.lng, meta.lat],
+      areaDeg2: Math.max(1e-8, (meta.bbox[2] - meta.bbox[0]) * (meta.bbox[3] - meta.bbox[1])),
+    };
+  }
+
   _findBoundaryEntry(spec = {}) {
     if (!Array.isArray(this.boundarySpatialIndex) || !this.boundarySpatialIndex.length) {
       this._buildBoundarySpatialIndex();
     }
+    const targetLayer = this._normalizeBoundaryOverlayKey(spec.layerKey || spec.overlay_layer || "");
     const rawTargetId = String(spec.id || "").trim();
-    const targetId = rawTargetId.replace(
-      /^cd_([a-k])$/i,
-      (_, ch) => `council_dist_${ch.toLowerCase()}`
-    );
+    const targetId = normalizeBoundaryId(targetLayer, rawTargetId);
+    if (targetId === "tirz_coh_all" && (!targetLayer || targetLayer === "tirz_districts")) {
+      return this._buildSyntheticTirzRollupEntry();
+    }
     const targetName = String(spec.name || spec.id || "").trim().toLowerCase();
     const stripDistrictSuffix = (s) =>
       String(s || "")
@@ -12399,7 +12775,6 @@ export class AtlasMapController {
         .replace(/\s+super\s+neighborhood$/i, "")
         .trim();
     const strippedTargetName = stripDistrictSuffix(targetName);
-    const targetLayer = this._normalizeBoundaryOverlayKey(spec.layerKey || spec.overlay_layer || "");
     const eraYear = spec.eraYear || spec.era || null;
 
     let matchEntry = null;

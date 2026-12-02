@@ -624,8 +624,8 @@ test("IT-2 & IT-4: Scorecards/HOLC rollups align cleanly and Source Cohort filte
   const rawDistC = scorecardsDoc.scorecards.find((s) => s.id === "council_dist_c");
   const decD = decodeScorecardRecord(rawDistD, scorecardsDoc);
   const decC = decodeScorecardRecord(rawDistC, scorecardsDoc);
-  assert.equal(decD.lost_houston_count ?? rawDistD.lhc, 73);
-  assert.equal(decC.lost_houston_count ?? rawDistC.lhc, 178);
+  assert.equal(decD.lost_houston_count ?? rawDistD.lhc, 75);
+  assert.equal(decC.lost_houston_count ?? rawDistC.lhc, 179);
   assert.equal(rawDistD.dmt, 1644);
   assert.equal(rawDistC.dmt, 2641);
 

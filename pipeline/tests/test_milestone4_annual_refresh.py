@@ -5018,3 +5018,220 @@ def test_reg_pass4_review_fixes(tmp_path: Path) -> None:
     assert sz_with - sz_without == 4096
 
 
+# ---------------------------------------------------------------------------
+# PY-4, PY-5 & PY-6: TIRZ Offline Rebuild Modes, Atomic Budget Abort & Cache Staging
+# ---------------------------------------------------------------------------
+
+
+def _make_synth_tirz_fc(base_lon: float = -95.40, base_lat: float = 29.76) -> dict[str, Any]:
+    sitenos = [n for n in range(1, 29) if n != 4]
+    feats = []
+    for idx, sn in enumerate(sitenos):
+        if sn == 1:
+            geom = make_wgs84_box(-95.3900, 29.7800, half_w_deg=0.0020, half_h_deg=0.0020)
+        else:
+            geom = make_wgs84_box(base_lon - 0.15 + idx * 0.008, base_lat - 0.12, half_w_deg=0.0015, half_h_deg=0.0015)
+        feats.append({
+            "type": "Feature",
+            "properties": {"SITENO": sn, "NAME": f"ZONE {sn}", "CREATED_USER": "SHOULD_STRIP"},
+            "geometry": geom,
+        })
+    return {"type": "FeatureCollection", "features": feats}
+
+
+def _seed_minimal_scorecards_env(root: Path, tax_year: int = 2026) -> tuple[Path, Path]:
+    sc_cache = root / "cache"
+    sc_data = root / "data"
+    (sc_cache / "aligned_ndjson").mkdir(parents=True)
+    sc_data.mkdir(parents=True)
+
+    dist_poly_wgs = make_wgs84_box(-95.3900, 29.7800, half_w_deg=0.0025, half_h_deg=0.0025)
+    write_synthetic_roll_zips(
+        sc_cache,
+        tax_year=tax_year,
+        real_acct_rows=[
+            {
+                "acct": "0080000000001",
+                "yr": str(tax_year),
+                "mailto": "TEST OWNER ONE",
+                "site_addr_1": "600 HEIGHTS BLVD",
+                "site_addr_2": "HOUSTON",
+                "str_num": "600",
+                "str": "HEIGHTS",
+                "str_sfx": "BLVD",
+                "state_class": "A1",
+                "yr_impr": "1925",
+                "bld_ar": "1900",
+                "land_ar": "6600",
+                "lgl_1": "LOT 1 BLK 1",
+                "lgl_2": "TEST SEC 1",
+            },
+        ],
+        building_res_rows=[
+            {"acct": "0080000000001", "bld_num": "1", "date_erected": "1925", "dscr": "Good", "structure_dscr": "SFR", "property_use_cd": "A1", "im_sq_ft": "1900"},
+        ],
+        permits_rows=[],
+        parcel_records=[
+            ("0080000000001", wgs84_poly_to_2278(make_wgs84_box(-95.3900, 29.7800))),
+        ],
+    )
+    b1 = make_building_feature("0080000000001", -95.3900, 29.7800, year_built=1925, address="600 HEIGHTS BLVD")
+    with open(sc_cache / "aligned_ndjson" / "buildings_nw_e.geojsonseq", "wb") as fh:
+        fh.write(b"\x1e" + json.dumps(b1).encode("utf-8") + b"\n")
+    for q_empty in ("nw_w", "ne", "sw", "se"):
+        (sc_cache / "aligned_ndjson" / f"buildings_{q_empty}.geojsonseq").write_bytes(b"")
+
+    cd_features = []
+    for idx_cd, letter in enumerate("ABCDEFGHIJK"):
+        geom_cd = (
+            dist_poly_wgs
+            if letter == "C"
+            else make_wgs84_box(-95.60 + idx_cd * 0.01, 29.60, half_w_deg=0.0020, half_h_deg=0.0020)
+        )
+        cd_features.append({"type": "Feature", "geometry": geom_cd, "properties": {"DISTRICT": letter}})
+    write_compact_json(sc_cache / "coh_council_districts_2024.geojson", {"type": "FeatureCollection", "features": cd_features})
+
+    empty_fc = {"type": "FeatureCollection", "features": []}
+    overlays = {
+        k: dict(empty_fc)
+        for k in (
+            "landmarks",
+            "historic_districts",
+            "heritage_districts",
+            "nrhp_districts",
+            "nrhp_properties",
+            "thc_markers",
+            "annexations",
+            "good_brick_awards",
+            "neighborhoods",
+            "super_neighborhoods",
+            "council_districts",
+            "historic_wards",
+            "platted_subdivisions",
+            "land_use_protections",
+            "lost_houston",
+        )
+    }
+    write_compact_json(sc_data / "overlays.json", overlays)
+    write_compact_json(sc_data / "search_index.json", [])
+    write_compact_json(sc_data / "curated_overrides.json", {"schema_version": 2, "overrides": {}})
+    return sc_cache, sc_data
+
+
+def test_py_4_and_py_5_tirz_offline_modes_and_atomic_budget_abort(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify fetch_network=False across all 3 TIRZ cache states plus atomic pre-write byte-budget abort."""
+    import urllib.request
+    from atlas_pipeline import build_neighborhood_scorecards as bsc
+
+    def _forbid_urlopen(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("Live network call forbidden during fetch_network=False test")
+
+    monkeypatch.setattr(urllib.request, "urlopen", _forbid_urlopen)
+
+    # State (a): coh_tirz_2026.geojson present in cache_dir
+    cache_a, data_a = _seed_minimal_scorecards_env(tmp_path / "state_a")
+    write_compact_json(cache_a / "coh_tirz_2026.geojson", _make_synth_tirz_fc())
+    payload_a = bsc.main(cache_dir=cache_a, data_dir=data_a, tax_year=2026, fetch_network=False)
+    tirz_cards_a = [c for c in payload_a["scorecards"] if c["ly"] == "tirz_districts"]
+    assert len(tirz_cards_a) == 27
+    assert payload_a["tirz_all_scorecard"]["id"] == "tirz_coh_all"
+    assert payload_a["tirz_all_scorecard"]["bc"] == 1
+    assert "tz" not in payload_a["tirz_all_scorecard"]
+    ov_a = json.loads((data_a / "overlays.json").read_text(encoding="utf-8"))
+    assert len(ov_a["tirz_districts"]["features"]) == 27
+    assert "CREATED_USER" not in ov_a["tirz_districts"]["features"][0]["properties"]
+
+    # State (b): cache absent, overlays.json holds prior tirz_districts with stale non-zero stats (one must reset to 0)
+    cache_b, data_b = _seed_minimal_scorecards_env(tmp_path / "state_b")
+    ov_b_seed = json.loads((data_b / "overlays.json").read_text(encoding="utf-8"))
+    stale_tirz_feats = [
+        {
+            "type": "Feature",
+            "geometry": make_wgs84_box(-95.3900, 29.7800, half_w_deg=0.0020, half_h_deg=0.0020),
+            "properties": {
+                "id": "tirz_01",
+                "tirz_number": 1,
+                "name": "TIRZ 1: St. George Place",
+                "short_name": "St. George Place",
+                "label_lng": -95.39,
+                "label_lat": 29.78,
+                "building_count": 999,
+            },
+        },
+        {
+            "type": "Feature",
+            "geometry": make_wgs84_box(-95.5500, 29.6200, half_w_deg=0.0015, half_h_deg=0.0015),
+            "properties": {
+                "id": "tirz_02",
+                "tirz_number": 2,
+                "name": "TIRZ 2: Midtown",
+                "short_name": "Midtown",
+                "label_lng": -95.55,
+                "label_lat": 29.62,
+                "building_count": 777,
+                "pre_1940_count": 333,
+            },
+        },
+    ]
+    ov_b_seed["tirz_districts"] = {"type": "FeatureCollection", "features": stale_tirz_feats}
+    write_compact_json(data_b / "overlays.json", ov_b_seed)
+    payload_b = bsc.main(cache_dir=cache_b, data_dir=data_b, tax_year=2026, fetch_network=False)
+    ov_b_after = json.loads((data_b / "overlays.json").read_text(encoding="utf-8"))
+    by_id_b = {f["properties"]["id"]: f["properties"] for f in ov_b_after["tirz_districts"]["features"]}
+    assert by_id_b["tirz_01"]["building_count"] == 1
+    assert by_id_b["tirz_02"]["building_count"] == 0, "Stale non-zero building_count must reset to 0"
+    assert by_id_b["tirz_02"]["pre_1940_count"] == 0
+    assert payload_b["tirz_all_scorecard"]["nm"] == "All Active TIRZs (2 Zones)"
+
+    # State (c): both cache and overlays["tirz_districts"] absent -> completes cleanly without empty FeatureCollection
+    cache_c, data_c = _seed_minimal_scorecards_env(tmp_path / "state_c")
+    payload_c = bsc.main(cache_dir=cache_c, data_dir=data_c, tax_year=2026, fetch_network=False)
+    assert "tirz_all_scorecard" not in payload_c
+    ov_c_after = json.loads((data_c / "overlays.json").read_text(encoding="utf-8"))
+    assert "tirz_districts" not in ov_c_after
+
+    # PY-5: Atomic pre-write byte-budget abort leaves existing overlays.json, search_index.json, and scorecards untouched
+    ov_before = (data_a / "overlays.json").read_bytes()
+    sidx_before = (data_a / "search_index.json").read_bytes()
+    sc_before = (data_a / "neighborhood_scorecards.json").read_bytes()
+    monkeypatch.setattr(bsc, "MAX_SCORECARDS_JSON_BYTES", 100)
+    with pytest.raises(RuntimeError, match="budget"):
+        bsc.main(cache_dir=cache_a, data_dir=data_a, tax_year=2026, fetch_network=False)
+    assert (data_a / "overlays.json").read_bytes() == ov_before
+    assert (data_a / "search_index.json").read_bytes() == sidx_before
+    assert (data_a / "neighborhood_scorecards.json").read_bytes() == sc_before
+    assert list(data_a.glob("*.staged.*.tmp")) == []
+
+
+def test_py_6_staged_cache_view_stages_coh_tirz_2026(tmp_path: Path) -> None:
+    """Verify StagedRollPromotion.populate_cache_view stages coh_tirz_2026.geojson when present and handles absence cleanly."""
+    from atlas_pipeline.schema import RollContext
+    from atlas_pipeline.update_annual_hcad_roll import StagedRollPromotion
+
+    for include_tirz in (True, False):
+        case_dir = tmp_path / ("with_tirz" if include_tirz else "without_tirz")
+        cdir = case_dir / "cache"
+        ddir = case_dir / "data"
+        (cdir / "aligned_ndjson").mkdir(parents=True)
+        ddir.mkdir(parents=True)
+        for q in QUAD_NAMES:
+            (cdir / "aligned_ndjson" / f"buildings_{q}.geojsonseq").write_bytes(b"")
+        (cdir / "coh_council_districts_2024.geojson").write_text('{"type":"FeatureCollection","features":[]}', encoding="utf-8")
+        if include_tirz:
+            (cdir / "coh_tirz_2026.geojson").write_text('{"type":"FeatureCollection","features":[{"id":"tirz_01"}]}', encoding="utf-8")
+
+        ctx = RollContext(tax_year=2027, cache_bust="20270901x", cache_dir=cdir, output_dir=ddir)
+        prom = StagedRollPromotion(ctx)
+        prom.reset_staging_dirs()
+        prom.populate_cache_view(dirty_quadrants=set())
+
+        assert (prom.staged_cache_view / "coh_council_districts_2024.geojson").exists()
+        staged_tirz = prom.staged_cache_view / "coh_tirz_2026.geojson"
+        assert staged_tirz.exists() is include_tirz
+        if include_tirz:
+            assert json.loads(staged_tirz.read_text(encoding="utf-8"))["features"] == [{"id": "tirz_01"}]
+
+
+

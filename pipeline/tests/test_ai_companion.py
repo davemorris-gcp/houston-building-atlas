@@ -347,3 +347,125 @@ def test_query_atlas_python_skill_shorthand_confidentiality_and_live_queries(
 
     sc_res = live_client.lookup_scorecard("Old Sixth Ward")
     assert sc_res["match_count"] >= 1
+
+    tirz_all_res = live_client.lookup_scorecard("tirz_coh_all")
+    assert tirz_all_res["match_count"] == 1
+    assert tirz_all_res["matches"][0]["layer"] == "tirz_districts"
+    assert tirz_all_res["matches"][0]["id"] == "tirz_coh_all"
+    tirz_all_name_res = live_client.lookup_scorecard("All Active TIRZs")
+    assert any(m["id"] == "tirz_coh_all" for m in tirz_all_name_res["matches"])
+
+
+def test_py_7_ai_companion_tirz_populated_and_legacy_absent(tmp_path: Path) -> None:
+    """Verify build_llms_txt_content & build_llms_full_txt_content with 27 TIRZs + rollup and on legacy TIRZ-absent fixtures."""
+    base = "https://davemorris-gcp.github.io/houston-building-atlas/"
+
+    # 1. Fixture WITH tirz_all_scorecard + 27 active TIRZs in intentionally scrambled order
+    data_with = tmp_path / "with_tirz"
+    data_with.mkdir(parents=True)
+    (data_with / "stats_summary.json").write_text(
+        json.dumps({"total_buildings": 1507897, "dated_buildings": 1507897}),
+        encoding="utf-8",
+    )
+    sitenos_scrambled = [28, 10, 2, 13, 1, 3] + [n for n in range(5, 28) if n not in (10, 13)]
+    sc_rows = [
+        {
+            "id": f"tirz_{n:02d}",
+            "ly": "tirz_districts",
+            "nm": f"TIRZ {n}: Zone {n}",
+            "tz": n,
+            "bc": 100 + n,
+            "p40": 10 + n,
+            "plm": 2,
+            "hdp": 3,
+            "dmt": 1,
+        }
+        for n in sitenos_scrambled
+    ]
+    scorecards_with = {
+        "schema_version": "1.0",
+        "tirz_all_scorecard": {
+            "id": "tirz_coh_all",
+            "ly": "tirz_districts",
+            "nm": "All Active TIRZs (27 Zones)",
+            "bc": 58220,
+            "p40": 5435,
+            "plm": 99,
+            "hdp": 400,
+            "dmt": 1006,
+        },
+        "scorecards": sc_rows,
+    }
+    (data_with / "neighborhood_scorecards.json").write_text(json.dumps(scorecards_with), encoding="utf-8")
+
+    llms_txt = build_llms_txt_content(data_dir=data_with, base_url=base)
+    assert "#scorecard=tirz_districts:tirz_13" in llms_txt
+    assert "#scorecard=tirz_districts:tirz_coh_all" in llms_txt
+    assert "#layers=tirz_districts" in llms_txt
+    assert "\u2014" not in llms_txt and "\u2013" not in llms_txt
+
+    llms_full = build_llms_full_txt_content(data_dir=data_with, base_url=base)
+    assert "### City of Houston Tax Increment Reinvestment Zone (TIRZ) Preservation Scorecards" in llms_full
+    assert "\u2014" not in llms_full and "\u2013" not in llms_full
+    expected_ids = ["tirz_coh_all"] + [f"tirz_{n:02d}" for n in range(1, 29) if n != 4]
+    positions = []
+    for tid in expected_ids:
+        marker = f"| `{tid}` |"
+        pos = llms_full.find(marker)
+        assert pos != -1, f"Missing TIRZ row {tid} in llms-full.txt"
+        assert f"#scorecard=tirz_districts:{tid})" in llms_full
+        positions.append(pos)
+    assert positions == sorted(positions), "TIRZ rows in llms-full.txt must place tirz_coh_all first, then 1..3, 5..28 numerically"
+
+    # 2. Legacy fixture WITHOUT any TIRZ keys -> succeeds cleanly with no KeyError/TypeError
+    data_legacy = tmp_path / "legacy"
+    data_legacy.mkdir(parents=True)
+    (data_legacy / "stats_summary.json").write_text(
+        json.dumps({"total_buildings": 100, "dated_buildings": 100}),
+        encoding="utf-8",
+    )
+    (data_legacy / "neighborhood_scorecards.json").write_text(
+        json.dumps({"schema_version": "1.0", "scorecards": []}),
+        encoding="utf-8",
+    )
+    llms_legacy = build_llms_full_txt_content(data_dir=data_legacy, base_url=base)
+    assert "COH_TIRZ_2026" not in llms_legacy
+    assert "27 TIRZ" not in llms_legacy
+
+    # 3. Dynamic active TIRZ count in build_llms_txt_content & legacy _tirz_sort_key fallback without tz
+    from atlas_pipeline.build_ai_companion import _tirz_sort_key
+
+    legacy_rows = [
+        ("tirz_10", {"nm": "TIRZ 10"}),
+        ("tirz_2", {"nm": "TIRZ 2"}),
+        ("tirz_unnumbered", {"nm": "Other"}),
+        ("tirz_28", {"tz": None, "nm": "TIRZ 28"}),
+        ("tirz_1", {"tirz_number": 1, "nm": "TIRZ 1"}),
+    ]
+    assert [k for k, _ in sorted(legacy_rows, key=_tirz_sort_key)] == [
+        "tirz_1",
+        "tirz_2",
+        "tirz_10",
+        "tirz_28",
+        "tirz_unnumbered",
+    ]
+
+    data_three = tmp_path / "three_tirz"
+    data_three.mkdir(parents=True)
+    (data_three / "stats_summary.json").write_text(json.dumps({"total_buildings": 100}), encoding="utf-8")
+    (data_three / "neighborhood_scorecards.json").write_text(
+        json.dumps({
+            "schema_version": "1.0",
+            "scorecards": [
+                {"id": "tirz_01", "ly": "tirz_districts", "nm": "TIRZ 1"},
+                {"id": "tirz_02", "ly": "tirz_districts", "nm": "TIRZ 2"},
+                {"id": "tirz_13", "ly": "tirz_districts", "nm": "TIRZ 13"},
+            ],
+        }),
+        encoding="utf-8",
+    )
+    llms_three = build_llms_txt_content(data_dir=data_three, base_url=base)
+    assert "11 Council District & 3 TIRZ scorecards" in llms_three
+    assert "(`3` Active Zones)" in llms_three
+
+

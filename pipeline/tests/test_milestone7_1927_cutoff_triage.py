@@ -1071,7 +1071,7 @@ def test_it3_rp4_df1_13tab_google_sheet_batches_sibling_sync_and_b6_isolation(tm
     assert updated_tmp_alerts["annual_benchmarks"]["policy_impact_brief"] == synced
 
     c100_synced = next(r for r in synced["standing_buildings_by_age"] if r["id"] == "100_plus")
-    assert c100_synced["standing_count"] == 13686
+    assert c100_synced["standing_count"] == 13983
     assert "\u2014" not in tmp_py.read_text(encoding="utf-8")
     assert "\u2014" not in tmp_js.read_text(encoding="utf-8")
     assert "# BEGIN DEFAULT_POLICY_IMPACT_BRIEF" in tmp_py.read_text(encoding="utf-8")
