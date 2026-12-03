@@ -18,7 +18,7 @@ import {
   computePublicPlatSuggestedTier,
   deriveLegacyTierFromParcel,
   migrateLegacyTierToParcelFields,
-} from "./parcelMonitoringModel.js?v=20261202a";
+} from "./parcelMonitoringModel.js?v=20261203a";
 
 export {
   classifyProtectionLevel,

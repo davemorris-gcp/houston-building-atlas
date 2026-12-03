@@ -23727,21 +23727,17 @@
           "1807 CROCKETT ST"
         ],
         "primaryAddress": "1807 CROCKETT ST",
-        "earliestYearBuilt": 1930,
-        "allYearsBuilt": [
-          1930
-        ],
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
         "parcelBreakdown": [
           {
             "hcad": "0051290000009",
             "address": "1807 CROCKETT ST",
             "buildingName": "",
-            "oldestYearBuilt": 1930,
-            "allYearsBuilt": [
-              1930
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
+            "oldestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "usedCuratedOverride": true,
+            "isVacant": true
           }
         ],
         "owner": "RPS FAMILY MANAGEMENT LLC",
@@ -23775,10 +23771,9 @@
         "originalReason": "In a city historic district (High First Ward Historic District).",
         "overriddenFromOut": false,
         "flags": [
-          "split",
-          "pre1976"
+          "split"
         ],
-        "score": 7,
+        "score": 3,
         "code": "C2",
         "inCity": true
       },
@@ -28649,21 +28644,17 @@
           "5617 ANNUNCIATION ST"
         ],
         "primaryAddress": "5617 ANNUNCIATION ST",
-        "earliestYearBuilt": 1950,
-        "allYearsBuilt": [
-          1950
-        ],
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
         "parcelBreakdown": [
           {
             "hcad": "0760510010040",
             "address": "5617 ANNUNCIATION ST",
             "buildingName": "",
-            "oldestYearBuilt": 1950,
-            "allYearsBuilt": [
-              1950
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
+            "oldestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "usedCuratedOverride": true,
+            "isVacant": true
           }
         ],
         "owner": "SILVA J FRANCISCO & M ANGELICA",
@@ -28687,7 +28678,8 @@
         "smlsProtections": [],
         "hasActivePermit": false,
         "activePermitHeadline": "",
-        "suggestedTier": "2"
+        "suggestedTier": "3",
+        "confirmedVacant": true
       },
       "_c": {
         "group": "check",
@@ -28696,10 +28688,9 @@
         "overriddenFromOut": false,
         "flags": [
           "deferred",
-          "split",
-          "pre1976"
+          "split"
         ],
-        "score": 8,
+        "score": 4,
         "code": "C2R",
         "inCity": true
       },
@@ -60319,21 +60310,17 @@
               "5603 BACHER ST"
             ],
             "primaryAddress": "5603 BACHER ST",
-            "earliestYearBuilt": 1933,
-            "allYearsBuilt": [
-              1933
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0381770000024",
                 "address": "5603 BACHER ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1933,
-                "allYearsBuilt": [
-                  1933
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "ENDEAVOR ONE S LLC",
@@ -60357,7 +60344,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "1"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -60366,10 +60354,9 @@
             "overriddenFromOut": false,
             "flags": [
               "hearing",
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 9,
+            "score": 5,
             "code": "C3N",
             "inCity": true
           },
@@ -65688,21 +65675,17 @@
               "134 W LITTLE YORK RD"
             ],
             "primaryAddress": "134 W LITTLE YORK RD",
-            "earliestYearBuilt": 1970,
-            "allYearsBuilt": [
-              1970
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0780850010001",
                 "address": "134 W LITTLE YORK RD",
                 "buildingName": "",
-                "oldestYearBuilt": 1970,
-                "allYearsBuilt": [
-                  1970
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "CROSS LEGACY ENTERPRISES LLC",
@@ -65726,7 +65709,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "2"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -65735,10 +65719,9 @@
             "overriddenFromOut": false,
             "flags": [
               "use",
-              "reserve",
-              "pre1976"
+              "reserve"
             ],
-            "score": 7,
+            "score": 3,
             "code": "C3F",
             "inCity": true
           },
@@ -85335,9 +85318,8 @@
               "2507 CANAL ST"
             ],
             "primaryAddress": "2501 CANAL ST; 2507 CANAL ST",
-            "earliestYearBuilt": 1925,
+            "earliestYearBuilt": 1930,
             "allYearsBuilt": [
-              1925,
               1930
             ],
             "parcelBreakdown": [
@@ -85345,12 +85327,10 @@
                 "hcad": "0231000000006",
                 "address": "2501 CANAL ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1925,
-                "allYearsBuilt": [
-                  1925
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               },
               {
                 "hcad": "0231000000007",
@@ -86517,21 +86497,17 @@
               "5603 BACHER ST"
             ],
             "primaryAddress": "5603 BACHER ST",
-            "earliestYearBuilt": 1933,
-            "allYearsBuilt": [
-              1933
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0381770000024",
                 "address": "5603 BACHER ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1933,
-                "allYearsBuilt": [
-                  1933
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "ENDEAVOR ONE S LLC",
@@ -86555,7 +86531,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "1"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -86564,10 +86541,9 @@
             "overriddenFromOut": false,
             "flags": [
               "variance",
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 9,
+            "score": 5,
             "code": "C2R",
             "inCity": true
           },
@@ -102882,21 +102858,17 @@
               "5617 ANNUNCIATION ST"
             ],
             "primaryAddress": "5617 ANNUNCIATION ST",
-            "earliestYearBuilt": 1950,
-            "allYearsBuilt": [
-              1950
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0760510010040",
                 "address": "5617 ANNUNCIATION ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1950,
-                "allYearsBuilt": [
-                  1950
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "SILVA J FRANCISCO & M ANGELICA",
@@ -102920,7 +102892,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "2"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -102928,10 +102901,9 @@
             "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 7,
+            "score": 3,
             "code": "C2R",
             "inCity": true
           },
@@ -120153,9 +120125,8 @@
               "2507 CANAL ST"
             ],
             "primaryAddress": "2501 CANAL ST; 2507 CANAL ST",
-            "earliestYearBuilt": 1925,
+            "earliestYearBuilt": 1930,
             "allYearsBuilt": [
-              1925,
               1930
             ],
             "parcelBreakdown": [
@@ -120163,12 +120134,10 @@
                 "hcad": "0231000000006",
                 "address": "2501 CANAL ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1925,
-                "allYearsBuilt": [
-                  1925
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               },
               {
                 "hcad": "0231000000007",
@@ -120802,21 +120771,17 @@
               "5603 BACHER ST"
             ],
             "primaryAddress": "5603 BACHER ST",
-            "earliestYearBuilt": 1933,
-            "allYearsBuilt": [
-              1933
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0381770000024",
                 "address": "5603 BACHER ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1933,
-                "allYearsBuilt": [
-                  1933
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "ENDEAVOR ONE S LLC",
@@ -120840,7 +120805,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "1"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -120850,10 +120816,9 @@
             "flags": [
               "variance",
               "deferred",
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 10,
+            "score": 6,
             "code": "C2R",
             "inCity": true
           },
@@ -143141,21 +143106,17 @@
               "1807 CROCKETT ST"
             ],
             "primaryAddress": "1807 CROCKETT ST",
-            "earliestYearBuilt": 1930,
-            "allYearsBuilt": [
-              1930
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0051290000009",
                 "address": "1807 CROCKETT ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1930,
-                "allYearsBuilt": [
-                  1930
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "RPS FAMILY MANAGEMENT LLC",
@@ -143189,10 +143150,9 @@
             "originalReason": "In a city historic district (High First Ward Historic District).",
             "overriddenFromOut": false,
             "flags": [
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 7,
+            "score": 3,
             "code": "C2R",
             "inCity": true
           },
@@ -153474,21 +153434,17 @@
               "5617 ANNUNCIATION ST"
             ],
             "primaryAddress": "5617 ANNUNCIATION ST",
-            "earliestYearBuilt": 1950,
-            "allYearsBuilt": [
-              1950
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0760510010040",
                 "address": "5617 ANNUNCIATION ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1950,
-                "allYearsBuilt": [
-                  1950
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "SILVA J FRANCISCO & M ANGELICA",
@@ -153512,7 +153468,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "2"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -153520,10 +153477,9 @@
             "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 7,
+            "score": 3,
             "code": "C2R",
             "inCity": true
           },
@@ -187371,21 +187327,17 @@
               "1807 CROCKETT ST"
             ],
             "primaryAddress": "1807 CROCKETT ST",
-            "earliestYearBuilt": 1930,
-            "allYearsBuilt": [
-              1930
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0051290000009",
                 "address": "1807 CROCKETT ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1930,
-                "allYearsBuilt": [
-                  1930
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "RPS FAMILY MANAGEMENT LLC",
@@ -187419,10 +187371,9 @@
             "originalReason": "In a city historic district (High First Ward Historic District).",
             "overriddenFromOut": false,
             "flags": [
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 7,
+            "score": 3,
             "code": "C2",
             "inCity": true
           },
@@ -192293,21 +192244,17 @@
               "5617 ANNUNCIATION ST"
             ],
             "primaryAddress": "5617 ANNUNCIATION ST",
-            "earliestYearBuilt": 1950,
-            "allYearsBuilt": [
-              1950
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0760510010040",
                 "address": "5617 ANNUNCIATION ST",
                 "buildingName": "",
-                "oldestYearBuilt": 1950,
-                "allYearsBuilt": [
-                  1950
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "SILVA J FRANCISCO & M ANGELICA",
@@ -192331,7 +192278,8 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "2"
+            "suggestedTier": "3",
+            "confirmedVacant": true
           },
           "_c": {
             "group": "check",
@@ -192340,10 +192288,9 @@
             "overriddenFromOut": false,
             "flags": [
               "deferred",
-              "split",
-              "pre1976"
+              "split"
             ],
-            "score": 8,
+            "score": 4,
             "code": "C2R",
             "inCity": true
           },

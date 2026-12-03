@@ -28,9 +28,11 @@ import inspect
 import io
 import json
 import re
+import socket
 import ssl
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -1685,16 +1687,19 @@ def fetch_dshs_houston_notifications(
     *,
     return_status: bool = False,
     prev_dshs_cache: dict | None = None,
+    retry_delays: tuple[float, ...] = (5.0, 15.0, 30.0),
 ):
     """
     Query Texas DSHS Online Asbestos Notification System for Houston (Harris County = 101,
     Houston = 25185) and extract full PDF details for any notification matching an Atlas parcel.
-    Includes retry logic for transient Texas DSHS portal latency.
+    Includes stepped retry backoff for transient Texas DSHS DNS and portal hiccups.
     """
     first_html = None
     opener = None
     last_err = ""
-    for attempt in range(1, 4):
+    last_is_dns = False
+    total_attempts = 1 + len(retry_delays)
+    for attempt in range(1, total_attempts + 1):
         cj = http.cookiejar.CookieJar()
         opener = urllib.request.build_opener(
             urllib.request.HTTPCookieProcessor(cj),
@@ -1729,14 +1734,35 @@ def fetch_dshs_houston_notifications(
                 }
             ).encode()
             r = opener.open(f"{DSHS_BASE_URL}/notificationSearchAction.do", data=search_data, timeout=45)
-            first_html = r.read().decode("utf-8", errors="ignore")
+            body_html = r.read().decode("utf-8", errors="ignore")
+            if not body_html or not body_html.strip():
+                raise ValueError("empty response")
+            first_html = body_html
             break
         except Exception as e:
             last_err = str(e)
-            print(f"  [WARN] DSHS search attempt {attempt}/3 failed: {e}", flush=True)
+            last_is_dns = isinstance(e, socket.gaierror) or isinstance(
+                getattr(e, "reason", None), socket.gaierror
+            )
+            print(f"  [WARN] DSHS search attempt {attempt}/{total_attempts} failed: {e}", flush=True)
+            if attempt <= len(retry_delays):
+                delay_s = float(retry_delays[attempt - 1])
+                if delay_s > 0:
+                    time.sleep(delay_s)
 
     if not first_html or opener is None:
-        fail_msg = f"DSHS asbestos portal unreachable after 3 attempts ({last_err or 'empty response'})"
+        is_dns_err = last_is_dns or bool(
+            re.search(
+                r"name or service not known|temporary failure in name resolution|nodename nor servname",
+                last_err,
+                re.I,
+            )
+        )
+        kind_note = "transient DNS failure: " if is_dns_err else ""
+        fail_msg = (
+            f"DSHS asbestos portal unreachable after {total_attempts} attempts "
+            f"({kind_note}{last_err or 'empty response'})"
+        )
         return ([], True, fail_msg) if return_status else []
 
     pages_html = [first_html]

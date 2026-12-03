@@ -929,6 +929,91 @@ def _collect_valid_year(val: object) -> int | None:
     return None
 
 
+def _is_demolished_or_vacant_override(ov: dict | None) -> bool:
+    """Return True when a curated override marks a parcel demolished or vacant.
+
+    Handles both compiled ``curated_overrides.json`` rows (``suppress_only: True``)
+    and raw ``Approved_Edits`` backup rows exported with ``year_built == "0"`` plus
+    demolition/vacant markers, without misclassifying unknown-year standing campus
+    structures (``year_built == 0`` with no demolition markers).
+    """
+    if not isinstance(ov, dict):
+        return False
+    if ov.get("suppress_only") is True or ov.get("is_demolished") is True:
+        return True
+    if str(ov.get("demolished_date") or "").strip():
+        return True
+    yr_raw = str(ov.get("year_built", "")).strip()
+    if yr_raw != "0":
+        return False
+    marker_text = " ".join(
+        str(ov.get(k) or "")
+        for k in ("source_citation", "source_type", "footprint_issue", "footprint_notes")
+    ).upper()
+    return any(
+        tok in marker_text
+        for tok in (
+            "DEMOLISHED / VACANT LOT",
+            "HIDE FOOTPRINT",
+            "BUILDING DEMOLISHED",
+            "LOT CURRENTLY VACANT",
+        )
+    )
+
+
+def _merge_workspace_backup_overrides(
+    curated_overrides: dict[str, dict],
+    backup_path: Path | None = None,
+) -> int:
+    """Merge missing or newly demolished whole-parcel overrides from ``workspace_cloud_backup.json``.
+
+    Never downgrades an existing ``suppress_only`` override back to a standing year.
+    """
+    bp = backup_path if backup_path is not None else (REPO_ROOT / "pipeline" / "backups" / "workspace_cloud_backup.json")
+    if not bp.exists():
+        return 0
+    try:
+        raw_doc = json.loads(bp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"[warn] Could not read {bp.name}: {exc}")
+        return 0
+    approved = raw_doc.get("approvedOverrides") if isinstance(raw_doc, dict) else None
+    if not isinstance(approved, dict):
+        return 0
+    merged_count = 0
+    for raw_k, raw_v in approved.items():
+        if not isinstance(raw_v, dict):
+            continue
+        k_str = str(raw_k).strip()
+        if "#" in k_str or not k_str.isdigit():
+            continue
+        hid = k_str.zfill(13)
+        entry_demolished = _is_demolished_or_vacant_override(raw_v)
+        existing = curated_overrides.get(hid)
+        if existing is None:
+            rec = dict(raw_v)
+            rec["hcad_num"] = hid
+            if entry_demolished:
+                rec["suppress_only"] = True
+                rec["year_built"] = 0
+            else:
+                yr_val = _collect_valid_year(rec.get("year_built"))
+                if yr_val is not None:
+                    rec["year_built"] = yr_val
+            curated_overrides[hid] = rec
+            merged_count += 1
+        elif entry_demolished and not _is_demolished_or_vacant_override(existing):
+            rec = dict(existing)
+            rec["suppress_only"] = True
+            rec["year_built"] = 0
+            for k_copy in ("source_type", "source_citation", "source_url"):
+                if raw_v.get(k_copy):
+                    rec[k_copy] = raw_v[k_copy]
+            curated_overrides[hid] = rec
+            merged_count += 1
+    return merged_count
+
+
 def resolve_multi_parcel_building_tier(
     parcels: list[dict],
     flags: list[str] | tuple[str, ...] = (),
@@ -960,7 +1045,7 @@ def resolve_multi_parcel_building_tier(
         parsed_hcads = parse_hcad_account_list(raw_hcad)["hcadIds"]
         hcad = parsed_hcads[0] if parsed_hcads else raw_hcad.split("#")[0].strip()
         raw_ov = overrides_map.get(hcad) if (hcad and isinstance(overrides_map, dict)) else None
-        is_demolished_override = bool(isinstance(raw_ov, dict) and raw_ov.get("suppress_only"))
+        is_demolished_override = _is_demolished_or_vacant_override(raw_ov)
         ov = raw_ov if (isinstance(raw_ov, dict) and not is_demolished_override) else None
 
         hd = str((ov or {}).get("historic_district") or raw_p.get("historic_district") or "").strip()
@@ -1026,7 +1111,7 @@ def resolve_multi_parcel_building_tier(
                 "buildingName": bname,
                 "oldestYearBuilt": parcel_oldest,
                 "allYearsBuilt": dedup_years,
-                "usedCuratedOverride": ov_yr is not None,
+                "usedCuratedOverride": ov_yr is not None or is_demolished_override,
                 "isVacant": is_parcel_vacant,
             }
         )
@@ -2182,6 +2267,9 @@ def load_atlas_indices():
             for k, v in raw_ov_map.items():
                 if isinstance(v, dict) and str(k).strip().isdigit():
                     curated_overrides[str(k).strip().zfill(13)] = v
+    backup_merged = _merge_workspace_backup_overrides(curated_overrides)
+    if backup_merged:
+        print(f"      Merged {backup_merged} override(s) from pipeline/backups/workspace_cloud_backup.json.")
 
     hcad_map: dict[str, dict] = {}
     addr_exact: dict[tuple[str, str], dict] = {}
@@ -2314,8 +2402,18 @@ def load_atlas_indices():
                         if not ex_b.get(str_key) and props.get(str_key):
                             ex_b[str_key] = props[str_key]
 
-    # Apply curated_overrides.json precedence across hcad_map and buildings_by_hcad
+    # Apply curated_overrides.json (plus Approved_Edits backup) precedence across hcad_map and buildings_by_hcad
     for hid, ov in curated_overrides.items():
+        if _is_demolished_or_vacant_override(ov):
+            if hid in hcad_map:
+                hcad_map[hid]["year_built"] = 0
+                hcad_map[hid]["all_years"] = []
+                hcad_map[hid]["isVacant"] = True
+            if hid in buildings_by_hcad:
+                buildings_by_hcad[hid]["year_built"] = 0
+                buildings_by_hcad[hid]["all_years"] = []
+                buildings_by_hcad[hid]["isVacant"] = True
+            continue
         ov_yr = _collect_valid_year(ov.get("year_built"))
         if hid in hcad_map and ov_yr is not None:
             hcad_map[hid]["year_built"] = ov_yr
@@ -6746,7 +6844,7 @@ def sweep_watched_property_agencies(
         body = urllib.parse.urlencode(params).encode("utf-8")
         t_raw, t_st, t_err = _fetch_json_with_status(
             TDLR_TABS_SEARCH_API_URL,
-            timeout=12,
+            timeout=25,
             data=body,
             headers={
                 "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
@@ -6787,7 +6885,7 @@ def sweep_watched_property_agencies(
                 seen_tabs_proj.add(pno)
                 detail_raw = fetch_bytes(
                     f"https://www.tdlr.texas.gov/TABS/Search/Project/{pno}",
-                    timeout=10,
+                    timeout=20,
                 )
                 if detail_raw:
                     detail_txt = " ".join(

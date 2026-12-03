@@ -11,7 +11,7 @@ import {
   resolveOwnershipTierColor,
   resolveSanbornMaterialColors,
   SANBORN_MATERIAL_ITEMS,
-} from "./palettes.js?v=20261202a";
+} from "./palettes.js?v=20261203a";
 import {
   buildShareableUrl,
   createFilterStore,
@@ -30,13 +30,13 @@ import {
   toLayerStateKey,
   toOverlayDataKey,
   VALID_INSPECTOR_TABS,
-} from "./filterStore.js?v=20261202a";
+} from "./filterStore.js?v=20261203a";
 import {
   applyTirzGeoContext,
   AtlasMapController,
   formatTirzBadgeLabel,
   resolvePinnedRollupGeometry,
-} from "./mapController.js?v=20261202a";
+} from "./mapController.js?v=20261203a";
 import {
   buildCategorizedPortfolioCatalog,
   buildPortfolioDataset,
@@ -48,8 +48,8 @@ import {
   FEATURED_PORTFOLIO_PRESETS,
   formatPortfolioCompactUsd,
   normalizePortfolioQuery,
-} from "./guidedChaptersAndPortfolios.js?v=20261202a";
-import { fetchHcadDeepLink, fetchHcadLiveRecord } from "./hcadLink.js?v=20261202a";
+} from "./guidedChaptersAndPortfolios.js?v=20261203a";
+import { fetchHcadDeepLink, fetchHcadLiveRecord } from "./hcadLink.js?v=20261203a";
 import {
   buildAddressShardUrl,
   buildResearchKitDeedChainView,
@@ -62,7 +62,7 @@ import {
   isPlaceholderOwnerName,
   normalizeAddressShardPrefix,
   parseClerkLegalTokens,
-} from "./clerkSearchHelpers.js?v=20261202a";
+} from "./clerkSearchHelpers.js?v=20261203a";
 import {
   applyOverrideToProperties,
   authenticateAdminSession,
@@ -86,7 +86,7 @@ import {
   submitAdminApprovedOverride,
   submitCorrectionSuggestion,
   submitQuickFlagReport,
-} from "./curatedEdits.js?v=20261202a";
+} from "./curatedEdits.js?v=20261203a";
 import {
   buildStreetViewUrl,
   clearRegisteredPhotoExclusions,
@@ -96,7 +96,7 @@ import {
   registerKnownLandmarksForPhotoExclusion,
   registerSessionPhoto,
   resolveBuildingPhotos,
-} from "./photoService.js?v=20261202a";
+} from "./photoService.js?v=20261203a";
 import {
   buildAncestryCityDirImageUrl,
   buildArchivalDrawingsCardHtml,
@@ -106,7 +106,7 @@ import {
   normalizeArchivalLookupAddress,
   resolveArchivalRecords,
   resolveHcaCr001Holdings,
-} from "./archivalHelpers.js?v=20261202a";
+} from "./archivalHelpers.js?v=20261203a";
 import {
   buildCohLandmarkDossierCardHtml,
   buildHpoDistrictDossierCardHtml,
@@ -118,7 +118,7 @@ import {
   resolveCohLandmarkOverlayMetadata,
   resolveHpoDistrictDocs,
   resolveHpoParcelSurvey,
-} from "./hpoSurveyHelpers.js?v=20261202a";
+} from "./hpoSurveyHelpers.js?v=20261203a";
 import {
   buildDemolitionBenchmarksTablesHtml,
   DEFAULT_ANNUAL_DEMOLITION_BENCHMARKS,
@@ -126,24 +126,24 @@ import {
   formatDemolitionPolicyBriefRichHtml,
   formatDemolitionPolicyBriefText,
   resolveAnnualDemolitionBenchmarks,
-} from "./platMonitorHelpers.js?v=20261202a";
+} from "./platMonitorHelpers.js?v=20261203a";
 import {
   buildHcadAddressPrefixWhere,
   normalizeHcad13,
   searchHcadParcelsByAddressPrefix,
-} from "./hcadViewportParcels.js?v=20261202a";
+} from "./hcadViewportParcels.js?v=20261203a";
 import {
   buildInspectorPermitsBodyHtml,
   explainCohWatchPermit,
   explainDshsNotification,
   explainMultiAgencyFiling,
-} from "./permitPlainEnglish.js?v=20261202a";
+} from "./permitPlainEnglish.js?v=20261203a";
 import {
   cleanHistoricDistrictLabel,
   computeHoustonDowntownContext,
   ensureSpatialContextThumbnailsInitialized,
   renderSpatialContextThumbnailHtml,
-} from "./spatialContextThumbnails.js?v=20261202a";
+} from "./spatialContextThumbnails.js?v=20261203a";
 import {
   assembleBlockfaceFromSeedParcel,
   buildChapter42BlockfaceGeoJson,
@@ -167,19 +167,19 @@ import {
   resolveCh42OrdinanceLifecycle,
   SCORECARD_FAMILIES,
   VALID_SCORECARD_LAYERS,
-} from "./preservationOrganizer.js?v=20261202a";
+} from "./preservationOrganizer.js?v=20261203a";
 import {
   buildHarrisCountyClerkRpUrl,
   buildTxComptrollerSearchUrl,
   escapeHtml,
   sanitizeHttpUrl,
-} from "./urlValidators.js?v=20261202a";
+} from "./urlValidators.js?v=20261203a";
 import {
   buildThcSurveyFormModel,
   collectEditedThcSurveyFormModel,
   renderThcSurveyFormHtml,
   serializeThcSurveyFormToTsv,
-} from "./thcSurveyFormGenerator.js?v=20261202a";
+} from "./thcSurveyFormGenerator.js?v=20261203a";
 import {
   AI_COMPANION_PLATFORMS,
   buildOneClickAiLaunchUrl,
@@ -187,15 +187,15 @@ import {
   buildPropertyAiResearchDossier,
   buildSelfContainedAiPrompt,
   SAMPLE_AI_RESEARCH_PROMPTS,
-} from "./aiCompanion.js?v=20261202a";
-import { DEFAULT_SHEET_WEBHOOK_URL } from "./userRoamingState.js?v=20261202a";
+} from "./aiCompanion.js?v=20261203a";
+import { DEFAULT_SHEET_WEBHOOK_URL } from "./userRoamingState.js?v=20261203a";
 import {
   canAccessStaffOnly,
   ensureCleanUnauthenticatedStorageOnBoot,
   loadCachedMonitoringState,
   mountGoogleSignInButton,
   subscribeCrossTabAuthChanges,
-} from "./monitoringAuthClient.js?v=20261202a";
+} from "./monitoringAuthClient.js?v=20261203a";
 
 const DEFAULT_FOOTPRINT_NOTES_PLACEHOLDER =
   "Describe what looks wrong compared to the actual building or satellite view (e.g. 'Polygon is rotated ~30 degrees off the street grid' or 'Only the rear garage is outlined, missing the L-shaped main house fronting the street').";
@@ -1398,15 +1398,15 @@ export class HoustonAtlasApp {
         archivalRes,
         hpoSurveyRes,
       ] = await Promise.all([
-        fetch("public/data/search_index.json?v=20261202a"),
-        fetch("public/data/stats_summary.json?v=20261202a"),
-        fetch("public/data/haif_index.json?v=20261202a").catch(() => null),
-        fetch("public/data/deed_restrictions_catalog.json?v=20261202a").catch(() => null),
-        fetch("public/data/sanborn_catalog.json?v=20261202a").catch(() => null),
-        fetch("public/data/citydir_index.json?v=20261202a").catch(() => null),
-        fetch("public/data/ownership_portfolios.json?v=20261202a").catch(() => null),
-        fetch("public/data/archival_index.json?v=20261202a").catch(() => null),
-        fetch("public/data/hpo_district_surveys.json?v=20261202a").catch(() => null),
+        fetch("public/data/search_index.json?v=20261203a"),
+        fetch("public/data/stats_summary.json?v=20261203a"),
+        fetch("public/data/haif_index.json?v=20261203a").catch(() => null),
+        fetch("public/data/deed_restrictions_catalog.json?v=20261203a").catch(() => null),
+        fetch("public/data/sanborn_catalog.json?v=20261203a").catch(() => null),
+        fetch("public/data/citydir_index.json?v=20261203a").catch(() => null),
+        fetch("public/data/ownership_portfolios.json?v=20261203a").catch(() => null),
+        fetch("public/data/archival_index.json?v=20261203a").catch(() => null),
+        fetch("public/data/hpo_district_surveys.json?v=20261203a").catch(() => null),
       ]);
       const rawIdx = await searchRes.json();
       for (const item of rawIdx) {
@@ -16805,7 +16805,7 @@ export class HoustonAtlasApp {
       const cb = this.mapController?.pmtilesManifest?.cache_bust;
       const permitShardUrl = cb
         ? `public/data/permits/permits_${prefix3}.json.gz?v=${encodeURIComponent(cb)}`
-        : `public/data/permits/permits_${prefix3}.json.gz?v=20261202a`;
+        : `public/data/permits/permits_${prefix3}.json.gz?v=20261203a`;
       const p = fetch(permitShardUrl)
         .then((res) => decodeGzipJsonResponse(res, decompressPermitShardBytes))
         .catch(() => ({}));
@@ -16829,7 +16829,7 @@ export class HoustonAtlasApp {
       const cb = this.mapController?.pmtilesManifest?.cache_bust;
       const ownerShardUrl = cb
         ? `public/data/owner_history/owners_${prefix3}.json.gz?v=${encodeURIComponent(cb)}`
-        : `public/data/owner_history/owners_${prefix3}.json.gz?v=20261202a`;
+        : `public/data/owner_history/owners_${prefix3}.json.gz?v=20261203a`;
       const p = fetch(ownerShardUrl)
         .then(async (res) => {
           if (!res.ok) return {};
@@ -19217,7 +19217,7 @@ export class HoustonAtlasApp {
     this._loadedExportFootprintSlugs.add(slug);
 
     try {
-      const res = await fetch(`public/data/export_cache/${slug}.json?v=20261202a`);
+      const res = await fetch(`public/data/export_cache/${slug}.json?v=20261203a`);
       if (!res.ok) return false;
       const data = await res.json();
       if (!Array.isArray(data?.buildings) || data.buildings.length === 0) return false;
@@ -20614,7 +20614,7 @@ export class HoustonAtlasApp {
       !this._earlyPermitWatchPromise &&
       typeof fetch === "function"
     ) {
-      this._earlyPermitWatchPromise = fetch("public/data/active_permit_alerts.json?v=20261202a")
+      this._earlyPermitWatchPromise = fetch("public/data/active_permit_alerts.json?v=20261203a")
         .then((res) => (res && res.ok ? res.json() : null))
         .then((data) => {
           if (data && !this.mapController?.getPermitAlertsPayload?.()) {
@@ -20956,7 +20956,7 @@ export class HoustonAtlasApp {
       const tasks = [];
       if (!this.sanbornCatalog) {
         tasks.push(
-          fetch("public/data/sanborn_catalog.json?v=20261202a")
+          fetch("public/data/sanborn_catalog.json?v=20261203a")
             .then((r) => (r.ok ? r.json() : null))
             .then((j) => {
               if (j) this.sanbornCatalog = j;
@@ -20966,7 +20966,7 @@ export class HoustonAtlasApp {
       }
       if (!this.citydirIndex) {
         tasks.push(
-          fetch("public/data/citydir_index.json?v=20261202a")
+          fetch("public/data/citydir_index.json?v=20261203a")
             .then((r) => (r.ok ? r.json() : null))
             .then((j) => {
               if (j) {
@@ -20989,7 +20989,7 @@ export class HoustonAtlasApp {
   async _ensureStaffWorkbench() {
     if (this._staffWorkbench) return this._staffWorkbench;
     if (!this._staffWorkbenchPromise) {
-      this._staffWorkbenchPromise = import("./staffWorkbench.js?v=20261202a")
+      this._staffWorkbenchPromise = import("./staffWorkbench.js?v=20261203a")
         .then((mod) => {
           this._staffWorkbench = new mod.StaffWorkbenchController(this, {
             showToast: (msg) => this._showQuickFlagToast(msg),
@@ -22876,7 +22876,7 @@ export class HoustonAtlasApp {
 
     if (this._watchlistPayloadCache) return hydrateFromRoleCache(this._watchlistPayloadCache);
     if (!this._watchlistPayloadPromise) {
-      this._watchlistPayloadPromise = fetch("public/data/property_watchlist.json?v=20261202a")
+      this._watchlistPayloadPromise = fetch("public/data/property_watchlist.json?v=20261203a")
         .then((res) => (res && res.ok ? res.json() : null))
         .catch(() => null)
         .then((data) => {

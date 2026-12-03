@@ -67,6 +67,9 @@ import {
 import {
   buildApprovedOverrideWritebackPayload,
   detectParcelSourceConflicts,
+  groupConflictValuesByDistinct,
+  isDemolishedOrVacantOverride,
+  resolveDefaultWritebackBuildingName,
 } from "../../app/js/sourceConflictResolver.js";
 
 import {
@@ -1325,6 +1328,116 @@ test("IT-6, DF-8 & RP-6: Moderation Queue & 1-Click Approved_Edits Writeback pre
   assert.ok(conflicts.fields.some((f) => f.fieldKey === "year_built"));
   assert.ok(conflicts.fields.some((f) => f.fieldKey === "neighborhood_or_subdivision"));
   assert.ok(conflicts.fields.some((f) => f.fieldKey === "standing_status"));
+
+  // Regression: Super Neighborhood alone must NOT trigger a subdivision conflict, and matching
+  // sources are grouped cleanly under distinctValues.
+  const melanieNoConflict = detectParcelSourceConflicts({
+    hcadNum: "0622020020014",
+    platItem: {
+      name: "Melanie Court partial replat no 2",
+      prevSub: "MELANIE COURT",
+      superN: "AFTON OAKS / RIVER OAKS AREA",
+      atlas: { earliestYearBuilt: 1960, parcelBreakdown: [{ buildingName: "" }] },
+    },
+    parcelRecord: {
+      hcad_num: "0622020020014",
+      year_built: 1960,
+      hcad_year_built: 1960,
+      subdivision_name: "MELANIE COURT",
+    },
+  });
+  assert.equal(melanieNoConflict.hasConflicts, false);
+  assert.equal(
+    resolveDefaultWritebackBuildingName({
+      platItem: {
+        name: "Melanie Court partial replat no 2",
+        prevSub: "MELANIE COURT",
+        atlas: { buildingName: "", parcelBreakdown: [{ buildingName: "" }] },
+      },
+      linkedWatch: { propertyName: "Melanie Court" },
+    }),
+    ""
+  );
+  assert.equal(
+    resolveDefaultWritebackBuildingName({
+      platItem: { name: "Example Reserve", prevSub: "EXAMPLE", atlas: {} },
+      linkedWatch: { propertyName: "Historic Example Hall" },
+    }),
+    "Historic Example Hall"
+  );
+
+  // Regression: Raw Approved_Edits demolished rows (year_built "0" + demolition citation)
+  // are treated as demolished/vacant without misclassifying unknown-year standing buildings.
+  assert.equal(
+    isDemolishedOrVacantOverride({
+      year_built: "0",
+      source_type: "Footprint Issue: Building demolished - lot currently vacant",
+      source_citation: "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] Verified during review.",
+    }),
+    true
+  );
+  assert.equal(
+    isDemolishedOrVacantOverride({
+      year_built: 0,
+      source_type: "University Campus GIS Inventory",
+      source_citation: "Standing campus building with unrecorded build date.",
+    }),
+    false
+  );
+  // Regression (#9): Unknown-year standing campus override (year_built: 0, not demolished)
+  // must NOT appear as "Demolished / Vacant (0)" in detectParcelSourceConflicts.
+  const standingUnknownConflict = detectParcelSourceConflicts({
+    hcadNum: "0421790000001",
+    platItem: { atlas: { earliestYearBuilt: 1958 } },
+    curatedOverride: {
+      hcad_num: "0421790000001",
+      year_built: 0,
+      source_type: "University Campus GIS Inventory",
+      source_citation: "Standing campus annex with unrecorded build date.",
+    },
+  });
+  assert.equal(standingUnknownConflict.hasConflicts, false);
+  assert.equal(standingUnknownConflict.isDemolishedWriteback, false);
+  // Regression (#10): plat_agenda_monitor.json top-level items stay synchronized with cycles[cycleKey].items.
+  const platDoc = JSON.parse(
+    fs.readFileSync(path.join(REPO_ROOT, "app", "public", "data", "plat_agenda_monitor.json"), "utf8")
+  );
+  assert.deepEqual(platDoc.items, platDoc.cycles[platDoc.cycleKey].items);
+  const vacantConflict = detectParcelSourceConflicts({
+    hcadNum: "0051290000009",
+    platItem: { atlas: { earliestYearBuilt: 1930 } },
+    curatedOverride: {
+      hcad_num: "0051290000009",
+      year_built: "0",
+      source_type: "Footprint Issue: Building demolished - lot currently vacant",
+      source_citation: "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT]",
+    },
+  });
+  assert.equal(vacantConflict.isDemolishedWriteback, true);
+  const vacantCardHtml = renderSourceConflictWritebackCardHtml({
+    conflictReport: vacantConflict,
+    role: "staff",
+    defaultYearBuilt: "",
+  });
+  assert.ok(vacantCardHtml.includes('id="wb-year" type="text" inputmode="numeric" value=""'));
+  assert.ok(vacantCardHtml.includes("vs."));
+  const groupedYear = groupConflictValuesByDistinct([
+    { source: "Approved_Edits Override", value: "1928", numericYear: 1928 },
+    { source: "Monitoring Parcel", value: "1928", numericYear: 1928 },
+    { source: "HCAD Roll", value: "1940", numericYear: 1940 },
+  ]);
+  assert.equal(groupedYear.length, 2);
+  assert.deepEqual(groupedYear[0].sources, ["Approved_Edits Override", "Monitoring Parcel"]);
+
+  const platMonitorHtml = fs.readFileSync(path.join(REPO_ROOT, "app", "plat-monitor.html"), "utf8");
+  assert.ok(
+    platMonitorHtml.includes('if (g === "check") return it._c.group === "check" && !isConfirmedDecision(it);'),
+    "Needs Screening group must hold unconfirmed items and exclude all confirmed tiers (1-4)"
+  );
+  assert.ok(
+    platMonitorHtml.includes("r.tierConfirmed = Boolean(wasConfirmed && prevTier === nextDerivedTier);"),
+    "Parcel edits must not auto-confirm and move items out of Needs Screening mid-edit"
+  );
 
   const writebackPayload = buildApprovedOverrideWritebackPayload({
     hcadNum: "0420090000001",

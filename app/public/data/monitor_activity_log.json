@@ -2751,7 +2751,7 @@
       "discoveredAt": "2026-12-01T00:56:24Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-12-03): RPS Estates at Crockett Street (2026-1760)",
-      "summary": "Class 2 subdivision plat (C2) in A. Consent | Built 1930.",
+      "summary": "Class 2 subdivision plat (C2) in A. Consent | Vacant / Demolished (verified override).",
       "address": "1807 CROCKETT ST",
       "hcad": "0051290000009",
       "checkId": "",
@@ -2761,7 +2761,7 @@
       "buildingId": "bld_010147",
       "lat": 29.77338,
       "lng": -95.37623,
-      "yearBuilt": 1930,
+      "yearBuilt": 0,
       "designation": "City historic district (High First Ward Historic District)",
       "links": [
         {
@@ -3724,7 +3724,7 @@
       "discoveredAt": "2026-12-01T00:56:24Z",
       "loggedAt": "",
       "title": "New Agenda Item Added (2026-11-12): Edgeworth Homes (2026-1708)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1950.",
+      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Vacant / Demolished (verified override).",
       "address": "5617 ANNUNCIATION ST",
       "hcad": "0760510010040",
       "checkId": "",
@@ -3734,7 +3734,7 @@
       "buildingId": "",
       "lat": 29.88451,
       "lng": -95.30662,
-      "yearBuilt": 1950,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -7799,7 +7799,7 @@
       "buildingId": "",
       "lat": 29.88451,
       "lng": -95.30662,
-      "yearBuilt": 1950,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -7820,7 +7820,7 @@
       "discoveredAt": "2026-12-01T00:56:24Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-12-03): Edgeworth Homes (2026-1708)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1950.",
+      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Vacant / Demolished (verified override).",
       "address": "5617 ANNUNCIATION ST",
       "hcad": "0760510010040",
       "checkId": "",
@@ -7830,7 +7830,7 @@
       "buildingId": "",
       "lat": 29.88451,
       "lng": -95.30662,
-      "yearBuilt": 1950,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -18390,7 +18390,7 @@
       "buildingId": "",
       "lat": 29.81229,
       "lng": -95.27768,
-      "yearBuilt": 1933,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -26887,7 +26887,7 @@
       "discoveredAt": "2026-11-09T21:53:32Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-11-12): RPS Estates at Crockett Street (2026-1760)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
+      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Vacant / Demolished (verified override).",
       "address": "1807 CROCKETT ST",
       "hcad": "0051290000009",
       "checkId": "",
@@ -26897,7 +26897,7 @@
       "buildingId": "bld_010147",
       "lat": 29.77338,
       "lng": -95.37623,
-      "yearBuilt": 1930,
+      "yearBuilt": 0,
       "designation": "City historic district (High First Ward Historic District)",
       "links": [
         {
@@ -43981,7 +43981,7 @@
       "buildingId": "",
       "lat": 29.81229,
       "lng": -95.27768,
-      "yearBuilt": 1933,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -47053,7 +47053,7 @@
       "discoveredAt": "2026-10-02T12:00:00Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-10-29): Refokas Estates at Canal Street (2026-1587)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1925.",
+      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
       "address": "2501 CANAL ST; 2507 CANAL ST",
       "hcad": "0231000000006, 0231000000007",
       "checkId": "",
@@ -47063,7 +47063,7 @@
       "buildingId": "",
       "lat": 29.75718,
       "lng": -95.34493,
-      "yearBuilt": 1925,
+      "yearBuilt": 1930,
       "designation": "",
       "links": [
         {
@@ -47084,7 +47084,7 @@
       "discoveredAt": "2026-10-02T12:00:00Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-10-15): Refokas Estates at Canal Street (2026-1587)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1925.",
+      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
       "address": "2501 CANAL ST; 2507 CANAL ST",
       "hcad": "0231000000006, 0231000000007",
       "checkId": "",
@@ -47094,7 +47094,7 @@
       "buildingId": "",
       "lat": 29.75718,
       "lng": -95.34493,
-      "yearBuilt": 1925,
+      "yearBuilt": 1930,
       "designation": "",
       "links": [
         {
@@ -47390,7 +47390,7 @@
       "discoveredAt": "2026-10-01T12:00:00Z",
       "loggedAt": "",
       "title": "New Agenda Item Added (2026-10-01): Bacher Manor (2026-1570)",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in C. Public Hearing Notice Posted (Hearing: Oct 15, 2026) | Built 1933 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in C. Public Hearing Notice Posted (Hearing: Oct 15, 2026) | Vacant / Demolished (verified override) | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
       "address": "5603 BACHER ST",
       "hcad": "0381770000024",
       "checkId": "",
@@ -47400,7 +47400,7 @@
       "buildingId": "",
       "lat": 29.81229,
       "lng": -95.27768,
-      "yearBuilt": 1933,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -48444,7 +48444,7 @@
       "discoveredAt": "2026-09-21T12:00:00Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-10-29): Bacher Manor (2026-1570)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 1933 | Hearing 2026-10-15 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
+      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Vacant / Demolished (verified override) | Hearing 2026-10-15 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
       "address": "5603 BACHER ST",
       "hcad": "0381770000024",
       "checkId": "",
@@ -48454,7 +48454,7 @@
       "buildingId": "",
       "lat": 29.81229,
       "lng": -95.27768,
-      "yearBuilt": 1933,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -48514,7 +48514,7 @@
       "discoveredAt": "2026-09-21T12:00:00Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-10-15): Bacher Manor (2026-1570)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 1933 | Hearing 2026-10-15 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
+      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Vacant / Demolished (verified override) | Hearing 2026-10-15 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
       "address": "5603 BACHER ST",
       "hcad": "0381770000024",
       "checkId": "",
@@ -48524,7 +48524,7 @@
       "buildingId": "",
       "lat": 29.81229,
       "lng": -95.27768,
-      "yearBuilt": 1933,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {
@@ -49629,7 +49629,7 @@
       "discoveredAt": "2026-09-14T12:00:00Z",
       "loggedAt": "",
       "title": "Notable Plat Filing (2026-09-14): Chestnut Estates (2026-1466)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
+      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Vacant / Demolished (verified override).",
       "address": "1808 CHESTNUT ST",
       "hcad": "0031860000004",
       "checkId": "",
@@ -49639,7 +49639,7 @@
       "buildingId": "",
       "lat": 29.77651,
       "lng": -95.35883,
-      "yearBuilt": 1930,
+      "yearBuilt": 0,
       "designation": "",
       "links": [
         {

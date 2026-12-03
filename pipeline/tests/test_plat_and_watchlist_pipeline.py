@@ -2174,6 +2174,7 @@ def test_post_review_producer_failure_flags_and_timestamp_roundtrips(
     assert coh_failed is True
     assert "COH WebFOCUS window queries failed" in coh_err
 
+    monkeypatch.setattr(flp.time, "sleep", lambda *_a, **_kw: None)
     dshs_rows, dshs_failed, dshs_err = flp.fetch_dshs_houston_notifications(
         dt.date(2026, 10, 1), dt.date(2026, 10, 29), {}, return_status=True
     )
@@ -4465,3 +4466,202 @@ def test_comptroller_dual_dates_hcad_pending_clerk_deed_and_inplace_refresh(
 
 
 
+def test_demolished_backup_override_merge_dshs_backoff_and_tdlr_timeouts(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify demolished backup override merging, multi-parcel recalculation, DSHS backoff, and TDLR timeouts."""
+    from atlas_pipeline import fetch_live_permits as flp
+    import datetime as dt
+    import urllib.error
+
+    # 1. Raw Approved_Edits demolished rows vs. unknown-year standing campus entries
+    raw_dem = {
+        "hcad_num": "0051290000009",
+        "address": "1807 CROCKETT ST",
+        "year_built": "0",
+        "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+        "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] Verified during review.",
+    }
+    assert fpw._is_demolished_or_vacant_override(raw_dem) is True
+    assert (
+        fpw._is_demolished_or_vacant_override(
+            {
+                "year_built": 0,
+                "source_type": "University Campus GIS Inventory",
+                "source_citation": "Standing campus building with unrecorded construction year.",
+            }
+        )
+        is False
+    )
+
+    # 2. Merge workspace_cloud_backup.json without downgrading existing suppress_only entries
+    backup_file = tmp_path / "workspace_cloud_backup.json"
+    backup_file.write_text(
+        json.dumps(
+            {
+                "approvedOverrides": {
+                    "51290000009": raw_dem,
+                    "231000000006": {
+                        "hcad_num": "231000000006",
+                        "address": "2501 CANAL ST",
+                        "year_built": "0",
+                        "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+                        "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT]",
+                    },
+                    "0142640000005": {
+                        "hcad_num": "0142640000005",
+                        "address": "4727 SHETLAND LN",
+                        "year_built": "1955",
+                        "source_type": "Landmark Survey",
+                    },
+                    "0011150000020#aux_1": {
+                        "hcad_num": "0011150000020#aux_1",
+                        "year_built": "1999",
+                    },
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    overrides: dict[str, dict] = {
+        "0142640000005": {
+            "hcad_num": "0142640000005",
+            "suppress_only": True,
+            "address": "4727 SHETLAND LN",
+        }
+    }
+    merged_n = fpw._merge_workspace_backup_overrides(overrides, backup_path=backup_file)
+    assert merged_n == 2
+    assert overrides["0051290000009"]["suppress_only"] is True
+    assert overrides["0051290000009"]["year_built"] == 0
+    assert overrides["0231000000006"]["suppress_only"] is True
+    assert overrides["0142640000005"]["suppress_only"] is True
+    assert "0011150000020#aux_1" not in overrides
+
+    # 3. Single-parcel demolished resolves to 0/vacant; multi-parcel keeps remaining standing year
+    single_res = fpw.resolve_multi_parcel_building_tier(
+        [{"hcad": "0051290000009", "year_built": 1930, "all_years": [1930]}],
+        curated_overrides={"0051290000009": raw_dem},
+    )
+    assert single_res["oldestYearBuilt"] == 0
+    assert single_res["parcels"][0]["isVacant"] is True
+    assert single_res["parcels"][0]["usedCuratedOverride"] is True
+
+    multi_res = fpw.resolve_multi_parcel_building_tier(
+        [
+            {"hcad": "0231000000006", "year_built": 1925, "all_years": [1925]},
+            {"hcad": "0231000000007", "year_built": 1930, "all_years": [1930]},
+        ],
+        curated_overrides=overrides,
+    )
+    assert multi_res["oldestYearBuilt"] == 1930
+    assert multi_res["allYearsBuilt"] == [1930]
+
+    # 4. DSHS stepped retry backoff sleeps between failures and recovers or labels DNS failure
+    import socket
+
+    slept: list[float] = []
+    monkeypatch.setattr(flp.time, "sleep", lambda s: slept.append(float(s)))
+
+    def _dns_fail(*_a, **_kw):
+        raise urllib.error.URLError(socket.gaierror(-2, "DNS lookup failed"))
+
+    monkeypatch.setattr(
+        flp.urllib.request,
+        "build_opener",
+        lambda *_a, **_kw: type("_DnsDead", (), {"addheaders": [], "open": staticmethod(_dns_fail)})(),
+    )
+    rows, failed, err = flp.fetch_dshs_houston_notifications(
+        dt.date(2026, 11, 1),
+        dt.date(2026, 12, 3),
+        {},
+        return_status=True,
+        retry_delays=(5.0, 15.0, 30.0),
+    )
+    assert rows == []
+    assert failed is True
+    assert slept == [5.0, 15.0, 30.0]
+    assert "after 4 attempts" in err
+    assert "transient DNS failure:" in err
+
+    # Empty HTTP 200 body retries across all attempts instead of breaking on attempt 1
+    slept.clear()
+    empty_calls = {"n": 0}
+
+    class _EmptyResp:
+        def read(self) -> bytes:
+            return b"   "
+
+    def _empty_build_opener(*_a, **_kw):
+        empty_calls["n"] += 1
+        return type("_EmptyOpener", (), {"addheaders": [], "open": staticmethod(lambda *_x, **_k: _EmptyResp())})()
+
+    monkeypatch.setattr(flp.urllib.request, "build_opener", _empty_build_opener)
+    rows_e, failed_e, err_e = flp.fetch_dshs_houston_notifications(
+        dt.date(2026, 11, 1),
+        dt.date(2026, 12, 3),
+        {},
+        return_status=True,
+        retry_delays=(2.0, 4.0),
+    )
+    assert rows_e == []
+    assert failed_e is True
+    assert empty_calls["n"] == 3
+    assert slept == [2.0, 4.0]
+    assert "after 3 attempts" in err_e
+
+    # Recovery on attempt 2
+    slept.clear()
+    opener_calls = {"n": 0}
+
+    class _FakeResp:
+        def read(self) -> bytes:
+            return b"<html><body>No records found</body></html>"
+
+    def _flaky_build_opener(*_a, **_kw):
+        opener_calls["n"] += 1
+        attempt_idx = opener_calls["n"]
+
+        def _open(_url, **_okw):
+            if attempt_idx == 1:
+                raise urllib.error.URLError("[Errno -2] Name or service not known")
+            return _FakeResp()
+
+        return type("_FlakyOpener", (), {"addheaders": [], "open": staticmethod(_open)})()
+
+    monkeypatch.setattr(flp.urllib.request, "build_opener", _flaky_build_opener)
+    rows_ok, failed_ok, err_ok = flp.fetch_dshs_houston_notifications(
+        dt.date(2026, 11, 1),
+        dt.date(2026, 12, 3),
+        {},
+        return_status=True,
+        retry_delays=(5.0, 15.0),
+    )
+    assert rows_ok == []
+    assert failed_ok is False
+    assert err_ok == ""
+    assert slept == [5.0]
+
+    # 5. TDLR timeout guard
+    seen_timeouts: list[tuple[str, int]] = []
+
+    def _fake_tdlr_fetch(url: str, timeout: int = 20, data=None, headers=None) -> bytes:
+        seen_timeouts.append((url, timeout))
+        if "SearchProjects" in url:
+            return json.dumps(
+                {"data": [{"ProjectNumber": "TABS2026000001", "LocationCounty": "Harris"}]}
+            ).encode("utf-8")
+        return b"Location Address: 100 MAIN ST Location County: Harris"
+
+    monkeypatch.setattr(fpw, "fetch_bytes", _fake_tdlr_fetch)
+    monkeypatch.setattr(fpw, "DATA_DIR", tmp_path)
+    fpw.sweep_watched_property_agencies(
+        prop={"id": "prop-tdlr-test", "address": "100 Main St"},
+        plat_data={"cycles": {}, "cycleOrder": []},
+        idx={},
+        sweep_date_iso="2026-12-03",
+    )
+    search_tos = [to for u, to in seen_timeouts if "SearchProjects" in u]
+    detail_tos = [to for u, to in seen_timeouts if "/TABS/Search/Project/" in u]
+    assert search_tos and min(search_tos) >= 25
+    assert detail_tos and min(detail_tos) >= 20

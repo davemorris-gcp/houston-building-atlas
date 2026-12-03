@@ -25,8 +25,23 @@ import {
   resolveCanonicalParcelId,
   resolveEffectiveAreaContext,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261202a";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261202a";
+} from "./parcelMonitoringModel.js?v=20261203a";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261203a";
+import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261203a";
+
+function renderConflictDiffPillsHtml(field) {
+  const grouped =
+    Array.isArray(field?.distinctValues) && field.distinctValues.length
+      ? field.distinctValues
+      : groupConflictValuesByDistinct(field?.valuesBySource || []);
+  return grouped
+    .map((grp) => {
+      const srcList = (grp.sources || []).join(", ");
+      const pickVal = grp.numericYear !== undefined ? String(grp.numericYear) : grp.value;
+      return `<button type="button" class="assist-pill" data-pick-conflict-field="${esc(field.fieldKey)}" data-pick-conflict-val="${esc(pickVal)}" title="Click to use value from ${esc(srcList)}"><b>${esc(grp.value)}</b> <span style="color:var(--muted)">(${esc(srcList)})</span></button>`;
+    })
+    .join(`<span style="font-size:11px;font-weight:700;color:var(--muted);padding:0 2px">vs.</span>`);
+}
 
 export { MODERATION_CATEGORIES };
 
@@ -639,10 +654,11 @@ export function renderSourceConflictWritebackCardHtml({
   const isStaff = role === "staff";
   if (!conflictReport.hasConflicts && !isStaff) return "";
 
-  const recYr =
-    conflictReport.fields.find((f) => f.fieldKey === "year_built")?.recommendedValue ||
-    defaultYearBuilt ||
-    "";
+  const recYr = conflictReport.isDemolishedWriteback
+    ? ""
+    : conflictReport.fields.find((f) => f.fieldKey === "year_built")?.recommendedValue ||
+      defaultYearBuilt ||
+      "";
   const numericDefaultYr = /^\d{4}$/.test(String(recYr)) ? String(recYr) : "";
 
   return `
@@ -673,12 +689,7 @@ export function renderSourceConflictWritebackCardHtml({
                   <div class="cc-diff-row" data-conflict-field="${esc(f.fieldKey)}">
                     <div class="cc-diff-lbl">${esc(f.label)}</div>
                     <div class="cc-diff-pills">
-                      ${f.valuesBySource
-                        .map(
-                          (vs) =>
-                            `<button type="button" class="assist-pill" data-pick-conflict-field="${esc(f.fieldKey)}" data-pick-conflict-val="${esc(vs.numericYear !== undefined ? String(vs.numericYear) : vs.value)}" title="Click to use ${esc(vs.source)} value"><b>${esc(vs.source)}:</b> ${esc(vs.value)}</button>`
-                        )
-                        .join("")}
+                      ${renderConflictDiffPillsHtml(f)}
                     </div>
                   </div>`
                 )
