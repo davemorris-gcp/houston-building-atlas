@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-03T12:01:22Z",
+  "generatedAt": "2026-12-03T14:15:37Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -5058,21 +5058,17 @@
           "1211 S LOOP W"
         ],
         "primaryAddress": "1211 S LOOP W",
-        "earliestYearBuilt": 1976,
-        "allYearsBuilt": [
-          1976
-        ],
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
         "parcelBreakdown": [
           {
             "hcad": "0581510900004",
             "address": "1211 S LOOP W",
             "buildingName": "",
-            "oldestYearBuilt": 1976,
-            "allYearsBuilt": [
-              1976
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
+            "oldestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "usedCuratedOverride": true,
+            "isVacant": true
           }
         ],
         "owner": "VICTOR GEORGE REAL ESTATE HOLDINGS LLC",
@@ -5096,7 +5092,7 @@
         "smlsProtections": [],
         "hasActivePermit": false,
         "activePermitHeadline": "",
-        "suggestedTier": "2"
+        "suggestedTier": ""
       },
       "_c": {
         "group": "check",
@@ -5105,10 +5101,9 @@
         "overriddenFromOut": false,
         "flags": [
           "use",
-          "reserve",
-          "pre1976"
+          "reserve"
         ],
-        "score": 7,
+        "score": 3,
         "code": "C2R",
         "inCity": true
       },
@@ -11624,7 +11619,7 @@
             "buildingName": "",
             "oldestYearBuilt": 0,
             "allYearsBuilt": [],
-            "usedCuratedOverride": false,
+            "usedCuratedOverride": true,
             "isVacant": true
           }
         ],
@@ -168580,21 +168575,17 @@
               "1211 S LOOP W"
             ],
             "primaryAddress": "1211 S LOOP W",
-            "earliestYearBuilt": 1976,
-            "allYearsBuilt": [
-              1976
-            ],
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "0581510900004",
                 "address": "1211 S LOOP W",
                 "buildingName": "",
-                "oldestYearBuilt": 1976,
-                "allYearsBuilt": [
-                  1976
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": true,
+                "isVacant": true
               }
             ],
             "owner": "VICTOR GEORGE REAL ESTATE HOLDINGS LLC",
@@ -168618,7 +168609,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "2"
+            "suggestedTier": ""
           },
           "_c": {
             "group": "check",
@@ -168627,10 +168618,9 @@
             "overriddenFromOut": false,
             "flags": [
               "use",
-              "reserve",
-              "pre1976"
+              "reserve"
             ],
-            "score": 7,
+            "score": 3,
             "code": "C2R",
             "inCity": true
           },
@@ -175146,7 +175136,7 @@
                 "buildingName": "",
                 "oldestYearBuilt": 0,
                 "allYearsBuilt": [],
-                "usedCuratedOverride": false,
+                "usedCuratedOverride": true,
                 "isVacant": true
               }
             ],

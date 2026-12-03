@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T12:09:49Z",
-  "lastSweepAt": "2026-12-03T12:01:27Z",
+  "generatedAt": "2026-12-03T14:24:37Z",
+  "lastSweepAt": "2026-12-03T14:15:41Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
   "retentionFloorDate": "2026-09-05",
   "lastSweepHealth": {
-    "timestamp": "2026-12-03T12:01:27Z",
+    "timestamp": "2026-12-03T14:15:41Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -81,8 +81,8 @@
   "dailyRuns": [
     {
       "date": "2026-12-03",
-      "lastRunAt": "2026-12-03T12:09:49Z",
-      "runCount": 1,
+      "lastRunAt": "2026-12-03T14:24:37Z",
+      "runCount": 2,
       "sweepsExecuted": true,
       "totalAgencies": 8,
       "succeededAgencies": 8,
