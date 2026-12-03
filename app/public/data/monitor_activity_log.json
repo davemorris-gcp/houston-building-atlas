@@ -1,20 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-02T10:00:33Z",
-  "lastSweepAt": "2026-12-02T09:54:44Z",
+  "generatedAt": "2026-12-03T12:09:49Z",
+  "lastSweepAt": "2026-12-03T12:01:27Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-04",
+  "retentionFloorDate": "2026-09-05",
   "lastSweepHealth": {
-    "timestamp": "2026-12-02T09:54:44Z",
+    "timestamp": "2026-12-03T12:01:27Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 7,
-    "failedAgencies": [
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -59,28 +57,46 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 3 attempts (<urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },
   "summary": {
-    "totalEvents": 1065,
-    "criticalCount": 462,
-    "warningCount": 245,
-    "infoCount": 358,
+    "totalEvents": 1072,
+    "criticalCount": 471,
+    "warningCount": 244,
+    "infoCount": 357,
     "byStream": {
       "watchlist": 0,
-      "agenda": 526,
+      "agenda": 524,
       "staff": 0,
-      "permits": 539
+      "permits": 548
     },
     "operationalNoticeCount": 24,
     "daysTracked": 90
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-03",
+      "lastRunAt": "2026-12-03T12:09:49Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 9,
+      "adverseEventCount": 9,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 9
+      }
+    },
     {
       "date": "2026-12-02",
       "lastRunAt": "2026-12-02T10:00:33Z",
@@ -1797,28 +1813,585 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-04",
-      "lastRunAt": "2026-09-04T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 2,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 2,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:1000840000019:26054690",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26054690): 14810 CINDYWOOD DR",
+      "summary": "14810 CINDYWOOD DR (Built 1968): DEMO RES/SEWER DISC issued 2026-12-02 to WILLIAMS DENNIS.",
+      "address": "14810 CINDYWOOD DR",
+      "hcad": "1000840000019",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1000840000019",
+      "lat": 29.76758,
+      "lng": -95.61363,
+      "yearBuilt": 1968,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "14810 CINDYWOOD DR",
+        "address": "14810 CINDYWOOD DR",
+        "hcad_num": "1000840000019",
+        "related_hcads": [
+          "1000840000019"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1000840000019",
+        "year_built": 1968,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.76758,
+        "lng": -95.61363,
+        "record": {
+          "project_no": "26054690",
+          "date": "2026-12-02",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "LINCOLN BRIAN KEITH",
+          "buyer": "WILLIAMS DENNIS",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0972490000006:26105837",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26105837): 14527 KELLYWOOD LN",
+      "summary": "14527 KELLYWOOD LN (Built 1965): \"DEMO RES/SEWER DISC (NO SD REQ'D)\" issued 2026-12-02 to *OWNIT INVESTMENTS LLC.",
+      "address": "14527 KELLYWOOD LN",
+      "hcad": "0972490000006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0972490000006",
+      "lat": 29.76521,
+      "lng": -95.60423,
+      "yearBuilt": 1965,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "14527 KELLYWOOD LN",
+        "address": "14527 KELLYWOOD LN",
+        "hcad_num": "0972490000006",
+        "related_hcads": [
+          "0972490000006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0972490000006",
+        "year_built": 1965,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.76521,
+        "lng": -95.60423,
+        "record": {
+          "project_no": "26105837",
+          "date": "2026-12-02",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "\"DEMO RES/SEWER DISC (NO SD REQ'D)\"",
+          "owner_occupant": "* OWNIT INVESTMENTS LLC",
+          "buyer": "*OWNIT INVESTMENTS LLC",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0943610000002:26104139",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104139): 13175 RUMMEL CREEK RD",
+      "summary": "13175 RUMMEL CREEK RD (Built 1964): DEMO RES/SEWER DISC issued 2026-12-02 to MONREAL CELESTINO.",
+      "address": "13175 RUMMEL CREEK RD",
+      "hcad": "0943610000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0943610000002",
+      "lat": 29.77732,
+      "lng": -95.57329,
+      "yearBuilt": 1964,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "13175 RUMMEL CREEK RD",
+        "address": "13175 RUMMEL CREEK RD",
+        "hcad_num": "0943610000002",
+        "related_hcads": [
+          "0943610000002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0943610000002",
+        "year_built": 1964,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77732,
+        "lng": -95.57329,
+        "record": {
+          "project_no": "26104139",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "PETERS NICHOLAS",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0824160000015:26105726",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105726): 5019 GRAPE ST",
+      "summary": "5019 GRAPE ST (Built 1955): DEMO RES/SEWER DISC issued 2026-12-02 to *RODRIGUEZ FELIX.",
+      "address": "5019 GRAPE ST",
+      "hcad": "0824160000015",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0824160000015",
+      "lat": 29.68536,
+      "lng": -95.46565,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5019 GRAPE ST",
+        "address": "5019 GRAPE ST",
+        "hcad_num": "0824160000015",
+        "related_hcads": [
+          "0824160000015"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0824160000015",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68536,
+        "lng": -95.46565,
+        "record": {
+          "project_no": "26105726",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "ST THOMAS CHURCH",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0660450180001:26106070",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106070): 702 W 32ND ST",
+      "summary": "702 W 32ND ST (Built 1940): DEMO RES/SEWER DISC issued 2026-12-02 to LOPEZ DOMINGO.",
+      "address": "702 W 32ND ST",
+      "hcad": "0660450180001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0660450180001",
+      "lat": 29.81663,
+      "lng": -95.41196,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "702 W 32ND ST",
+        "address": "702 W 32ND ST",
+        "hcad_num": "0660450180001",
+        "related_hcads": [
+          "0660450180001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0660450180001",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81663,
+        "lng": -95.41196,
+        "record": {
+          "project_no": "26106070",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*SAMI AND LAURA RAHMAN",
+          "buyer": "LOPEZ DOMINGO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0651220070070:26106040",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106040): 4518 WAYNE ST",
+      "summary": "4518 WAYNE ST (Built 1940): DEMO RES/SEWER DISC issued 2026-12-02 to *SMITH DELTA.",
+      "address": "4518 WAYNE ST",
+      "hcad": "0651220070070",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0651220070070",
+      "lat": 29.80188,
+      "lng": -95.3256,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4518 WAYNE ST",
+        "address": "4518 WAYNE ST",
+        "hcad_num": "0651220070070",
+        "related_hcads": [
+          "0651220070070"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0651220070070",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80188,
+        "lng": -95.3256,
+        "record": {
+          "project_no": "26106040",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "JACKSON MARY LEE",
+          "buyer": "*SMITH DELTA",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0541980150015:26105931",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26105931): 1711 SIMPSON ST",
+      "summary": "1711 SIMPSON ST (Built 1936): D.B./MULTI-FAMILY/DEMO issued 2026-12-02 to GOMEZ MARIA.",
+      "address": "1711 SIMPSON ST",
+      "hcad": "0541980150015",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0541980150015",
+      "lat": 29.77771,
+      "lng": -95.32045,
+      "yearBuilt": 1936,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1711 SIMPSON ST",
+        "address": "1711 SIMPSON ST",
+        "hcad_num": "0541980150015",
+        "related_hcads": [
+          "0541980150015"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0541980150015",
+        "year_built": 1936,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77771,
+        "lng": -95.32045,
+        "record": {
+          "project_no": "26105931",
+          "date": "2026-12-02",
+          "permit_type": "4D",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "D.B./MULTI-FAMILY/DEMO",
+          "owner_occupant": "GOMEZ MARIA GUADALUPE",
+          "buyer": "GOMEZ MARIA",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0331360020006:26106056",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106056): 1002 TABOR ST",
+      "summary": "1002 TABOR ST (Built 1940): DEMO RES/ SEWER DISC issued 2026-12-02 to PALMERO SERGIO.",
+      "address": "1002 TABOR ST",
+      "hcad": "0331360020006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0331360020006",
+      "lat": 29.80013,
+      "lng": -95.37702,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1002 TABOR ST",
+        "address": "1002 TABOR ST",
+        "hcad_num": "0331360020006",
+        "related_hcads": [
+          "0331360020006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0331360020006",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80013,
+        "lng": -95.37702,
+        "record": {
+          "project_no": "26106056",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*SAMPSON STREET HOLDING LLC",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0101990000985:26105434",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-02",
+      "localDate": "2026-12-03",
+      "timestamp": "2026-12-03T12:09:49Z",
+      "discoveredAt": "2026-12-03T12:09:49Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105434): 5227 KIAM ST",
+      "summary": "5227 KIAM ST (Built 1900): DEMO RES/SEWER DISC issued 2026-12-02 to MONREAL CELESTINO.",
+      "address": "5227 KIAM ST",
+      "hcad": "0101990000985",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0101990000985",
+      "lat": 29.78101,
+      "lng": -95.41497,
+      "yearBuilt": 1900,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5227 KIAM ST",
+        "address": "5227 KIAM ST",
+        "hcad_num": "0101990000985",
+        "related_hcads": [
+          "0101990000985"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0101990000985",
+        "year_built": 1900,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78101,
+        "lng": -95.41497,
+        "record": {
+          "project_no": "26105434",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*VACANT",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
     {
       "id": "permit:coh:0861730000014:26105488",
       "stream": "permits",
@@ -50985,72 +51558,6 @@
         {
           "label": "Public Hearing Notice PDF",
           "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1481-Jutland-Homes-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1442:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-04",
-      "localDate": "2026-09-04",
-      "timestamp": "2026-09-04T12:00:00Z",
-      "discoveredAt": "2026-09-04T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Forest Green Reserve (2026-1442)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-11-12.",
-      "address": "",
-      "hcad": "1023520000084, 1023520000085, 1023520000086, 1023520000082, 1023520000080, 1023520000079, 1023520000078, 1023520000076, 1023520000075, 1023520000073, 1023520000072, 1023520000071, 1023520000098, 1023520000099, 1023520000069, 1023520000068, 1023520000066, 1023520000063, 1023520000062, 1023520000061, 1023520000060, 1023520000058, 1023520000057, 1023520000055, 1023520000053, 1023520000051, 1023520000049, 1023520000047, 1023520000046, 1023520000045, 1023520000043, 1023520000042, 1023520000040, 1023520000039, 1023520000038, 1023520000037, 1023520000035, 1023520000034, 1023520000033, 1023520000031, 1023520000029, 1023520000027, 1023520000024, 1023520000011, 1023520000009, 1023520000006, 1023520000003, 1023520000001, 1023520000087, 1023520000088, 1023520000090, 1023520000091, 1023520000093, 1023520000094, 1023520000096, 1023520000021, 1023520000020, 1023520000017, 1023520000014, 1023520000012",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1442",
-      "occKey": "2026-10-01::2026-1442",
-      "buildingId": "",
-      "lat": 29.83308,
-      "lng": -95.67326,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1442/OriginalFiles/20260923-PLAT-FOREST_GREEN_RESERVE-61365-P136348_1_1.pdf?sv=2021-08-06&se=2051-09-23T21%3A26%3A02Z&sr=b&sp=r&sig=gpPXm1ivHJmT%2FbDCMX2OOAPSoIN3%2Bu69s7SBqc%2FNqlE%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1442_Forest-Green-Reserve_PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-15:2026-1440:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-04",
-      "localDate": "2026-09-04",
-      "timestamp": "2026-09-04T12:00:00Z",
-      "discoveredAt": "2026-09-04T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-15): Bayou Glen partial replat no 1 (2026-1440)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1956.",
-      "address": "5218 WOODWAY DR; 5214 WOODWAY DR",
-      "hcad": "0770090010001, 0770090010002",
-      "checkId": "",
-      "cycleKey": "2026-10-15",
-      "appNo": "2026-1440",
-      "occKey": "2026-10-15::2026-1440",
-      "buildingId": "",
-      "lat": 29.76359,
-      "lng": -95.46915,
-      "yearBuilt": 1956,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1440/OriginalFiles/Woodway_Drive_PRELIMINARY_PLAT_OF_BAYOU_GLEN_PARTIAL_REPLAT_NO_1__92126.pdf?sv=2021-08-06&se=2051-09-22T19%3A50%3A20Z&sr=b&sp=r&sig=s6a0uknskB%2BMe0kDG%2FTTtncjnNfi8j8Qy0LCrvAUqI8%3D"
         }
       ]
     }

@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "description": "Public Approved_Edits historical map overrides backup (private monitoring and Staff-Only snapshots are stored separately in the restricted Google Drive Atlas_Monitoring_Backups vault).",
   "counts": {
-    "approvedOverrides": 161
+    "approvedOverrides": 163
   },
   "approvedOverrides": {
     "0011150000020": {
@@ -1509,6 +1509,22 @@
       "architect": "",
       "geometry_geojson": ""
     },
+    "0461780000066": {
+      "hcad_num": "0461780000066",
+      "address": "15200 JOHN F KENNEDY BLVD",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": ""
+    },
     "0461820001003": {
       "hcad_num": "0461820001003",
       "address": "0 JOHN F KENNEDY BLVD",
@@ -1634,6 +1650,22 @@
       "building_name": "Rufus Cage Elementary School",
       "alt_names": "",
       "bld_style": "Early 20th Century School",
+      "architect": "",
+      "geometry_geojson": ""
+    },
+    "0581510900004": {
+      "hcad_num": "0581510900004",
+      "address": "1211 S LOOP W",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
       "architect": "",
       "geometry_geojson": ""
     },
