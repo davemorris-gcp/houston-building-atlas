@@ -364,7 +364,8 @@ export function applyMarkCaughtUpToRoamingState(
   { caughtUpAt = "", readEventIds = [], nowMs = Date.now() } = {}
 ) {
   const base = normalizeRoamingState(state);
-  const bulkTs = toSafeEpochMs(nowMs, Date.now());
+  const baseMaxMs = Math.max(base.caughtUpUpdatedAt || 0, parseIsoEpochMs(base.updatedAt) ?? 0);
+  const bulkTs = Math.max(toSafeEpochMs(nowMs, Date.now()), baseMaxMs > 0 ? baseMaxMs + 1 : 0);
   const explicitTs = bulkTs + 1;
   const nextLedger = {};
   for (const [id, entry] of Object.entries(base.readLedger)) {
@@ -395,7 +396,16 @@ export function applyMarkCaughtUpToRoamingState(
 export function applyRestoreRoamingSnapshot(previousState, nowMs = Date.now(), currentState = null) {
   const prev = normalizeRoamingState(previousState);
   const curr = currentState ? normalizeRoamingState(currentState) : null;
-  const ts = toSafeEpochMs(nowMs, Date.now());
+  // Advance past curr's LWW timestamps (including future-dated cycle watermarks echoed
+  // through legacy mirror storage before 12:00 UTC) so Undo always wins CRDT merge.
+  const currMaxMs = curr
+    ? Math.max(
+        curr.caughtUpUpdatedAt || 0,
+        parseIsoEpochMs(curr.caughtUpAt) ?? 0,
+        parseIsoEpochMs(curr.updatedAt) ?? 0
+      )
+    : 0;
+  const ts = Math.max(toSafeEpochMs(nowMs, Date.now()), currMaxMs > 0 ? currMaxMs + 1 : 0);
   const bumpedLedger = {};
   if (curr) {
     for (const id of Object.keys(curr.readLedger)) {

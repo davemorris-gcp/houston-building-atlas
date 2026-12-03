@@ -530,6 +530,20 @@ test("UT-ROAM-2 & UT-ROAM-3: caughtUpAt advancement, Undo snapshot restore, Keep
 
   // 4. Undo (applyRestoreRoamingSnapshot) restores prior state AND beats caughtUpState on cloud merge
   const undoneState = applyRestoreRoamingSnapshot(preCaughtUpSnapshot, tBase + 900, caughtUpState);
+  // Regression: Undo must also beat a future-dated caughtUpAt watermark mirrored via legacy storage
+  // (e.g. clicking Mark Caught Up + Undo before 12:00 UTC on a Planning Commission cycle day).
+  const futureWm = applyMarkCaughtUpToRoamingState(preCaughtUpSnapshot, {
+    caughtUpAt: "2026-12-03T12:00:00.000Z",
+    readEventIds: ["ev-future-1"],
+    nowMs: Date.parse("2026-12-03T11:35:00.000Z"),
+  });
+  const futureUndo = applyRestoreRoamingSnapshot(
+    preCaughtUpSnapshot,
+    Date.parse("2026-12-03T11:35:01.000Z"),
+    futureWm
+  );
+  const legacyEcho = normalizeRoamingState({ caughtUpAt: "2026-12-03T12:00:00.000Z", readEventIds: ["ev-future-1"] });
+  assert.equal(mergeUserRoamingStates(legacyEcho, futureUndo).caughtUpAt, preCaughtUpSnapshot.caughtUpAt);
   const mergedAfterUndo = mergeUserRoamingStates(caughtUpState, undoneState);
   assert.equal(mergedAfterUndo.caughtUpAt, "");
   const undoneInputs = deriveWatermarkInputsFromRoamingState(mergedAfterUndo);

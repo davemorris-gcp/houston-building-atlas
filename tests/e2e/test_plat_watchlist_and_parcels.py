@@ -684,15 +684,22 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count
 
     # Click explicit Confirm Tier & Add to Watchlist -> Watchlist count increases by 1
+    # and the confirmed Tier 1/2 item moves out of Needs Screening immediately.
     page.click("#confirmTierWatchBtn")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count + 1
+    assert page.locator(f'#list .row[data-occ="{target_occ}"]').count() == 0
 
-    # Untouched plat-* dossier downgraded to Tier 3 -> moves out of Needs Screening into Tier 3 tab, is removed cleanly from active Watchlist, and does NOT resurrect even when stale cloud row is returned
+    # Re-select target_occ from All tab and downgrade untouched plat-* dossier to Tier 3 ->
+    # stays out of Needs Screening once confirmed, moves into Tier 3 tab, is removed cleanly
+    # from active Watchlist, and does NOT resurrect even when stale cloud row is returned.
     target_app = target_occ.split("::", 1)[1] if "::" in target_occ else target_occ
+    page.locator('#tabs [data-g="all"]').click()
+    page.locator(f'#list .row[data-occ="{target_occ}"]').click()
     page.locator('input[name="tier"][value="3"]').click()
     if page.locator("#confirmTier3Btn").count() > 0:
         page.click("#confirmTier3Btn")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count
+    page.locator('#tabs [data-g="check"]').click()
     assert page.locator(f'#list .row[data-occ="{target_occ}"]').count() == 0
 
     page.reload(wait_until="domcontentloaded")
