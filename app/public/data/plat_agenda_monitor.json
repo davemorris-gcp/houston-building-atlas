@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-03T14:15:37Z",
+  "generatedAt": "2026-12-04T20:11:31Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -17,7 +17,7 @@
     "totalAgendaItems": 112,
     "spreadsheetPlatCount": 140,
     "dpvVarianceCount": 3,
-    "publicHearingNoticeCount": 36,
+    "publicHearingNoticeCount": 35,
     "gisPolygonMatchCount": 152,
     "gisAutoHcadCount": 52,
     "onMeetingAgendaCount": 112,
@@ -74,7 +74,7 @@
         "appNo": "2026-1905",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -230,7 +230,7 @@
         "appNo": "2026-1904",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -1427,7 +1427,7 @@
         "appNo": "2026-1899",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -2049,7 +2049,7 @@
         "appNo": "2026-1896",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -2266,7 +2266,7 @@
         "appNo": "2026-1895",
         "appCode": "C3R",
         "appTypeLabel": "Class 3 Replat (C3R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -2490,7 +2490,7 @@
         "appNo": "2026-1894",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -3423,7 +3423,7 @@
         "appNo": "2026-1888",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -3604,7 +3604,7 @@
         "appNo": "2026-1887",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -4174,7 +4174,7 @@
         "appNo": "2026-1885",
         "appCode": "C3P",
         "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -4618,12 +4618,12 @@
         "appNo": "2026-1884",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
         "submittedIso": "2026-11-16",
-        "uploadDateIso": "2026-11-16",
+        "uploadDateIso": "2026-12-03",
         "lotCount": 3,
         "reserveCount": 0,
         "acreage": 1.5619,
@@ -4772,7 +4772,7 @@
         "appNo": "2026-1883",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -5160,7 +5160,7 @@
         "appNo": "2026-1881",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -5638,7 +5638,7 @@
         "appNo": "2026-1879",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -5805,7 +5805,7 @@
         "appNo": "2026-1878",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -6538,7 +6538,7 @@
         "appNo": "2026-1875",
         "appCode": "SP",
         "appTypeLabel": "Street Dedication Plat (SP)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -6830,7 +6830,7 @@
         "appNo": "2026-1874",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -7686,7 +7686,7 @@
         "appNo": "2026-1869",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -7849,7 +7849,7 @@
         "appNo": "2026-1868",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -8027,7 +8027,7 @@
         "appNo": "2026-1867",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -8190,7 +8190,7 @@
         "appNo": "2026-1865",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -8716,7 +8716,7 @@
         "appNo": "2026-1862",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -9730,7 +9730,7 @@
         "appNo": "2026-1855",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -9893,7 +9893,7 @@
         "appNo": "2026-1854",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -10746,7 +10746,7 @@
         "appNo": "2026-1851",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -11547,7 +11547,7 @@
         "appNo": "2026-1847",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -12034,7 +12034,7 @@
         "appNo": "2026-1843",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -12759,7 +12759,7 @@
         "appNo": "2026-1841",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -13082,7 +13082,7 @@
         "appNo": "2026-1839",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -13436,7 +13436,7 @@
         "appNo": "2026-1838",
         "appCode": "C3P",
         "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -14606,7 +14606,7 @@
         "appNo": "2026-1834",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -15364,7 +15364,7 @@
         "appNo": "2026-1830",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -15747,7 +15747,7 @@
         "appNo": "2026-1829",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -16899,7 +16899,7 @@
         "appNo": "2026-1823",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -18147,7 +18147,7 @@
         "appNo": "2026-1817",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -18546,7 +18546,7 @@
         "appNo": "2026-1815",
         "appCode": "C3P",
         "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -18742,7 +18742,7 @@
         "appNo": "2026-1812",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -19122,7 +19122,7 @@
         "appNo": "2026-1807",
         "appCode": "C3P",
         "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -20037,7 +20037,7 @@
         "appNo": "2026-1796",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -20372,7 +20372,7 @@
         "appNo": "2026-1794",
         "appCode": "C3P",
         "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -20979,7 +20979,7 @@
         "appNo": "2026-1789",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -21177,7 +21177,7 @@
         "appNo": "2026-1788",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -21367,7 +21367,7 @@
         "appNo": "2026-1786",
         "appCode": "C3R",
         "appTypeLabel": "Class 3 Replat (C3R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -21930,7 +21930,7 @@
         "appNo": "2026-1784",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -22155,7 +22155,7 @@
         "appNo": "2026-1782",
         "appCode": "GP",
         "appTypeLabel": "General Plan (GP)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -22968,7 +22968,7 @@
         "appNo": "2026-1769",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -24363,7 +24363,7 @@
         "appNo": "2026-1752",
         "appCode": "GP",
         "appTypeLabel": "General Plan (GP)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -25549,7 +25549,7 @@
         "appNo": "2026-1744",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -26387,7 +26387,7 @@
         "appNo": "2026-1739",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -26640,7 +26640,7 @@
         "appNo": "2026-1736",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -26862,7 +26862,7 @@
         "appNo": "2026-1735",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -27059,7 +27059,7 @@
         "appNo": "2026-1732",
         "appCode": "C3R",
         "appTypeLabel": "Class 3 Replat (C3R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -27286,7 +27286,7 @@
         "appNo": "2026-1731",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -27557,7 +27557,7 @@
         "appNo": "2026-1724",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -27751,7 +27751,7 @@
         "appNo": "2026-1717",
         "appCode": "C3P",
         "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -28316,7 +28316,7 @@
         "appNo": "2026-1716",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Updating Action Form",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -28510,7 +28510,7 @@
         "appNo": "2026-1708",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -28982,7 +28982,7 @@
         "appNo": "2026-1692",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -29673,7 +29673,7 @@
         "appNo": "2026-1665",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -29911,7 +29911,7 @@
         "appNo": "2026-1649",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -30660,7 +30660,7 @@
         "appNo": "2026-1621",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -31736,7 +31736,7 @@
         "appNo": "2026-1524",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -31873,8 +31873,8 @@
           "yearBuilt": "1925",
           "designation": "None found",
           "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+          "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
           "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
         },
         {
@@ -31901,8 +31901,8 @@
           "yearBuilt": "1925",
           "designation": "None found",
           "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+          "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
           "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
         },
         {
@@ -31929,8 +31929,8 @@
           "yearBuilt": "1925",
           "designation": "None found",
           "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+          "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
           "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
         }
       ],
@@ -31988,7 +31988,7 @@
         "appNo": "2026-1447",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -32271,7 +32271,7 @@
         "appNo": "2026-1442",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Action Form Completed",
         "recordationStatus": "",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
@@ -36495,7 +36495,7 @@
         "totalAgendaItems": 93,
         "spreadsheetPlatCount": 123,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 36,
+        "publicHearingNoticeCount": 35,
         "gisPolygonMatchCount": 103,
         "gisAutoHcadCount": 67,
         "onMeetingAgendaCount": 93,
@@ -48099,7 +48099,7 @@
             "appNo": "2026-1524",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -52937,7 +52937,7 @@
             "appNo": "2026-1447",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -53432,7 +53432,7 @@
             "appNo": "2026-1442",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -56915,7 +56915,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-20",
             "pcDateIso": "2026-10-01",
             "submittedIso": "2026-08-24",
@@ -61153,7 +61153,7 @@
         "totalAgendaItems": 93,
         "spreadsheetPlatCount": 117,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 36,
+        "publicHearingNoticeCount": 35,
         "gisPolygonMatchCount": 105,
         "gisAutoHcadCount": 52,
         "onMeetingAgendaCount": 93,
@@ -63799,7 +63799,7 @@
             "appNo": "2026-1649",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -75922,7 +75922,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-21",
             "pcDateIso": "2026-10-15",
             "submittedIso": "2026-10-04",
@@ -84190,7 +84190,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-02",
@@ -84550,7 +84550,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-02",
@@ -84888,7 +84888,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-21",
             "pcDateIso": "2026-10-15",
             "submittedIso": "2026-10-02",
@@ -88179,7 +88179,7 @@
             "appNo": "2026-1524",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -88316,8 +88316,8 @@
               "yearBuilt": "1925",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -92060,7 +92060,7 @@
             "appNo": "2026-1447",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -96486,7 +96486,7 @@
         "totalAgendaItems": 94,
         "spreadsheetPlatCount": 117,
         "dpvVarianceCount": 2,
-        "publicHearingNoticeCount": 36,
+        "publicHearingNoticeCount": 35,
         "gisPolygonMatchCount": 119,
         "gisAutoHcadCount": 63,
         "onMeetingAgendaCount": 94,
@@ -96543,7 +96543,7 @@
             "appNo": "2026-1739",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -97396,7 +97396,7 @@
             "appNo": "2026-1732",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -97564,7 +97564,7 @@
             "appNo": "2026-1731",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -100861,7 +100861,7 @@
             "appNo": "2026-1717",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -101255,7 +101255,7 @@
             "appNo": "2026-1716",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -102721,7 +102721,7 @@
             "appNo": "2026-1708",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -105267,7 +105267,7 @@
             "appNo": "2026-1692",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -111469,7 +111469,7 @@
             "appNo": "2026-1665",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -119587,7 +119587,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-02",
@@ -119783,7 +119783,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-02",
@@ -121761,7 +121761,7 @@
             "appNo": "2026-1524",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -121898,8 +121898,8 @@
               "yearBuilt": "1925",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             },
             {
@@ -121926,8 +121926,8 @@
               "yearBuilt": "1925",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -123389,7 +123389,7 @@
             "appNo": "2026-1447",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -124653,7 +124653,7 @@
             "appNo": "2026-1442",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -125829,7 +125829,7 @@
             "appNo": "2026-1621",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -126930,7 +126930,7 @@
             "appNo": "2026-1649",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -127404,7 +127404,7 @@
             "appNo": "2026-1724",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -127570,7 +127570,7 @@
             "appNo": "2026-1735",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -127736,7 +127736,7 @@
             "appNo": "2026-1736",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -132275,7 +132275,7 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 120,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 36,
+        "publicHearingNoticeCount": 35,
         "gisPolygonMatchCount": 117,
         "gisAutoHcadCount": 54,
         "onMeetingAgendaCount": 0,
@@ -132539,7 +132539,7 @@
             "appNo": "2026-1815",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -132944,7 +132944,7 @@
             "appNo": "2026-1812",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -134055,7 +134055,7 @@
             "appNo": "2026-1807",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -135829,7 +135829,7 @@
             "appNo": "2026-1796",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -136391,7 +136391,7 @@
             "appNo": "2026-1794",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -137069,7 +137069,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-11-02",
@@ -137273,7 +137273,7 @@
             "appNo": "2026-1789",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -137440,7 +137440,7 @@
             "appNo": "2026-1788",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -138035,7 +138035,7 @@
             "appNo": "2026-1784",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -138457,7 +138457,7 @@
             "appNo": "2026-1782",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -140890,7 +140890,7 @@
             "appNo": "2026-1769",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -150037,7 +150037,7 @@
             "appNo": "2026-1744",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -151271,7 +151271,7 @@
             "appNo": "2026-1732",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -151469,7 +151469,7 @@
             "appNo": "2026-1731",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -151933,7 +151933,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-19",
@@ -152592,7 +152592,7 @@
             "appNo": "2026-1717",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -153295,7 +153295,7 @@
             "appNo": "2026-1708",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -154218,7 +154218,7 @@
             "appNo": "2026-1692",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -156254,7 +156254,7 @@
             "appNo": "2026-1665",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -159643,7 +159643,7 @@
             "appNo": "2026-1621",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -162814,7 +162814,7 @@
             "appNo": "2026-1447",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -163066,7 +163066,7 @@
             "appNo": "2026-1442",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -163534,7 +163534,7 @@
         "totalAgendaItems": 112,
         "spreadsheetPlatCount": 140,
         "dpvVarianceCount": 3,
-        "publicHearingNoticeCount": 36,
+        "publicHearingNoticeCount": 35,
         "gisPolygonMatchCount": 152,
         "gisAutoHcadCount": 52,
         "onMeetingAgendaCount": 112,
@@ -163591,7 +163591,7 @@
             "appNo": "2026-1905",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -163747,7 +163747,7 @@
             "appNo": "2026-1904",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -164944,7 +164944,7 @@
             "appNo": "2026-1899",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -165566,7 +165566,7 @@
             "appNo": "2026-1896",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -165783,7 +165783,7 @@
             "appNo": "2026-1895",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -166007,7 +166007,7 @@
             "appNo": "2026-1894",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -166940,7 +166940,7 @@
             "appNo": "2026-1888",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -167121,7 +167121,7 @@
             "appNo": "2026-1887",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -167691,7 +167691,7 @@
             "appNo": "2026-1885",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -168135,12 +168135,12 @@
             "appNo": "2026-1884",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
-            "uploadDateIso": "2026-11-16",
+            "uploadDateIso": "2026-12-03",
             "lotCount": 3,
             "reserveCount": 0,
             "acreage": 1.5619,
@@ -168289,7 +168289,7 @@
             "appNo": "2026-1883",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -168677,7 +168677,7 @@
             "appNo": "2026-1881",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -169155,7 +169155,7 @@
             "appNo": "2026-1879",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -169322,7 +169322,7 @@
             "appNo": "2026-1878",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -170055,7 +170055,7 @@
             "appNo": "2026-1875",
             "appCode": "SP",
             "appTypeLabel": "Street Dedication Plat (SP)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -170347,7 +170347,7 @@
             "appNo": "2026-1874",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -171203,7 +171203,7 @@
             "appNo": "2026-1869",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -171366,7 +171366,7 @@
             "appNo": "2026-1868",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -171544,7 +171544,7 @@
             "appNo": "2026-1867",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -171707,7 +171707,7 @@
             "appNo": "2026-1865",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -172233,7 +172233,7 @@
             "appNo": "2026-1862",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -173247,7 +173247,7 @@
             "appNo": "2026-1855",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -173410,7 +173410,7 @@
             "appNo": "2026-1854",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -174263,7 +174263,7 @@
             "appNo": "2026-1851",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -175064,7 +175064,7 @@
             "appNo": "2026-1847",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -175551,7 +175551,7 @@
             "appNo": "2026-1843",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -176276,7 +176276,7 @@
             "appNo": "2026-1841",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -176599,7 +176599,7 @@
             "appNo": "2026-1839",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -176953,7 +176953,7 @@
             "appNo": "2026-1838",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -178123,7 +178123,7 @@
             "appNo": "2026-1834",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -178881,7 +178881,7 @@
             "appNo": "2026-1830",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -179264,7 +179264,7 @@
             "appNo": "2026-1829",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -180416,7 +180416,7 @@
             "appNo": "2026-1823",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -181664,7 +181664,7 @@
             "appNo": "2026-1817",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -182063,7 +182063,7 @@
             "appNo": "2026-1815",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -182259,7 +182259,7 @@
             "appNo": "2026-1812",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -182639,7 +182639,7 @@
             "appNo": "2026-1807",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -183554,7 +183554,7 @@
             "appNo": "2026-1796",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -183889,7 +183889,7 @@
             "appNo": "2026-1794",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -184496,7 +184496,7 @@
             "appNo": "2026-1789",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -184694,7 +184694,7 @@
             "appNo": "2026-1788",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -184884,7 +184884,7 @@
             "appNo": "2026-1786",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -185447,7 +185447,7 @@
             "appNo": "2026-1784",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -185672,7 +185672,7 @@
             "appNo": "2026-1782",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -186485,7 +186485,7 @@
             "appNo": "2026-1769",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -187880,7 +187880,7 @@
             "appNo": "2026-1752",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -189066,7 +189066,7 @@
             "appNo": "2026-1744",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -189904,7 +189904,7 @@
             "appNo": "2026-1739",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -190157,7 +190157,7 @@
             "appNo": "2026-1736",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -190379,7 +190379,7 @@
             "appNo": "2026-1735",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -190576,7 +190576,7 @@
             "appNo": "2026-1732",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -190803,7 +190803,7 @@
             "appNo": "2026-1731",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -191074,7 +191074,7 @@
             "appNo": "2026-1724",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -191268,7 +191268,7 @@
             "appNo": "2026-1717",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -191833,7 +191833,7 @@
             "appNo": "2026-1716",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Updating Action Form",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -192027,7 +192027,7 @@
             "appNo": "2026-1708",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -192499,7 +192499,7 @@
             "appNo": "2026-1692",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -193190,7 +193190,7 @@
             "appNo": "2026-1665",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -193428,7 +193428,7 @@
             "appNo": "2026-1649",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -194177,7 +194177,7 @@
             "appNo": "2026-1621",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -195253,7 +195253,7 @@
             "appNo": "2026-1524",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -195390,8 +195390,8 @@
               "yearBuilt": "1925",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             },
             {
@@ -195418,8 +195418,8 @@
               "yearBuilt": "1925",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             },
             {
@@ -195446,8 +195446,8 @@
               "yearBuilt": "1925",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions. The applicant is requesting a reconsideration of requirements to allow a reduced 15' setback along a major thoroughfare Liberty Road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1524-Liberty-Green.pdf",
+              "why": "Atlas matched HCAD parcel at 4705 LIBERTY RD with a standing structure built in 1925 in Augusta Additions.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93773/OriginalFiles/LIBERTY_GREEN_REPLAT_PDF_WITH_SHARED_DRIVE.pdf?sv=2021-08-06&se=2051-09-18T16%3A01%3A25Z&sr=b&sp=r&sig=iPIY0jXECk3dIdCVDxcsTGquPMVk375njZu3DEgpQBg%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -195505,7 +195505,7 @@
             "appNo": "2026-1447",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -195788,7 +195788,7 @@
             "appNo": "2026-1442",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Action Form Completed",
             "recordationStatus": "",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
@@ -199969,13 +199969,13 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 36,
-        "gisPolygonMatchCount": 11,
-        "gisAutoHcadCount": 9,
+        "publicHearingNoticeCount": 35,
+        "gisPolygonMatchCount": 23,
+        "gisAutoHcadCount": 21,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 11,
+        "cycleFilingOnlyCount": 23,
         "toCheckCount": 0,
-        "preEnrichedCount": 11,
+        "preEnrichedCount": 21,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -202958,6 +202958,2788 @@
             "2026-12-03",
             "2026-12-17"
           ]
+        },
+        {
+          "name": "First Presbyterian School Replat No 2 and Extension",
+          "app": "2026-1906",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District C",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "COLBY COURT",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "UNIVERSITY PLACE",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "1.1921",
+          "lots": "0",
+          "hcad": "0522860000031, 1402570010001",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1906",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-12-03",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 1.1921,
+            "centroid": [
+              -95.389383,
+              29.728572
+            ],
+            "interiorPoint": [
+              -95.389383,
+              29.728572
+            ],
+            "bbox": [
+              -95.389746,
+              29.728226,
+              -95.389034,
+              29.728913
+            ],
+            "polygon": [
+              [
+                [
+                  -95.389108,
+                  29.728231
+                ],
+                [
+                  -95.389628,
+                  29.728226
+                ],
+                [
+                  -95.389646,
+                  29.728226
+                ],
+                [
+                  -95.389664,
+                  29.728229
+                ],
+                [
+                  -95.389681,
+                  29.728236
+                ],
+                [
+                  -95.389696,
+                  29.728245
+                ],
+                [
+                  -95.38971,
+                  29.728256
+                ],
+                [
+                  -95.389721,
+                  29.72827
+                ],
+                [
+                  -95.38973,
+                  29.728286
+                ],
+                [
+                  -95.389736,
+                  29.728303
+                ],
+                [
+                  -95.389739,
+                  29.728321
+                ],
+                [
+                  -95.389746,
+                  29.72881
+                ],
+                [
+                  -95.389743,
+                  29.728828
+                ],
+                [
+                  -95.389737,
+                  29.728845
+                ],
+                [
+                  -95.389729,
+                  29.728861
+                ],
+                [
+                  -95.389718,
+                  29.728875
+                ],
+                [
+                  -95.389704,
+                  29.728887
+                ],
+                [
+                  -95.389689,
+                  29.728897
+                ],
+                [
+                  -95.389672,
+                  29.728903
+                ],
+                [
+                  -95.389655,
+                  29.728907
+                ],
+                [
+                  -95.389637,
+                  29.728907
+                ],
+                [
+                  -95.389038,
+                  29.728913
+                ],
+                [
+                  -95.389034,
+                  29.728572
+                ],
+                [
+                  -95.389113,
+                  29.728572
+                ],
+                [
+                  -95.389108,
+                  29.728231
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 2
+          },
+          "occurrenceKey": "2026-12-17::2026-1906",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "21 PINEDALE ST",
+              "29 PINEDALE ST"
+            ],
+            "primaryAddress": "21 PINEDALE ST; 29 PINEDALE ST",
+            "earliestYearBuilt": 1940,
+            "allYearsBuilt": [
+              1940,
+              2018
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0522860000031",
+                "address": "21 PINEDALE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1940,
+                "allYearsBuilt": [
+                  1940
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "1402570010001",
+                "address": "29 PINEDALE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2018,
+                "allYearsBuilt": [
+                  2018
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "PRESBYTERIAN SCHOOL / FIRST PRESBYTERIAN CHURCH HOUSTON",
+            "ownerAcquiredDate": "2026-01-16",
+            "lng": -95.38915,
+            "lat": 29.72883,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "COLBY COURT",
+            "subdivisionId": "plat_1170_colby_court",
+            "subdivisionEarliestYear": 1925,
+            "subdivisionMedianYear": 1940,
+            "subdivisionPre1940Count": 7,
+            "subdivisionPre1965Count": 16,
+            "superNeighborhoodMatch": "University Place",
+            "superNeighborhoodId": "snbr_28",
+            "superNeighborhoodEarliestYear": 1900,
+            "superNeighborhoodMedianYear": 1940,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "use",
+              "reserve",
+              "inst",
+              "pre1976"
+            ],
+            "score": 10,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1906",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Alani Plaza",
+          "app": "2026-1907",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "SETTEGAST GARDENS",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SETTEGAST",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "0.3617",
+          "lots": "0",
+          "hcad": "0790770040017",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1907",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-30",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.3617,
+            "centroid": [
+              -95.28478,
+              29.818189
+            ],
+            "interiorPoint": [
+              -95.28478,
+              29.818189
+            ],
+            "bbox": [
+              -95.284881,
+              29.817874,
+              -95.284655,
+              29.8185
+            ],
+            "polygon": [
+              [
+                [
+                  -95.284702,
+                  29.8185
+                ],
+                [
+                  -95.284655,
+                  29.818459
+                ],
+                [
+                  -95.28466,
+                  29.817876
+                ],
+                [
+                  -95.284881,
+                  29.817874
+                ],
+                [
+                  -95.284876,
+                  29.818498
+                ],
+                [
+                  -95.284702,
+                  29.8185
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1907",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0790770040017",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "UNIQUE ESTATE LLC",
+            "ownerAcquiredDate": "",
+            "lng": -95.28478,
+            "lat": 29.818189,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "SETTEGAST GARDENS",
+            "subdivisionId": "plat_5164_settegast_gardens",
+            "subdivisionEarliestYear": 1930,
+            "subdivisionMedianYear": 1980,
+            "subdivisionPre1940Count": 1,
+            "subdivisionPre1965Count": 39,
+            "superNeighborhoodMatch": "Settegast",
+            "superNeighborhoodId": "snbr_50",
+            "superNeighborhoodEarliestYear": 1874,
+            "superNeighborhoodMedianYear": 1973,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "use",
+              "reserve"
+            ],
+            "score": 3,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1907",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Country Sunset Boulevard Street Dedication Sec 1",
+          "app": "2026-1908",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 3 Final Plat (C3F)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "M/R (W OF 249, S OF 2920 & W OF TELGE)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "4.8615",
+          "lots": "0",
+          "hcad": "0440300000049, 0440300000047, 0440300000003",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1908",
+            "appCode": "C3F",
+            "appTypeLabel": "Class 3 Final Plat (C3F)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-12-01",
+            "lotCount": 0,
+            "reserveCount": 0,
+            "acreage": 4.8615,
+            "centroid": [
+              -95.730944,
+              30.068886
+            ],
+            "interiorPoint": [
+              -95.731234,
+              30.069306
+            ],
+            "bbox": [
+              -95.735073,
+              30.067249,
+              -95.72669,
+              30.069991
+            ],
+            "polygon": [
+              [
+                [
+                  -95.726794,
+                  30.067436
+                ],
+                [
+                  -95.72669,
+                  30.0674
+                ],
+                [
+                  -95.727097,
+                  30.067249
+                ],
+                [
+                  -95.727056,
+                  30.067339
+                ],
+                [
+                  -95.727199,
+                  30.06763
+                ],
+                [
+                  -95.727238,
+                  30.067665
+                ],
+                [
+                  -95.727278,
+                  30.067672
+                ],
+                [
+                  -95.727393,
+                  30.067648
+                ],
+                [
+                  -95.7276,
+                  30.067624
+                ],
+                [
+                  -95.727808,
+                  30.067627
+                ],
+                [
+                  -95.728014,
+                  30.067655
+                ],
+                [
+                  -95.728115,
+                  30.067679
+                ],
+                [
+                  -95.728312,
+                  30.067745
+                ],
+                [
+                  -95.728407,
+                  30.067787
+                ],
+                [
+                  -95.728588,
+                  30.067889
+                ],
+                [
+                  -95.728755,
+                  30.068013
+                ],
+                [
+                  -95.729281,
+                  30.068529
+                ],
+                [
+                  -95.729384,
+                  30.068618
+                ],
+                [
+                  -95.729603,
+                  30.068779
+                ],
+                [
+                  -95.729837,
+                  30.068917
+                ],
+                [
+                  -95.729971,
+                  30.068983
+                ],
+                [
+                  -95.730026,
+                  30.068981
+                ],
+                [
+                  -95.730068,
+                  30.068946
+                ],
+                [
+                  -95.730211,
+                  30.069004
+                ],
+                [
+                  -95.730205,
+                  30.069046
+                ],
+                [
+                  -95.730212,
+                  30.069066
+                ],
+                [
+                  -95.730234,
+                  30.069089
+                ],
+                [
+                  -95.730389,
+                  30.06914
+                ],
+                [
+                  -95.730664,
+                  30.069207
+                ],
+                [
+                  -95.730944,
+                  30.069249
+                ],
+                [
+                  -95.731227,
+                  30.069265
+                ],
+                [
+                  -95.73151,
+                  30.069256
+                ],
+                [
+                  -95.731765,
+                  30.069224
+                ],
+                [
+                  -95.731878,
+                  30.0692
+                ],
+                [
+                  -95.732126,
+                  30.069124
+                ],
+                [
+                  -95.732153,
+                  30.069108
+                ],
+                [
+                  -95.73217,
+                  30.069081
+                ],
+                [
+                  -95.732172,
+                  30.069049
+                ],
+                [
+                  -95.732161,
+                  30.069017
+                ],
+                [
+                  -95.732312,
+                  30.068974
+                ],
+                [
+                  -95.73235,
+                  30.069014
+                ],
+                [
+                  -95.73239,
+                  30.069022
+                ],
+                [
+                  -95.732581,
+                  30.068965
+                ],
+                [
+                  -95.732665,
+                  30.068949
+                ],
+                [
+                  -95.732836,
+                  30.068938
+                ],
+                [
+                  -95.733007,
+                  30.068954
+                ],
+                [
+                  -95.733091,
+                  30.068972
+                ],
+                [
+                  -95.733253,
+                  30.069028
+                ],
+                [
+                  -95.733404,
+                  30.069109
+                ],
+                [
+                  -95.733475,
+                  30.069158
+                ],
+                [
+                  -95.733603,
+                  30.069273
+                ],
+                [
+                  -95.733659,
+                  30.069337
+                ],
+                [
+                  -95.733756,
+                  30.069478
+                ],
+                [
+                  -95.733835,
+                  30.069645
+                ],
+                [
+                  -95.733861,
+                  30.069673
+                ],
+                [
+                  -95.733884,
+                  30.069683
+                ],
+                [
+                  -95.734989,
+                  30.069668
+                ],
+                [
+                  -95.735066,
+                  30.069599
+                ],
+                [
+                  -95.735073,
+                  30.069984
+                ],
+                [
+                  -95.734993,
+                  30.069916
+                ],
+                [
+                  -95.733925,
+                  30.069932
+                ],
+                [
+                  -95.733877,
+                  30.069948
+                ],
+                [
+                  -95.73385,
+                  30.069991
+                ],
+                [
+                  -95.733662,
+                  30.069967
+                ],
+                [
+                  -95.733656,
+                  30.069816
+                ],
+                [
+                  -95.733624,
+                  30.069671
+                ],
+                [
+                  -95.733567,
+                  30.069535
+                ],
+                [
+                  -95.733486,
+                  30.069411
+                ],
+                [
+                  -95.733438,
+                  30.069355
+                ],
+                [
+                  -95.733328,
+                  30.069257
+                ],
+                [
+                  -95.733202,
+                  30.06918
+                ],
+                [
+                  -95.733064,
+                  30.069127
+                ],
+                [
+                  -95.732919,
+                  30.069098
+                ],
+                [
+                  -95.732771,
+                  30.069096
+                ],
+                [
+                  -95.732625,
+                  30.069121
+                ],
+                [
+                  -95.732077,
+                  30.069318
+                ],
+                [
+                  -95.731979,
+                  30.069347
+                ],
+                [
+                  -95.731779,
+                  30.06939
+                ],
+                [
+                  -95.731543,
+                  30.069419
+                ],
+                [
+                  -95.731407,
+                  30.069427
+                ],
+                [
+                  -95.730973,
+                  30.069421
+                ],
+                [
+                  -95.730928,
+                  30.069448
+                ],
+                [
+                  -95.73086,
+                  30.069555
+                ],
+                [
+                  -95.730726,
+                  30.069482
+                ],
+                [
+                  -95.730737,
+                  30.069449
+                ],
+                [
+                  -95.730735,
+                  30.069426
+                ],
+                [
+                  -95.730725,
+                  30.069405
+                ],
+                [
+                  -95.730698,
+                  30.069384
+                ],
+                [
+                  -95.730395,
+                  30.069317
+                ],
+                [
+                  -95.730121,
+                  30.06923
+                ],
+                [
+                  -95.729857,
+                  30.069118
+                ],
+                [
+                  -95.729605,
+                  30.068982
+                ],
+                [
+                  -95.729367,
+                  30.068823
+                ],
+                [
+                  -95.729144,
+                  30.068641
+                ],
+                [
+                  -95.728689,
+                  30.06819
+                ],
+                [
+                  -95.728613,
+                  30.068123
+                ],
+                [
+                  -95.728449,
+                  30.068006
+                ],
+                [
+                  -95.72827,
+                  30.067912
+                ],
+                [
+                  -95.72808,
+                  30.067844
+                ],
+                [
+                  -95.727982,
+                  30.06782
+                ],
+                [
+                  -95.727783,
+                  30.067792
+                ],
+                [
+                  -95.727682,
+                  30.067788
+                ],
+                [
+                  -95.72748,
+                  30.067802
+                ],
+                [
+                  -95.727381,
+                  30.067819
+                ],
+                [
+                  -95.727187,
+                  30.067873
+                ],
+                [
+                  -95.727002,
+                  30.067953
+                ],
+                [
+                  -95.726904,
+                  30.067812
+                ],
+                [
+                  -95.726934,
+                  30.067785
+                ],
+                [
+                  -95.72694,
+                  30.067736
+                ],
+                [
+                  -95.726794,
+                  30.067436
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 3
+          },
+          "occurrenceKey": "2026-12-17::2026-1908",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "21202 MUESCHKE RD"
+            ],
+            "primaryAddress": "21202 MUESCHKE RD",
+            "earliestYearBuilt": 1955,
+            "allYearsBuilt": [
+              1955
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0440300000047",
+                "address": "21202 MUESCHKE RD",
+                "buildingName": "",
+                "oldestYearBuilt": 1955,
+                "allYearsBuilt": [
+                  1955
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "MCCHESNEY FAMILY REVOCABLE TRUST",
+            "ownerAcquiredDate": "2022-10-28",
+            "lng": -95.73387,
+            "lat": 30.06917,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "reserve",
+              "pre1976"
+            ],
+            "score": 5,
+            "code": "C3F",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1908",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Waller Plaza",
+          "app": "2026-1909",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "M/R (NE OF 290)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "39.8016",
+          "lots": "0",
+          "hcad": "0410190000060",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1909",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-06",
+            "lotCount": 0,
+            "reserveCount": 4,
+            "acreage": 39.8016,
+            "centroid": [
+              -95.772804,
+              30.069131
+            ],
+            "interiorPoint": [
+              -95.772804,
+              30.069131
+            ],
+            "bbox": [
+              -95.774909,
+              30.067136,
+              -95.77088,
+              30.071668
+            ],
+            "polygon": [
+              [
+                [
+                  -95.774909,
+                  30.070394
+                ],
+                [
+                  -95.774091,
+                  30.070661
+                ],
+                [
+                  -95.771001,
+                  30.071668
+                ],
+                [
+                  -95.77088,
+                  30.067257
+                ],
+                [
+                  -95.77482,
+                  30.067136
+                ],
+                [
+                  -95.774909,
+                  30.070394
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1909",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0410190000060",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "WALLER MP HOLDING LLC",
+            "ownerAcquiredDate": "",
+            "lng": -95.772804,
+            "lat": 30.069131,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "use",
+              "reserve"
+            ],
+            "score": 3,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1909",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Jackson Village Replat No 1",
+          "app": "2026-1911",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 3 Replat (C3R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "JACKSON VILLAGE",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "13.249",
+          "lots": "56",
+          "hcad": "1485200010063",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1911",
+            "appCode": "C3R",
+            "appTypeLabel": "Class 3 Replat (C3R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-09",
+            "lotCount": 56,
+            "reserveCount": 8,
+            "acreage": 13.249,
+            "centroid": [
+              -95.433932,
+              29.98224
+            ],
+            "interiorPoint": [
+              -95.433932,
+              29.98224
+            ],
+            "bbox": [
+              -95.435459,
+              29.980696,
+              -95.432322,
+              29.983835
+            ],
+            "polygon": [
+              [
+                [
+                  -95.432887,
+                  29.982589
+                ],
+                [
+                  -95.432886,
+                  29.982586
+                ],
+                [
+                  -95.432322,
+                  29.982215
+                ],
+                [
+                  -95.433598,
+                  29.980744
+                ],
+                [
+                  -95.433811,
+                  29.98093
+                ],
+                [
+                  -95.434079,
+                  29.980696
+                ],
+                [
+                  -95.435026,
+                  29.981522
+                ],
+                [
+                  -95.434455,
+                  29.98218
+                ],
+                [
+                  -95.435459,
+                  29.983055
+                ],
+                [
+                  -95.434782,
+                  29.983835
+                ],
+                [
+                  -95.433162,
+                  29.982768
+                ],
+                [
+                  -95.432734,
+                  29.983261
+                ],
+                [
+                  -95.432733,
+                  29.983274
+                ],
+                [
+                  -95.432734,
+                  29.983287
+                ],
+                [
+                  -95.432737,
+                  29.9833
+                ],
+                [
+                  -95.432742,
+                  29.983313
+                ],
+                [
+                  -95.43275,
+                  29.983324
+                ],
+                [
+                  -95.432759,
+                  29.983333
+                ],
+                [
+                  -95.43277,
+                  29.983341
+                ],
+                [
+                  -95.432468,
+                  29.983142
+                ],
+                [
+                  -95.432484,
+                  29.983151
+                ],
+                [
+                  -95.432501,
+                  29.983156
+                ],
+                [
+                  -95.432519,
+                  29.983159
+                ],
+                [
+                  -95.432537,
+                  29.983158
+                ],
+                [
+                  -95.432555,
+                  29.983154
+                ],
+                [
+                  -95.432572,
+                  29.983148
+                ],
+                [
+                  -95.432587,
+                  29.983138
+                ],
+                [
+                  -95.4326,
+                  29.983126
+                ],
+                [
+                  -95.432682,
+                  29.983032
+                ],
+                [
+                  -95.432719,
+                  29.982986
+                ],
+                [
+                  -95.432752,
+                  29.982937
+                ],
+                [
+                  -95.432781,
+                  29.982885
+                ],
+                [
+                  -95.432806,
+                  29.982831
+                ],
+                [
+                  -95.432826,
+                  29.982775
+                ],
+                [
+                  -95.432867,
+                  29.982639
+                ],
+                [
+                  -95.432886,
+                  29.982586
+                ],
+                [
+                  -95.432887,
+                  29.982589
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1911",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "1485200010063",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "NORTH VILLAGE INTERESTS LTD",
+            "ownerAcquiredDate": "",
+            "lng": -95.433932,
+            "lat": 29.98224,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C3R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1911",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Amenities on Trailmobile",
+          "app": "2026-1913",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District I",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "EL DORADO / OATES PRAIRIE",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "0.9954",
+          "lots": "0",
+          "hcad": "0410150080155",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1913",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-16",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.9954,
+            "centroid": [
+              -95.254658,
+              29.795118
+            ],
+            "interiorPoint": [
+              -95.254658,
+              29.795118
+            ],
+            "bbox": [
+              -95.254982,
+              29.794805,
+              -95.254374,
+              29.795444
+            ],
+            "polygon": [
+              [
+                [
+                  -95.254982,
+                  29.795436
+                ],
+                [
+                  -95.254386,
+                  29.795444
+                ],
+                [
+                  -95.254374,
+                  29.794813
+                ],
+                [
+                  -95.254973,
+                  29.794805
+                ],
+                [
+                  -95.254982,
+                  29.795436
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1913",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "3419 TRAILMOBILE DR"
+            ],
+            "primaryAddress": "3419 TRAILMOBILE DR",
+            "earliestYearBuilt": 1978,
+            "allYearsBuilt": [
+              1978
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0410150080155",
+                "address": "3419 TRAILMOBILE DR",
+                "buildingName": "",
+                "oldestYearBuilt": 1978,
+                "allYearsBuilt": [
+                  1978
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "BECERRA JOSE & ELODIA",
+            "ownerAcquiredDate": "2023-03-10",
+            "lng": -95.25459,
+            "lat": 29.7953,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "El Dorado / Oates Prairie",
+            "superNeighborhoodId": "snbr_53",
+            "superNeighborhoodEarliestYear": 1919,
+            "superNeighborhoodMedianYear": 1962,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1913",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Double Oak Commons",
+          "app": "2026-1914",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "14.9326",
+          "lots": "0",
+          "hcad": "0422660000005",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1914",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-18",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 14.9326,
+            "centroid": [
+              -95.787218,
+              30.063801
+            ],
+            "interiorPoint": [
+              -95.787218,
+              30.063801
+            ],
+            "bbox": [
+              -95.78815,
+              30.062298,
+              -95.785956,
+              30.066545
+            ],
+            "polygon": [
+              [
+                [
+                  -95.78815,
+                  30.066537
+                ],
+                [
+                  -95.787585,
+                  30.066545
+                ],
+                [
+                  -95.78756,
+                  30.064372
+                ],
+                [
+                  -95.78598,
+                  30.064395
+                ],
+                [
+                  -95.785956,
+                  30.062317
+                ],
+                [
+                  -95.788101,
+                  30.062298
+                ],
+                [
+                  -95.78815,
+                  30.066537
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1914",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "22731 FM 2920 RD"
+            ],
+            "primaryAddress": "22731 FM 2920 RD",
+            "earliestYearBuilt": 1983,
+            "allYearsBuilt": [
+              1983
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0422660000005",
+                "address": "22731 FM 2920 RD",
+                "buildingName": "",
+                "oldestYearBuilt": 1983,
+                "allYearsBuilt": [
+                  1983
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "DOUBLE OAK RESOURCES INC",
+            "ownerAcquiredDate": "2013-10-30",
+            "lng": -95.78674,
+            "lat": 30.06338,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1914",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Shadder Hill",
+          "app": "2026-1915",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District G",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "RIVER OAKS SEC 1",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "AFTON OAKS / RIVER OAKS AREA",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "4.9456",
+          "lots": "1",
+          "hcad": "0601580000004, 0601580000003",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1915",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-16",
+            "lotCount": 1,
+            "reserveCount": 0,
+            "acreage": 4.9456,
+            "centroid": [
+              -95.416128,
+              29.759022
+            ],
+            "interiorPoint": [
+              -95.416128,
+              29.759022
+            ],
+            "bbox": [
+              -95.417007,
+              29.758164,
+              -95.415189,
+              29.76017
+            ],
+            "polygon": [
+              [
+                [
+                  -95.415334,
+                  29.758609
+                ],
+                [
+                  -95.415392,
+                  29.758606
+                ],
+                [
+                  -95.415449,
+                  29.758596
+                ],
+                [
+                  -95.415505,
+                  29.758581
+                ],
+                [
+                  -95.415559,
+                  29.75856
+                ],
+                [
+                  -95.41561,
+                  29.758533
+                ],
+                [
+                  -95.415658,
+                  29.758501
+                ],
+                [
+                  -95.415702,
+                  29.758463
+                ],
+                [
+                  -95.415742,
+                  29.758422
+                ],
+                [
+                  -95.415777,
+                  29.758376
+                ],
+                [
+                  -95.415807,
+                  29.758327
+                ],
+                [
+                  -95.415832,
+                  29.758275
+                ],
+                [
+                  -95.415851,
+                  29.75822
+                ],
+                [
+                  -95.415864,
+                  29.758164
+                ],
+                [
+                  -95.416977,
+                  29.758536
+                ],
+                [
+                  -95.417007,
+                  29.758665
+                ],
+                [
+                  -95.416598,
+                  29.759423
+                ],
+                [
+                  -95.415994,
+                  29.76017
+                ],
+                [
+                  -95.415189,
+                  29.758616
+                ],
+                [
+                  -95.415334,
+                  29.758609
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 2
+          },
+          "occurrenceKey": "2026-12-17::2026-1915",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "6 SHADDER WAY",
+              "8 SHADDER WAY"
+            ],
+            "primaryAddress": "6 SHADDER WAY; 8 SHADDER WAY",
+            "earliestYearBuilt": 1947,
+            "allYearsBuilt": [
+              1947,
+              1996
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0601580000004",
+                "address": "6 SHADDER WAY",
+                "buildingName": "",
+                "oldestYearBuilt": 1996,
+                "allYearsBuilt": [
+                  1996
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "0601580000003",
+                "address": "8 SHADDER WAY",
+                "buildingName": "",
+                "oldestYearBuilt": 1947,
+                "allYearsBuilt": [
+                  1947
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "OLLA TRUST",
+            "ownerAcquiredDate": "2025-05-12",
+            "lng": -95.41565,
+            "lat": 29.75887,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "RIVER OAKS SEC 1",
+            "subdivisionId": "plat_4870_river_oaks",
+            "subdivisionEarliestYear": 1916,
+            "subdivisionMedianYear": 1950,
+            "subdivisionPre1940Count": 457,
+            "subdivisionPre1965Count": 859,
+            "superNeighborhoodMatch": "Afton Oaks / River Oaks Area",
+            "superNeighborhoodId": "snbr_23",
+            "superNeighborhoodEarliestYear": 1911,
+            "superNeighborhoodMedianYear": 1979,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "pre1976"
+            ],
+            "score": 4,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1915",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Reserves at Greens Crossing Boulevard",
+          "app": "2026-1916",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 3 Final Plat (C3F)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "GREENS CROSSING SEC 3",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "GREATER GREENSPOINT",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "7.9669",
+          "lots": "0",
+          "hcad": "1152140000232",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1916",
+            "appCode": "C3F",
+            "appTypeLabel": "Class 3 Final Plat (C3F)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-21",
+            "lotCount": 0,
+            "reserveCount": 2,
+            "acreage": 7.9669,
+            "centroid": [
+              -95.425268,
+              29.948097
+            ],
+            "interiorPoint": [
+              -95.425268,
+              29.948097
+            ],
+            "bbox": [
+              -95.426446,
+              29.947109,
+              -95.424208,
+              29.948835
+            ],
+            "polygon": [
+              [
+                [
+                  -95.424214,
+                  29.948257
+                ],
+                [
+                  -95.424208,
+                  29.947922
+                ],
+                [
+                  -95.42426,
+                  29.947921
+                ],
+                [
+                  -95.424247,
+                  29.947116
+                ],
+                [
+                  -95.424963,
+                  29.947109
+                ],
+                [
+                  -95.42497,
+                  29.94758
+                ],
+                [
+                  -95.426419,
+                  29.947562
+                ],
+                [
+                  -95.426446,
+                  29.948781
+                ],
+                [
+                  -95.426415,
+                  29.948809
+                ],
+                [
+                  -95.424372,
+                  29.948835
+                ],
+                [
+                  -95.424366,
+                  29.948525
+                ],
+                [
+                  -95.424214,
+                  29.948257
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1916",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "11410 GREENS CROSSING BLVD"
+            ],
+            "primaryAddress": "11410 GREENS CROSSING BLVD",
+            "earliestYearBuilt": 2000,
+            "allYearsBuilt": [
+              2000
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "1152140000232",
+                "address": "11410 GREENS CROSSING BLVD",
+                "buildingName": "",
+                "oldestYearBuilt": 2000,
+                "allYearsBuilt": [
+                  2000
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "GREENS CROSSING REAL PROPERTY LLC",
+            "ownerAcquiredDate": "2025-06-04",
+            "lng": -95.42551,
+            "lat": 29.94829,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "GREENS CROSSING SEC 3",
+            "subdivisionId": "plat_2301_greens_crossing",
+            "subdivisionEarliestYear": 1982,
+            "subdivisionMedianYear": 1983,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Greater Greenspoint",
+            "superNeighborhoodId": "snbr_2",
+            "superNeighborhoodEarliestYear": 1935,
+            "superNeighborhoodMedianYear": 1973,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "use",
+              "reserve"
+            ],
+            "score": 3,
+            "code": "C3F",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1916",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Saint Jonah Orthodox Chruch",
+          "app": "2026-1920",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "4.8385",
+          "lots": "0",
+          "hcad": "0610760000070",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1920",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-11-30",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 4.8385,
+            "centroid": [
+              -95.462157,
+              30.066122
+            ],
+            "interiorPoint": [
+              -95.462157,
+              30.066122
+            ],
+            "bbox": [
+              -95.463331,
+              30.06479,
+              -95.461143,
+              30.066984
+            ],
+            "polygon": [
+              [
+                [
+                  -95.461271,
+                  30.06479
+                ],
+                [
+                  -95.462007,
+                  30.065823
+                ],
+                [
+                  -95.46206,
+                  30.065837
+                ],
+                [
+                  -95.462304,
+                  30.06572
+                ],
+                [
+                  -95.462237,
+                  30.065626
+                ],
+                [
+                  -95.462621,
+                  30.065443
+                ],
+                [
+                  -95.462945,
+                  30.065899
+                ],
+                [
+                  -95.463078,
+                  30.065825
+                ],
+                [
+                  -95.463331,
+                  30.066181
+                ],
+                [
+                  -95.461863,
+                  30.066984
+                ],
+                [
+                  -95.461143,
+                  30.065973
+                ],
+                [
+                  -95.461751,
+                  30.065651
+                ],
+                [
+                  -95.461181,
+                  30.064811
+                ],
+                [
+                  -95.461271,
+                  30.06479
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1920",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "2910 SPRING CYPRESS RD"
+            ],
+            "primaryAddress": "2910 SPRING CYPRESS RD",
+            "earliestYearBuilt": 1966,
+            "allYearsBuilt": [
+              1966
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0610760000070",
+                "address": "2910 SPRING CYPRESS RD",
+                "buildingName": "",
+                "oldestYearBuilt": 1966,
+                "allYearsBuilt": [
+                  1966
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "ST JONAH ORTHODOX CHURCH",
+            "ownerAcquiredDate": "2008-01-01",
+            "lng": -95.46159,
+            "lat": 30.06595,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "pre1976"
+            ],
+            "score": 4,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1920",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "catalina square",
+          "app": "2026-1921",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "2026-12-17",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District I",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "HOUSTON SKYSCRAPER SHADOWS SEC 1",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "GREATER HOBBY AREA",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "0.4381",
+          "lots": "2",
+          "hcad": "0772790050057",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1921",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-12-03",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 0.4381,
+            "centroid": [
+              -95.266993,
+              29.613657
+            ],
+            "interiorPoint": [
+              -95.266993,
+              29.613657
+            ],
+            "bbox": [
+              -95.267151,
+              29.613425,
+              -95.26677,
+              29.613868
+            ],
+            "polygon": [
+              [
+                [
+                  -95.267151,
+                  29.613865
+                ],
+                [
+                  -95.266774,
+                  29.613868
+                ],
+                [
+                  -95.26677,
+                  29.613428
+                ],
+                [
+                  -95.267146,
+                  29.613425
+                ],
+                [
+                  -95.267151,
+                  29.613865
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1921",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "8437 CATALINA LN"
+            ],
+            "primaryAddress": "8437 CATALINA LN",
+            "earliestYearBuilt": 1966,
+            "allYearsBuilt": [
+              1966
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0772790050057",
+                "address": "8437 CATALINA LN",
+                "buildingName": "",
+                "oldestYearBuilt": 1966,
+                "allYearsBuilt": [
+                  1966
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "HTXSAT LLC",
+            "ownerAcquiredDate": "2026-04-30",
+            "lng": -95.26696,
+            "lat": 29.61354,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "HOUSTON SKYSCRAPER SHADOWS SEC 1",
+            "subdivisionId": "plat_2693_houston_skyscraper_shadows",
+            "subdivisionEarliestYear": 1900,
+            "subdivisionMedianYear": 1986,
+            "subdivisionPre1940Count": 26,
+            "subdivisionPre1965Count": 258,
+            "superNeighborhoodMatch": "Greater Hobby Area",
+            "superNeighborhoodId": "snbr_78",
+            "superNeighborhoodEarliestYear": 1900,
+            "superNeighborhoodMedianYear": 1980,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "pre1976"
+            ],
+            "score": 6,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1921",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "curtis estates",
+          "app": "2026-1922",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-04",
+          "submittedIso": "2026-12-04",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District K",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "SOUTHMONT ANNEX SEC 4",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "CENTRAL SOUTHWEST",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "1.6141",
+          "lots": "2",
+          "hcad": "0681240030020",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1922",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-04",
+            "uploadDateIso": "2026-12-03",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 1.6141,
+            "centroid": [
+              -95.443478,
+              29.622047
+            ],
+            "interiorPoint": [
+              -95.443478,
+              29.622047
+            ],
+            "bbox": [
+              -95.443756,
+              29.621391,
+              -95.443218,
+              29.622652
+            ],
+            "polygon": [
+              [
+                [
+                  -95.443728,
+                  29.621446
+                ],
+                [
+                  -95.443756,
+                  29.622643
+                ],
+                [
+                  -95.443244,
+                  29.622652
+                ],
+                [
+                  -95.443218,
+                  29.621537
+                ],
+                [
+                  -95.443642,
+                  29.621396
+                ],
+                [
+                  -95.443652,
+                  29.621392
+                ],
+                [
+                  -95.443663,
+                  29.621391
+                ],
+                [
+                  -95.443673,
+                  29.621391
+                ],
+                [
+                  -95.443683,
+                  29.621394
+                ],
+                [
+                  -95.443693,
+                  29.621397
+                ],
+                [
+                  -95.443702,
+                  29.621403
+                ],
+                [
+                  -95.44371,
+                  29.621409
+                ],
+                [
+                  -95.443717,
+                  29.621417
+                ],
+                [
+                  -95.443722,
+                  29.621426
+                ],
+                [
+                  -95.443726,
+                  29.621436
+                ],
+                [
+                  -95.443728,
+                  29.621446
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-17::2026-1922",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0681240030020",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "GRANT VENROY",
+            "ownerAcquiredDate": "",
+            "lng": -95.443478,
+            "lat": 29.622047,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "SOUTHMONT",
+            "subdivisionId": "plat_5422_southmont",
+            "subdivisionEarliestYear": 1935,
+            "subdivisionMedianYear": 2005,
+            "subdivisionPre1940Count": 1,
+            "subdivisionPre1965Count": 16,
+            "superNeighborhoodMatch": "Central Southwest",
+            "superNeighborhoodId": "snbr_40",
+            "superNeighborhoodEarliestYear": 1900,
+            "superNeighborhoodMedianYear": 1983,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1922",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
         }
       ],
       "reviews": {}
@@ -202979,7 +205761,7 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 36,
+        "publicHearingNoticeCount": 35,
         "gisPolygonMatchCount": 6,
         "gisAutoHcadCount": 6,
         "onMeetingAgendaCount": 0,
@@ -203675,7 +206457,7 @@
                 "isVacant": true
               }
             ],
-            "owner": "SWAN PRISM LLC",
+            "owner": "PALACOSA LLC",
             "ownerAcquiredDate": "",
             "lng": -95.362506,
             "lat": 29.621359,

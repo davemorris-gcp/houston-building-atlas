@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-03T14:24:37Z",
-  "lastSweepAt": "2026-12-03T14:15:41Z",
+  "generatedAt": "2026-12-04T20:28:16Z",
+  "lastSweepAt": "2026-12-04T20:11:36Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-05",
+  "retentionFloorDate": "2026-09-06",
   "lastSweepHealth": {
-    "timestamp": "2026-12-03T14:15:41Z",
+    "timestamp": "2026-12-04T20:11:36Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -65,20 +65,38 @@
     }
   },
   "summary": {
-    "totalEvents": 1072,
-    "criticalCount": 471,
+    "totalEvents": 1080,
+    "criticalCount": 479,
     "warningCount": 244,
     "infoCount": 357,
     "byStream": {
       "watchlist": 0,
       "agenda": 524,
       "staff": 0,
-      "permits": 548
+      "permits": 556
     },
     "operationalNoticeCount": 24,
     "daysTracked": 90
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-04",
+      "lastRunAt": "2026-12-04T20:28:16Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 8,
+      "adverseEventCount": 8,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 8
+      }
+    },
     {
       "date": "2026-12-03",
       "lastRunAt": "2026-12-03T14:24:37Z",
@@ -1794,28 +1812,530 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-05",
-      "lastRunAt": "2026-09-05T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:1102970000005:2026006729",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-04",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026006729): 3823 WICKERSHAM LN",
+      "summary": "3823 WICKERSHAM LN (Built 1957): DSHS Notification #2026006729 filed 2026-12-04 (scheduled 2026-12-18 to 2026-12-22) by ABATEMENT SPECIALISTS LLC.",
+      "address": "3823 WICKERSHAM LN",
+      "hcad": "1102970000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1102970000005",
+      "lat": 29.74278,
+      "lng": -95.43999,
+      "yearBuilt": 1957,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026006729",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465694"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237839"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "3823 WICKERSHAM LN",
+        "address": "3823 WICKERSHAM LN",
+        "hcad_num": "1102970000005",
+        "related_hcads": [
+          "1102970000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1102970000005",
+        "year_built": 1957,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74278,
+        "lng": -95.43999,
+        "record": {
+          "notification_number": "2026006729",
+          "start_date": "2026-12-18",
+          "end_date": "2026-12-22",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465694",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237839",
+          "filing_date": "2026-12-04",
+          "work_type": "Abatement",
+          "abatement_contractor": "ABATEMENT SPECIALISTS LLC"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0401980000103:2026006705",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026006705): Valero Houston Refinery",
+      "summary": "9701 MANCHESTER ST (Built 1942): DSHS Notification #2026006705 filed 2026-12-03 (scheduled 2027-01-01 to 2027-12-31) | City Landmark: Valero Houston Refinery.",
+      "address": "9701 MANCHESTER ST",
+      "hcad": "0401980000103, 0530970000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0401980000103",
+      "lat": 29.718237,
+      "lng": -95.247641,
+      "yearBuilt": 1942,
+      "designation": "City Landmark: Valero Houston Refinery",
+      "links": [
+        {
+          "label": "DSHS #2026006705",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465152"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237750"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Valero Houston Refinery",
+        "address": "9701 MANCHESTER ST",
+        "hcad_num": "0401980000103",
+        "related_hcads": [
+          "0401980000103",
+          "0530970000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "0401980000103",
+        "year_built": 1942,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "Harrisburg - Manchester",
+        "historic_district": "",
+        "landmark_name": "Valero Houston Refinery",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.718237,
+        "lng": -95.247641,
+        "record": {
+          "notification_number": "2026006705",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465152",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237750",
+          "filing_date": "2026-12-03"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0261640000027:2026006707",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026006707): Central Church",
+      "summary": "4100 MONTROSE BLVD (Built 1941): DSHS Notification #2026006707 filed 2026-12-03 (scheduled 2026-12-03 to 2026-12-03) by A&M ENVIRONMENTAL LLC | City Landmark: Central Church | 1988 Good Brick Award.",
+      "address": "4100 MONTROSE BLVD",
+      "hcad": "0261640000027",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0261640000027",
+      "lat": 29.735787,
+      "lng": -95.391868,
+      "yearBuilt": 1941,
+      "designation": "City Landmark: Central Church | 1988 Good Brick Award",
+      "links": [
+        {
+          "label": "DSHS #2026006707",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465202"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237755"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Central Church",
+        "address": "4100 MONTROSE BLVD",
+        "hcad_num": "0261640000027",
+        "related_hcads": [
+          "0261640000027"
+        ],
+        "watchlist_id": "",
+        "building_id": "0261640000027",
+        "year_built": 1941,
+        "yr_remodel": 0,
+        "architect": "1947",
+        "style": "",
+        "neighborhood": "University of St Thomas",
+        "historic_district": "",
+        "landmark_name": "Central Church",
+        "good_brick_summary": "1988 Good Brick Award",
+        "owner": "",
+        "lat": 29.735787,
+        "lng": -95.391868,
+        "record": {
+          "notification_number": "2026006707",
+          "start_date": "2026-12-03",
+          "end_date": "2026-12-03",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465202",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237755",
+          "filing_date": "2026-12-03",
+          "work_type": "Abatement",
+          "abatement_contractor": "A&M ENVIRONMENTAL LLC",
+          "facility_owner": "University of St Thomas"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0851460000633:26106058",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106058): 2302 WILDE ROCK WAY",
+      "summary": "2302 WILDE ROCK WAY (Built 1957): DEMO RES/SEWER DISC issued 2026-12-03 to MURILLO MARCELINO.",
+      "address": "2302 WILDE ROCK WAY",
+      "hcad": "0851460000633",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0851460000633",
+      "lat": 29.81384,
+      "lng": -95.44011,
+      "yearBuilt": 1957,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2302 WILDE ROCK WAY",
+        "address": "2302 WILDE ROCK WAY",
+        "hcad_num": "0851460000633",
+        "related_hcads": [
+          "0851460000633"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0851460000633",
+        "year_built": 1957,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81384,
+        "lng": -95.44011,
+        "record": {
+          "project_no": "26106058",
+          "date": "2026-12-03",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*MKCH PROPERTIES LLC",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0844710000433:26106497",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106497): 6243 LONGMONT DR",
+      "summary": "6243 LONGMONT DR (Built 1956): DEMO RES/SEWER DISC issued 2026-12-03 to PALMERO SERGIO.",
+      "address": "6243 LONGMONT DR",
+      "hcad": "0844710000433",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0844710000433",
+      "lat": 29.75233,
+      "lng": -95.49437,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6243 LONGMONT DR",
+        "address": "6243 LONGMONT DR",
+        "hcad_num": "0844710000433",
+        "related_hcads": [
+          "0844710000433"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0844710000433",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.75233,
+        "lng": -95.49437,
+        "record": {
+          "project_no": "26106497",
+          "date": "2026-12-03",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0791330010002:26047514",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26047514): 7506 CREEKWOOD DR",
+      "summary": "7506 CREEKWOOD DR (Built 1955): RES DEMO/SEWER DISC issued 2026-12-03 to *QUICK SILVER HAULING, LLC.",
+      "address": "7506 CREEKWOOD DR",
+      "hcad": "0791330010002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0791330010002",
+      "lat": 29.74958,
+      "lng": -95.50163,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7506 CREEKWOOD DR",
+        "address": "7506 CREEKWOOD DR",
+        "hcad_num": "0791330010002",
+        "related_hcads": [
+          "0791330010002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0791330010002",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74958,
+        "lng": -95.50163,
+        "record": {
+          "project_no": "26047514",
+          "date": "2026-12-03",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*MAYAN EQUIPMENT",
+          "buyer": "*QUICK SILVER HAULING, LLC",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0681350000411:26106444",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106444): 5802 BROOKFIELD DR",
+      "summary": "5802 BROOKFIELD DR (Built 1940): DEMO RES/SEWER DISC issued 2026-12-03 to ROMERO RENE.",
+      "address": "5802 BROOKFIELD DR",
+      "hcad": "0681350000411",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0681350000411",
+      "lat": 29.61521,
+      "lng": -95.47009,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5802 BROOKFIELD DR",
+        "address": "5802 BROOKFIELD DR",
+        "hcad_num": "0681350000411",
+        "related_hcads": [
+          "0681350000411"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0681350000411",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.61521,
+        "lng": -95.47009,
+        "record": {
+          "project_no": "26106444",
+          "date": "2026-12-03",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "SILVA MARTA",
+          "buyer": "ROMERO RENE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0542500000006:26104486",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-03",
+      "localDate": "2026-12-04",
+      "timestamp": "2026-12-04T20:28:16Z",
+      "discoveredAt": "2026-12-04T20:28:16Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104486): 1422 SCHARPE ST",
+      "summary": "1422 SCHARPE ST (Built 1930): DEMO RES/SEWER DISC issued 2026-12-03 to NAVARRETE JUAN.",
+      "address": "1422 SCHARPE ST",
+      "hcad": "0542500000006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0542500000006",
+      "lat": 29.72662,
+      "lng": -95.33181,
+      "yearBuilt": 1930,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1422 SCHARPE ST",
+        "address": "1422 SCHARPE ST",
+        "hcad_num": "0542500000006",
+        "related_hcads": [
+          "0542500000006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0542500000006",
+        "year_built": 1930,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72662,
+        "lng": -95.33181,
+        "record": {
+          "project_no": "26104486",
+          "date": "2026-12-03",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*ALEXS HOME INVESTOR INC",
+          "buyer": "NAVARRETE JUAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
     {
       "id": "permit:coh:1000840000019:26054690",
       "stream": "permits",
