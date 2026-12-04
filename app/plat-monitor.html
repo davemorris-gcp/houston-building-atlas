@@ -3021,7 +3021,7 @@ function renderActivityBriefing(actCtx){
     const emptyBody = (view.actRange === "since_last_visit" && !wm.isImplicitFirstVisit && !view.actSelectedDate && !view.actQ && (view.actStream === "external" || view.actStream === "all"))
       ? ""
       : `<div class="list-empty">No monitoring updates match the current time window and filters.</div>`;
-    $("#detail").innerHTML = banners.join("") + emptyBody;
+    setDetailRenderedHtml(banners.join("") + emptyBody, { mode: "activity" });
     return;
   }
 
@@ -3090,7 +3090,7 @@ function renderActivityBriefing(actCtx){
     }
   }
 
-  $("#detail").innerHTML = banners.join("") + sectionsHtml;
+  setDetailRenderedHtml(banners.join("") + sectionsHtml, { mode: "activity" });
 }
 
 function renderModerationMode(){
@@ -3098,7 +3098,10 @@ function renderModerationMode(){
   if (!canAccessStaffOnly(sess)) {
     $("#funnel").innerHTML = `<div class="stage"><div class="n">0</div><div class="l">Staff sign-in required for Community Moderation Queue</div></div>`;
     $("#list").innerHTML = `<div class="list-empty">Sign in with a Preservation Staff account to review community submissions.</div>`;
-    $("#detail").innerHTML = `<div class="wl-card" style="max-width:580px;margin:18px auto;padding:20px 22px"><h3 style="margin:0 0 8px">🔒 Preservation Staff Access Required</h3><p style="font-size:13.5px;color:var(--muted);margin:0 0 12px">The Community Moderation Queue updates <code>Pending_Submissions</code>, <code>Field_Surveys</code>, and live <code>Approved_Edits</code> overrides and is restricted to Preservation Staff accounts.</p><button type="button" class="btn primary" data-open-staff-auth="1">🔒 Sign In as Staff</button></div>`;
+    setDetailRenderedHtml(
+      `<div class="wl-card" style="max-width:580px;margin:18px auto;padding:20px 22px"><h3 style="margin:0 0 8px">🔒 Preservation Staff Access Required</h3><p style="font-size:13.5px;color:var(--muted);margin:0 0 12px">The Community Moderation Queue updates <code>Pending_Submissions</code>, <code>Field_Surveys</code>, and live <code>Approved_Edits</code> overrides and is restricted to Preservation Staff accounts.</p><button type="button" class="btn primary" data-open-staff-auth="1">🔒 Sign In as Staff</button></div>`,
+      { mode: "moderation" }
+    );
     return;
   }
 
@@ -3137,7 +3140,7 @@ function renderModerationMode(){
   }
   const activeModItem = filteredMod.find(x => x.queueId === view.selectedModQueueId) || null;
   $("#list").innerHTML = renderModerationQueueListHtml(filteredMod, view.selectedModQueueId);
-  $("#detail").innerHTML = renderModerationQueueDetailHtml(activeModItem);
+  setDetailRenderedHtml(renderModerationQueueDetailHtml(activeModItem), { mode: "moderation" });
 }
 
 function render(){
@@ -3512,7 +3515,10 @@ function renderPlatPolygonSvgPreview(it, r){
 
 function renderDetail(){
   const it = findItemBySelection(view.selected);
-  if (!it) { $("#detail").innerHTML = '<p class="list-empty">Select an agenda item on the left.</p>'; return; }
+  if (!it) {
+    setDetailRenderedHtml('<p class="list-empty">Select an agenda item on the left.</p>', { mode: "agenda-empty" });
+    return;
+  }
   const r = revFor(it);
   const at = it.atlas || {};
   const rawAddr = r.address || at.primaryAddress || it.noticeLocation || "";
@@ -3697,7 +3703,7 @@ function renderDetail(){
       ? ""
       : effectivePreScreenYear;
 
-  $("#detail").innerHTML = `
+  setDetailRenderedHtml(`
     <h2>${esc(r.address || at.primaryAddress || it.name)}</h2>
     <div class="meta">
       ${(r.address || at.primaryAddress) ? `<b>Plat / Project Name:</b> ${esc(it.name)} · ` : ""}
@@ -3882,7 +3888,7 @@ function renderDetail(){
       <div class="field"><label for="r-src">Sources <span class="hint">links or citations, one per line</span></label><textarea id="r-src" data-k="sources">${esc(r.sources || "")}</textarea></div>
       <div class="field"><label for="r-fu">Follow-up <span class="hint">next check or decision needed</span></label><input id="r-fu" data-k="followup" value="${esc(r.followup || "")}"></div>
       <div class="saved" id="savedNote">${r.updated ? "Saved " + new Date(r.updated).toLocaleString() + (getStaffSession() ? " · Synced to Google Sheet" : "") : (getStaffSession() ? "Cloud Sync Active · Changes auto-save to Google Sheet." : "Sign in via '🔒 Staff Sign-In' to save edits to the shared Google Sheet.")}</div>
-    </section>`;
+    </section>`, { mode: "agenda" });
 }
 
 
@@ -4772,6 +4778,11 @@ function openRemoveFromWatchlistModal(p){
     }
 
     view.editingWatchId = null;
+    watchlistDraftInputsByPropId.delete(p.id);
+    const detailEl = $("#detail");
+    if (getRenderedWatchDetailId(detailEl) === p.id) {
+      clearDetailRenderedContext(detailEl);
+    }
     if (view.selectedWatchId === p.id) view.selectedWatchId = null;
     back.remove();
     render();
@@ -4859,58 +4870,242 @@ function buildWatchPropEditFormHtml(p){
 }
 
 const watchlistDraftInputsByPropId = new Map();
+let activeDraftSessionIdentity = "";
+let watchHcadFetchSeq = 0;
+
+const WATCHLIST_DOC_DRAFT_IDS = ["newDocLabel", "newDocUrl"];
+const WATCHLIST_HIST_DRAFT_IDS = ["newHistLabel", "newHistUrl"];
+const WATCHLIST_PHOTO_DRAFT_IDS = ["wlPhotoUrlInput", "wlPhotoCaptionInput"];
+const WATCHLIST_FOLDER_DRAFT_IDS = ["wlHistoryFolderInput"];
+// Visible editable IDs rendered by renderSourceConflictWritebackCardHtml and
+// renderStaffOnlyStrategyCardHtml in app/js/monitoringWorkbenchUi.js (never hidden #wb-hcad/#wb-addr/#wb-dist).
+const WATCHLIST_WRITEBACK_DRAFT_IDS = [
+  "wb-year",
+  "wb-name",
+  "wb-arch",
+  "wb-cite",
+  "wb-suppress-vacant",
+];
+const WATCHLIST_STAFF_STRATEGY_DRAFT_IDS = [
+  "so-strategy-notes",
+  "so-outreach-log",
+  "so-contacts",
+];
+const WATCHLIST_CUSTOM_ENTITY_DRAFT_IDS = ["so-custom-entity-input"];
+const WATCHLIST_DRAFT_EXACT_IDS = new Set([
+  ...WATCHLIST_DOC_DRAFT_IDS,
+  ...WATCHLIST_HIST_DRAFT_IDS,
+  ...WATCHLIST_PHOTO_DRAFT_IDS,
+  ...WATCHLIST_FOLDER_DRAFT_IDS,
+  ...WATCHLIST_WRITEBACK_DRAFT_IDS,
+  ...WATCHLIST_STAFF_STRATEGY_DRAFT_IDS,
+  ...WATCHLIST_CUSTOM_ENTITY_DRAFT_IDS,
+]);
+const WATCHLIST_DRAFT_PREFIXES = [
+  "chkDate-",
+  "chkText-",
+  "chkLinkLbl-",
+  "chkLinkUrl-",
+  "snowIn-",
+];
+const WATCHLIST_DRAFT_BLOCKED_TYPES = new Set([
+  "file",
+  "hidden",
+  "radio",
+  "button",
+  "submit",
+  "reset",
+  "image",
+]);
+
+function getCurrentSessionIdentity(sess = getStaffSession()){
+  if (!sess || !sess.authorized) return "";
+  const email = normalizeStaffEmail(sess.email || "");
+  const role = String(sess.role || "").trim().toLowerCase();
+  return email || role ? `${email}|${role}` : "";
+}
+
+function isLiveWatchProperty(propId){
+  const cleanId = String(propId || "").trim();
+  if (!cleanId) return false;
+  if (WL.removedTombstones && WL.removedTombstones[cleanId]) return false;
+  return (WL.watchedProperties || []).some(
+    w => w && w.id === cleanId && w.trackerStatus !== REMOVED_WATCHLIST_TOMBSTONE
+  );
+}
+
+function getRenderedWatchProp(detailEl = $("#detail")){
+  const id = getRenderedWatchDetailId(detailEl);
+  if (!id || !isLiveWatchProperty(id)) return null;
+  return (WL.watchedProperties || []).find(w => w && w.id === id) || null;
+}
+
+function resetAllWatchlistDraftState(){
+  watchlistDraftInputsByPropId.clear();
+  clearDetailRenderedContext($("#detail"));
+}
+
+function syncDraftSessionIdentity(sess = getStaffSession()){
+  const nextIdentity = getCurrentSessionIdentity(sess);
+  if (nextIdentity !== activeDraftSessionIdentity) {
+    resetAllWatchlistDraftState();
+    activeDraftSessionIdentity = nextIdentity;
+    return true;
+  }
+  return false;
+}
+
+function isAllowlistedWatchlistDraftInput(el){
+  if (!el || !el.id) return false;
+  const tag = String(el.tagName || "").toUpperCase();
+  if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
+  const inputType = String(el.type || "").toLowerCase();
+  if (WATCHLIST_DRAFT_BLOCKED_TYPES.has(inputType)) return false;
+  if (WATCHLIST_DRAFT_EXACT_IDS.has(el.id)) return true;
+  return WATCHLIST_DRAFT_PREFIXES.some(prefix => el.id.startsWith(prefix));
+}
+
+function clearDetailRenderedContext(detailEl, nextMode = ""){
+  if (!detailEl || !detailEl.dataset) return;
+  delete detailEl.dataset.renderedWatchId;
+  if (nextMode) {
+    detailEl.dataset.renderedMode = nextMode;
+  } else {
+    delete detailEl.dataset.renderedMode;
+  }
+}
+
+function getRenderedWatchDetailId(detailEl = $("#detail")){
+  if (!detailEl || detailEl.dataset?.renderedMode !== "watchlist") return "";
+  return String(detailEl.dataset.renderedWatchId || "").trim();
+}
+
+function setDetailRenderedHtml(html, { mode = "", watchId = "", capture = true } = {}){
+  const detailEl = $("#detail");
+  if (!detailEl) return null;
+  if (capture) {
+    captureWatchlistDraftInputs();
+  }
+  clearDetailRenderedContext(detailEl, mode);
+  detailEl.innerHTML = html;
+  if (mode === "watchlist" && watchId) {
+    detailEl.dataset.renderedMode = "watchlist";
+    detailEl.dataset.renderedWatchId = String(watchId);
+  }
+  return detailEl;
+}
+
+function getDetailElementById(detailEl, id){
+  if (!detailEl || !id) return null;
+  const escapedId = typeof CSS !== "undefined" && typeof CSS.escape === "function"
+    ? CSS.escape(id)
+    : id.replace(/([^\w-])/g, "\\$1");
+  return detailEl.querySelector(`#${escapedId}`);
+}
 
 function captureWatchlistDraftInputs(){
-  if (view.mode !== "watchlist" || !view.selectedWatchId) return;
   const detailEl = $("#detail");
-  if (!detailEl) return;
+  // Strictly key by the property currently rendered in #detail (never view.selectedWatchId,
+  // which callers mutate to the next property before invoking renderWatchlistDetail).
+  const renderedId = getRenderedWatchDetailId(detailEl);
+  if (!renderedId) return;
   const inputs = detailEl.querySelectorAll("input, textarea");
   if (!inputs.length) return;
-  const prev = watchlistDraftInputsByPropId.get(view.selectedWatchId) || {};
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const prev = { ...(watchlistDraftInputsByPropId.get(renderedId) || {}) };
   inputs.forEach(el => {
-    if (!el.id || el.type === "file") return;
-    if (el.id === "wlNotesInput" || el.id === "wlHistoryInput" || el.id.startsWith("we-")) return;
-    if (el.id.startsWith("chkDate-")) {
-      if (el.value && el.value !== todayIso) {
-        prev[el.id] = el.value;
-      } else if (prev[el.id] && el.value === todayIso) {
-        // Keep previously selected custom date unless explicitly cleared
+    if (!isAllowlistedWatchlistDraftInput(el)) return;
+    if (String(el.type || "").toLowerCase() === "checkbox") {
+      if (Boolean(el.checked) !== Boolean(el.defaultChecked)) {
+        prev[el.id] = Boolean(el.checked);
+      } else {
+        delete prev[el.id];
       }
       return;
     }
-    if (el.value && el.value.trim()) {
+    if (el.value !== el.defaultValue) {
       prev[el.id] = el.value;
+    } else {
+      delete prev[el.id];
     }
   });
-  watchlistDraftInputsByPropId.set(view.selectedWatchId, prev);
+  if (Object.keys(prev).length > 0) {
+    watchlistDraftInputsByPropId.set(renderedId, prev);
+  } else {
+    watchlistDraftInputsByPropId.delete(renderedId);
+  }
+}
+
+function clearWatchlistDraftFields(propId, ids = []){
+  if (!propId || !Array.isArray(ids) || !ids.length) return;
+  const map = watchlistDraftInputsByPropId.get(propId);
+  if (map) {
+    ids.forEach(id => { delete map[id]; });
+    if (Object.keys(map).length === 0) {
+      watchlistDraftInputsByPropId.delete(propId);
+    }
+  }
+  const detailEl = $("#detail");
+  if (getRenderedWatchDetailId(detailEl) !== propId) return;
+  ids.forEach(id => {
+    const el = getDetailElementById(detailEl, id);
+    if (!isAllowlistedWatchlistDraftInput(el)) return;
+    if (String(el.type || "").toLowerCase() === "checkbox") {
+      el.defaultChecked = Boolean(el.checked);
+    } else {
+      el.defaultValue = el.value;
+    }
+  });
 }
 
 function clearWatchlistDraftInputsForRow(propId, rowId){
-  const map = watchlistDraftInputsByPropId.get(propId);
-  if (!map) return;
-  delete map[`chkDate-${rowId}`];
-  delete map[`chkText-${rowId}`];
-  delete map[`chkLinkLbl-${rowId}`];
-  delete map[`chkLinkUrl-${rowId}`];
+  clearWatchlistDraftFields(propId, [
+    `chkDate-${rowId}`,
+    `chkText-${rowId}`,
+    `chkLinkLbl-${rowId}`,
+    `chkLinkUrl-${rowId}`,
+  ]);
+}
+
+function clearAbandonedChecklistEditDraft(nextPropId = "", nextRowId = ""){
+  const prev = view.editingCheckTarget;
+  if (!prev || !prev.propId || !prev.rowId) return;
+  if (prev.propId === nextPropId && prev.rowId === nextRowId) return;
+  clearWatchlistDraftInputsForRow(prev.propId, prev.rowId);
 }
 
 function restoreWatchlistDraftInputs(propId, focusedId = "", selStart = null, selEnd = null){
+  const detailEl = $("#detail");
+  if (!propId || getRenderedWatchDetailId(detailEl) !== propId) return;
   const map = watchlistDraftInputsByPropId.get(propId);
   if (map) {
     Object.entries(map).forEach(([id, val]) => {
-      const el = document.getElementById(id);
-      if (el && val !== undefined && val !== null && el.type !== "file") {
+      const el = getDetailElementById(detailEl, id);
+      if (!isAllowlistedWatchlistDraftInput(el) || val === undefined || val === null) return;
+      if (String(el.type || "").toLowerCase() === "checkbox") {
+        if (typeof val === "boolean") {
+          el.checked = val;
+        }
+      } else if (typeof val === "string") {
         el.value = val;
+      } else {
+        return;
+      }
+      // Expand the Public Atlas writeback <details> drawer when returning to a property with
+      // unsaved #wb-* edits so dirty values remain visible rather than hidden behind a fold.
+      if (id.startsWith("wb-")) {
+        const parentDetails = el.closest("details");
+        if (parentDetails && detailEl.contains(parentDetails)) {
+          parentDetails.setAttribute("open", "");
+        }
       }
     });
   }
   if (focusedId) {
-    const focusEl = document.getElementById(focusedId);
+    const focusEl = getDetailElementById(detailEl, focusedId);
     if (focusEl && typeof focusEl.focus === "function") {
       try {
         focusEl.focus({ preventScroll: true });
-        if (selStart != null && typeof focusEl.setSelectionRange === "function" && focusEl.type !== "date") {
+        if (selStart != null && typeof focusEl.setSelectionRange === "function" && focusEl.type !== "date" && focusEl.type !== "checkbox") {
           focusEl.setSelectionRange(selStart, selEnd ?? selStart);
         }
       } catch (_e) {}
@@ -5030,19 +5225,25 @@ function findCuratedPhotoForWatchProp(p){
 }
 
 function renderWatchlistDetail(precomputedActCtx = null){
+  const detailEl = $("#detail");
+  const prevRenderedWatchId = getRenderedWatchDetailId(detailEl);
   captureWatchlistDraftInputs();
   const activeEl = document.activeElement;
-  const focusedId = (activeEl && $("#detail")?.contains(activeEl) && activeEl.id) ? activeEl.id : "";
+  const focusedId = (activeEl && detailEl?.contains(activeEl) && activeEl.id) ? activeEl.id : "";
   const selStart = (focusedId && typeof activeEl.selectionStart === "number") ? activeEl.selectionStart : null;
   const selEnd = (focusedId && typeof activeEl.selectionEnd === "number") ? activeEl.selectionEnd : null;
 
   const p = getSelectedWatchProp();
   if (!p) {
-    $("#detail").innerHTML = getStaffSession()
-      ? '<p class="list-empty">Select a watched property on the left, or click + Add Property to Watchlist.</p>'
-      : renderSignedOutWatchlistGateHtml();
+    setDetailRenderedHtml(
+      getStaffSession()
+        ? '<p class="list-empty">Select a watched property on the left, or click + Add Property to Watchlist.</p>'
+        : renderSignedOutWatchlistGateHtml(),
+      { mode: "watchlist-empty", capture: false }
+    );
     return;
   }
+  const isSameRenderedProp = Boolean(prevRenderedWatchId && prevRenderedWatchId === p.id);
   const unreadIdx = (precomputedActCtx || getActivityViewContext()).unreadIndex;
   const ck = p.checklist || [];
   const log = rebuildFindingsLog(p);
@@ -5138,7 +5339,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
       })
     : "";
 
-  $("#detail").innerHTML = `
+  setDetailRenderedHtml(`
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px">
       <div style="display:flex;gap:13px;align-items:flex-start;flex-wrap:wrap;flex:1;min-width:260px">
         ${wlThumbHtml}
@@ -5566,8 +5767,13 @@ function renderWatchlistDetail(precomputedActCtx = null){
         </table>
       </div>
     </div>
-  `;
-  restoreWatchlistDraftInputs(p.id, focusedId, selStart, selEnd);
+  `, { mode: "watchlist", watchId: p.id, capture: false });
+  restoreWatchlistDraftInputs(
+    p.id,
+    isSameRenderedProp ? focusedId : "",
+    isSameRenderedProp ? selStart : null,
+    isSameRenderedProp ? selEnd : null
+  );
   if (view.highlightCheckId) {
     const targetTr = document.querySelector(`#detail tr[data-row-id="${CSS.escape ? CSS.escape(view.highlightCheckId) : view.highlightCheckId}"]`);
     if (targetTr) {
@@ -6755,6 +6961,9 @@ function wipeInMemoryPrivateStateOnSignOut(){
     clearTimeout(cloudSyncTimers[k]);
     delete cloudSyncTimers[k];
   }
+  resetAllWatchlistDraftState();
+  roamingStateOwnerEmail = "";
+  activeDraftSessionIdentity = "";
   parcelSyncCoordinator.clearAll();
   monitoringAreasById.clear();
   monitoringParcelsById.clear();
@@ -7093,6 +7302,8 @@ function openStaffAuthModal({ isExpiredReauth = false } = {}){
         resetMissingPrefs: res.switchedAccountOrRole,
       });
     }
+    roamingStateOwnerEmail = normalizeStaffEmail(res.session?.email || "");
+    syncDraftSessionIdentity(res.session);
     updateModeButtons();
     updateStaffAuthButtonUI();
     markActivityDirty();
@@ -8108,10 +8319,28 @@ document.addEventListener("click", async e => {
     return;
   }
   if (e.target.closest("#fetchWatchHcadBtn")) {
-    const ids = parseHcadAccountList($("#we-hcad")?.value || "").hcadIds;
+    const targetWatchId = getRenderedWatchDetailId($("#detail"));
+    const hcadInputEl = $("#we-hcad");
+    const ids = parseHcadAccountList(hcadInputEl?.value || "").hcadIds;
     if (!ids.length) { toast("Enter at least one 13-digit HCAD account number first."); return; }
+    const requestedHcadKey = ids.join(",");
+    const reqSeq = ++watchHcadFetchSeq;
+    const capturedSessionId = getCurrentSessionIdentity();
     toast("Fetching HCAD legal description, owner & building year...");
     const { parcels, unfoundHcads, warnings } = await resolveParcelsMetadataForHcads(ids);
+    if (
+      reqSeq !== watchHcadFetchSeq ||
+      getCurrentSessionIdentity() !== capturedSessionId ||
+      !targetWatchId ||
+      !hcadInputEl ||
+      !hcadInputEl.isConnected ||
+      view.mode !== "watchlist" ||
+      getRenderedWatchDetailId($("#detail")) !== targetWatchId ||
+      view.editingWatchId !== targetWatchId ||
+      parseHcadAccountList(hcadInputEl.value || "").hcadIds.join(",") !== requestedHcadKey
+    ) {
+      return;
+    }
     const first = parcels[0];
     if (!first) {
       toast(
@@ -8121,13 +8350,13 @@ document.addEventListener("click", async e => {
       );
       return;
     }
-    if (first.legalDescription && !$("#we-legal").value.trim()) $("#we-legal").value = first.legalDescription;
-    if (first.owner && !$("#we-owner").value.trim()) $("#we-owner").value = first.owner;
-    if (first.address && !$("#we-addr").value.trim()) $("#we-addr").value = first.address;
+    if (first.legalDescription && $("#we-legal") && !$("#we-legal").value.trim()) $("#we-legal").value = first.legalDescription;
+    if (first.owner && $("#we-owner") && !$("#we-owner").value.trim()) $("#we-owner").value = first.owner;
+    if (first.address && $("#we-addr") && !$("#we-addr").value.trim()) $("#we-addr").value = first.address;
     const allStanding = parcels.flatMap(x => x.allYears || []).filter(y => y >= 1836 && y <= 2035).sort((a, b) => a - b);
     const minYr = allStanding[0] || first.overrideYearBuilt || "";
-    if (minYr && !$("#we-yr").value.trim()) $("#we-yr").value = String(minYr);
-    $("#we-hcad").value = ids.join(", ");
+    if (minYr && $("#we-yr") && !$("#we-yr").value.trim()) $("#we-yr").value = String(minYr);
+    hcadInputEl.value = ids.join(", ");
     toast(
       minYr
         ? `Populated HCAD metadata (oldest standing year: ${minYr}). Click Save Property Details to apply.`
@@ -8264,11 +8493,7 @@ document.addEventListener("click", async e => {
     p.humanEdited = true;
     if ($("#newDocLabel")) $("#newDocLabel").value = "";
     if ($("#newDocUrl")) $("#newDocUrl").value = "";
-    const draftMap = watchlistDraftInputsByPropId.get(p.id);
-    if (draftMap) {
-      delete draftMap.newDocLabel;
-      delete draftMap.newDocUrl;
-    }
+    clearWatchlistDraftFields(p.id, WATCHLIST_DOC_DRAFT_IDS);
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
     const actCtx = getActivityViewContext();
@@ -8312,11 +8537,7 @@ document.addEventListener("click", async e => {
     p.photoUpdatedAt = nowIso;
     p.updatedAt = nowIso;
     p.humanEdited = true;
-    const draftMap = watchlistDraftInputsByPropId.get(p.id);
-    if (draftMap) {
-      delete draftMap.wlPhotoUrlInput;
-      delete draftMap.wlPhotoCaptionInput;
-    }
+    clearWatchlistDraftFields(p.id, WATCHLIST_PHOTO_DRAFT_IDS);
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
     const sc = $("#detail").scrollTop;
@@ -8339,11 +8560,9 @@ document.addEventListener("click", async e => {
     p.photoUpdatedAt = nowIso;
     p.updatedAt = nowIso;
     p.humanEdited = true;
-    const draftMap = watchlistDraftInputsByPropId.get(p.id);
-    if (draftMap) {
-      delete draftMap.wlPhotoUrlInput;
-      delete draftMap.wlPhotoCaptionInput;
-    }
+    if ($("#wlPhotoUrlInput")) $("#wlPhotoUrlInput").value = "";
+    if ($("#wlPhotoCaptionInput")) $("#wlPhotoCaptionInput").value = "";
+    clearWatchlistDraftFields(p.id, WATCHLIST_PHOTO_DRAFT_IDS);
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
     const sc = $("#detail").scrollTop;
@@ -8376,8 +8595,7 @@ document.addEventListener("click", async e => {
     p.historyUpdatedAt = nowIso;
     p.updatedAt = nowIso;
     p.humanEdited = true;
-    const draftMap = watchlistDraftInputsByPropId.get(p.id);
-    if (draftMap) delete draftMap.wlHistoryFolderInput;
+    clearWatchlistDraftFields(p.id, WATCHLIST_FOLDER_DRAFT_IDS);
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
     const sc = $("#detail").scrollTop;
@@ -8408,11 +8626,7 @@ document.addEventListener("click", async e => {
     p.humanEdited = true;
     if ($("#newHistLabel")) $("#newHistLabel").value = "";
     if ($("#newHistUrl")) $("#newHistUrl").value = "";
-    const draftMap = watchlistDraftInputsByPropId.get(p.id);
-    if (draftMap) {
-      delete draftMap.newHistLabel;
-      delete draftMap.newHistUrl;
-    }
+    clearWatchlistDraftFields(p.id, WATCHLIST_HIST_DRAFT_IDS);
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
     const sc = $("#detail").scrollTop;
@@ -8495,8 +8709,7 @@ document.addEventListener("click", async e => {
     p.updatedAt = nowIso;
     p.humanEdited = true;
     if (inp) inp.value = "";
-    const draftMap = watchlistDraftInputsByPropId.get(p.id);
-    if (draftMap) delete draftMap[`snowIn-${cat}`];
+    clearWatchlistDraftFields(p.id, [`snowIn-${cat}`]);
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
     const sc = $("#detail").scrollTop;
@@ -8666,6 +8879,7 @@ document.addEventListener("click", async e => {
     const p = getSelectedWatchProp();
     const row = p ? findChecklistRow(p.checklist, rowId) : null;
     if (!p || !row || !Array.isArray(row.checks) || cIdx < 0 || cIdx >= row.checks.length) return;
+    clearAbandonedChecklistEditDraft(p.id, rowId);
     view.editingCheckTarget = { propId: p.id, rowId, checkIdx: cIdx };
     clearWatchlistDraftInputsForRow(p.id, rowId);
     const actCtx = getActivityViewContext();
@@ -8755,6 +8969,7 @@ document.addEventListener("click", async e => {
     if (delKey) {
       p.deletedCheckKeys = Array.from(new Set([...(p.deletedCheckKeys || []), delKey]));
     }
+    clearAbandonedChecklistEditDraft();
     view.editingCheckTarget = null;
     row.lastChecked = row.checks.length
       ? row.checks.map(c => c.date || "").filter(Boolean).sort().slice(-1)[0] || ""
@@ -8847,17 +9062,40 @@ document.addEventListener("click", async e => {
         if ($("#wb-suppress-vacant")) $("#wb-suppress-vacant").checked = false;
         if ($("#wb-year")) $("#wb-year").value = fVal;
       }
+      captureWatchlistDraftInputs();
     }
     toast(`Selected ${fVal === "0" ? "Demolished / Vacant (0)" : fVal} for Public Atlas writeback.`);
     return;
   }
 
-  if (e.target.closest("#publishApprovedOverrideBtn")) {
+  const publishBtnEl = e.target.closest("#publishApprovedOverrideBtn");
+  if (publishBtnEl) {
     const sess = getStaffSession();
     if (!canAccessStaffOnly(sess)) {
       toast("Preservation Staff account required to publish directly to Approved_Edits.");
       return;
     }
+    // Snapshot the active rendered target, session identity, and raw writeback inputs BEFORE
+    // awaiting Apps Script so mid-flight property/mode/account switches or newer edits cannot
+    // patch the wrong record, resurrect a deleted property, or wipe post-click typing.
+    const detailEl = $("#detail");
+    const isWatchlistMode = view.mode === "watchlist";
+    const capturedWatchId = isWatchlistMode ? getRenderedWatchDetailId(detailEl) : "";
+    const capturedWp = isWatchlistMode ? getRenderedWatchProp(detailEl) : null;
+    if (isWatchlistMode && !capturedWp) {
+      toast("Cannot publish override: the rendered Watchlist property is no longer active.");
+      return;
+    }
+    const capturedIt = view.mode === "agenda" ? findItemBySelection(view.selected) : null;
+    const capturedSessionId = getCurrentSessionIdentity(sess);
+    const submittedWbValues = {};
+    WATCHLIST_WRITEBACK_DRAFT_IDS.forEach(id => {
+      const inp = getDetailElementById(detailEl, id);
+      if (!inp) return;
+      submittedWbValues[id] = String(inp.type || "").toLowerCase() === "checkbox"
+        ? Boolean(inp.checked)
+        : inp.value;
+    });
     try {
       const hcadNum = ($("#wb-hcad")?.value || "").trim();
       const chosenYr = ($("#wb-year")?.value || "").trim();
@@ -8879,43 +9117,89 @@ document.addEventListener("click", async e => {
         sourceCitation: cite || "Verified during Preservation Monitoring review.",
         existingOverride: existingOv,
       });
-      const btnEl = $("#publishApprovedOverrideBtn");
-      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "Publishing..."; }
+      publishBtnEl.disabled = true;
+      publishBtnEl.textContent = "Publishing...";
       const res = await submitAdminApprovedOverride(wbPayload, SHEET_WEBHOOK_URL);
+      if (getCurrentSessionIdentity() !== capturedSessionId) {
+        return;
+      }
       if (atlasLookupSnapshot?.curatedOverrides && res?.override) {
         atlasLookupSnapshot.curatedOverrides[res.overrideKey] = res.override;
       }
-      const activeIt = view.mode === "agenda" ? findItemBySelection(view.selected) : null;
-      const activeWp = view.mode === "watchlist" ? getSelectedWatchProp() : null;
+      if (isWatchlistMode && !isLiveWatchProperty(capturedWatchId)) {
+        toast(`Published override for HCAD ${hcadNum} to Approved_Edits (removed Watchlist card left deleted).`);
+        return;
+      }
+      const stillOnWatchTarget = Boolean(
+        capturedWatchId && view.mode === "watchlist" && getRenderedWatchDetailId($("#detail")) === capturedWatchId
+      );
+      const stillOnAgendaTarget = Boolean(
+        capturedIt && view.mode === "agenda" && view.selected === capturedIt._occKey
+      );
+      const stillOnTarget = stillOnWatchTarget || stillOnAgendaTarget;
+      if (capturedWatchId) {
+        const curDetail = $("#detail");
+        const cachedDraft = watchlistDraftInputsByPropId.get(capturedWatchId);
+        const unchangedIds = WATCHLIST_WRITEBACK_DRAFT_IDS.filter(id => {
+          if (!Object.prototype.hasOwnProperty.call(submittedWbValues, id)) return false;
+          if (stillOnWatchTarget) {
+            const curEl = getDetailElementById(curDetail, id);
+            if (!curEl) return true;
+            const curVal = String(curEl.type || "").toLowerCase() === "checkbox"
+              ? Boolean(curEl.checked)
+              : curEl.value;
+            return curVal === submittedWbValues[id];
+          }
+          if (!cachedDraft || !Object.prototype.hasOwnProperty.call(cachedDraft, id)) return true;
+          return cachedDraft[id] === submittedWbValues[id];
+        });
+        clearWatchlistDraftFields(capturedWatchId, unchangedIds);
+      }
       let publishedYear = isVacant ? 0 : Number(wbPayload.suggested_year_built || 0);
-      if (activeIt) {
-        const activeRev = revFor(activeIt, true);
+      if (capturedIt) {
+        const activeRev = revFor(capturedIt, true);
         if (isVacant) {
-          const postSiteDemo = getSiteDemolitionOverrideState(activeIt, activeRev, [hcadNum]);
+          const postSiteDemo = getSiteDemolitionOverrideState(capturedIt, activeRev, [hcadNum]);
           publishedYear = postSiteDemo.allDemolished ? 0 : (postSiteDemo.oldestRemainingYear || 0);
         }
         activeRev.yearBuilt = publishedYear >= 1836 ? String(publishedYear) : "";
         markHumanEditedField(activeRev, "yearBuilt");
         activeRev.updated = new Date().toISOString();
-        propagateEditedReviewFieldsAcrossCycles(activeIt, ["yearBuilt"], { syncCloud: false });
+        propagateEditedReviewFieldsAcrossCycles(capturedIt, ["yearBuilt"], { syncCloud: false });
       }
-      applyParcelAssessmentPatch(
+      const patchRes = applyParcelAssessmentPatch(
         {
           year_built: publishedYear,
           atlas_writeback_summary: isVacant
             ? `Published Vacant/Demolished suppression on ${hcadNum}`
             : `Published Year ${wbPayload.suggested_year_built} on ${hcadNum}`,
         },
-        { platItem: activeIt, watchProp: activeWp }
+        { platItem: capturedIt, watchProp: capturedWp, reRender: stillOnTarget }
       );
-      if (activeIt) {
-        persistCycle(activeIt._cycleKey);
+      if (!stillOnTarget) {
+        const actCtx = getActivityViewContext();
+        updateModeButtons(actCtx);
+        if (view.mode === "watchlist") {
+          renderWatchlistSidebar(actCtx);
+        } else if (view.mode === "agenda" && S) {
+          renderList(actCtx);
+        }
       }
-      toast(`Published verified override for HCAD ${hcadNum} to Approved_Edits.`);
+      if (capturedIt) {
+        persistCycle(capturedIt._cycleKey);
+      }
+      if (patchRes) {
+        toast(`Published verified override for HCAD ${hcadNum} to Approved_Edits.`);
+      } else {
+        toast(`Published override for HCAD ${hcadNum} to Approved_Edits, but local parcel state could not refresh.`);
+      }
     } catch (err) {
       toast(err?.message || "Could not publish override to Approved_Edits.");
-      const btnEl = $("#publishApprovedOverrideBtn");
-      if (btnEl) { btnEl.disabled = false; btnEl.textContent = "✓ Publish to Public Atlas (Approved_Edits)"; }
+    } finally {
+      if (publishBtnEl.isConnected) {
+        publishBtnEl.disabled = false;
+        publishBtnEl.textContent = "✓ Publish to Public Atlas (Approved_Edits)";
+      }
     }
     return;
   }
@@ -8924,7 +9208,12 @@ document.addEventListener("click", async e => {
   if (saveStrategyBtn) {
     const sess = getStaffSession();
     if (!canAccessStaffOnly(sess)) return;
-    const pid = saveStrategyBtn.dataset.parcelId || "";
+    const pid = (saveStrategyBtn.dataset.parcelId || "").trim();
+    if (!pid) {
+      toast("Cannot save Staff-Only notes: missing parcel ID.");
+      return;
+    }
+    const renderedWatchId = getRenderedWatchDetailId($("#detail"));
     const stratNotes = ($("#so-strategy-notes")?.value || "").trim();
     const outLog = ($("#so-outreach-log")?.value || "").trim();
     const contacts = ($("#so-contacts")?.value || "").trim();
@@ -8941,6 +9230,9 @@ document.addEventListener("click", async e => {
       updated_at: new Date().toISOString(),
     };
     staffStrategyByParcelId.set(pid, nextRec);
+    if (renderedWatchId) {
+      clearWatchlistDraftFields(renderedWatchId, WATCHLIST_STAFF_STRATEGY_DRAFT_IDS);
+    }
     persistMonitoringSnapshotToRoleCache();
     const sendStrategyRpc = () =>
       callMonitoringRpc({
@@ -8987,6 +9279,12 @@ document.addEventListener("click", async e => {
         };
     if (existingIdx >= 0) staffWatchedEntities[existingIdx] = entityRec;
     else staffWatchedEntities.push(entityRec);
+    if (!watchEntToggle) {
+      const customEntEl = $("#so-custom-entity-input");
+      if (customEntEl) customEntEl.value = "";
+      const renderedWatchId = getRenderedWatchDetailId($("#detail"));
+      if (renderedWatchId) clearWatchlistDraftFields(renderedWatchId, WATCHLIST_CUSTOM_ENTITY_DRAFT_IDS);
+    }
     if (S) prepareAllCycles();
     persistMonitoringSnapshotToRoleCache();
     render();
@@ -9262,19 +9560,7 @@ function markHumanEditedField(r, fieldKey){
 $("#detail").addEventListener("input", e => {
   const el = e.target;
   if (!el || view.mode === "activity") return;
-  if (
-    (el.id && (
-      el.id.startsWith("chk") ||
-      el.id.startsWith("we-") ||
-      el.id.startsWith("newDoc") ||
-      el.id.startsWith("newHist") ||
-      el.id === "wlHistoryFolderInput" ||
-      el.id === "wlPhotoUrlInput" ||
-      el.id === "wlPhotoCaptionInput" ||
-      el.id.startsWith("snowIn-")
-    )) ||
-    el.dataset?.wlRowId
-  ) {
+  if (view.mode === "watchlist" && isAllowlistedWatchlistDraftInput(el)) {
     captureWatchlistDraftInputs();
     return;
   }
@@ -9443,12 +9729,17 @@ $("#detail").addEventListener("change", e => {
       el.value = "";
       return;
     }
-    const p = getSelectedWatchProp();
+    const p = getRenderedWatchProp($("#detail"));
+    const capturedSessionId = getCurrentSessionIdentity();
     const file = el.files[0];
     el.value = "";
     if (!p || !file) return;
+    const targetPropId = p.id;
     toast("Processing and compressing property photo...");
     resizeImageFileToDataUrl(file, 800, 0.78).then(dataUrl => {
+      if (getCurrentSessionIdentity() !== capturedSessionId || !isLiveWatchProperty(targetPropId)) {
+        return;
+      }
       const nowIso = new Date().toISOString();
       p.photoDataUrl = sanitizePhotoDataUrl(dataUrl);
       if (!p.photoCaption) {
@@ -9459,30 +9750,25 @@ $("#detail").addEventListener("change", e => {
       p.humanEdited = true;
       const saved = persistWatchlistPropertyEdit(p);
       queueCloudSyncWatchProperty(saved);
-      const sc = $("#detail").scrollTop;
       const actCtx = getActivityViewContext();
       updateModeButtons(actCtx);
-      renderWatchlistSidebar(actCtx);
-      renderWatchlistDetail(actCtx);
-      $("#detail").scrollTop = sc;
+      if (view.mode === "watchlist") {
+        const isSameRendered = getRenderedWatchDetailId($("#detail")) === targetPropId;
+        const sc = isSameRendered ? $("#detail").scrollTop : 0;
+        renderWatchlistSidebar(actCtx);
+        if (isSameRendered) {
+          renderWatchlistDetail(actCtx);
+          $("#detail").scrollTop = sc;
+        }
+      }
       toast("Uploaded and saved property photo.");
     }).catch(err => {
+      if (getCurrentSessionIdentity() !== capturedSessionId) return;
       toast(err.message || "Could not process uploaded photo.");
     });
     return;
   }
-  if (
-    el.id && (
-      el.id.startsWith("chk") ||
-      el.id.startsWith("we-") ||
-      el.id.startsWith("newDoc") ||
-      el.id.startsWith("newHist") ||
-      el.id === "wlHistoryFolderInput" ||
-      el.id === "wlPhotoUrlInput" ||
-      el.id === "wlPhotoCaptionInput" ||
-      el.id.startsWith("snowIn-")
-    )
-  ) {
+  if (view.mode === "watchlist" && isAllowlistedWatchlistDraftInput(el)) {
     captureWatchlistDraftInputs();
     return;
   }
@@ -9794,6 +10080,7 @@ document.addEventListener("drop", async e => {
   updateModeButtons();
   loadLiveAtlasCycle(false);
 
+  activeDraftSessionIdentity = getCurrentSessionIdentity();
   window.addEventListener("storage", (ev) => {
     const sess = getStaffSession();
     const normEmail = normalizeStaffEmail(sess ? sess.email : "");
@@ -9805,6 +10092,10 @@ document.addEventListener("drop", async e => {
     ) {
       const diskState = loadLocalUserRoamingState({ email: normEmail });
       const switchedOwner = roamingStateOwnerEmail !== normEmail;
+      if (switchedOwner) {
+        resetAllWatchlistDraftState();
+        activeDraftSessionIdentity = getCurrentSessionIdentity(sess);
+      }
       const nextState = switchedOwner
         ? diskState
         : mergeUserRoamingStates(roamingState, diskState);
@@ -9828,6 +10119,7 @@ document.addEventListener("drop", async e => {
       render();
       return;
     }
+    syncDraftSessionIdentity(session);
     const nextEmail = normalizeStaffEmail(session.email || "");
     if (roamingStateOwnerEmail !== nextEmail) {
       const userDiskState = loadLocalUserRoamingState({ email: nextEmail });

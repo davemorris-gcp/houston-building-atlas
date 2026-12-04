@@ -3421,3 +3421,376 @@ def test_phase1_it6_source_conflict_writeback_and_in_app_community_moderation_qu
     assert recorded_moderations[-1]["survey_id"] == "SURV_WTB_101"
     assert recorded_moderations[-1]["decision"] == "Approved"
     assert recorded_moderations[-1]["suggested_year_built"] == 1949
+
+
+def _wait_until(page: Any, predicate: Any, message: str, timeout_ms: int = 5000, step_ms: int = 40) -> None:
+    """Poll a Python predicate against Playwright's event loop without fixed blind sleeps."""
+    deadline = 0
+    while deadline < timeout_ms:
+        if predicate():
+            return
+        page.wait_for_timeout(step_ms)
+        deadline += step_ms
+    assert predicate(), f"Timed out after {timeout_ms}ms: {message}"
+
+
+def test_watchlist_and_agenda_cross_property_draft_isolation_and_async_publish(
+    guarded_page: Any,
+    atlas_base_url: str,
+) -> None:
+    """DOM-wide invariant: unsaved inputs in Staff-Only, Source Conflict / Public Atlas writeback
+    (including hidden #wb-hcad/#wb-addr/#wb-dist), checklist, doc, and parcel screening sections
+    must never leak across Watchlist properties (A -> B -> C), across modes (Agenda -> Watchlist),
+    across #publishApprovedOverrideBtn in-flight async switches, after clearing/saving fields,
+    or across same-tab sign-out and re-sign-in."""
+    page = guarded_page
+    mock_state = _seed_staff_admin_session(page)
+
+    def _make_iso_prop(
+        prop_id: str,
+        parcel_id: str,
+        name: str,
+        address: str,
+        district: str,
+        year_built: int,
+        architect: str,
+        tier: str = "1",
+        status: str = "Active / High Priority",
+        photo_url: str = "",
+        photo_caption: str = "",
+    ) -> dict[str, Any]:
+        return {
+            "id": prop_id,
+            "parcelId": parcel_id,
+            "propertyName": name,
+            "address": address,
+            "hcadAccount": parcel_id,
+            "historicDistrict": district,
+            "tier": tier,
+            "tierConfirmed": True,
+            "trackerStatus": status,
+            "yearBuilt": year_built,
+            "architect": architect,
+            "photoUrl": photo_url,
+            "photoCaption": photo_caption,
+            "checklist": [
+                {
+                    "id": "chk-01",
+                    "stage": "Early Signal",
+                    "activity": "HCAD Ownership Check",
+                    "status": "To Do",
+                    "checks": [],
+                }
+            ],
+        }
+
+    props = [
+        _make_iso_prop(
+            "prop-iso-a", "0111111000001", "Alpha Cottage", "1100 OAK ST",
+            "District Alpha", 1922, "Architect Alpha",
+            photo_url="https://example.org/alpha-photo.jpg", photo_caption="Alpha front facade",
+        ),
+        _make_iso_prop(
+            "prop-iso-b", "0222222000002", "Beta Bungalow", "2200 PINE ST",
+            "District Beta", 1931, "Architect Beta",
+        ),
+        _make_iso_prop(
+            "prop-iso-c", "0333333000003", "Gamma Duplex", "3300 ELM ST",
+            "District Gamma", 1938, "Architect Gamma",
+            tier="2", status="Monitoring",
+        ),
+    ]
+    for prop in props:
+        mock_state["parcels"][prop["parcelId"]] = {
+            "parcel_id": prop["parcelId"],
+            "hcad_num": prop["parcelId"],
+            "primary_address": prop["address"],
+            "building_name": prop["propertyName"],
+            "year_built": prop["yearBuilt"],
+            "hcad_year_built": prop["yearBuilt"] + 5,
+            "subdivision_name": prop["historicDistrict"],
+            "review_status": "assessed",
+            "significance_level": "high",
+            "advocacy_status": "watch",
+            "threat_stage": 2,
+        }
+
+    recorded_writebacks: list[dict[str, Any]] = []
+    recorded_staff_saves: list[dict[str, Any]] = []
+    recorded_parcel_patches: list[dict[str, Any]] = []
+    hold_next_writeback = {"enabled": False}
+    pending_writeback_routes: list[Any] = []
+
+    def _iso_webhook(route: Any) -> None:
+        if route.request.method.upper() != "POST":
+            route.fulfill(
+                status=200,
+                content_type="text/csv; charset=utf-8",
+                headers={"Access-Control-Allow-Origin": "*"},
+                body=b"status,hcad_num,address,suggested_year_built\n",
+            )
+            return
+        payload = json.loads(route.request.post_data or "{}")
+        act = payload.get("action") or ""
+        if act in ("verify_admin", "verify_monitoring_session"):
+            resp: dict[str, Any] = {
+                "ok": True,
+                "authorized": True,
+                "role": "staff",
+                "email": payload.get("email") or "staff@preservation.example.org",
+                "token": "mock-staff-jwt-reauth",
+            }
+        elif act == "pull_monitoring_state":
+            resp = {
+                "ok": True,
+                "authorized": True,
+                "role": "staff",
+                "email": "staff@preservation.example.org",
+                "areas": [],
+                "parcels": list(mock_state["parcels"].values()),
+                "decisions": [],
+                "events": [],
+                "watchlistDossiers": [
+                    {"watch_property_id": p["id"], "dossier_json": json.dumps(p)}
+                    for p in props
+                ],
+                "staffOnly": {
+                    "parcelStrategy": [
+                        {
+                            "parcel_id": "0222222000002",
+                            "hcad_num": "0222222000002",
+                            "strategy_notes": "Baseline saved strategy for Beta",
+                            "owner_relationship_notes": "Baseline outreach for Beta",
+                            "contact_notes": "beta@example.org",
+                        }
+                    ],
+                    "watchedEntities": [],
+                },
+                "pendingModerationCount": 0,
+            }
+        elif act == "admin_approve":
+            recorded_writebacks.append(payload)
+            if hold_next_writeback["enabled"]:
+                hold_next_writeback["enabled"] = False
+                pending_writeback_routes.append(route)
+                return
+            resp = {"ok": True, "authorized": True, "status": "Approved", "upserted": True, "rowNumber": 2}
+        elif act == "upsert_staff_only":
+            recorded_staff_saves.append(payload)
+            resp = {"ok": True, "authorized": True}
+        elif act in ("upsert_parcel_assessment", "upsert_parcel_decision"):
+            recorded_parcel_patches.append(payload)
+            resp = {"ok": True, "authorized": True}
+        else:
+            resp = {"ok": True, "authorized": True}
+        route.fulfill(
+            status=200,
+            content_type="application/json; charset=utf-8",
+            headers={"Access-Control-Allow-Origin": "*"},
+            body=json.dumps(resp).encode("utf-8"),
+        )
+
+    def _select_watch_prop(prop_id: str, parcel_id: str) -> None:
+        page.locator(f"#list .row[data-watch-id='{prop_id}']").click()
+        page.wait_for_selector(f"#staffOnlyStrategyCard[data-parcel-id='{parcel_id}']", timeout=10000)
+
+    def _open_writeback_details() -> None:
+        page.evaluate(
+            "() => { const ds = document.querySelectorAll('#sourceConflictWritebackCard details'); "
+            "if (!ds.length) throw new Error('Missing #sourceConflictWritebackCard details'); "
+            "ds.forEach(d => { d.open = true; }); }"
+        )
+
+    def _assert_snapshot_matches(actual: dict[str, Any], expected: dict[str, Any], label: str) -> None:
+        diffs = {
+            k: (expected.get(k), actual.get(k))
+            for k in sorted(set(expected) | set(actual))
+            if expected.get(k) != actual.get(k)
+        }
+        assert not diffs, f"{label} drifted from baseline: {diffs}"
+
+    page.route("**/script.google.com/macros/**", _iso_webhook)
+    page.goto(f"{atlas_base_url}/plat-monitor.html?mode=watchlist", wait_until="domcontentloaded")
+    page.wait_for_selector("#list .row[data-watch-id='prop-iso-a']", timeout=15000)
+
+    snapshot_js = """() => {
+      const detail = document.getElementById('detail');
+      const out = {};
+      detail.querySelectorAll('input, textarea, select').forEach((el, idx) => {
+        const key = el.id || `${el.tagName}:${el.name || idx}`;
+        const t = (el.type || '').toLowerCase();
+        out[key] = t === 'checkbox' || t === 'radio' ? Boolean(el.checked) : String(el.value ?? '');
+      });
+      return out;
+    }"""
+
+    # 1. Capture clean baseline snapshots of every input/textarea/select (including hidden inputs) on B and C.
+    _select_watch_prop("prop-iso-b", "0222222000002")
+    baseline_b = page.evaluate(snapshot_js)
+    assert baseline_b["wb-hcad"] == "0222222000002"
+    assert baseline_b["wb-addr"] == "2200 PINE ST"
+    assert baseline_b["so-strategy-notes"] == "Baseline saved strategy for Beta"
+
+    _select_watch_prop("prop-iso-c", "0333333000003")
+    baseline_c = page.evaluate(snapshot_js)
+    assert baseline_c["wb-hcad"] == "0333333000003"
+    assert baseline_c["wb-addr"] == "3300 ELM ST"
+    assert baseline_c["so-strategy-notes"] == ""
+
+    # 2. Switch to Prop A and populate unsaved sentinel drafts unconditionally across every section
+    #    (plus a non-empty hidden #wb-dist simulating a designated district).
+    _select_watch_prop("prop-iso-a", "0111111000001")
+    _open_writeback_details()
+    page.evaluate(
+        "() => { const hd = document.getElementById('wb-dist'); "
+        "if (!hd) throw new Error('Missing hidden #wb-dist input'); "
+        "hd.value = 'SENTINEL-A-HIDDEN-DIST'; }"
+    )
+    page.fill("#so-strategy-notes", "SENTINEL-A-STRATEGY")
+    page.fill("#so-outreach-log", "SENTINEL-A-OUTREACH")
+    page.fill("#so-contacts", "SENTINEL-A-CONTACT")
+    page.fill("#so-custom-entity-input", "SENTINEL-A-ENTITY LLC")
+    page.fill("#wb-year", "1919")
+    page.fill("#wb-name", "SENTINEL-A-BUILDING")
+    page.fill("#wb-arch", "SENTINEL-A-ARCHITECT")
+    page.fill("#wb-cite", "SENTINEL-A-CITATION")
+    page.locator("#wb-suppress-vacant").check()
+    page.fill("#wlNotesInput", "SENTINEL-A-WL-NOTES")
+    page.fill("#newDocLabel", "SENTINEL-A-DOC")
+    page.fill("#chkText-chk-01", "SENTINEL-A-CHECK")
+
+    # 3. Switch A -> B -> C without saving; EVERY control (including hidden #wb-hcad/#wb-addr/#wb-dist)
+    #    must stay strictly identical to its baseline snapshot with zero SENTINEL-A leakage.
+    _select_watch_prop("prop-iso-b", "0222222000002")
+    after_b = page.evaluate(snapshot_js)
+    _assert_snapshot_matches(after_b, baseline_b, "Prop B after switching from dirty Prop A")
+    assert "SENTINEL-A" not in json.dumps(after_b)
+
+    _select_watch_prop("prop-iso-c", "0333333000003")
+    after_c = page.evaluate(snapshot_js)
+    _assert_snapshot_matches(after_c, baseline_c, "Prop C after A -> B -> C cascade")
+    assert "SENTINEL-A" not in json.dumps(after_c)
+
+    # 4. Async in-flight publish race: hold Prop B's admin_approve response while editing #wb-name
+    #    post-click on Prop B and switching to Prop C, then release the response. Verify the writeback
+    #    and parcel patch target Prop B (0222222000002), Prop C stays untouched (without #detail clobber),
+    #    Prop B's unchanged #wb-cite draft clears, and Prop B's post-click #wb-name edit survives.
+    _select_watch_prop("prop-iso-b", "0222222000002")
+    _open_writeback_details()
+    page.fill("#wb-cite", "Beta 1931 Directory")
+    recorded_parcel_patches.clear()
+    hold_next_writeback["enabled"] = True
+    page.click("#publishApprovedOverrideBtn")
+    _wait_until(page, lambda: len(pending_writeback_routes) == 1, "admin_approve request suspended in flight")
+    page.fill("#wb-name", "Beta Post-Click Edit")
+    _select_watch_prop("prop-iso-c", "0333333000003")
+    page.fill("#so-strategy-notes", "KEEP-C-INFLIGHT-NOTE")
+    pending_writeback_routes.pop().fulfill(
+        status=200,
+        content_type="application/json; charset=utf-8",
+        headers={"Access-Control-Allow-Origin": "*"},
+        body=json.dumps({"ok": True, "authorized": True, "status": "Approved", "upserted": True, "rowNumber": 2}).encode("utf-8"),
+    )
+    _wait_until(
+        page,
+        lambda: any(
+            (c.get("patch") or c.get("record") or c).get("parcel_id") == "0222222000002"
+            for c in recorded_parcel_patches
+        ),
+        "parcel patch recorded for Prop B (0222222000002)",
+    )
+    assert len(recorded_writebacks) == 1
+    assert recorded_writebacks[0]["hcad_num"] == "0222222000002"
+    assert recorded_writebacks[0]["address"] == "2200 PINE ST"
+    assert "SENTINEL-A" not in json.dumps(recorded_writebacks[0])
+    assert page.locator("#wb-hcad").input_value() == "0333333000003"
+    assert page.locator("#wb-year").input_value() == "1938"
+    assert "Beta 1931" not in page.locator("#wb-cite").input_value()
+    assert page.locator("#so-strategy-notes").input_value() == "KEEP-C-INFLIGHT-NOTE"
+    page.fill("#so-strategy-notes", "")
+    assert not any(
+        (c.get("patch") or c.get("record") or c).get("parcel_id") == "0333333000003"
+        for c in recorded_parcel_patches
+    ), f"Unexpected parcel patch on Prop C: {recorded_parcel_patches}"
+    _select_watch_prop("prop-iso-b", "0222222000002")
+    assert page.locator("#wb-cite").input_value() == ""
+    assert page.locator("#wb-name").input_value() == "Beta Post-Click Edit"
+
+    # 5. Switch back to Prop A: its own unsaved drafts remain preserved on Prop A only, and
+    #    reverting #so-strategy-notes to its blank default removes it across switches.
+    _select_watch_prop("prop-iso-a", "0111111000001")
+    assert page.locator("#wb-hcad").input_value() == "0111111000001"
+    assert page.locator("#so-strategy-notes").input_value() == "SENTINEL-A-STRATEGY"
+    assert page.locator("#wb-cite").input_value() == "SENTINEL-A-CITATION"
+    assert page.locator("#wb-suppress-vacant").is_checked()
+    assert page.locator("#sourceConflictWritebackCard details").evaluate("el => el.open") is True
+
+    page.fill("#so-strategy-notes", "")
+    _select_watch_prop("prop-iso-b", "0222222000002")
+    _select_watch_prop("prop-iso-a", "0111111000001")
+    assert page.locator("#so-strategy-notes").input_value() == ""
+
+    # 6. Saving Staff-Only notes, adding a custom watched entity, and clearing a dirty custom photo
+    #    must clear draft entries cleanly (including across a B -> A round-trip).
+    page.click("#saveStaffStrategyBtn")
+    _wait_until(
+        page,
+        lambda: any(
+            s.get("target") == "parcel_strategy"
+            and (s.get("record") or {}).get("parcel_id") == "0111111000001"
+            and (s.get("record") or {}).get("owner_relationship_notes") == "SENTINEL-A-OUTREACH"
+            for s in recorded_staff_saves
+        ),
+        "parcel_strategy save recorded for Prop A",
+    )
+    page.click("#addCustomWatchedEntityBtn")
+    page.wait_for_function(
+        "() => (document.getElementById('so-custom-entity-input')?.value || '') === ''",
+        timeout=5000,
+    )
+    page.fill("#wlPhotoUrlInput", "https://example.org/dirty-unsaved-photo.jpg")
+    page.click("#wlPhotoClearBtn")
+    page.wait_for_function(
+        "() => (document.getElementById('wlPhotoUrlInput')?.value || '') === ''",
+        timeout=5000,
+    )
+    _select_watch_prop("prop-iso-b", "0222222000002")
+    _select_watch_prop("prop-iso-a", "0111111000001")
+    assert page.locator("#wlPhotoUrlInput").input_value() == ""
+    assert page.locator("#so-custom-entity-input").input_value() == ""
+    assert page.locator("#so-outreach-log").input_value() == "SENTINEL-A-OUTREACH"
+
+    # 7. Agenda -> Watchlist cross-mode isolation: unsaved typing on an Agenda card must never
+    #    leak into the immediately rendered Watchlist card or subsequent Watchlist cards.
+    page.click("#modeAgendaBtn")
+    page.wait_for_selector("#list .row[data-occ]", timeout=10000)
+    page.locator("#list .row[data-occ]").first.click()
+    page.wait_for_selector("#so-strategy-notes", timeout=10000)
+    page.fill("#parcelScreeningNotesInput", "SENTINEL-AGENDA-SCREENING")
+    page.fill("#so-strategy-notes", "SENTINEL-AGENDA-ONLY")
+    _open_writeback_details()
+    page.fill("#wb-cite", "SENTINEL-AGENDA-CITE")
+    page.click("#modeWatchlistBtn")
+    page.wait_for_selector("#staffOnlyStrategyCard", timeout=10000)
+    immediate_after_mode = page.evaluate(snapshot_js)
+    assert "SENTINEL-AGENDA" not in json.dumps(immediate_after_mode)
+    _select_watch_prop("prop-iso-c", "0333333000003")
+    after_mode_c = page.evaluate(snapshot_js)
+    assert "SENTINEL-AGENDA" not in json.dumps(after_mode_c)
+    assert "SENTINEL-A" not in json.dumps(after_mode_c)
+
+    # 8. Sign-out must wipe unsaved Watchlist drafts from memory so same-tab re-sign-in starts clean.
+    page.fill("#so-strategy-notes", "SENTINEL-SECRET-BEFORE-SIGNOUT")
+    page.click("#staffAuthBtn")
+    page.wait_for_selector("#saLock", timeout=5000)
+    page.click("#saLock")
+    page.wait_for_selector(".modal-back", state="detached", timeout=5000)
+    page.click("#staffAuthBtn")
+    page.fill("#sa-email", "staff@preservation.example.org")
+    page.fill("#sa-passkey", "staff-passkey-2026")
+    page.click("#saVerify")
+    page.wait_for_selector(".modal-back", state="detached", timeout=10000)
+    page.click("#modeWatchlistBtn")
+    page.wait_for_selector("#list .row[data-watch-id='prop-iso-c']", timeout=10000)
+    _select_watch_prop("prop-iso-c", "0333333000003")
+    assert page.locator("#so-strategy-notes").input_value() == ""
