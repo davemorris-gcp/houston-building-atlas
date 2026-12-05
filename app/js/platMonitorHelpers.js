@@ -18,7 +18,21 @@ import {
   computePublicPlatSuggestedTier,
   deriveLegacyTierFromParcel,
   migrateLegacyTierToParcelFields,
-} from "./parcelMonitoringModel.js?v=20261203a";
+  parseRelatedHcads,
+} from "./parcelMonitoringModel.js?v=20261204a";
+import {
+  applyReviewYearTransition,
+  extractStandingYearOrDecade,
+  isReviewYearCleared,
+  normalizeNonZeroYearText,
+} from "./yearBuiltStateHelpers.js?v=20261204a";
+import {
+  hasHcadsOutsideSet,
+  pruneStaleCarriedFromCycle,
+  resolveAgendaEffectiveHcads,
+  resolveParcelIdForHcadEdit,
+  unwrapCuratedOverridesMap,
+} from "./parcelIdentityPolicy.js?v=20261204a";
 
 export {
   classifyProtectionLevel,
@@ -242,13 +256,15 @@ export function parseHcadAccountList(raw = "") {
   const text = String(raw || "").trim();
   if (!text) return { hcadIds: [], nonHcadIds: [], warnings: [] };
 
+  // Delegate valid 10-13 digit HCAD extraction (including space-grouped accounts) to
+  // `parseRelatedHcads` as the single source of truth; keep this function strictly responsible
+  // for non-HCAD diagnostics (scientific notation and >13-digit out-of-county parcel IDs).
+  const hcadIds = parseRelatedHcads(text).filter((id) => !/^0+$/.test(id));
   const tokens = text
     .split(/[,;\s|]+/)
     .map((t) => t.replace(/^#/, "").trim())
     .filter(Boolean);
 
-  const seen = new Set();
-  const hcadIds = [];
   const nonHcadIds = [];
   const warnings = [];
 
@@ -261,19 +277,11 @@ export function parseHcadAccountList(raw = "") {
       continue;
     }
     const digitsOnly = tok.replace(/-/g, "");
-    if (/^\d+$/.test(digitsOnly)) {
-      if (digitsOnly.length >= 10 && digitsOnly.length <= 13 && !/^0+$/.test(digitsOnly)) {
-        const padded = digitsOnly.padStart(13, "0");
-        if (!seen.has(padded)) {
-          seen.add(padded);
-          hcadIds.push(padded);
-        }
-      } else if (digitsOnly.length > 13) {
-        nonHcadIds.push(digitsOnly);
-        warnings.push(
-          `Parcel ID '${digitsOnly}' has ${digitsOnly.length} digits (likely Fort Bend or Montgomery County rather than 13-digit Harris County HCAD).`
-        );
-      }
+    if (/^\d+$/.test(digitsOnly) && digitsOnly.length > 13) {
+      nonHcadIds.push(digitsOnly);
+      warnings.push(
+        `Parcel ID '${digitsOnly}' has ${digitsOnly.length} digits (likely Fort Bend or Montgomery County rather than 13-digit Harris County HCAD).`
+      );
     }
   }
 
@@ -298,10 +306,7 @@ export function resolveMultiParcelBuildingTier(
     overrideSuggestedTier = "",
   } = {}
 ) {
-  const overridesMap =
-    curatedOverrides && typeof curatedOverrides === "object"
-      ? curatedOverrides.overrides || curatedOverrides
-      : null;
+  const overridesMap = unwrapCuratedOverridesMap(curatedOverrides);
 
   const validAllYears = [];
   const parcelSummaries = [];
@@ -549,10 +554,7 @@ export function resolveParcelsMetadataFromSources(
   const rawInput = Array.isArray(hcadIds) ? hcadIds.join(",") : String(hcadIds || "");
   const parsed = parseHcadAccountList(rawInput);
   const warnings = [...parsed.warnings, ...(Array.isArray(arcgisWarnings) ? arcgisWarnings : [])];
-  const overridesMap =
-    curatedOverrides && typeof curatedOverrides === "object"
-      ? curatedOverrides.overrides || curatedOverrides
-      : {};
+  const overridesMap = unwrapCuratedOverridesMap(curatedOverrides);
 
   const getFromMapOrObj = (store, key) => {
     if (!store) return null;
@@ -764,8 +766,13 @@ export function resolveParcelsMetadataFromSources(
  * Why blank-prevSub checks hasPreservationRiskSignal: Surveyors frequently omit Previous Subdivision
  * on commercial replats and variance requests (e.g. Amerimex Motors 2026-1659 in Section D. Variances).
  * Blank prevSub only screens an item out when zero preservation risk or variance/hearing signals exist.
+ *
+ * Optional browser-only `siteYearContext` (`{ effectiveYear?, yearSuppressed? }`):
+ *   - When `yearSuppressed` is true, suppresses the `pre1976` flag regardless of raw HCAD/review text.
+ *   - When an own `effectiveYear` property is present (even `""`), it overrides `reviewOverride.yearBuilt`
+ *     and `it.atlas.earliestYearBuilt` for the `pre1976` age check.
  */
-export function classifyPlatItem(it = {}, reviewOverride = null) {
+export function classifyPlatItem(it = {}, reviewOverride = null, siteYearContext = null) {
   const typeStr = String(it.type || "");
   const code = parseTypeCode(typeStr);
   const lu = String(it.landUse || "");
@@ -826,15 +833,23 @@ export function classifyPlatItem(it = {}, reviewOverride = null) {
     flags.push("tract");
   }
 
-  const revYearNum = reviewOverride?.yearBuilt ? parseFiniteNum(reviewOverride.yearBuilt) : null;
-  const atlasYearNum = parseFiniteNum(at.earliestYearBuilt);
-  const validYears = [revYearNum, atlasYearNum].filter(
-    (y) => y !== null && y >= 1836 && y <= 2035
+  const hasSiteYearContext = Boolean(
+    siteYearContext &&
+      typeof siteYearContext === "object" &&
+      Object.prototype.hasOwnProperty.call(siteYearContext, "effectiveYear")
   );
-  const parcelYr = validYears.length > 0 ? Math.min(...validYears) : 0;
-
-  if (parcelYr >= 1836 && parcelYr <= 1976) {
-    flags.push("pre1976");
+  if (!siteYearContext?.yearSuppressed && !isReviewYearCleared(reviewOverride)) {
+    const revText = normalizeNonZeroYearText(reviewOverride?.yearBuilt);
+    const effectiveParcelYr = hasSiteYearContext
+      ? extractStandingYearOrDecade(siteYearContext.effectiveYear)
+      : revText
+        ? extractStandingYearOrDecade(revText)
+        : at.confirmedVacant
+          ? 0
+          : extractStandingYearOrDecade(at.earliestYearBuilt);
+    if (effectiveParcelYr >= 1836 && effectiveParcelYr <= 1976) {
+      flags.push("pre1976");
+    }
   }
   if (at.hasActivePermit) {
     flags.push("permit");
@@ -1649,6 +1664,40 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
 
         for (const field of CARRY_FORWARD_REVIEW_FIELDS) {
           if (humanFields.has(field)) continue;
+          if (field === "yearBuilt") {
+            // Guard against carrying a narrower single-lot prior yearBuilt or clear onto a wider
+            // multi-HCAD current filing covering additional sibling lots (matching
+            // propagatePlatReviewFieldsAcrossCycles).
+            const priorHcads = parseRelatedHcads(latestPrior.hcad || "");
+            const currentHcads = resolveAgendaEffectiveHcads(it, r);
+            if (hasHcadsOutsideSet(currentHcads, priorHcads)) {
+              continue;
+            }
+            const clearedLocallyOrFromCloud =
+              isReviewYearCleared(r) && !carriedFields.has("yearBuilt");
+            if (clearedLocallyOrFromCloud) continue;
+            if (latestPrior.yearCleared === true) {
+              if (isReviewYearCleared(r)) continue;
+              const curVal = normalizeNonZeroYearText(r.yearBuilt);
+              if (!curVal || carriedFields.has("yearBuilt") || curIsUntouchedAuto) {
+                applyReviewYearTransition(r, { mode: "clear" });
+                carriedFields.add("yearBuilt");
+                r.carriedFromCycle = latestPrior.cycleKey;
+                changedCarry = true;
+              }
+              continue;
+            }
+            if (
+              !normalizeNonZeroYearText(latestPrior.yearBuilt) &&
+              carriedFields.has("yearBuilt") &&
+              (isReviewYearCleared(r) || Boolean(normalizeNonZeroYearText(r.yearBuilt)))
+            ) {
+              applyReviewYearTransition(r, { mode: "unset" });
+              carriedFields.delete("yearBuilt");
+              changedCarry = true;
+              continue;
+            }
+          }
           const valSource =
             field === "tier" && materialChanges.length > 0 && baselineIsReviewed
               ? confirmedBaseline
@@ -1704,7 +1753,11 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
           }
 
           if (shouldUpdate) {
-            r[field] = priorVal;
+            if (field === "yearBuilt") {
+              applyReviewYearTransition(r, { mode: "set", yearText: priorVal });
+            } else {
+              r[field] = priorVal;
+            }
             carriedFields.add(field);
             r.carriedFromCycle = latestPrior.cycleKey;
             changedCarry = true;
@@ -1760,6 +1813,7 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
 
         if (changedCarry) {
           r.carriedFields = formatCarriedFieldsList(carriedFields);
+          pruneStaleCarriedFromCycle(r);
           reviews[it.app] = r;
           it._c = classifyPlatItem(it, r);
           cKeys = buildContinuityKeys(it, r);
@@ -1787,6 +1841,10 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
       it.firstCycleKey = priorCycles.length > 0 ? priorCycles[0].cycleKey : cycleIso;
       it.allCycles = [...priorCycles.map((p) => p.cycleKey), cycleIso];
 
+      const snapHumanFields = new Set(
+        Array.isArray(r.humanEditedFields) ? r.humanEditedFields.map(String) : []
+      );
+      const snapYearSuppressed = isReviewYearCleared(r);
       const snapshot = {
         cycleKey: cycleIso,
         app: it.app,
@@ -1808,18 +1866,22 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
         tierConfirmed: Boolean(r.tierConfirmed),
         hasDirectTierDecision: Boolean(
           (r.tierConfirmed && !r.carriedConfirmedFromCycle) ||
-            (Array.isArray(r.humanEditedFields) && r.humanEditedFields.includes("tier")) ||
+            snapHumanFields.has("tier") ||
             r.humanEdited === true
         ),
         isHumanReviewed: Boolean(
           r.tierConfirmed ||
             r.humanEdited ||
-            (Array.isArray(r.humanEditedFields) && r.humanEditedFields.length > 0) ||
+            snapHumanFields.size > 0 ||
             (r.why && !isBoilerplatePlatWhy(r.why))
         ),
         hcad: r.hcad || it.hcad || "",
         address: r.address || it.atlas?.primaryAddress || "",
-        yearBuilt: r.yearBuilt || (it.atlas?.earliestYearBuilt ? String(it.atlas.earliestYearBuilt) : ""),
+        // Only carry review-level yearBuilt forward across cycles; falling back to raw
+        // static it.atlas.earliestYearBuilt here would fabricate a review year on deferred
+        // confirmedVacant or partial-demolition unset parcels.
+        yearBuilt: snapYearSuppressed ? "" : String(r.yearBuilt || "").trim(),
+        yearCleared: snapYearSuppressed,
         designation: r.designation || "",
         threatCategory: r.threatCategory || it.threatCategory || "",
         why: r.why || "",
@@ -1888,6 +1950,7 @@ export function propagatePlatReviewFieldsAcrossCycles(
         Array.isArray(peerRev.carriedFields) ? peerRev.carriedFields.map(String) : []
       );
       let changed = false;
+      let carriedAnyFromSrc = false;
 
       for (const fk of fieldKeys) {
         if (fk === "tier") {
@@ -1904,6 +1967,7 @@ export function propagatePlatReviewFieldsAcrossCycles(
                 peerCarried.add("tier");
                 peerRev.reReviewReason = matChanges.join("; ");
                 changed = true;
+                carriedAnyFromSrc = true;
               }
             }
             continue;
@@ -1922,6 +1986,39 @@ export function propagatePlatReviewFieldsAcrossCycles(
             }
             peerCarried.add("tier");
             changed = true;
+            carriedAnyFromSrc = true;
+          }
+          continue;
+        }
+        if (fk === "yearBuilt") {
+          // Guard against propagating a narrower single-lot edit or clear onto a wider multi-HCAD
+          // peer assemblage containing sibling lots outside sourceItem (while still allowing
+          // wider-to-narrower propagation across the same plat's filings).
+          const srcHcads = resolveAgendaEffectiveHcads(sourceItem, srcRev);
+          const peerHcads = resolveAgendaEffectiveHcads(peerIt, peerRev);
+          if (hasHcadsOutsideSet(peerHcads, srcHcads)) {
+            continue;
+          }
+          // yearBuilt maps to a single parcel-level Parcels.year_built column across cycles;
+          // a newer explicit edit supersedes stale peer humanEditedFields locks so alternating
+          // multi-cycle edits cannot leave a peer cycle armed to clobber cloud year_built.
+          const normalizedVal = normalizeNonZeroYearText(srcRev.yearBuilt);
+          const srcCleared = isReviewYearCleared(srcRev);
+          const transitionArgs = srcCleared
+            ? { mode: "clear", humanLock: "clear" }
+            : normalizedVal
+              ? { mode: "set", yearText: normalizedVal, humanLock: "clear" }
+              : { mode: "unset", humanLock: "clear" };
+          const transitionChanged = applyReviewYearTransition(peerRev, transitionArgs);
+          if (transitionArgs.mode === "unset") {
+            const removedCarried = peerCarried.delete("yearBuilt");
+            if (transitionChanged || removedCarried) {
+              changed = true;
+            }
+          } else if (transitionChanged) {
+            peerCarried.add("yearBuilt");
+            changed = true;
+            carriedAnyFromSrc = true;
           }
           continue;
         }
@@ -1929,14 +2026,24 @@ export function propagatePlatReviewFieldsAcrossCycles(
         const val = String(srcRev[fk] ?? "");
         if ((peerRev[fk] || "") !== val) {
           peerRev[fk] = val;
+          if (fk === "hcad" && peerRev.parcelId) {
+            peerRev.parcelId = resolveParcelIdForHcadEdit(peerRev.parcelId, val, {
+              preserveCampus: false,
+            });
+          }
           peerCarried.add(fk);
           changed = true;
+          carriedAnyFromSrc = true;
         }
       }
 
       if (changed) {
-        peerRev.carriedFromCycle = srcCycle;
         peerRev.carriedFields = formatCarriedFieldsList(peerCarried);
+        if (carriedAnyFromSrc && peerRev.carriedFields.length > 0) {
+          peerRev.carriedFromCycle = srcCycle;
+        } else {
+          pruneStaleCarriedFromCycle(peerRev);
+        }
         peerRev.updated = srcRev.updated || nowIso || new Date().toISOString();
         cyc.reviews[peerIt.app] = peerRev;
         peerIt._c = classifyPlatItem(peerIt, peerRev);

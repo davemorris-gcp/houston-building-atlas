@@ -1349,3 +1349,134 @@ def test_public_bundle_gate_catches_ai_companion_query_watchlist_links_and_summa
     assert any("dailyRuns 2026-11-23 leaked propertiesSwept" in err for err in leaks)
     assert any("degraded notice deg:1 leaked 'address'" in err for err in leaks)
     assert any("monitor_activity_log.json event" in err for err in leaks)
+
+
+def test_normalize_parcel_record_preserves_explicit_cleared_year_zero() -> None:
+    """Explicit year_built=0/'0'/' 0 ' stays 0 across normalize and merge while hcad_year_built stays two-state and bounds/floats match JS."""
+    cleared_int = pmm.normalize_parcel_record(
+        {"parcel_id": "0332280550022", "year_built": 0, "hcad_year_built": 0}
+    )
+    cleared_str = pmm.normalize_parcel_record(
+        {"parcel_id": "0332280550022", "year_built": "0", "hcad_year_built": "0"}
+    )
+    cleared_ws = pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": " 0 "})
+    unset_blank = pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": ""})
+    unset_none = pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": None})
+    unset_bool = pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": False})
+    standing = pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": 1949})
+    assert cleared_int["year_built"] == 0
+    assert cleared_int["hcad_year_built"] == ""
+    assert cleared_str["year_built"] == 0
+    assert cleared_str["hcad_year_built"] == ""
+    assert cleared_ws["year_built"] == 0
+    assert unset_blank["year_built"] == ""
+    assert unset_none["year_built"] == ""
+    assert unset_bool["year_built"] == ""
+    assert standing["year_built"] == 1949
+
+    # Exact standing bounds and float truncation parity with JS parseStandingYear
+    assert pmm.parse_standing_year(1835) == 0
+    assert pmm.parse_standing_year(1836) == 1836
+    assert pmm.parse_standing_year(1949.5) == 1949
+    assert pmm.parse_standing_year(2035.5) == 2035
+    assert pmm.parse_standing_year(2036) == 0
+    assert pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": 1835})["year_built"] == ""
+    assert pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": 1836})["year_built"] == 1836
+    assert pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": 1949.5})["year_built"] == 1949
+    assert pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": 2035.5})["year_built"] == 2035
+    assert pmm.normalize_parcel_record({"parcel_id": "0332280550022", "year_built": 2036})["year_built"] == ""
+
+    merged_cleared = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=standing,
+        patch={"parcel_id": "0332280550022", "year_built": 0},
+        actor_role="staff",
+    )
+    assert merged_cleared["ok"] is True
+    assert merged_cleared["parcel"]["year_built"] == 0
+
+    merged_restored = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=merged_cleared["parcel"],
+        patch={"parcel_id": "0332280550022", "year_built": 1925},
+        actor_role="staff",
+    )
+    assert merged_restored["ok"] is True
+    assert merged_restored["parcel"]["year_built"] == 1925
+
+    merged_unset_from_zero = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=merged_cleared["parcel"],
+        patch={"parcel_id": "0332280550022", "year_built": ""},
+        actor_role="staff",
+    )
+    assert merged_unset_from_zero["ok"] is True
+    assert merged_unset_from_zero["parcel"]["year_built"] == ""
+
+    merged_unset_from_standing = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=standing,
+        patch={"parcel_id": "0332280550022", "year_built": ""},
+        actor_role="staff",
+    )
+    assert merged_unset_from_standing["ok"] is True
+    assert merged_unset_from_standing["parcel"]["year_built"] == ""
+
+
+def test_canonical_parcel_id_hcad_replacement_and_related_hcads_parity() -> None:
+    """1:1 cross-language parity for resolve_canonical_parcel_id, parse_related_hcads, and parcel-ID predicates."""
+    campus_idx = pmm.build_campus_parcel_index(
+        [
+            pmm.normalize_parcel_record(
+                {
+                    "parcel_id": "0111111111111",
+                    "hcad_num": "0111111111111",
+                    "primary_address": "100 OLD ST",
+                }
+            ),
+            pmm.normalize_parcel_record(
+                {
+                    "parcel_id": "CAMPUS:OAKDALE",
+                    "hcad_num": "0999999000002",
+                    "related_hcads": "0999999000002; 0999999000099",
+                }
+            ),
+        ]
+    )
+    assert (
+        pmm.resolve_canonical_parcel_id(
+            parcel_id="0999999000088",
+            hcad_ids=["0111111111111", "0999999000088"],
+            campus_index=campus_idx,
+        )
+        == "0999999000088"
+    )
+    assert (
+        pmm.resolve_canonical_parcel_id(
+            parcel_id="0999999000088",
+            hcad_ids=["0999999000002", "0999999000088"],
+            campus_index=campus_idx,
+        )
+        == "CAMPUS:OAKDALE"
+    )
+    assert pmm.resolve_canonical_parcel_id(parcel_id="011 111 111 1111") == "0111111111111"
+    assert (
+        pmm.resolve_canonical_parcel_id(
+            parcel_id="011 111 111 1111",
+            hcad_ids=["0222222222222"],
+        )
+        == "0111111111111"
+    )
+    assert pmm.parse_related_hcads("011 111 111 1111") == ["0111111111111"]
+    assert pmm.parse_related_hcads("0111111111111 0222222222222") == [
+        "0111111111111",
+        "0222222222222",
+    ]
+    assert pmm.parse_related_hcads("0111111111111#1 0222222222222#2") == [
+        "0111111111111",
+        "0222222222222",
+    ]
+    assert pmm.parse_related_hcads("011 111 111 1111 #unit 1") == ["0111111111111"]
+    assert pmm.parse_related_hcads(
+        [["0111111111111, 0222222222222"], ["033 333 333 3333; 0444444444444"]]
+    ) == ["0111111111111", "0222222222222", "0333333333333", "0444444444444"]
+    assert pmm.is_campus_parcel_id("CAMPUS:OAKDALE") is True
+    assert pmm.is_campus_parcel_id("0111111111111") is False
+    assert pmm.is_unparceled_parcel_id("UNPARCELED:ADDR_1200_MAIN_ST") is True
+    assert pmm.is_unparceled_parcel_id("0111111111111") is False

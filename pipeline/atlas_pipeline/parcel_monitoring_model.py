@@ -170,21 +170,49 @@ def parse_delimited_list(raw_val: Any) -> list[str]:
 
 
 def parse_related_hcads(raw_val: Any) -> list[str]:
-    if isinstance(raw_val, (list, tuple)):
-        tokens: list[Any] = []
-        for item in raw_val:
-            if isinstance(item, (list, tuple)):
-                tokens.extend(item)
-            else:
-                tokens.extend(re.split(r"[;|,\s]+", sanitize_monitoring_text(item)))
-    else:
-        tokens = re.split(r"[;|,\s]+", sanitize_monitoring_text(raw_val))
     out: list[str] = []
-    for tok in tokens:
-        norm = normalize_hcad13(tok)
+
+    def _push(candidate: Any) -> None:
+        norm = normalize_hcad13(candidate)
         if norm and norm not in out:
             out.append(norm)
+
+    def _visit(val: Any) -> None:
+        if isinstance(val, (list, tuple, set)):
+            for item in val:
+                _visit(item)
+            return
+        text = sanitize_monitoring_text(val)
+        if not text:
+            return
+        for raw_part in re.split(r"[;|,]+", text):
+            part = raw_part.strip()
+            if not part:
+                continue
+            # Accept a single space-grouped 10-13 digit HCAD directly (e.g. "011 111 111 1111")
+            # while still splitting multi-HCAD whitespace lists or "#suffix <next>" strings.
+            has_hash_space = bool(re.search(r"#.*\s", part))
+            direct = "" if has_hash_space else normalize_hcad13(part)
+            if direct:
+                if direct not in out:
+                    out.append(direct)
+                continue
+            before_len = len(out)
+            for tok in re.split(r"\s+", part):
+                _push(tok)
+            if has_hash_space and len(out) == before_len:
+                _push(part)
+
+    _visit(raw_val)
     return out
+
+
+def is_campus_parcel_id(raw_val: Any) -> bool:
+    return bool(re.match(r"^campus:", sanitize_monitoring_text(raw_val), re.I))
+
+
+def is_unparceled_parcel_id(raw_val: Any) -> bool:
+    return bool(re.match(r"^unparceled:", sanitize_monitoring_text(raw_val), re.I))
 
 
 def _slugify_token(raw_val: Any, fallback: str = "UNKNOWN") -> str:
@@ -232,7 +260,7 @@ def build_campus_parcel_index(parcels: Any) -> dict[str, dict[str, Any]]:
         if not isinstance(p, dict):
             return (1, "")
         pid_raw = str(p.get("parcel_id") or "").strip()
-        is_camp = bool(re.match(r"^campus:", pid_raw, re.I)) or bool(
+        is_camp = is_campus_parcel_id(pid_raw) or bool(
             sanitize_monitoring_text(p.get("campus_group_id"))
         )
         return (0 if is_camp else 1, pid_raw)
@@ -244,9 +272,9 @@ def build_campus_parcel_index(parcels: Any) -> dict[str, dict[str, Any]]:
         raw_camp = sanitize_monitoring_text(p.get("campus_group_id"))
         if raw_camp:
             pid = canonicalize_campus_id(raw_camp)
-        elif raw_pid and re.match(r"^campus:", raw_pid, re.I):
+        elif is_campus_parcel_id(raw_pid):
             pid = canonicalize_campus_id(raw_pid)
-        elif raw_pid and re.match(r"^unparceled:", raw_pid, re.I):
+        elif is_unparceled_parcel_id(raw_pid):
             pid = f"UNPARCELED:{raw_pid[11:].strip()}"
         else:
             pid = normalize_hcad13(raw_pid or p.get("hcad_num")) or raw_pid
@@ -282,11 +310,12 @@ def resolve_canonical_parcel_id(
     if explicit_campus:
         return canonicalize_campus_id(explicit_campus)
     explicit_pid = sanitize_monitoring_text(parcel_id)
-    if explicit_pid and re.match(r"^campus:", explicit_pid, re.I):
+    if is_campus_parcel_id(explicit_pid):
         return canonicalize_campus_id(explicit_pid)
-    if explicit_pid and re.match(r"^unparceled:", explicit_pid, re.I):
+    if is_unparceled_parcel_id(explicit_pid):
         return f"UNPARCELED:{explicit_pid[11:].strip()}"
-    raw_hcad_inputs = [explicit_pid] if explicit_pid else []
+    explicit_hcad_13 = normalize_hcad13(explicit_pid) if explicit_pid else ""
+    raw_hcad_inputs = [explicit_hcad_13 or explicit_pid] if explicit_pid else []
     if hcad_ids is not None:
         if isinstance(hcad_ids, (list, tuple)):
             raw_hcad_inputs.extend(hcad_ids)
@@ -294,10 +323,25 @@ def resolve_canonical_parcel_id(
             raw_hcad_inputs.append(hcad_ids)
     norm_hcads = parse_related_hcads(raw_hcad_inputs)
     if campus_index and "byMemberHcad" in campus_index:
-        for hid in norm_hcads:
-            mapped = campus_index["byMemberHcad"].get(hid)
-            if mapped:
-                return mapped
+        by_member = campus_index["byMemberHcad"]
+        if explicit_hcad_13:
+            explicit_mapped = by_member.get(explicit_hcad_13)
+            if explicit_mapped:
+                return explicit_mapped
+            # An uncached replacement 13-digit parcel_id may still roll up into a CAMPUS:*
+            # assemblage via a secondary member HCAD, but must never be hijacked by a stale
+            # single-parcel row.
+            for hid in norm_hcads:
+                if hid == explicit_hcad_13:
+                    continue
+                mapped = by_member.get(hid)
+                if is_campus_parcel_id(mapped):
+                    return mapped
+        else:
+            for hid in norm_hcads:
+                mapped = by_member.get(hid)
+                if mapped:
+                    return mapped
     if norm_hcads:
         return norm_hcads[0]
     if campus_index and "byNormalizedAddress" in campus_index and address:
@@ -367,6 +411,15 @@ def resolve_effective_area_context(
     }
 
 
+CLEARED_YEAR_BUILT_SENTINEL = 0
+
+
+def is_explicit_cleared_year_built(raw_val: Any) -> bool:
+    if raw_val is None or isinstance(raw_val, bool):
+        return False
+    return raw_val == 0 or str(raw_val).strip() == "0"
+
+
 def _safe_int(val: Any) -> int:
     if val is None or val == "" or isinstance(val, bool):
         return 0
@@ -375,6 +428,15 @@ def _safe_int(val: Any) -> int:
         return int(math.trunc(f)) if math.isfinite(f) else 0
     except (TypeError, ValueError):
         return 0
+
+
+def parse_standing_year(raw_val: Any) -> int:
+    """Parse a standing construction year in minStandingYear..maxStandingYear (0 otherwise),
+    matching JS `parseStandingYear` 1:1."""
+    yr_num = _safe_int(raw_val)
+    min_yr = int(MONITORING_SCHEMA_CONTRACT["minStandingYear"])
+    max_yr = int(MONITORING_SCHEMA_CONTRACT["maxStandingYear"])
+    return yr_num if min_yr <= yr_num <= max_yr else 0
 
 
 def classify_protection_level(
@@ -1083,10 +1145,12 @@ def normalize_parcel_record(
     elif threat_stage == 6:
         threat_stage = 0
 
-    yr_num = _safe_int(raw.get("year_built"))
-    hcad_yr_num = _safe_int(raw.get("hcad_year_built"))
-    min_yr = int(MONITORING_SCHEMA_CONTRACT["minStandingYear"])
-    max_yr = int(MONITORING_SCHEMA_CONTRACT["maxStandingYear"])
+    # Tri-state year_built contract: standing year (1836..2035), explicit 0 (human-cleared /
+    # demolished lot suppressing HCAD fallback), or "" (unset). hcad_year_built stays two-state.
+    raw_yr = raw.get("year_built")
+    is_explicit_cleared_year = is_explicit_cleared_year_built(raw_yr)
+    yr_num = parse_standing_year(raw_yr)
+    hcad_yr_num = parse_standing_year(raw.get("hcad_year_built"))
 
     normalized: dict[str, Any] = {
         "parcel_id": parcel_id,
@@ -1100,8 +1164,9 @@ def normalize_parcel_record(
         ),
         "perimeter_addresses": "; ".join(parse_delimited_list(raw.get("perimeter_addresses"))),
         "building_name": sanitize_monitoring_text(raw.get("building_name") or ""),
-        "year_built": yr_num if min_yr <= yr_num <= max_yr else "",
-        "hcad_year_built": hcad_yr_num if min_yr <= hcad_yr_num <= max_yr else "",
+        "year_built": yr_num
+        or (CLEARED_YEAR_BUILT_SENTINEL if is_explicit_cleared_year else ""),
+        "hcad_year_built": hcad_yr_num or "",
         "subdivision_name": sanitize_monitoring_text(raw.get("subdivision_name") or ""),
         "area_ids": "; ".join(area_ids),
         "owner_of_record": sanitize_monitoring_text(raw.get("owner_of_record") or ""),

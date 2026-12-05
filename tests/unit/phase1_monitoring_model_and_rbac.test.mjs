@@ -37,6 +37,8 @@ import {
   toChicagoCalendarDate,
 } from "../../app/js/parcelMonitoringModel.js";
 
+import { isDemolishedOrVacantOverride } from "../../app/js/yearBuiltStateHelpers.js";
+
 import {
   LS_ADMIN_SESSION_KEY,
   LS_AUTH_CACHE_PREFIX,
@@ -68,7 +70,6 @@ import {
   buildApprovedOverrideWritebackPayload,
   detectParcelSourceConflicts,
   groupConflictValuesByDistinct,
-  isDemolishedOrVacantOverride,
   resolveDefaultWritebackBuildingName,
 } from "../../app/js/sourceConflictResolver.js";
 
@@ -8627,3 +8628,4 @@ test("UT-P1-SyncCoord-CompositeBypassRewindDoesNotJumpUnownedUnclaimedOutgoingEd
   assert.equal(targetAfterCancel, LOT_Y1);
   assert.equal(coord.getPromotedTarget(ANNEX_X), LOT_Y1);
 });
+

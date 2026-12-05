@@ -12,7 +12,7 @@
  *   recalculate automatically as filings arrive.
  */
 
-import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261203a";
+import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261204a";
 
 export { MONITORING_SCHEMA_CONTRACT };
 
@@ -49,6 +49,25 @@ const CHICAGO_DATE_FMT = new Intl.DateTimeFormat("en-CA", {
   month: "2-digit",
   day: "2-digit",
 });
+
+export const CLEARED_YEAR_BUILT_SENTINEL = 0;
+
+export function isExplicitClearedYearBuilt(rawVal) {
+  if (rawVal === null || rawVal === undefined || typeof rawVal === "boolean") return false;
+  return rawVal === 0 || String(rawVal).trim() === "0";
+}
+
+export function parseStandingYear(rawVal) {
+  if (rawVal === null || rawVal === undefined || typeof rawVal === "boolean") return 0;
+  const trimmed = String(rawVal).trim();
+  if (!trimmed) return 0;
+  const parsed = Number(trimmed);
+  const yrNum = Number.isFinite(parsed) ? Math.trunc(parsed) : 0;
+  return yrNum >= MONITORING_SCHEMA_CONTRACT.minStandingYear &&
+    yrNum <= MONITORING_SCHEMA_CONTRACT.maxStandingYear
+    ? yrNum
+    : 0;
+}
 
 export function sanitizeMonitoringText(rawVal) {
   if (rawVal === null || rawVal === undefined) return "";
@@ -290,15 +309,48 @@ export function parseDelimitedList(rawVal) {
 }
 
 export function parseRelatedHcads(rawVal) {
-  const tokens = Array.isArray(rawVal)
-    ? rawVal
-    : sanitizeMonitoringText(rawVal).split(/[;|,\s]+/);
   const out = [];
-  for (const tok of tokens) {
-    const norm = normalizeHcad13(tok);
+  const pushNormalized = (candidate) => {
+    const norm = normalizeHcad13(candidate);
     if (norm && !out.includes(norm)) out.push(norm);
-  }
+  };
+  const visit = (val) => {
+    if (Array.isArray(val) || val instanceof Set) {
+      for (const item of val) visit(item);
+      return;
+    }
+    const text = sanitizeMonitoringText(val);
+    if (!text) return;
+    for (const rawPart of text.split(/[;|,]+/)) {
+      const part = rawPart.trim();
+      if (!part) continue;
+      // Accept a single space-grouped 10-13 digit HCAD directly (e.g. "011 111 111 1111")
+      // while still splitting multi-HCAD whitespace lists or "#suffix <next>" strings.
+      const hasHashSpace = /#.*\s/.test(part);
+      const direct = hasHashSpace ? "" : normalizeHcad13(part);
+      if (direct) {
+        if (!out.includes(direct)) out.push(direct);
+        continue;
+      }
+      const beforeLen = out.length;
+      for (const tok of part.split(/\s+/)) {
+        pushNormalized(tok);
+      }
+      if (hasHashSpace && out.length === beforeLen) {
+        pushNormalized(part);
+      }
+    }
+  };
+  visit(rawVal);
   return out;
+}
+
+export function isCampusParcelId(rawVal) {
+  return /^campus:/i.test(sanitizeMonitoringText(rawVal));
+}
+
+export function isUnparceledParcelId(rawVal) {
+  return /^unparceled:/i.test(sanitizeMonitoringText(rawVal));
 }
 
 function slugifyToken(rawVal, fallback = "UNKNOWN") {
@@ -357,12 +409,12 @@ export function buildCampusParcelIndex(parcels = []) {
   // Index explicit CAMPUS:<slug> records first so multi-parcel assemblages win over single-member rows.
   const sorted = list.slice().sort((a, b) => {
     const aCampus =
-      /^campus:/i.test(String(a?.parcel_id || "").trim()) ||
+      isCampusParcelId(a?.parcel_id) ||
       Boolean(sanitizeMonitoringText(a?.campus_group_id))
         ? 0
         : 1;
     const bCampus =
-      /^campus:/i.test(String(b?.parcel_id || "").trim()) ||
+      isCampusParcelId(b?.parcel_id) ||
       Boolean(sanitizeMonitoringText(b?.campus_group_id))
         ? 0
         : 1;
@@ -376,9 +428,9 @@ export function buildCampusParcelIndex(parcels = []) {
     const rawCamp = sanitizeMonitoringText(p.campus_group_id);
     const pid = rawCamp
       ? canonicalizeCampusId(rawCamp)
-      : rawPid && /^campus:/i.test(rawPid)
+      : isCampusParcelId(rawPid)
       ? canonicalizeCampusId(rawPid)
-      : rawPid && /^unparceled:/i.test(rawPid)
+      : isUnparceledParcelId(rawPid)
       ? `UNPARCELED:${rawPid.slice(11).trim()}`
       : normalizeHcad13(rawPid || p.hcad_num) || rawPid;
     if (!pid) continue;
@@ -416,19 +468,34 @@ export function resolveCanonicalParcelId(
     return canonicalizeCampusId(explicitCampus);
   }
   const explicitPid = sanitizeMonitoringText(parcelId);
-  if (explicitPid && /^campus:/i.test(explicitPid)) {
+  if (isCampusParcelId(explicitPid)) {
     return canonicalizeCampusId(explicitPid);
   }
-  if (explicitPid && /^unparceled:/i.test(explicitPid)) {
+  if (isUnparceledParcelId(explicitPid)) {
     return `UNPARCELED:${explicitPid.slice(11).trim()}`;
   }
+  const explicitHcad13 = explicitPid ? normalizeHcad13(explicitPid) : "";
   const normHcads = parseRelatedHcads(
-    explicitPid ? [explicitPid, ...(Array.isArray(hcadIds) ? hcadIds : [hcadIds])] : hcadIds
+    explicitPid
+      ? [explicitHcad13 || explicitPid, ...(Array.isArray(hcadIds) ? hcadIds : [hcadIds])]
+      : hcadIds
   );
   if (campusIndex && campusIndex.byMemberHcad) {
-    for (const hid of normHcads) {
-      const mapped = campusIndex.byMemberHcad.get(hid);
-      if (mapped) return mapped;
+    if (explicitHcad13) {
+      const explicitMapped = campusIndex.byMemberHcad.get(explicitHcad13);
+      if (explicitMapped) return explicitMapped;
+      // An uncached replacement 13-digit parcelId may still roll up into a CAMPUS:* assemblage
+      // via a secondary member HCAD, but must never be hijacked by a stale single-parcel row.
+      for (const hid of normHcads) {
+        if (hid === explicitHcad13) continue;
+        const mapped = campusIndex.byMemberHcad.get(hid);
+        if (isCampusParcelId(mapped)) return mapped;
+      }
+    } else {
+      for (const hid of normHcads) {
+        const mapped = campusIndex.byMemberHcad.get(hid);
+        if (mapped) return mapped;
+      }
     }
   }
   if (normHcads.length > 0) {
@@ -1247,8 +1314,11 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
     threatStage = 0;
   }
 
-  const yrNum = Number(raw.year_built) || 0;
-  const hcadYrNum = Number(raw.hcad_year_built) || 0;
+  // Tri-state year_built contract: standing year (1836..2035), explicit 0 (human-cleared /
+  // demolished lot suppressing HCAD fallback), or "" (unset). hcad_year_built stays two-state.
+  const isExplicitClearedYear = isExplicitClearedYearBuilt(raw.year_built);
+  const yrNum = parseStandingYear(raw.year_built);
+  const hcadYrNum = parseStandingYear(raw.hcad_year_built);
 
   const normalized = {
     parcel_id: parcelId,
@@ -1260,16 +1330,8 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
     primary_address: sanitizeMonitoringText(raw.primary_address || raw.address || ""),
     perimeter_addresses: parseDelimitedList(raw.perimeter_addresses).join("; "),
     building_name: sanitizeMonitoringText(raw.building_name || ""),
-    year_built:
-      yrNum >= MONITORING_SCHEMA_CONTRACT.minStandingYear &&
-      yrNum <= MONITORING_SCHEMA_CONTRACT.maxStandingYear
-        ? yrNum
-        : "",
-    hcad_year_built:
-      hcadYrNum >= MONITORING_SCHEMA_CONTRACT.minStandingYear &&
-      hcadYrNum <= MONITORING_SCHEMA_CONTRACT.maxStandingYear
-        ? hcadYrNum
-        : "",
+    year_built: yrNum || (isExplicitClearedYear ? CLEARED_YEAR_BUILT_SENTINEL : ""),
+    hcad_year_built: hcadYrNum || "",
     subdivision_name: sanitizeMonitoringText(raw.subdivision_name || ""),
     area_ids: areaIds.join("; "),
     owner_of_record: sanitizeMonitoringText(raw.owner_of_record || ""),

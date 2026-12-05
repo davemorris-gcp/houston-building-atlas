@@ -9,49 +9,58 @@
 
 import {
   MONITORING_SCHEMA_CONTRACT,
+  isExplicitClearedYearBuilt,
   normalizeHcad13,
   sanitizeMonitoringText,
   stripEmbeddedGeometryTag,
-} from "./parcelMonitoringModel.js?v=20261203a";
+} from "./parcelMonitoringModel.js?v=20261204a";
+import {
+  extractStandingYear,
+  extractStandingYearOrDecade,
+  hasStandingYearText,
+  isDemolishedOrVacantOverride,
+  isReviewYearCleared,
+  normalizeNonZeroYearText,
+} from "./yearBuiltStateHelpers.js?v=20261204a";
 
 function validHistoricYearOrZero(val) {
-  if (val === null || val === undefined || val === "") return null;
+  if (val === null || val === undefined || typeof val === "boolean") return null;
   const s = String(val).trim();
-  if (s === "0" || /^(?:vacant|demolished)/i.test(s)) return 0;
-  const m = s.match(/^(\d{4})/);
-  if (!m) return null;
-  const yr = Number(m[1]);
-  return yr >= MONITORING_SCHEMA_CONTRACT.minStandingYear &&
-    yr <= MONITORING_SCHEMA_CONTRACT.maxStandingYear
-    ? yr
-    : null;
+  if (!s) return null;
+  if (isExplicitClearedYearBuilt(s) || /^(?:vacant|demolished)/i.test(s)) return 0;
+  const yr = extractStandingYear(s);
+  return yr || null;
 }
 
 /**
- * Return true when a curated override represents a confirmed demolished or vacant lot
- * (including raw Approved_Edits rows exported with year_built = "0" plus demolition markers,
- * without treating unknown-year standing campus buildings as demolished).
+ * Module-private standing-year authority helper composed by `detectParcelSourceConflicts`:
+ * resolves the highest-authority 4-digit standing construction year (`>= minStandingYear`) for
+ * Atlas writeback sync checks, returning `null` whenever an authoritative source explicitly
+ * cleared/demolished the parcel, recorded a non-numeric standing decade label (e.g. `"1920s"`),
+ * or flagged an unreviewed site as `confirmedVacant`.
  */
-export function isDemolishedOrVacantOverride(ov) {
-  if (!ov || typeof ov !== "object") return false;
-  if (ov.suppress_only === true || ov.is_demolished === true) return true;
-  if (String(ov.demolished_date || "").trim()) return true;
-  const yrRaw = String(ov.year_built ?? "").trim();
-  if (yrRaw !== "0") return false;
-  const markerText = [
-    ov.source_citation || "",
-    ov.source_type || "",
-    ov.footprint_issue || "",
-    ov.footprint_notes || "",
-  ]
-    .join(" ")
-    .toUpperCase();
-  return (
-    markerText.includes("DEMOLISHED / VACANT LOT") ||
-    markerText.includes("HIDE FOOTPRINT") ||
-    markerText.includes("BUILDING DEMOLISHED") ||
-    markerText.includes("LOT CURRENTLY VACANT")
-  );
+function resolveAuthoritativeStandingYear({
+  overrideIsDemolished = false,
+  review = null,
+  parcelRecord = null,
+  platItem = null,
+} = {}) {
+  if (overrideIsDemolished || isReviewYearCleared(review)) return null;
+  const reviewYr = validHistoricYearOrZero(review?.yearBuilt);
+  if (reviewYr !== null) {
+    return reviewYr >= MONITORING_SCHEMA_CONTRACT.minStandingYear ? reviewYr : null;
+  }
+  if (hasStandingYearText(review?.yearBuilt)) return null;
+  const parcelYr = validHistoricYearOrZero(parcelRecord?.year_built);
+  if (parcelYr !== null) {
+    return parcelYr >= MONITORING_SCHEMA_CONTRACT.minStandingYear ? parcelYr : null;
+  }
+  if (hasStandingYearText(parcelRecord?.year_built)) return null;
+  if (platItem?.atlas?.confirmedVacant) return null;
+  const atlasYr = validHistoricYearOrZero(platItem?.atlas?.earliestYearBuilt);
+  return atlasYr !== null && atlasYr >= MONITORING_SCHEMA_CONTRACT.minStandingYear
+    ? atlasYr
+    : null;
 }
 
 /**
@@ -171,17 +180,27 @@ export function detectParcelSourceConflicts({
         value: yr === 0 ? "Demolished / Vacant (0)" : String(yr),
         numericYear: yr,
       });
+      return;
+    }
+    if (extractStandingYearOrDecade(rawVal)) {
+      const decadeLabel = normalizeNonZeroYearText(rawVal);
+      if (decadeLabel) {
+        yearCandidates.push({ source, value: decadeLabel });
+      }
     }
   };
+
+  const ovStandingRaw =
+    curatedOverride && !overrideIsDemolished
+      ? validHistoricYearOrZero(curatedOverride.year_built)
+      : null;
+  const ovStandingYr = ovStandingRaw && ovStandingRaw > 0 ? ovStandingRaw : null;
 
   if (curatedOverride) {
     if (overrideIsDemolished) {
       pushYear("Approved_Edits Override", 0);
-    } else {
-      const ovStandingYr = validHistoricYearOrZero(curatedOverride.year_built);
-      if (ovStandingYr !== null && ovStandingYr >= MONITORING_SCHEMA_CONTRACT.minStandingYear) {
-        pushYear("Approved_Edits Override", ovStandingYr);
-      }
+    } else if (ovStandingYr !== null) {
+      pushYear("Approved_Edits Override", ovStandingYr);
     }
   }
   if (atlasParcelMeta?.oldestYearBuilt) {
@@ -194,14 +213,24 @@ export function detectParcelSourceConflicts({
   } else if (curatedOverride?.original_hcad_year) {
     pushYear("HCAD Roll", curatedOverride.original_hcad_year);
   }
-  if (parcelRecord?.year_built) {
+  if (
+    parcelRecord?.year_built !== undefined &&
+    parcelRecord?.year_built !== null &&
+    parcelRecord?.year_built !== ""
+  ) {
     pushYear("Monitoring Parcel", parcelRecord.year_built);
   }
-  if (review?.yearBuilt) {
+  if (isReviewYearCleared(review)) {
+    pushYear("Plat Review", 0);
+  } else if (
+    review?.yearBuilt !== undefined &&
+    review?.yearBuilt !== null &&
+    review?.yearBuilt !== ""
+  ) {
     pushYear("Plat Review", review.yearBuilt);
   }
 
-  const distinctYearVals = Array.from(new Set(yearCandidates.map((c) => c.value)));
+  const distinctYearGroups = groupConflictValuesByDistinct(yearCandidates);
 
   // Subdivision / historic district sources (COH Super Neighborhood is intentionally excluded
   // because it is a broad multi-neighborhood region rather than a competing subdivision name).
@@ -222,29 +251,36 @@ export function detectParcelSourceConflicts({
 
   // Standing vs. Demolished / Vacant conflict
   const outcome = String(parcelRecord?.outcome || "").trim().toLowerCase();
+  const overrideStillStanding = ovStandingYr !== null;
+  const reviewYr = validHistoricYearOrZero(review?.yearBuilt);
+  const parcelYr = validHistoricYearOrZero(parcelRecord?.year_built);
+  const reviewClearedOrDemolished = isReviewYearCleared(review) || reviewYr === 0;
+  const parcelClearedOrDemolished = parcelYr === 0;
+  const hasVerifiedStandingYear = Boolean(
+    hasStandingYearText(review?.yearBuilt) ||
+      (!reviewClearedOrDemolished &&
+        (hasStandingYearText(parcelRecord?.year_built) ||
+          (!parcelClearedOrDemolished && overrideStillStanding)))
+  );
   const parcelMarkedDemolished =
     outcome === "lost" ||
     outcome === "lost_before_review" ||
-    Boolean(platItem?.atlas?.confirmedVacant);
-  const overrideStillStanding = Boolean(
-    curatedOverride &&
-      !overrideIsDemolished &&
-      Number(curatedOverride.year_built) >= MONITORING_SCHEMA_CONTRACT.minStandingYear
-  );
+    (Boolean(platItem?.atlas?.confirmedVacant) && !hasVerifiedStandingYear);
   const unrecordedDemolition =
     parcelMarkedDemolished && (!curatedOverride || !overrideIsDemolished);
 
   const fields = [];
-  if (distinctYearVals.length > 1) {
+  if (distinctYearGroups.length > 1) {
     const preferredYr = overrideIsDemolished
       ? yearCandidates.find((c) => c.numericYear === 0) || yearCandidates[0]
-      : yearCandidates.find((c) => c.source === "Plat Review" || c.source === "Monitoring Parcel") ||
+      : yearCandidates.find((c) => c.source === "Plat Review") ||
+        yearCandidates.find((c) => c.source === "Monitoring Parcel") ||
         yearCandidates[0];
     fields.push({
       fieldKey: "year_built",
       label: "Year Built",
       valuesBySource: yearCandidates,
-      distinctValues: groupConflictValuesByDistinct(yearCandidates),
+      distinctValues: distinctYearGroups,
       recommendedValue: preferredYr ? preferredYr.value : "",
     });
   }
@@ -283,18 +319,17 @@ export function detectParcelSourceConflicts({
     });
   }
 
-  const resolvedYr = overrideIsDemolished
-    ? 0
-    : validHistoricYearOrZero(review?.yearBuilt) ??
-      validHistoricYearOrZero(parcelRecord?.year_built) ??
-      validHistoricYearOrZero(platItem?.atlas?.earliestYearBuilt);
+  const resolvedYr = resolveAuthoritativeStandingYear({
+    overrideIsDemolished,
+    review,
+    parcelRecord,
+    platItem,
+  });
 
   const needsYearSync = Boolean(
     cleanHcad &&
-      !overrideIsDemolished &&
-      resolvedYr &&
-      resolvedYr >= MONITORING_SCHEMA_CONTRACT.minStandingYear &&
-      (!curatedOverride || Number(curatedOverride.year_built) !== resolvedYr)
+      resolvedYr !== null &&
+      ovStandingYr !== resolvedYr
   );
 
   return {
@@ -384,4 +419,46 @@ export function buildApprovedOverrideWritebackPayload({
   };
 
   return payload;
+}
+
+/**
+ * Map a `buildApprovedOverrideWritebackPayload` wire payload into the client-side
+ * `curated_overrides.json` cache schema read by `sourceConflictResolver.js` and
+ * `yearBuiltStateHelpers.js` whenever a webhook response omits `res.override`.
+ */
+export function buildCuratedOverrideCacheEntry(wbPayload, overrideKey = "") {
+  if (!wbPayload || typeof wbPayload !== "object") return null;
+  const suppress = Boolean(wbPayload.suppress_only);
+  const hcadNum = sanitizeMonitoringText(wbPayload.hcad_num || overrideKey || "");
+  let geometry = null;
+  if (!suppress && wbPayload.geometry_geojson) {
+    if (typeof wbPayload.geometry_geojson === "string") {
+      try {
+        geometry = JSON.parse(wbPayload.geometry_geojson);
+      } catch (_e) {
+        geometry = null;
+      }
+    } else if (typeof wbPayload.geometry_geojson === "object") {
+      geometry = wbPayload.geometry_geojson;
+    }
+  }
+  return {
+    hcad_num: hcadNum,
+    address: sanitizeMonitoringText(wbPayload.address || ""),
+    building_name: sanitizeMonitoringText(wbPayload.building_name || ""),
+    historic_district: sanitizeMonitoringText(wbPayload.historic_district || ""),
+    contributing: sanitizeMonitoringText(wbPayload.contributing || ""),
+    original_hcad_year: validHistoricYearOrZero(wbPayload.hcad_year_built) || 0,
+    year_built: suppress ? 0 : validHistoricYearOrZero(wbPayload.suggested_year_built) ?? 0,
+    suppress_only: suppress,
+    is_demolished: suppress,
+    bld_style: sanitizeMonitoringText(wbPayload.bld_style || ""),
+    architect: sanitizeMonitoringText(wbPayload.architect || ""),
+    footprint_issue: sanitizeMonitoringText(wbPayload.footprint_issue || ""),
+    footprint_notes: sanitizeMonitoringText(wbPayload.footprint_notes || ""),
+    source_type: sanitizeMonitoringText(wbPayload.source_type || ""),
+    source_citation: sanitizeMonitoringText(wbPayload.source_citation || ""),
+    source_url: sanitizeMonitoringText(wbPayload.source_url || ""),
+    ...(geometry ? { geometry } : {}),
+  };
 }

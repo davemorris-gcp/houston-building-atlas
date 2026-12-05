@@ -24,3 +24,7 @@ import "./ai_companion_and_environments.test.mjs";
 import "./user_roaming_and_workspace_sync.test.mjs";
 import "./spatial_thumbnails_and_demolished_lifecycle.test.mjs";
 import "./phase1_monitoring_model_and_rbac.test.mjs";
+import "./parcel_identity_and_conflict.test.mjs";
+import "./year_built_state_helpers.test.mjs";
+import "./monitoring_sync_orchestrator.test.mjs";
+import "./cross_cycle_and_watchlist_sync.test.mjs";

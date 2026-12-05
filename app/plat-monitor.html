@@ -597,7 +597,7 @@ import {
   formatDemolitionPolicyBriefText,
   formatDemolitionPolicyBriefRichHtml,
   buildDemolitionBenchmarksTablesHtml,
-} from "./js/platMonitorHelpers.js?v=20261203a";
+} from "./js/platMonitorHelpers.js?v=20261204a";
 
 import {
   TRACKER_STATUSES,
@@ -627,7 +627,6 @@ import {
   serializeWatchPropertyForSync,
   reconcileWatchlistProperty,
   dedupeWatchlistProperties,
-  syncWatchlistTierToPlatReviews,
   syncPlatTierToWatchlist,
   buildDefaultLostHoustonId,
   evaluateWatchlistLikelyDemolished,
@@ -636,7 +635,7 @@ import {
   parseCsvRfc4180,
   parseAndMatchDangerousBuildingsCsv,
   buildDangerousBuildingsNotificationText,
-} from "./js/watchlistSyncHelpers.js?v=20261203a";
+} from "./js/watchlistSyncHelpers.js?v=20261204a";
 
 import {
   ACTIVITY_STREAM_META,
@@ -657,18 +656,18 @@ import {
   sanitizeActivityEventForRender,
   formatActivityBriefingText,
   formatExternalAgencySweepError,
-} from "./js/activityLogHelpers.js?v=20261203a";
+} from "./js/activityLogHelpers.js?v=20261204a";
 
 import {
   buildAddressShardUrl,
   decodeGzipJsonResponse,
   decompressAddressShardBytes,
   normalizeAddressShardPrefix,
-} from "./js/clerkSearchHelpers.js?v=20261203a";
+} from "./js/clerkSearchHelpers.js?v=20261204a";
 
 import {
   explainWatchlistCheckText,
-} from "./js/permitPlainEnglish.js?v=20261203a";
+} from "./js/permitPlainEnglish.js?v=20261204a";
 
 import {
   DEFAULT_SHEET_WEBHOOK_URL,
@@ -688,27 +687,67 @@ import {
   saveLocalUserRoamingState,
   pushCloudUserRoamingState,
   syncUserRoamingStateWithCloud,
-} from "./js/userRoamingState.js?v=20261203a";
+} from "./js/userRoamingState.js?v=20261204a";
 
 import {
   computeHoustonDowntownContext,
   ensureSpatialContextThumbnailsInitialized,
   renderSpatialContextThumbnailHtml,
-} from "./js/spatialContextThumbnails.js?v=20261203a";
+} from "./js/spatialContextThumbnails.js?v=20261204a";
 
 import {
   buildCampusParcelIndex,
   compactWatchlistDossierJson,
   deriveLegacyTierFromParcel,
+  isCampusParcelId,
+  isUnparceledParcelId,
   mergeParcelAndDecisionConcurrent,
   migrateLegacyTierToParcelFields,
   normalizeHcad13,
   normalizeParcelRecord,
   parseRelatedHcads,
+  parseStandingYear,
   preserveStaffOnlyWatchlistFields,
   resolveCanonicalParcelId,
   sanitizeMonitoringText,
-} from "./js/parcelMonitoringModel.js?v=20261203a";
+} from "./js/parcelMonitoringModel.js?v=20261204a";
+
+import {
+  classifyWatchlistAgendaParcelRelation,
+  cloudParcelHasSiblingHcadsOutsideWatch,
+  doesCloudParcelCoverSiteHcads,
+  getCloudParcelMemberHcads,
+  hasHumanEditedField,
+  hasUncoveredSiblingHcads,
+  isExplicitCampusIdentity,
+  isSameWatchlistParcelIdentity,
+  mutateReviewFieldTag,
+  pruneStaleCarriedFromCycle,
+  resolveAgendaEffectiveHcads,
+  resolveAgendaSiteDemoExtraHcads,
+  resolveCloudSyncHcadFields,
+  resolveParcelIdForHcadEdit,
+  resolvePersistedParcelId,
+  resolveWatchPropParcelId,
+  unwrapCuratedOverridesMap,
+} from "./js/parcelIdentityPolicy.js?v=20261204a";
+
+import {
+  applyHumanYearInputToReview,
+  applyReviewYearTransition,
+  applyWatchPropertyYearTransition,
+  computeSiteDemolitionOverrideState,
+  extractStandingYearOrDecade,
+  isDemolishedOrVacantOverride,
+  isReviewYearCleared,
+  normalizeNonZeroYearText,
+  planWatchlistYearEdit,
+  reconcileReviewYearFromCloudParcel,
+  resolveAgendaSitePatchYear,
+  resolveAssessmentFallbackYear,
+  resolveEffectiveParcelYearLabel,
+  resolveFetchedWatchlistYearAutofill,
+} from "./js/yearBuiltStateHelpers.js?v=20261204a";
 
 import {
   callMonitoringRpc,
@@ -726,24 +765,25 @@ import {
   signOutMonitoringSession,
   subscribeCrossTabAuthChanges,
   verifyAndSignInMonitoring,
-} from "./js/monitoringAuthClient.js?v=20261203a";
+} from "./js/monitoringAuthClient.js?v=20261204a";
 
 import {
   buildApprovedOverrideWritebackPayload,
+  buildCuratedOverrideCacheEntry,
   detectParcelSourceConflicts,
-  isDemolishedOrVacantOverride,
   resolveDefaultWritebackBuildingName,
-} from "./js/sourceConflictResolver.js?v=20261203a";
+} from "./js/sourceConflictResolver.js?v=20261204a";
 
 import {
   MODERATION_CATEGORIES,
   buildModerationDecisionPayload,
   classifyModerationQueueItem,
   filterModerationQueueItems,
-} from "./js/communityModerationQueue.js?v=20261203a";
+} from "./js/communityModerationQueue.js?v=20261204a";
 
 import {
   STORY_CHECK_STEPS,
+  formatWatchlistHcadFetchToast,
   hydrateMonitoringParcelAndDecisionMaps,
   renderAttentionBadgeHtml,
   renderModerationQueueDetailHtml,
@@ -754,9 +794,30 @@ import {
   renderStaffOnlyStrategyCardHtml,
   resolveEffectiveParcelAssessment,
   serializeStoryCheck,
-} from "./js/monitoringWorkbenchUi.js?v=20261203a";
+} from "./js/monitoringWorkbenchUi.js?v=20261204a";
 
-import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261203a";
+import {
+  applyAgendaConfirmToReviewAndWatchProperty,
+  applyAgendaDowngradeReviewState,
+  applyAgendaFlushedYearToWatchProperty,
+  applyAgendaPassiveEditToWatchProperty,
+  applyOptimisticParcelCacheUpdate,
+  applyPublishedOverrideYearSyncToStores,
+  hasActiveConfirmedWatchlistLink,
+  isOwnerMissingOrCopiedFromApplicant,
+  mintUniqueWatchlistId,
+  planCloudHydrationReviewHcad,
+  planWatchlistHcadReassignment,
+  planWatchlistOnlyCloudParcelPatch,
+  resolveOverridePublishWatchContext,
+  resolveSafeAgendaCloudPatchYear,
+  resolveSafeAgendaCloudPrimaryAddress,
+  shouldKeepLinkedWatchlistOnTier3,
+  syncWatchlistPropertySaveToCycles,
+  syncWatchlistTierOnlyToCycles,
+} from "./js/monitoringSyncOrchestrator.js?v=20261204a";
+
+import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261204a";
 
 ensureSpatialContextThumbnailsInitialized();
 
@@ -1000,15 +1061,22 @@ const parcelSyncCoordinator = createParcelSyncCoordinator({
     }),
   onSuccess: (resp, { hasNewerPendingEdit }) => {
     if (!hasNewerPendingEdit) {
+      let parcelYearOrVersionChanged = false;
       if (resp.parcel) {
-        monitoringParcelsById.set(
-          resp.parcel.parcel_id,
-          normalizeParcelRecord(resp.parcel, { areasById: monitoringAreasById })
-        );
+        const prevParcel = monitoringParcelsById.get(resp.parcel.parcel_id);
+        const nextParcel = normalizeParcelRecord(resp.parcel, { areasById: monitoringAreasById });
+        parcelYearOrVersionChanged = prevParcel
+          ? prevParcel.year_built !== nextParcel.year_built ||
+            String(prevParcel.updated_at || "") !== String(nextParcel.updated_at || "")
+          : nextParcel.year_built !== "" || Boolean(nextParcel.updated_at);
+        monitoringParcelsById.set(resp.parcel.parcel_id, nextParcel);
         campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
       }
       if (resp.decision && resp.decision.parcel_id) {
         monitoringDecisionsByParcelId.set(resp.decision.parcel_id, resp.decision);
+      }
+      if (parcelYearOrVersionChanged && S) {
+        prepareAllCycles();
       }
       persistMonitoringSnapshotToRoleCache();
     }
@@ -1230,6 +1298,20 @@ let view = {
 let atlasLookupCachePromise = null;
 let atlasLookupSnapshot = null;
 let atlasLookupHydrating = false;
+// Session-published Approved_Edits overrides buffered before lazy curated_overrides.json
+// hydration completes; ensureLocalAtlasLookupContext() merges them once into
+// atlasLookupSnapshot.curatedOverrides so O(1) reads never shallow-clone on every render.
+const sessionPublishedOverridesByKey = Object.create(null);
+function getEffectiveCuratedOverrides(){
+  return atlasLookupSnapshot?.curatedOverrides || sessionPublishedOverridesByKey;
+}
+function recordSessionPublishedOverride(key, entry){
+  if (!key || !entry) return;
+  sessionPublishedOverridesByKey[key] = entry;
+  if (atlasLookupSnapshot?.curatedOverrides) {
+    atlasLookupSnapshot.curatedOverrides[key] = entry;
+  }
+}
 let permitAlertsPayloadCache = null;
 let monitorManifestPromise = null;
 const addressShardCache = new Map();
@@ -1250,8 +1332,18 @@ function requestAtlasLookupHydration(){
   atlasLookupHydrating = true;
   ensureLocalAtlasLookupContext()
     .then(() => {
-      if (view.mode === "agenda") renderDetail();
-      else if (view.mode === "watchlist") renderWatchlistDetail();
+      if (S) prepareAllCycles();
+      if (view.mode === "agenda") {
+        const actCtx = getActivityViewContext();
+        renderAgendaTabs();
+        renderList(actCtx);
+        renderDetail();
+      } else if (view.mode === "watchlist") {
+        renderWatchlistDetail();
+      }
+      if (typeof document !== "undefined") {
+        document.documentElement.dataset.atlasOverridesHydrated = "1";
+      }
     })
     .finally(() => {
       atlasLookupHydrating = false;
@@ -1260,7 +1352,7 @@ function requestAtlasLookupHydration(){
 
 function ensureMonitorManifest(){
   if (!monitorManifestPromise) {
-    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261203a")
+    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261204a")
       .then(r => r.ok ? r.json() : null)
       .catch(() => null);
   }
@@ -1272,10 +1364,10 @@ async function ensureLocalAtlasLookupContext(){
   if (!atlasLookupCachePromise) {
     atlasLookupCachePromise = (async () => {
       const [ovRes, bldRes, pclRes, ovlRes] = await Promise.all([
-        fetch("public/data/curated_overrides.json?v=20261203a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/buildings.geojson?v=20261203a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/parcels.geojson?v=20261203a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/overlays.json?v=20261203a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/curated_overrides.json?v=20261204a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/buildings.geojson?v=20261204a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/parcels.geojson?v=20261204a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/overlays.json?v=20261204a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
       ]);
       const localHcadMap = new Map();
       const ingestFc = (fc) => {
@@ -1318,7 +1410,10 @@ async function ensureLocalAtlasLookupContext(){
       ingestFc(bldRes);
       ingestFc(pclRes);
       atlasLookupSnapshot = {
-        curatedOverrides: ovRes?.overrides || ovRes || {},
+        curatedOverrides: {
+          ...unwrapCuratedOverridesMap(ovRes),
+          ...sessionPublishedOverridesByKey,
+        },
         localHcadMap,
         overlays: ovlRes || {},
       };
@@ -1669,7 +1764,7 @@ function reconcileWatchlistTiersOntoCycles({ persist = false, syncCloud = false 
     }
     if (!["1", "2", "3", "4"].includes(desiredTier)) continue;
 
-    const res = syncWatchlistTierToPlatReviews({
+    const res = syncWatchlistTierOnlyToCycles({
       prop: wp,
       newTier: desiredTier,
       cycles: S.cycles,
@@ -1677,11 +1772,17 @@ function reconcileWatchlistTiersOntoCycles({ persist = false, syncCloud = false 
       reviewer: wp.updatedBy || S.reviewer || "",
       nowIso: wp.updatedAt || new Date().toISOString(),
       respectNewerReviews: true,
+      resolveAgendaContext: resolveAgendaParcelContext,
+      campusIndex: campusParcelIndex,
     });
 
-    for (const t of res.touched) {
-      touchedCycleKeys.add(t.cycleKey);
-      if (syncCloud) queueCloudSyncPlatReview(t.cycleKey, t.appNo);
+    for (const ck of res.touchedCycles) {
+      touchedCycleKeys.add(ck);
+    }
+    if (syncCloud && res.touched.length) {
+      queueCloudSyncPlatReviews(res.touched, {
+        resolveSyncOptions: res.resolveReviewSyncOptions,
+      });
     }
   }
 
@@ -1691,7 +1792,29 @@ function reconcileWatchlistTiersOntoCycles({ persist = false, syncCloud = false 
   return Array.from(touchedCycleKeys);
 }
 
-function propagateEditedReviewFieldsAcrossCycles(sourceItem, fieldKeys = [], { syncCloud = true } = {}){
+function runWatchlistTierOnlyCycleSync(prop, newTier, { reviewer = "", nowIso = "" } = {}){
+  if (!S || !S.cycles || !prop) return 0;
+  const res = syncWatchlistTierOnlyToCycles({
+    prop,
+    newTier,
+    cycles: S.cycles,
+    cycleOrder: S.cycleOrder,
+    reviewer,
+    nowIso,
+    resolveAgendaContext: resolveAgendaParcelContext,
+    campusIndex: campusParcelIndex,
+  });
+  for (const ck of res.touchedCycles) persistCycle(ck);
+  if (res.touched.length) {
+    queueCloudSyncPlatReviews(res.touched, {
+      resolveSyncOptions: res.resolveReviewSyncOptions,
+    });
+  }
+  prepareAllCycles();
+  return res.touched.length;
+}
+
+function propagateEditedReviewFieldsAcrossCycles(sourceItem, fieldKeys = []){
   if (!S || !S.cycles || !sourceItem || !Array.isArray(fieldKeys) || !fieldKeys.length) return [];
   const srcCycle = sourceItem._cycleKey || S.cycleKey;
   const touched = propagatePlatReviewFieldsAcrossCycles(
@@ -1701,9 +1824,8 @@ function propagateEditedReviewFieldsAcrossCycles(sourceItem, fieldKeys = [], { s
     sourceItem,
     fieldKeys
   );
-  for (const { cycleKey, appNo } of touched) {
+  for (const { cycleKey } of touched) {
     persistCycle(cycleKey);
-    if (syncCloud) queueCloudSyncPlatReview(cycleKey, appNo);
   }
   return touched;
 }
@@ -1715,19 +1837,38 @@ function hydrateCycleReviewsFromParcelDecisions(){
     if (!cyc || !Array.isArray(cyc.items)) continue;
     for (const it of cyc.items) {
       const curRev = cyc.reviews[it.app] || {};
-      const assessment = resolveEffectiveParcelAssessment({
+      const assessment = resolveMonitoringAssessment({
         platItem: it,
         review: curRev,
         watchProp: findLinkedWatchProp(it, curRev),
-        parcelsById: monitoringParcelsById,
-        decisionsByParcelId: monitoringDecisionsByParcelId,
-        campusIndex: campusParcelIndex,
-        areasById: monitoringAreasById,
       });
       it._parcelAssessment = assessment;
       const hasCloudDecision = monitoringDecisionsByParcelId.has(assessment.parcelId);
-      if (hasCloudDecision || monitoringParcelsById.has(assessment.parcelId)) {
-        const nextRev = { ...curRev, parcelId: assessment.parcelId };
+      if (hasCloudDecision || Boolean(assessment.rawCloudParcel)) {
+        const rawCloudParcel = assessment.rawCloudParcel;
+        const preHydrationHcads = resolveAgendaEffectiveHcads(it, curRev);
+        const hydratedHcad =
+          rawCloudParcel && !curRev.hcad && !isFieldHumanEdited(curRev, "hcad")
+            ? planCloudHydrationReviewHcad({
+                parcelId: assessment.parcelId,
+                staticHcad: it.hcad || "",
+                cloudHcadNum: rawCloudParcel.hcad_num || "",
+                cloudRelatedHcads: rawCloudParcel.related_hcads || "",
+                review: curRev,
+                isDistinctParcel: Boolean(assessment.parcelRelation?.isDistinct),
+              })
+            : "";
+        const effectiveReviewHcads = hydratedHcad
+          ? parseRelatedHcads(hydratedHcad)
+          : preHydrationHcads;
+        const nextReviewPid =
+          effectiveReviewHcads.length > 0 || isUnparceledParcelId(assessment.parcelId)
+            ? resolvePersistedParcelId(assessment.parcelId, {
+                prevStoredParcelId: curRev.parcelId || "",
+                hcadIds: effectiveReviewHcads,
+              })
+            : "";
+        const nextRev = nextReviewPid ? { ...curRev, parcelId: nextReviewPid } : { ...curRev };
         const isAssessed =
           assessment.parcel.review_status === "assessed" && Boolean(assessment.parcel.significance_level);
         const decCycleKey = String(assessment.decision?.latest_cycle_key || "").trim();
@@ -1739,23 +1880,45 @@ function hydrateCycleReviewsFromParcelDecisions(){
             nextRev.carriedConfirmedFromCycle = decCycleKey;
           } else {
             delete nextRev.carriedConfirmedFromCycle;
+            pruneStaleCarriedFromCycle(nextRev);
           }
         }
         if (assessment.decidedAt && !curRev.updated && (!decCycleKey || ck <= decCycleKey)) {
           nextRev.updated = assessment.decidedAt;
         }
-        if (assessment.screeningNotes && !curRev.why) {
+        if (assessment.screeningNotes && !curRev.why && !isFieldHumanEdited(curRev, "why")) {
           nextRev.why = assessment.screeningNotes;
         }
-        if (assessment.parcel.primary_address && !curRev.address) {
+        if (assessment.parcel.primary_address && !curRev.address && !isFieldHumanEdited(curRev, "address")) {
           nextRev.address = assessment.parcel.primary_address;
         }
-        if (assessment.parcel.year_built && !curRev.yearBuilt) {
-          nextRev.yearBuilt = String(assessment.parcel.year_built);
+        if (hydratedHcad) {
+          nextRev.hcad = hydratedHcad;
         }
-        if (assessment.parcel.hcad_num && !curRev.hcad) {
-          nextRev.hcad = assessment.parcel.related_hcads || assessment.parcel.hcad_num;
-        }
+        reconcileReviewYearFromCloudParcel({
+          review: nextRev,
+          reviewUpdatedAt: curRev.updated,
+          rawCloudParcel,
+          reviewHcads: effectiveReviewHcads,
+          getSiteDemo: () =>
+            getSiteDemolitionOverrideState({
+              platItem: it,
+              review: nextRev,
+              extraHcads: resolveAgendaSiteDemoExtraHcads({
+                platItem: it,
+                review: nextRev,
+                assessment,
+                campusIndex: campusParcelIndex,
+              }),
+              cloudParcelYear: hasUncoveredSiblingHcads(
+                getCloudParcelMemberHcads(rawCloudParcel),
+                effectiveReviewHcads,
+                { treatEmptyCoveredAsUncovered: true }
+              )
+                ? ""
+                : (rawCloudParcel?.year_built ?? ""),
+            }),
+        });
         cyc.reviews[it.app] = nextRev;
       }
     }
@@ -1780,16 +1943,17 @@ function prepareAllCycles(){
         extractHearingDateIso(it.hearingDate || it.section || "") ||
         "";
       const r = cyc.reviews[it.app] || {};
-      it._c = classifyPlatItem(it, r);
-      it._parcelAssessment = resolveEffectiveParcelAssessment({
+      const linkedWp = findLinkedWatchProp(it, r);
+      it._parcelAssessment = resolveMonitoringAssessment({
         platItem: it,
         review: r,
-        watchProp: findLinkedWatchProp(it, r),
-        parcelsById: monitoringParcelsById,
-        decisionsByParcelId: monitoringDecisionsByParcelId,
-        campusIndex: campusParcelIndex,
-        areasById: monitoringAreasById,
+        watchProp: linkedWp,
       });
+      const siteYearCtx = resolveAgendaSiteYearState(it, r, {
+        assessment: it._parcelAssessment,
+        watchProp: linkedWp,
+      });
+      it._c = classifyPlatItem(it, r, siteYearCtx);
     });
   }
 
@@ -1986,47 +2150,150 @@ function isResearched(it){
   return !!(r && (r.tier || r.address || r.yearBuilt || r.why || r.sources || r.followup || (r.designation && r.designation !== DESIGNATIONS[0])));
 }
 function isFieldHumanEdited(r, fieldKey){
-  return Boolean(r && Array.isArray(r.humanEditedFields) && r.humanEditedFields.includes(fieldKey));
+  return hasHumanEditedField(r, fieldKey);
 }
-function getSiteDemolitionOverrideState(it, r, extraHcads = []){
-  const ovMap = atlasLookupSnapshot?.curatedOverrides || {};
-  const at = it?.atlas || {};
-  const breakdown = Array.isArray(at.parcelBreakdown) ? at.parcelBreakdown : [];
-  const rawList = [
-    r?.hcad || "",
-    it?.hcad || "",
-    ...extraHcads,
-    ...breakdown.map(pb => pb?.hcad || ""),
-  ];
-  const hcadIds = parseRelatedHcads(rawList);
-  const demolishedIds = hcadIds.filter(hid => isDemolishedOrVacantOverride(ovMap[hid]));
-  const remainingStandingYears = [];
-  for (const pb of breakdown) {
-    const pbId = normalizeHcad13(pb?.hcad || "");
-    if (pbId && isDemolishedOrVacantOverride(ovMap[pbId])) continue;
-    if (pb?.isVacant) continue;
-    const yrs = Array.isArray(pb?.allYearsBuilt) && pb.allYearsBuilt.length
-      ? pb.allYearsBuilt
-      : (pb?.oldestYearBuilt ? [pb.oldestYearBuilt] : []);
-    for (const y of yrs) {
-      const n = Number(y);
-      if (Number.isFinite(n) && n >= 1836 && n <= 2035) remainingStandingYears.push(n);
-    }
-  }
-  remainingStandingYears.sort((a, b) => a - b);
-  const oldestRemainingYear = remainingStandingYears[0] || 0;
-  const allDemolished =
-    (hcadIds.length > 0 && demolishedIds.length === hcadIds.length && oldestRemainingYear === 0) ||
-    Boolean(at.confirmedVacant && oldestRemainingYear === 0);
-  const yearClearedByHuman = isFieldHumanEdited(r, "yearBuilt") && !String(r?.yearBuilt || "").trim();
-  return {
-    hcadIds,
-    demolishedIds,
-    allDemolished,
-    anyDemolished: demolishedIds.length > 0,
-    oldestRemainingYear,
-    yearClearedByHuman,
-  };
+function resolveMonitoringAssessment(opts = {}){
+  return resolveEffectiveParcelAssessment({
+    parcelsById: monitoringParcelsById,
+    decisionsByParcelId: monitoringDecisionsByParcelId,
+    campusIndex: campusParcelIndex,
+    areasById: monitoringAreasById,
+    ...opts,
+  });
+}
+function getSiteDemolitionOverrideState({
+  platItem = null,
+  review = null,
+  extraHcads = [],
+  cloudParcelYear = "",
+} = {}){
+  const at = platItem?.atlas || {};
+  const effectiveAgendaHcads = platItem ? resolveAgendaEffectiveHcads(platItem, review) : [];
+  const rawBreakdown =
+    Array.isArray(review?.multiParcelBreakdown) && review.multiParcelBreakdown.length > 0
+      ? review.multiParcelBreakdown
+      : Array.isArray(at.parcelBreakdown)
+        ? at.parcelBreakdown
+        : [];
+  return computeSiteDemolitionOverrideState({
+    rawHcadInputs: [...effectiveAgendaHcads, ...extraHcads],
+    staticHcadInputs: platItem ? [platItem.hcad || ""] : [],
+    curatedOverrides: getEffectiveCuratedOverrides(),
+    localHcadMap: atlasLookupSnapshot?.localHcadMap,
+    parcelBreakdown: rawBreakdown,
+    confirmedVacant: Boolean(at.confirmedVacant),
+    review,
+    cloudParcelYear,
+  });
+}
+function isWatchPropParcelCompatibleWithAgendaItem(it, r, watchProp, { assessment = null } = {}){
+  if (!it || !watchProp) return false;
+  if (assessment && assessment.compatibleWatchProp === watchProp) return true;
+  const ownAssess =
+    assessment && !assessment.compatibleWatchProp
+      ? assessment
+      : resolveMonitoringAssessment({ platItem: it, review: r, watchProp: null });
+  return classifyWatchlistAgendaParcelRelation({
+    watchProp,
+    agendaOwnParcelId: ownAssess?.parcelId || "",
+    agendaHcads: resolveAgendaEffectiveHcads(it, r),
+    agendaAppNo: it?.app || "",
+    campusIndex: campusParcelIndex,
+  }).isCompatible;
+}
+function resolveAgendaSiteYearState(
+  it,
+  r = revFor(it),
+  { assessment = it?._parcelAssessment, watchProp = null, includeWatchProp = true, extraHcads = [] } = {}
+){
+  const rawWp = includeWatchProp ? (watchProp || (it ? findLinkedWatchProp(it, r) : null)) : null;
+  const resolvedWp =
+    rawWp && (!it || isWatchPropParcelCompatibleWithAgendaItem(it, r, rawWp, { assessment }))
+      ? rawWp
+      : null;
+  // Read authoritative cloud year from assessment.rawCloudParcel rather than derived
+  // assessment.parcel.year_built (which embeds Tier-4 raw atlas.earliestYearBuilt), so
+  // unreviewed confirmedVacant plats with stale HCAD years never treat raw HCAD as verified.
+  const rawCloudParcel = assessment?.rawCloudParcel || null;
+  const agendaHcads = it ? resolveAgendaEffectiveHcads(it, r) : [];
+  const cloudCoversAgendaSite = doesCloudParcelCoverSiteHcads(rawCloudParcel, agendaHcads);
+  const cloudHasUncoveredSiblings = hasUncoveredSiblingHcads(
+    getCloudParcelMemberHcads(rawCloudParcel),
+    agendaHcads,
+    { treatEmptyCoveredAsUncovered: true }
+  );
+  const parcelYearBuilt = resolveEffectiveParcelYearLabel({
+    rawCloudParcelYear: cloudCoversAgendaSite ? (rawCloudParcel?.year_built ?? "") : "",
+    watchProp: resolvedWp,
+  });
+  const effectiveParcelRelation =
+    resolvedWp && assessment?.compatibleWatchProp === resolvedWp
+      ? assessment.parcelRelation
+      : resolvedWp && it
+        ? classifyWatchlistAgendaParcelRelation({
+            watchProp: resolvedWp,
+            agendaOwnParcelId: assessment?.agendaOwnParcelId || "",
+            agendaHcads,
+            agendaAppNo: it.app || "",
+            campusIndex: campusParcelIndex,
+          })
+        : null;
+  const siteDemoCloudParcelYear = resolveEffectiveParcelYearLabel({
+    rawCloudParcelYear:
+      cloudCoversAgendaSite && !cloudHasUncoveredSiblings
+        ? (rawCloudParcel?.year_built ?? "")
+        : "",
+    watchProp:
+      resolvedWp && effectiveParcelRelation?.allowAgendaToWatchYearSync !== false
+        ? resolvedWp
+        : null,
+  });
+  const hcadExtras = resolveAgendaSiteDemoExtraHcads({
+    platItem: it,
+    review: r,
+    assessment,
+    watchProp: resolvedWp,
+    agendaOwnParcelId: assessment?.agendaOwnParcelId || "",
+    parcelRelation: effectiveParcelRelation,
+    extraHcads,
+    campusIndex: campusParcelIndex,
+  });
+  const siteDemo = getSiteDemolitionOverrideState({
+    platItem: it,
+    review: r,
+    extraHcads: hcadExtras,
+    cloudParcelYear: siteDemoCloudParcelYear,
+  });
+  const { effectiveYear, patchYear, yearSuppressed } = resolveAgendaSitePatchYear({
+    siteDemo,
+    review: r,
+    parcelYearBuilt,
+    atlasFallbackYear: it?.atlas?.earliestYearBuilt || "",
+  });
+  return { parcelYearBuilt, siteDemo, effectiveYear, patchYear, yearSuppressed };
+}
+function resolveSafeAgendaCloudYear(
+  platItem,
+  review,
+  { assessment = platItem?._parcelAssessment, watchProp = null, includeWatchProp = true } = {}
+){
+  const siteYearState = resolveAgendaSiteYearState(platItem, review, {
+    assessment,
+    watchProp,
+    includeWatchProp,
+  });
+  const safePatchYear = resolveSafeAgendaCloudPatchYear({
+    platItem,
+    review,
+    assessment,
+    patchYear: siteYearState.patchYear,
+    siteDemo: siteYearState.siteDemo,
+    linkedWatchProp: includeWatchProp
+      ? (watchProp || assessment?.compatibleWatchProp || null)
+      : null,
+    campusIndex: campusParcelIndex,
+  });
+  return { ...siteYearState, safePatchYear };
 }
 function isConfirmedDecision(it){
   const t = tierOf(it);
@@ -2528,7 +2795,7 @@ async function copyCurrentActivityBriefing(){
 function ensureLazyHahcTrackerLoaded(){
   if (hahcFetchStarted) return;
   hahcFetchStarted = true;
-  fetch("public/data/hahc_coa_tracker.json?v=20261203a")
+  fetch("public/data/hahc_coa_tracker.json?v=20261204a")
     .then(r => (r.ok ? r.json() : null))
     .then(data => {
       if (data && typeof data === "object") {
@@ -3192,9 +3459,18 @@ function render(){
   $("#moderationToolbar")?.classList.add("hidden");
   renderAgendaFunnel(items, c);
   renderDemoBenchmarksDrawer();
-  $("#tabs").innerHTML = GROUPS.map(([g, label, tip]) => `<button class="tab" role="tab" data-g="${g}" aria-selected="${view.group === g}" title="${esc(tip)}">${label}<span class="c">${c[g]}</span></button>`).join("");
+  renderAgendaTabs(c);
   renderList(actCtx);
   renderDetail();
+}
+
+function renderAgendaTabs(c = counts()){
+  const tabsEl = $("#tabs");
+  if (!tabsEl) return;
+  tabsEl.innerHTML = GROUPS.map(
+    ([g, label, tip]) =>
+      `<button class="tab" role="tab" data-g="${g}" aria-selected="${view.group === g}" title="${esc(tip)}">${label}<span class="c">${c[g]}</span></button>`
+  ).join("");
 }
 
 function renderAgendaFunnel(items, c){
@@ -3270,13 +3546,11 @@ function renderList(precomputedActCtx = null){
     const at = it.atlas || {};
     const pcShort = formatShortUsDate(it.pcDateIso || it._cycleKey);
     const hearingShort = it.hearingDateIso ? formatShortUsDate(it.hearingDateIso) : "";
-    const rowSiteDemo = getSiteDemolitionOverrideState(it, r);
-    const yrVal = (rowSiteDemo.allDemolished || rowSiteDemo.yearClearedByHuman)
-      ? ""
-      : (r.yearBuilt || (rowSiteDemo.anyDemolished ? (rowSiteDemo.oldestRemainingYear || "") : at.earliestYearBuilt));
+    const { siteDemo: rowSiteDemo, effectiveYear: yrVal } = resolveAgendaSiteYearState(it, r);
+    const yrStandingNum = extractStandingYearOrDecade(yrVal);
     const yrBadge = rowSiteDemo.allDemolished
       ? `<span class="chip">Vacant / Demolished</span>`
-      : (yrVal ? `<span class="chip ${Number(yrVal) > 0 && Number(yrVal) <= 1976 ? "critical" : ""}">Built ${esc(yrVal)}</span>` : "");
+      : (yrVal ? `<span class="chip ${yrStandingNum > 0 && yrStandingNum <= 1976 ? "critical" : ""}">Built ${esc(yrVal)}</span>` : "");
     const mergedCycles = Array.isArray(it._mergedCycles) ? it._mergedCycles : [];
     const firstCycShort = mergedCycles.length > 1
       ? formatShortUsDate(it.firstCycleKey || mergedCycles[mergedCycles.length - 1])
@@ -3419,12 +3693,13 @@ function buildMissingHcadHelperBox(it, r){
 }
 
 function findLinkedWatchProp(it, r){
-  const hcadIds = parseHcadAccountList([r?.hcad || "", it.hcad || ""].join(" ")).hcadIds;
+  const hcadIds = resolveAgendaEffectiveHcads(it, r);
   const itAppIds = new Set(getCanonicalPlatAppIds(it));
   const addrKey = canonicalPropertyAddressKey(
     r?.address || it.atlas?.primaryAddress || it.noticeLocation || ""
   );
-  return (WL.watchedProperties || []).find(w => {
+  let ownAssessCache = undefined;
+  const matchesCandidate = (w) => {
     if (!w || isRemovedWatchlistTombstone(w)) return false;
     if (w.appNo && w.appNo === it.app) return true;
     if (w.id === `plat-${it.app}`) return true;
@@ -3441,6 +3716,13 @@ function findLinkedWatchProp(it, r){
       }
     }
     return false;
+  };
+  return (WL.watchedProperties || []).find(w => {
+    if (!matchesCandidate(w)) return false;
+    if (ownAssessCache === undefined) {
+      ownAssessCache = resolveMonitoringAssessment({ platItem: it, review: r, watchProp: null });
+    }
+    return isWatchPropParcelCompatibleWithAgendaItem(it, r, w, { assessment: ownAssessCache });
   }) || null;
 }
 
@@ -3519,6 +3801,7 @@ function renderDetail(){
     setDetailRenderedHtml('<p class="list-empty">Select an agenda item on the left.</p>', { mode: "agenda-empty" });
     return;
   }
+  requestAtlasLookupHydration();
   const r = revFor(it);
   const at = it.atlas || {};
   const rawAddr = r.address || at.primaryAddress || it.noticeLocation || "";
@@ -3529,6 +3812,32 @@ function renderDetail(){
   const subLong = formatLongUsDate(it.submittedIso || excelSerialToIso(it.submitted));
   const hearingLong = it.hearingDateIso ? formatLongUsDate(it.hearingDateIso) : "";
   const hearingShort = it.hearingDateIso ? formatShortUsDate(it.hearingDateIso) : "";
+
+  const linkedWatch = findLinkedWatchProp(it, r);
+  const currentTier = tierOf(it);
+  const effectiveThreat = r.threatCategory || it.threatCategory || "";
+  const activeRole = getActiveMonitoringRole();
+  const parcelAssessment = resolveMonitoringAssessment({
+    platItem: it,
+    review: r,
+    watchProp: linkedWatch,
+  });
+  it._parcelAssessment = parcelAssessment;
+  const primaryHcad13 =
+    resolveAgendaEffectiveHcads(it, r)[0] ||
+    normalizeHcad13(parcelAssessment.parcel.hcad_num || "");
+  const curOv = primaryHcad13 ? getEffectiveCuratedOverrides()[primaryHcad13] || null : null;
+  const locMeta = primaryHcad13 && atlasLookupSnapshot?.localHcadMap
+    ? atlasLookupSnapshot.localHcadMap.get(primaryHcad13) || null
+    : null;
+  const {
+    parcelYearBuilt,
+    siteDemo,
+    effectiveYear: effectivePreScreenYear,
+  } = resolveAgendaSiteYearState(it, r, {
+    assessment: parcelAssessment,
+    watchProp: linkedWatch,
+  });
 
   const flagsList = it._c.flags.map(f => {
     let extra = "";
@@ -3552,14 +3861,13 @@ function renderDetail(){
         extra = ` Matched active Tier 1/2 developer: ${rendered}.`;
       }
     }
-    if (f === "pre1976" && (r.yearBuilt || at.earliestYearBuilt)) extra = ` Oldest standing parcel structure built in ${esc(r.yearBuilt || at.earliestYearBuilt)} (${esc(r.address || at.primaryAddress || "HCAD match")}).`;
+    if (f === "pre1976" && effectivePreScreenYear) extra = ` Oldest standing parcel structure built in ${esc(effectivePreScreenYear)} (${esc(r.address || at.primaryAddress || "HCAD match")}).`;
     if (f === "dpv" && it.varianceSummary) extra = ` ${esc(it.varianceSummary)}`;
     const isCrit = f === "pre1976" || f === "dpv" || f === "permit";
     return `<li class="${isCrit ? "crit" : ""}"><b>${esc(FLAG_INFO[f]?.[0] || f)}.</b> ${esc(FLAG_INFO[f]?.[1] || "")}${extra}</li>`;
   }).join("");
 
   const hasAtlasInfo = at.primaryAddress || at.earliestYearBuilt || at.subdivisionMatch || at.superNeighborhoodMatch || (at.designations && at.designations.length) || it.varianceSummary;
-  const linkedWatch = findLinkedWatchProp(it, r);
   const priorCycles = Array.isArray(it.priorCycles) ? it.priorCycles : [];
 
   const itemCycObj = S?.cycles?.[it._cycleKey] || null;
@@ -3647,33 +3955,11 @@ function renderDetail(){
     </div>
   ` : "";
 
-  const currentTier = tierOf(it);
-  const effectiveThreat = r.threatCategory || it.threatCategory || "";
-  const activeRole = getActiveMonitoringRole();
-  const parcelAssessment = resolveEffectiveParcelAssessment({
-    platItem: it,
-    review: r,
-    watchProp: linkedWatch,
-    parcelsById: monitoringParcelsById,
-    decisionsByParcelId: monitoringDecisionsByParcelId,
-    campusIndex: campusParcelIndex,
-    areasById: monitoringAreasById,
-  });
-  it._parcelAssessment = parcelAssessment;
-  const primaryHcad13 = normalizeHcad13(
-    parcelAssessment.parcel.hcad_num || r.hcad || it.hcad || ""
-  );
-  const curOv = primaryHcad13 && atlasLookupSnapshot?.curatedOverrides
-    ? atlasLookupSnapshot.curatedOverrides[primaryHcad13] || null
-    : null;
-  const locMeta = primaryHcad13 && atlasLookupSnapshot?.localHcadMap
-    ? atlasLookupSnapshot.localHcadMap.get(primaryHcad13) || null
-    : null;
   const conflictReport = detectParcelSourceConflicts({
     hcadNum: primaryHcad13,
     platItem: it,
     review: r,
-    parcelRecord: parcelAssessment.parcel,
+    parcelRecord: { ...parcelAssessment.parcel, year_built: parcelYearBuilt },
     atlasParcelMeta: locMeta ? { oldestYearBuilt: (locMeta.allYears || []).slice().sort((a, b) => a - b)[0] || 0 } : null,
     curatedOverride: curOv,
   });
@@ -3685,8 +3971,6 @@ function renderDetail(){
     linkedWatch?.ownerOfRecord,
     linkedWatch?.buyerRelatedEntities,
   ].filter(Boolean);
-
-  const siteDemo = getSiteDemolitionOverrideState(it, r, [primaryHcad13]);
   const primaryOvIsDemolished = isDemolishedOrVacantOverride(curOv);
   const safeDefaultBuildingName = resolveDefaultWritebackBuildingName({
     curatedOverride: curOv,
@@ -3694,12 +3978,8 @@ function renderDetail(){
     platItem: it,
     linkedWatch,
   });
-  const effectivePreScreenYear =
-    siteDemo.allDemolished || siteDemo.yearClearedByHuman
-      ? ""
-      : (r.yearBuilt || (siteDemo.anyDemolished ? (siteDemo.oldestRemainingYear || "") : (at.earliestYearBuilt || "")));
   const safeDefaultYearBuilt =
-    primaryOvIsDemolished || siteDemo.yearClearedByHuman
+    primaryOvIsDemolished || siteDemo.yearSuppressed
       ? ""
       : effectivePreScreenYear;
 
@@ -3893,8 +4173,57 @@ function renderDetail(){
 
 
 /* ---------- Two-Way Biweekly Plat <-> Property Watchlist Sync & Multi-HCAD Lookup ---------- */
-function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jumpToWatchlist = false, skipRenderDetail = false, keepOnWatchlist = false){
+function refreshAgendaChromeAndList({ preserveScroll = true } = {}){
+  if (view.mode !== "agenda" || !S) return;
+  const listSc = preserveScroll ? ($("#list")?.scrollTop || 0) : 0;
+  const actCtx = getActivityViewContext();
+  populateHeaderAndFilterControls();
+  updateModeButtons(actCtx);
+  const c = counts();
+  const items = getActiveItems();
+  renderAgendaFunnel(items, c);
+  renderDemoBenchmarksDrawer();
+  renderAgendaTabs(c);
+  renderList(actCtx);
+  if (preserveScroll && $("#list")) $("#list").scrollTop = listSc;
+}
+
+const VALID_WATCHLIST_SYNC_INTENTS = new Set(["confirm", "tier_change", "passive_edit"]);
+
+/**
+ * Synchronize a Biweekly Plat Monitor item with its linked Property Watchlist dossier.
+ * Options contract:
+ *   - `intent`: `"confirm"` | `"tier_change"` | `"passive_edit"` (default `"passive_edit"`):
+ *     - `"confirm"`: deliberate Confirm/Promote button click; defaults an unassigned tier to `"1"`,
+ *       authorizes creating, unarchiving, archiving, or removing Watchlist entries, marks the review
+ *       confirmed, and commits the Agenda review.
+ *     - `"tier_change"`: discrete tier radio selection after the caller already committed the Agenda
+ *       review; permits archiving/removing an active Watchlist link on downgrade to Tier 3/4/""
+ *       without creating/unarchiving dossiers or double-committing unless Watchlist state changes.
+ *     - `"passive_edit"`: non-tier edit (yearBuilt, address, HCAD lookup, notes) after the caller
+ *       already committed the Agenda review; never archives or removes active Watchlist dossiers,
+ *       syncing only resolved metadata/year onto an existing linked dossier.
+ *   - `jumpToWatchlist`: switch workspace view to the linked Watchlist dossier after sync.
+ *   - `skipRenderDetail`: refresh only Agenda chrome/sidebar so `#detail` DOM and active input focus
+ *     remain undisturbed during typing or blur saves.
+ *   - `keepOnWatchlist`: keep a Tier 3 plat on the active Watchlist instead of archiving it.
+ */
+function confirmAndSyncPlatItemToWatchlist(
+  occKey,
+  {
+    intent = "passive_edit",
+    jumpToWatchlist = false,
+    skipRenderDetail = false,
+    keepOnWatchlist = false,
+  } = {}
+){
+  if (!VALID_WATCHLIST_SYNC_INTENTS.has(intent)) {
+    throw new TypeError(`confirmAndSyncPlatItemToWatchlist received invalid intent: ${String(intent)}`);
+  }
+  const explicitConfirm = intent === "confirm";
+  const allowTierDowngrade = intent === "confirm" || intent === "tier_change";
   if (!S) return;
+  flushPendingAgendaTextEdit({ syncLinkedWatchlist: false });
   const it = findItemBySelection(occKey || view.selected);
   if (!it) return;
   const r = revFor(it, true);
@@ -3903,33 +4232,10 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
   const reviewerId = (S.reviewer || getStaffSession()?.email || "PH Staff").trim();
   const renderAfterSync = () => {
     if (skipRenderDetail && !jumpToWatchlist && view.mode === "agenda") {
-      setTimeout(() => {
-        if (view.mode !== "agenda" || !S) return;
-        const listSc = $("#list")?.scrollTop || 0;
-        const actCtx = getActivityViewContext();
-        populateHeaderAndFilterControls();
-        updateModeButtons(actCtx);
-        const c = counts();
-        const items = getActiveItems();
-        renderAgendaFunnel(items, c);
-        renderDemoBenchmarksDrawer();
-        $("#tabs").innerHTML = GROUPS.map(([g, label, tip]) => `<button class="tab" role="tab" data-g="${g}" aria-selected="${view.group === g}" title="${esc(tip)}">${label}<span class="c">${c[g]}</span></button>`).join("");
-        renderList(actCtx);
-        if ($("#list")) $("#list").scrollTop = listSc;
-      }, 0);
+      setTimeout(() => refreshAgendaChromeAndList({ preserveScroll: true }), 0);
       return;
     }
     render();
-  };
-
-  const isOwnerMissingOrCopiedFromApplicant = prop => {
-    const own = stripCorporateSuffixCommas(String(prop?.ownerOfRecord || "").trim());
-    if (!own || /^see hcad|^pending hcad/i.test(own)) return true;
-    const dev = stripCorporateSuffixCommas(String(prop?.developer || "").trim());
-    const des = stripCorporateSuffixCommas(String(prop?.designFirm || "").trim());
-    if (dev && own.toUpperCase() === dev.toUpperCase()) return true;
-    if (des && des.toUpperCase().includes(own.toUpperCase())) return true;
-    return false;
   };
 
   const backfillWatchlistHcadFieldsAsync = targetId => {
@@ -3978,32 +4284,64 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
     r.tier = "1";
   }
   const tier = String(r.tier || "").trim();
+  // findLinkedWatchProp returns only parcel-compatible Watchlist dossiers, so detached
+  // UNPARCELED:* and distinct-parcel cards are excluded from both passive and confirmed syncs.
   const existing = findLinkedWatchProp(it, r);
+  const agendaOwnParcelId =
+    it._parcelAssessment?.agendaOwnParcelId ||
+    resolveMonitoringAssessment({ platItem: it, review: r, watchProp: null }).parcelId ||
+    "";
+
+  // Passive non-tier edits (yearBuilt, address, HCAD lookup, notes) must never flip tierConfirmed,
+  // clear reReviewReason, or mutate/archive/remove an existing Watchlist property's tier/status.
+  if (!allowTierDowngrade) {
+    if (existing && !isRemovedWatchlistTombstone(existing)) {
+      const passiveSiteYearState = resolveAgendaSiteYearState(it, r, {
+        assessment: it._parcelAssessment,
+        watchProp: existing,
+      });
+      const passiveChanged = applyAgendaPassiveEditToWatchProperty({
+        existing,
+        platItem: it,
+        review: r,
+        siteYearState: passiveSiteYearState,
+        resolvedAddress: (r.address || "").trim(),
+        resolvedHcad: (r.hcad || it.hcad || "").trim(),
+        resolvedDesignation: r.designation && r.designation !== DESIGNATIONS[0] ? r.designation : "",
+        resolvedThreat: r.threatCategory || "",
+        agendaOwnParcelId,
+        campusIndex: campusParcelIndex,
+      });
+      if (passiveChanged) {
+        existing.updatedAt = nowIso;
+        existing.updatedBy = reviewerId;
+        const savedPassive = persistWatchlistPropertyEdit(existing);
+        queueCloudSyncWatchProperty(savedPassive);
+      }
+    }
+    renderAfterSync();
+    return;
+  }
 
   if (tier === "1" || tier === "2" || (tier === "3" && keepOnWatchlist)) {
-    const hasConfirmedWatchDossier = Boolean(
-      existing && existing.tierConfirmed && !isArchivedWatchlistStatus(existing.trackerStatus)
-    );
+    const hasConfirmedWatchDossier = hasActiveConfirmedWatchlistLink(r, existing);
     // Strict confirmation guard (F2-01): never auto-create or flip tierConfirmed without explicit staff click
     if (!explicitConfirm && !hasConfirmedWatchDossier) {
+      renderAfterSync();
       return;
     }
-    if (explicitConfirm || hasConfirmedWatchDossier) {
-      r.tierConfirmed = true;
-      const hf = new Set(Array.isArray(r.humanEditedFields) ? r.humanEditedFields.map(String) : []);
-      if (explicitConfirm) {
-        hf.add("tier");
-        delete r.derivedFromParcel;
-        delete r.carriedConfirmedFromCycle;
-      }
-      delete r.reReviewReason;
-      r.humanEditedFields = Array.from(hf);
-    }
-    r.updated = nowIso;
 
     const resolvedAddress = (r.address || existing?.address || at.primaryAddress || it.noticeLocation || it.name || "").trim();
     const resolvedHcad = (r.hcad || it.hcad || existing?.hcadAccount || "").trim();
-    const resolvedYear = r.yearBuilt || existing?.yearBuilt || (at.earliestYearBuilt ? String(at.earliestYearBuilt) : "");
+    const promoteSiteYearState = resolveAgendaSiteYearState(it, r, {
+      assessment: it._parcelAssessment,
+      watchProp: existing,
+      includeWatchProp: Boolean(existing),
+    });
+    const {
+      effectiveYear: resolvedYear,
+      yearSuppressed: promoteYearSuppressed,
+    } = promoteSiteYearState;
     const resolvedDesig = (r.designation && r.designation !== DESIGNATIONS[0])
       ? r.designation
       : (existing?.designation || (Array.isArray(at.designations) && at.designations.length ? at.designations.join(", ") : "None found"));
@@ -4015,74 +4353,42 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
     const cleanDesignFirm = cleanEntityListString([it.applicant, it.org].filter(Boolean).join(", "));
     const cleanHcadOwner = stripCorporateSuffixCommas(at.owner || "");
 
+    const confirmRes = applyAgendaConfirmToReviewAndWatchProperty({
+      review: r,
+      platItem: it,
+      existing,
+      tier,
+      explicitConfirm,
+      siteYearState: promoteSiteYearState,
+      resolvedMeta: {
+        resolvedAddress,
+        resolvedHcad,
+        resolvedDesig,
+        resolvedThreat,
+        resolvedNb,
+        pcIso,
+        hearingIso,
+        cleanDeveloper,
+        cleanDesignFirm,
+        cleanHcadOwner,
+      },
+      agendaOwnParcelId,
+      nowIso,
+      reviewerId,
+      campusIndex: campusParcelIndex,
+    });
+
     if (existing) {
-      existing.tier = tier;
-      if (explicitConfirm) {
-        existing.tierConfirmed = true;
-        existing.humanEdited = true;
-      }
-      if (isArchivedWatchlistStatus(existing.trackerStatus) && explicitConfirm) {
-        existing.trackerStatus = tier === "1" ? "Active / High Priority" : "Monitoring";
-        existing.archivedAt = "";
-      } else if (tier === "1" && existing.trackerStatus === "Monitoring") {
-        existing.trackerStatus = "Active / High Priority";
-      } else if ((tier === "2" || tier === "3") && existing.trackerStatus === "Active / High Priority") {
-        existing.trackerStatus = "Monitoring";
-      }
-      if (resolvedAddress && (!existing.address || existing.address === existing.propertyName)) {
-        existing.address = resolvedAddress;
-      }
-      if (!existing.propertyName) existing.propertyName = it.name || resolvedAddress;
-      existing.platProjectName = it.name || existing.platProjectName || "";
-      if (resolvedHcad) {
-        const mergedHcads = parseHcadAccountList([existing.hcadAccount || "", resolvedHcad].join(", ")).hcadIds;
-        existing.hcadAccount = mergedHcads.length ? mergedHcads.join(", ") : resolvedHcad;
-      }
-      if (resolvedYear) existing.yearBuilt = resolvedYear;
-      if (resolvedDesig && (!existing.designation || existing.designation === "None" || existing.designation === "None found")) {
-        existing.designation = resolvedDesig;
-      }
-      if (resolvedThreat && !existing.threatCategory) existing.threatCategory = resolvedThreat;
-      if (resolvedNb && !existing.neighborhood) existing.neighborhood = resolvedNb;
-      if (cleanHcadOwner && isOwnerMissingOrCopiedFromApplicant(existing)) {
-        existing.ownerOfRecord = cleanHcadOwner;
-      } else {
-        existing.ownerOfRecord = stripCorporateSuffixCommas(existing.ownerOfRecord || "");
-      }
-      existing.legalDescription = existing.legalDescription || at.legalDescription || "";
-      existing.developer = cleanDeveloper || stripCorporateSuffixCommas(existing.developer || "");
-      if (cleanDesignFirm && !existing.designFirm) {
-        existing.designFirm = cleanDesignFirm;
-      }
-      existing.appNo = existing.appNo || it.app;
-      existing.linkedAppNo = it.linkedAppNo || existing.linkedAppNo || "";
-      existing.section = it.section || existing.section || "";
-      existing.source = existing.source || "plat_confirmed";
-      existing.sourceCycleKey = it._cycleKey || existing.sourceCycleKey || "";
-      existing.pcMeetingDate = pcIso;
-      if (hearingIso) existing.hearingDateIso = hearingIso;
-      if (it.pdf) existing.platPdf = it.pdf;
-      if (it.noticePdf) existing.noticePdf = it.noticePdf;
-      existing.priorCycles = Array.isArray(it.priorCycles) && it.priorCycles.length ? it.priorCycles : (existing.priorCycles || []);
-      existing.keyDates = {
-        ...(existing.keyDates || {}),
-        monitoringStarted: existing.keyDates?.monitoringStarted || nowIso.slice(0, 10),
-        planningCommission: pcIso || existing.keyDates?.planningCommission || "",
-        publicHearingDate: hearingIso || existing.keyDates?.publicHearingDate || "",
-      };
-      if (r.why && (!existing.notes || existing.notes.startsWith("Flagged on Planning Commission"))) {
-        existing.notes = r.why;
-      }
-      existing.updatedAt = nowIso;
-      existing.updatedBy = reviewerId;
       const savedProp = persistWatchlistPropertyEdit(existing);
       queueCloudSyncWatchProperty(savedProp);
-      if (explicitConfirm) {
-        propagateEditedReviewFieldsAcrossCycles(it, ["tier"]);
+      if (confirmRes.confirmFields.length) {
+        commitAgendaReviewUpdate(it._cycleKey, it.app, {
+          it,
+          fields: confirmRes.confirmFields,
+          syncYearCache: true,
+          forcePrepare: true,
+        });
       }
-      prepareAllCycles();
-      persistCycle(it._cycleKey);
-      queueCloudSyncPlatReview(it._cycleKey, it.app);
       if (jumpToWatchlist) {
         view.mode = "watchlist";
         view.selectedWatchId = savedProp.id;
@@ -4106,8 +4412,26 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
       });
     }
 
+    const liveWatchIds = new Set(
+      (WL.watchedProperties || [])
+        .filter((w) => w && !isRemovedWatchlistTombstone(w))
+        .map((w) => w.id)
+        .filter(Boolean)
+    );
+    const newWatchId = mintUniqueWatchlistId({
+      baseId: "plat-" + it.app,
+      parcelId: agendaOwnParcelId,
+      existingIds: liveWatchIds,
+    });
+
+    const newWatchParcelId = resolvePersistedParcelId(agendaOwnParcelId, {
+      prevStoredParcelId: r.parcelId || "",
+      hcadIds: parseRelatedHcads(resolvedHcad),
+    });
+
     const newProp = normalizeWatchProperty({
-      id: "plat-" + it.app,
+      id: newWatchId,
+      parcelId: newWatchParcelId,
       propertyName: it.name || resolvedAddress,
       platProjectName: it.name || "",
       address: resolvedAddress,
@@ -4116,6 +4440,7 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
       legalDescription: at.legalDescription || "",
       buildingId: at.buildingId || "",
       yearBuilt: resolvedYear,
+      yearClearedByHuman: promoteYearSuppressed,
       designation: resolvedDesig,
       ownerOfRecord: cleanHcadOwner,
       developer: cleanDeveloper,
@@ -4159,10 +4484,12 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
 
     const savedNew = persistWatchlistPropertyEdit(newProp);
     queueCloudSyncWatchProperty(savedNew);
-    propagateEditedReviewFieldsAcrossCycles(it, ["tier"]);
-    prepareAllCycles();
-    persistCycle(it._cycleKey);
-    queueCloudSyncPlatReview(it._cycleKey, it.app);
+    commitAgendaReviewUpdate(it._cycleKey, it.app, {
+      it,
+      fields: promoteYearSuppressed ? ["tier", "yearBuilt"] : ["tier"],
+      syncYearCache: true,
+      forcePrepare: true,
+    });
     if (jumpToWatchlist) {
       view.mode = "watchlist";
       view.selectedWatchId = savedNew.id;
@@ -4174,19 +4501,19 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
   }
 
   // Tier 3 (plat log only), Tier 4 (irrelevant / demolished), or cleared ("")
-  r.tierConfirmed = Boolean(explicitConfirm && (tier === "3" || tier === "4"));
-  if (explicitConfirm) {
-    const hf = new Set(Array.isArray(r.humanEditedFields) ? r.humanEditedFields.map(String) : []);
-    hf.add("tier");
-    r.humanEditedFields = Array.from(hf);
-    delete r.derivedFromParcel;
-    delete r.carriedConfirmedFromCycle;
-    if (r.tierConfirmed) {
-      delete r.reReviewReason;
-    }
-  }
-  r.updated = nowIso;
-  const syncRes = syncPlatTierToWatchlist(WL.watchedProperties || [], {
+  applyAgendaDowngradeReviewState({ review: r, tier, explicitConfirm, nowIso });
+  const ownAssessForDowngrade = resolveMonitoringAssessment({
+    platItem: it,
+    review: r,
+    watchProp: null,
+  });
+  const compatibleWatchedProps = (WL.watchedProperties || []).filter(
+    (w) =>
+      w &&
+      !isRemovedWatchlistTombstone(w) &&
+      isWatchPropParcelCompatibleWithAgendaItem(it, r, w, { assessment: ownAssessForDowngrade })
+  );
+  const syncRes = syncPlatTierToWatchlist(compatibleWatchedProps, {
     appNo: it.app,
     linkedAppNo: it.linkedAppNo || "",
     hcadAccount: r.hcad || it.hcad || "",
@@ -4218,11 +4545,14 @@ function confirmAndSyncPlatItemToWatchlist(occKey, explicitConfirm = false, jump
     toast(`Moved ${archivedProp.address || archivedProp.propertyName} to ${archivedProp.trackerStatus} so staff dossier research is preserved.`);
   }
 
-  propagateEditedReviewFieldsAcrossCycles(it, ["tier"]);
-  prepareAllCycles();
-  persistCycle(it._cycleKey);
-  queueCloudSyncPlatReview(it._cycleKey, it.app);
-  render();
+  if (explicitConfirm || syncRes.action !== "none") {
+    commitAgendaReviewUpdate(it._cycleKey, it.app, {
+      it,
+      fields: ["tier"],
+      forcePrepare: true,
+    });
+  }
+  renderAfterSync();
   if (explicitConfirm && (tier === "3" || tier === "4") && syncRes.action === "none") {
     toast(
       tier === "4"
@@ -4258,6 +4588,7 @@ async function runMultiHcadLookupForSelectedItem(){
   const changedFields = ["hcad"];
   hf.add("hcad");
   r.hcad = parsed.hcadIds.join(", ");
+  r.parcelId = resolveParcelIdForHcadEdit(r.parcelId, parsed.hcadIds, { preserveCampus: false });
 
   const foundByHcad = new Map(evalRes.parcels.map(p => [p.hcad, p]));
   r.multiParcelBreakdown = parsed.hcadIds.map(hid => {
@@ -4279,8 +4610,18 @@ async function runMultiHcadLookupForSelectedItem(){
   });
   r.hcadLookupWarnings = (warnings || []).filter(Boolean);
 
-  if (evalRes.oldestYearBuilt >= 1836 && !hf.has("yearBuilt")) {
-    r.yearBuilt = String(evalRes.oldestYearBuilt);
+  const lookupStandingYr = parseStandingYear(evalRes.oldestYearBuilt);
+  if (
+    lookupStandingYr &&
+    !hf.has("yearBuilt") &&
+    !isReviewYearCleared(r) &&
+    !normalizeNonZeroYearText(r.yearBuilt)
+  ) {
+    applyReviewYearTransition(r, {
+      mode: "set",
+      yearText: String(lookupStandingYr),
+      carriedTag: "clear",
+    });
     changedFields.push("yearBuilt");
   }
   const firstAddr = parcels.map(p => p.address).find(Boolean) || "";
@@ -4307,13 +4648,16 @@ async function runMultiHcadLookupForSelectedItem(){
 
   r.humanEditedFields = Array.from(hf);
   r.updated = new Date().toISOString();
-  propagateEditedReviewFieldsAcrossCycles(it, changedFields);
-  prepareAllCycles();
-  persistCycle(it._cycleKey);
-  queueCloudSyncPlatReview(it._cycleKey, it.app);
+  commitAgendaReviewUpdate(it._cycleKey, it.app, {
+    it,
+    fields: changedFields,
+    forcePrepare: true,
+  });
   const existingWp = findLinkedWatchProp(it, r);
   if (existingWp && existingWp.tierConfirmed) {
-    confirmAndSyncPlatItemToWatchlist(it._occKey, false, false);
+    confirmAndSyncPlatItemToWatchlist(it._occKey, {
+      intent: "passive_edit",
+    });
   } else {
     render();
   }
@@ -4670,25 +5014,10 @@ function applyWatchlistTierChangeAndSync(p, nextTier){
   const saved = persistWatchlistPropertyEdit(p);
   queueCloudSyncWatchProperty(saved);
 
-  let syncedCount = 0;
-  if (S && S.cycles) {
-    const syncRes = syncWatchlistTierToPlatReviews({
-      prop: saved,
-      newTier: cleanTier,
-      cycles: S.cycles,
-      cycleOrder: S.cycleOrder,
-      reviewer: reviewerId,
-      nowIso,
-    });
-    const touchedCycles = new Set();
-    for (const t of syncRes.touched) {
-      touchedCycles.add(t.cycleKey);
-      queueCloudSyncPlatReview(t.cycleKey, t.appNo);
-    }
-    for (const ck of touchedCycles) persistCycle(ck);
-    syncedCount = syncRes.touched.length;
-    prepareAllCycles();
-  }
+  const syncedCount = runWatchlistTierOnlyCycleSync(saved, cleanTier, {
+    reviewer: reviewerId,
+    nowIso,
+  });
 
   if (cleanTier === "4" && (view.wlStatus === "ALL_ACTIVE" || view.wlStatus === "ONLY_ACTIVE" || view.wlStatus.startsWith("TIER_"))) {
     const remaining = getFilteredWatchedProperties();
@@ -4759,23 +5088,7 @@ function openRemoveFromWatchlistModal(p){
     const savedTb = persistWatchlistPropertyEdit(tombstone);
     queueCloudSyncWatchProperty(savedTb);
 
-    if (S && S.cycles) {
-      const syncRes = syncWatchlistTierToPlatReviews({
-        prop: p,
-        newTier: "4",
-        cycles: S.cycles,
-        cycleOrder: S.cycleOrder,
-        reviewer: reviewerId,
-        nowIso,
-      });
-      const touchedCycles = new Set();
-      for (const t of syncRes.touched) {
-        touchedCycles.add(t.cycleKey);
-        queueCloudSyncPlatReview(t.cycleKey, t.appNo);
-      }
-      for (const ck of touchedCycles) persistCycle(ck);
-      prepareAllCycles();
-    }
+    runWatchlistTierOnlyCycleSync(p, "4", { reviewer: reviewerId, nowIso });
 
     view.editingWatchId = null;
     watchlistDraftInputsByPropId.delete(p.id);
@@ -5313,12 +5626,12 @@ function renderWatchlistDetail(precomputedActCtx = null){
     );
     if (matchedAl) wlPolyRings = [matchedAl.footprint_ring];
   }
-  if (!wlPolyRings.length && wlPaddedHcad && atlasLookupSnapshot) {
-    const ovEntry = atlasLookupSnapshot.curatedOverrides?.[wlPaddedHcad];
+  if (!wlPolyRings.length && wlPaddedHcad) {
+    const ovEntry = getEffectiveCuratedOverrides()[wlPaddedHcad];
     const fallbackGeom =
       ovEntry?.geometry ||
       ovEntry?._pre_suppress_geometry ||
-      atlasLookupSnapshot.localHcadMap?.get(wlPaddedHcad)?.geometry ||
+      atlasLookupSnapshot?.localHcadMap?.get(wlPaddedHcad)?.geometry ||
       null;
     if (fallbackGeom) wlPolyRings = fallbackGeom;
   }
@@ -5426,22 +5739,23 @@ function renderWatchlistDetail(precomputedActCtx = null){
 
     ${(() => {
       const wlRole = getActiveMonitoringRole();
-      const wlAssessment = resolveEffectiveParcelAssessment({
-        watchProp: p,
-        parcelsById: monitoringParcelsById,
-        decisionsByParcelId: monitoringDecisionsByParcelId,
-        campusIndex: campusParcelIndex,
-        areasById: monitoringAreasById,
-      });
-      const wlCurOv = wlPaddedHcad && atlasLookupSnapshot?.curatedOverrides
-        ? atlasLookupSnapshot.curatedOverrides[wlPaddedHcad] || null
-        : null;
+      const wlAssessment = resolveMonitoringAssessment({ watchProp: p });
+      const wlCurOv = wlPaddedHcad ? getEffectiveCuratedOverrides()[wlPaddedHcad] || null : null;
       const wlLocMeta = wlPaddedHcad && atlasLookupSnapshot?.localHcadMap
         ? atlasLookupSnapshot.localHcadMap.get(wlPaddedHcad) || null
         : null;
+      const wlCloudCoversSite =
+        doesCloudParcelCoverSiteHcads(
+          wlAssessment.rawCloudParcel,
+          parseRelatedHcads(p.hcadAccount || "")
+        ) && !cloudParcelHasSiblingHcadsOutsideWatch(wlAssessment.rawCloudParcel, p);
+      const wlParcelYear = resolveEffectiveParcelYearLabel({
+        rawCloudParcelYear: wlCloudCoversSite ? (wlAssessment.rawCloudParcel?.year_built ?? "") : "",
+        watchProp: p,
+      });
       const wlConflict = detectParcelSourceConflicts({
         hcadNum: wlPaddedHcad,
-        parcelRecord: wlAssessment.parcel,
+        parcelRecord: { ...wlAssessment.parcel, year_built: wlParcelYear },
         atlasParcelMeta: wlLocMeta ? { oldestYearBuilt: (wlLocMeta.allYears || []).slice().sort((a, b) => a - b)[0] || 0 } : null,
         curatedOverride: wlCurOv,
       });
@@ -6484,7 +6798,7 @@ function buildCsv(){
     ["Lots created", i => i.lots],
     ["Developer", i => i.developer],
     ["HCAD account(s)", (i, r) => r.hcad || i.hcad],
-    ["Oldest year built", (i, r) => r.yearBuilt || (i.atlas || {}).earliestYearBuilt || ""],
+    ["Oldest year built", (i, r) => resolveAgendaSiteYearState(i, r).effectiveYear],
     ["Designation", (i, r) => r.designation || ""],
     ["Tier", (i, r) => r.tier || ""],
     ["Tier confirmed", (i, r) => r.tierConfirmed ? "Yes" : "No"],
@@ -6543,7 +6857,7 @@ function buildReport(){
     return `
     <h3>${esc(r.address || i.atlas?.primaryAddress || i.name)} <span class="muted">(${esc(i.name)} · ${esc(i.app)} · PC ${esc(formatShortUsDate(i.pcDateIso || i._cycleKey))})</span></h3>
     <table class="kv">
-      <tr><th>Address</th><td>${esc(r.address || i.atlas?.primaryAddress || "Not recorded")}</td><th>Oldest Year Built</th><td>${esc(r.yearBuilt || i.atlas?.earliestYearBuilt || "Not recorded")}</td></tr>
+      <tr><th>Address</th><td>${esc(r.address || i.atlas?.primaryAddress || "Not recorded")}</td><th>Oldest Year Built</th><td>${esc(resolveAgendaSiteYearState(i, r).effectiveYear || "Not recorded")}</td></tr>
       <tr><th>Original subdivision</th><td>${esc(i.prevSub)}</td><th>Designation</th><td>${esc(r.designation || "Not checked")}</td></tr>
       <tr><th>Application</th><td>${esc(i.type)}${i.special ? "; " + esc(i.special) : ""}</td><th>Threat Category</th><td>${esc(r.threatCategory || i.threatCategory || "-")}</td></tr>
       <tr><th>Neighborhood</th><td>${esc(i.superN)}</td><th>Public Hearing Date</th><td>${esc(i.hearingDateIso ? formatLongUsDate(i.hearingDateIso) : "-")}</td></tr>
@@ -6559,7 +6873,7 @@ function buildReport(){
   const table = list => list.length
     ? `<table class="grid"><tr><th>PC Date</th><th>App No.</th><th>Address &amp; Plat Name</th><th>Built</th><th>Threat Category</th><th>Why</th><th>Follow-up</th></tr>${list.map(i => {
         const r = revFor(i);
-        return `<tr><td>${esc(formatShortUsDate(i.pcDateIso || i._cycleKey))}</td><td>${esc(i.app)}</td><td><b>${esc(r.address || i.atlas?.primaryAddress || i.name)}</b><br><span class="muted">${esc(i.name)}${i.prevSub ? " · " + esc(i.prevSub) : ""}</span></td><td>${esc(r.yearBuilt || i.atlas?.earliestYearBuilt || "")}</td><td>${esc(r.threatCategory || i.threatCategory || "")}</td><td>${lines(r.why)}</td><td>${esc(r.followup)}</td></tr>`;
+        return `<tr><td>${esc(formatShortUsDate(i.pcDateIso || i._cycleKey))}</td><td>${esc(i.app)}</td><td><b>${esc(r.address || i.atlas?.primaryAddress || i.name)}</b><br><span class="muted">${esc(i.name)}${i.prevSub ? " · " + esc(i.prevSub) : ""}</span></td><td>${esc(resolveAgendaSiteYearState(i, r).effectiveYear)}</td><td>${esc(r.threatCategory || i.threatCategory || "")}</td><td>${lines(r.why)}</td><td>${esc(r.followup)}</td></tr>`;
       }).join("")}</table>`
     : "<p>None.</p>";
   const head = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Plat review ${esc(cycleTitle())}</title>`;
@@ -6700,7 +7014,7 @@ function buildDocx(){
     const r = revFor(i);
     d.h(2, `${r.address || i.atlas?.primaryAddress || i.name} (${i.name} · ${i.app})`);
     d.table([
-      ["Address", r.address || i.atlas?.primaryAddress || "Not recorded", "Oldest Year Built", String(r.yearBuilt || i.atlas?.earliestYearBuilt || "Not recorded")],
+      ["Address", r.address || i.atlas?.primaryAddress || "Not recorded", "Oldest Year Built", String(resolveAgendaSiteYearState(i, r).effectiveYear || "Not recorded")],
       ["PC Meeting Date", formatLongUsDate(i.pcDateIso || i._cycleKey) || i._cycleKey, "Public Hearing Date", i.hearingDateIso ? formatLongUsDate(i.hearingDateIso) : "-"],
       ["Original subdivision", i.prevSub || "", "Designation", r.designation || "Not checked"],
       ["Application", i.type + (i.special ? "; " + i.special : ""), "Threat Category", r.threatCategory || i.threatCategory || "-"],
@@ -6724,7 +7038,7 @@ function buildDocx(){
             formatShortUsDate(i.pcDateIso || i._cycleKey),
             i.app,
             [{ t: r.address || i.atlas?.primaryAddress || i.name, b: true }, "\n" + i.name],
-            String(r.yearBuilt || i.atlas?.earliestYearBuilt || ""),
+            String(resolveAgendaSiteYearState(i, r).effectiveYear || ""),
             r.threatCategory || i.threatCategory || "",
             r.why || "",
             r.followup || "",
@@ -6906,7 +7220,7 @@ function emailText(){
   const line = i => {
     const r = revFor(i);
     const addr = r.address || i.atlas?.primaryAddress || "";
-    const yr = r.yearBuilt || i.atlas?.earliestYearBuilt || "";
+    const yr = resolveAgendaSiteYearState(i, r).effectiveYear;
     return `- ${i.app} ${addr ? addr + " (" + i.name + ")" : i.name}${yr ? " [built " + yr + "]" : ""}${i.hearingDateIso ? " [Hearing " + formatShortUsDate(i.hearingDateIso) + "]" : ""}: ${(r.why || "no notes yet").replace(/\s+/g, " ").trim()}`;
   };
   const t1 = f.filter(i => revFor(i).tier === "1");
@@ -7203,6 +7517,9 @@ async function pullAuthenticatedMonitoringState({ promptOnExpired = false } = {}
         render();
       }
     }
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.monitoringHydrated = "1";
+    }
     return true;
   } catch (err) {
     console.warn("Could not pull authenticated monitoring state:", err);
@@ -7412,32 +7729,71 @@ function queueCloudSyncParcelDecision(parcelId, patchPayload = {}, expectedUpdat
   parcelSyncCoordinator.enqueue(parcelId, patchPayload, expectedUpdatedAt);
 }
 
-function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = null, reRender = true } = {}){
+function applyParcelAssessmentPatch(
+  patch = {},
+  {
+    platItem = null,
+    watchProp = null,
+    precomputedAssessment = null,
+    reRender = true,
+    skipFlushPending = false,
+  } = {}
+){
   const sess = getStaffSession();
   if (!sess || !sess.authorized) {
     requireStaffAuth("updating parcel significance");
     return null;
   }
+  let flushedPendingYear = false;
+  if (platItem && !skipFlushPending && _pendingAgendaTextSave?.occKey === platItem._occKey) {
+    flushedPendingYear = Boolean(_pendingAgendaTextSave.fields?.has("yearBuilt"));
+    flushPendingAgendaTextEdit({ syncLinkedWatchlist: false });
+  }
   const r = platItem ? revFor(platItem, true) : null;
   const linkedWp = watchProp || (platItem ? findLinkedWatchProp(platItem, r) : null);
-  const currentAssessment = resolveEffectiveParcelAssessment({
-    platItem,
-    review: r,
-    watchProp: linkedWp,
-    parcelsById: monitoringParcelsById,
-    decisionsByParcelId: monitoringDecisionsByParcelId,
-    campusIndex: campusParcelIndex,
-    areasById: monitoringAreasById,
-  });
+  const currentAssessment =
+    precomputedAssessment && !flushedPendingYear
+      ? precomputedAssessment
+      : resolveMonitoringAssessment({
+          platItem,
+          review: r,
+          watchProp: linkedWp,
+        });
   const sourceParcelId = currentAssessment.parcelId;
+  const linkedWpCompatible = Boolean(
+    linkedWp && (!platItem || currentAssessment.compatibleWatchProp === linkedWp)
+  );
   const actorLabel = ($("#reviewer")?.value || S?.reviewer || sess.email || "Preservation Staff").trim();
+  const effectivePatchHcads = platItem
+    ? resolveAgendaEffectiveHcads(platItem, r)
+    : parseRelatedHcads(linkedWp?.hcadAccount || "");
+  // Agenda mode delegates to resolveSafeAgendaCloudYear (preserving partial-demolition
+  // oldestRemainingYear precedence and newly human-entered Agenda years); Watchlist mode reads
+  // currentAssessment.rawCloudParcel directly when it covers effectivePatchHcads so authoritative
+  // cloud unset ("") is preserved without letting single-lot 0 overwrite wider multi-HCAD sites.
+  const resolvedPatchYear = platItem
+    ? resolveSafeAgendaCloudYear(platItem, r, {
+        assessment: currentAssessment,
+        watchProp: linkedWpCompatible ? linkedWp : null,
+        includeWatchProp: linkedWpCompatible,
+      }).safePatchYear
+    : resolveAssessmentFallbackYear(currentAssessment, effectivePatchHcads);
+  const { hcad_num: resolvedPatchHcadNum, related_hcads: resolvedPatchRelatedHcads } =
+    resolveCloudSyncHcadFields({
+      parcelId: sourceParcelId,
+      effectiveHcads: effectivePatchHcads,
+      rawCloudParcel: currentAssessment.rawCloudParcel,
+      fallbackHcadNum: currentAssessment.parcel.hcad_num,
+      fallbackRelatedHcads: currentAssessment.parcel.related_hcads,
+      campusIndex: campusParcelIndex,
+    });
   const fullPatch = {
     parcel_id: sourceParcelId,
-    hcad_num: currentAssessment.parcel.hcad_num,
-    related_hcads: currentAssessment.parcel.related_hcads,
+    hcad_num: resolvedPatchHcadNum,
+    related_hcads: resolvedPatchRelatedHcads,
     primary_address: currentAssessment.parcel.primary_address,
     building_name: currentAssessment.parcel.building_name,
-    year_built: currentAssessment.parcel.year_built,
+    year_built: resolvedPatchYear,
     subdivision_name: currentAssessment.parcel.subdivision_name,
     protection_level: currentAssessment.parcel.protection_level,
     designation_summary: currentAssessment.parcel.designation_summary,
@@ -7449,7 +7805,7 @@ function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = n
   };
 
   const merged = mergeParcelAndDecisionConcurrent({
-    existingParcel: monitoringParcelsById.get(sourceParcelId) || currentAssessment.parcel,
+    existingParcel: currentAssessment.rawCloudParcel || currentAssessment.parcel,
     existingDecision: monitoringDecisionsByParcelId.get(sourceParcelId) || currentAssessment.decision,
     patch: fullPatch,
     actorRole: sess.role === "screener" ? "screener" : "staff",
@@ -7501,7 +7857,13 @@ function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = n
   if (platItem && r) {
     const prevTier = r.tier || "";
     const wasConfirmed = r.tierConfirmed === true;
-    r.parcelId = merged.parcel.parcel_id;
+    const nextReviewPid = resolvePersistedParcelId(merged.parcel.parcel_id, {
+      prevStoredParcelId: r.parcelId || "",
+      hcadIds: resolveAgendaEffectiveHcads(platItem, r),
+    });
+    if (nextReviewPid) {
+      r.parcelId = nextReviewPid;
+    }
     if (nextDerivedTier && (touchesTierFields || !prevTier || r.derivedFromParcel)) {
       r.tier = nextDerivedTier;
       r.derivedFromParcel = true;
@@ -7513,7 +7875,7 @@ function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = n
       r.why = patch.screening_notes;
     }
     r.updated = merged.decision.decided_at;
-    propagateEditedReviewFieldsAcrossCycles(platItem, ["tier", "why"], { syncCloud: false });
+    propagateEditedReviewFieldsAcrossCycles(platItem, ["tier", "why"]);
     if (r.tierConfirmed === false && S?.cycles) {
       for (const ck of S.cycleOrder || []) {
         const cyc = S.cycles[ck];
@@ -7525,8 +7887,29 @@ function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = n
     }
   }
 
-  if (linkedWp) {
-    linkedWp.parcelId = merged.parcel.parcel_id;
+  if (linkedWp && linkedWpCompatible) {
+    const nextLinkedWpPid = resolvePersistedParcelId(merged.parcel.parcel_id, {
+      prevStoredParcelId: linkedWp.parcelId || "",
+      campusGroupId: linkedWp.campusGroupId || "",
+      hcadIds: parseRelatedHcads([linkedWp.hcadAccount || "", ...effectivePatchHcads]),
+    });
+    if (nextLinkedWpPid) {
+      linkedWp.parcelId = nextLinkedWpPid;
+    }
+    const promotedHcad13 = normalizeHcad13(merged.parcel.parcel_id);
+    const promotedHcads = effectivePatchHcads.length
+      ? effectivePatchHcads
+      : promotedHcad13
+        ? [promotedHcad13]
+        : [];
+    if (
+      promotedHcads.length > 0 &&
+      !isExplicitCampusIdentity(linkedWp) &&
+      !isCampusParcelId(nextLinkedWpPid) &&
+      parseRelatedHcads(linkedWp.hcadAccount || "").length === 0
+    ) {
+      linkedWp.hcadAccount = promotedHcads.join(", ");
+    }
     linkedWp.reviewStatus = merged.parcel.review_status;
     linkedWp.recommendedSignificance = merged.parcel.recommended_significance;
     if (sess.role === "staff") {
@@ -7544,6 +7927,20 @@ function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = n
       } else if (merged.parcel.outcome === "not_relevant") {
         linkedWp.trackerStatus = "Archived (Tier 4)";
       }
+    }
+    if (flushedPendingYear && platItem && r) {
+      const flushedSiteYearState = resolveAgendaSiteYearState(platItem, r, {
+        assessment: currentAssessment,
+        watchProp: linkedWp,
+      });
+      applyAgendaFlushedYearToWatchProperty({
+        watchProp: linkedWp,
+        siteYearState: flushedSiteYearState,
+        platItem,
+        review: r,
+        agendaOwnParcelId: currentAssessment.agendaOwnParcelId || "",
+        campusIndex: campusParcelIndex,
+      });
     }
     linkedWp.updatedAt = merged.decision.decided_at;
     linkedWp.updatedBy = actorLabel;
@@ -7567,28 +7964,332 @@ function applyParcelAssessmentPatch(patch = {}, { platItem = null, watchProp = n
   return merged;
 }
 
-function queueCloudSyncPlatReview(cycleKey, appNo){
-  const sess = getStaffSession();
-  if (!sess || !S || !cycleKey || !appNo) return;
-  const cyc = S.cycles[cycleKey];
-  if (!cyc) return;
-  const r = cyc.reviews[appNo];
+function updateCachedParcelMetadataAndYear(parcelId, patch = {}, opts = {}){
+  const res = applyOptimisticParcelCacheUpdate({
+    parcelsById: monitoringParcelsById,
+    areasById: monitoringAreasById,
+    parcelId,
+    patch,
+    ...opts,
+    currentCampusIndex: campusParcelIndex,
+  });
+  campusParcelIndex = res.campusIndex;
+}
+
+function resolveAgendaParcelContext(
+  cycleKey,
+  appNo,
+  { includeWatchProp = true, allowMissingReview = false } = {}
+){
+  const cyc = S?.cycles?.[cycleKey];
+  if (!cyc) return null;
+  const r = cyc.reviews?.[appNo] || (allowMissingReview ? {} : null);
   const it = cyc.items.find(i => i.app === appNo) || null;
-  if (!r || !it) return;
-  const assessment = resolveEffectiveParcelAssessment({
+  if (!r || !it) return null;
+  const assessment = resolveMonitoringAssessment({
     platItem: it,
     review: r,
-    watchProp: findLinkedWatchProp(it, r),
-    parcelsById: monitoringParcelsById,
-    decisionsByParcelId: monitoringDecisionsByParcelId,
-    campusIndex: campusParcelIndex,
-    areasById: monitoringAreasById,
+    watchProp: includeWatchProp ? findLinkedWatchProp(it, r) : null,
   });
-  const syncSiteDemo = getSiteDemolitionOverrideState(it, r, [assessment.parcel.hcad_num || ""]);
-  const syncYearSuppressed = syncSiteDemo.allDemolished || syncSiteDemo.yearClearedByHuman;
-  const effectiveSyncYear = syncYearSuppressed
-    ? ""
-    : (r.yearBuilt || (syncSiteDemo.anyDemolished ? (syncSiteDemo.oldestRemainingYear ? String(syncSiteDemo.oldestRemainingYear) : "") : (it.atlas?.earliestYearBuilt || "")));
+  return { cyc, r, it, assessment };
+}
+
+function updateCachedParcelYearsForReviews(entries, updatedAt = ""){
+  const seenParcelIds = new Set();
+  for (const { cycleKey, appNo } of entries || []) {
+    const ctx = resolveAgendaParcelContext(cycleKey, appNo);
+    const pid = ctx?.assessment?.parcelId || "";
+    if (!ctx || !pid || seenParcelIds.has(pid)) continue;
+    seenParcelIds.add(pid);
+    const { safePatchYear } = resolveSafeAgendaCloudYear(ctx.it, ctx.r, {
+      assessment: ctx.assessment,
+    });
+    const { hcad_num, related_hcads } = resolveCloudSyncHcadFields({
+      parcelId: pid,
+      effectiveHcads: resolveAgendaEffectiveHcads(ctx.it, ctx.r),
+      rawCloudParcel: ctx.assessment.rawCloudParcel,
+      fallbackHcadNum: ctx.assessment.parcel?.hcad_num || "",
+      fallbackRelatedHcads: ctx.assessment.parcel?.related_hcads || "",
+      campusIndex: campusParcelIndex,
+    });
+    updateCachedParcelMetadataAndYear(
+      pid,
+      {
+        hcad_num,
+        related_hcads,
+        primary_address: resolveSafeAgendaCloudPrimaryAddress({
+          platItem: ctx.it,
+          review: ctx.r,
+          assessment: ctx.assessment,
+        }),
+        year_built: safePatchYear,
+      },
+      { updateYear: true, updatedAt: updatedAt || ctx.r?.updated || "" }
+    );
+  }
+}
+
+function commitAgendaReviewUpdate(
+  cycleKey,
+  appNo,
+  { it = null, fields = [], syncYearCache = false, forcePrepare = false } = {}
+){
+  const fieldList = Array.isArray(fields) ? fields : [];
+  const touchedPeers =
+    it && fieldList.length
+      ? propagateEditedReviewFieldsAcrossCycles(it, fieldList)
+      : [];
+  const affectedEntries = [{ cycleKey, appNo }, ...touchedPeers];
+  // Ordering invariant: update monitoringParcelsById optimistically for the primary cycle AND
+  // every distinct peer parcelId BEFORE prepareAllCycles() so hydrateCycleReviewsFromParcelDecisions()
+  // reads the newly edited year and expanded HCAD membership instead of snapping peer reviews back.
+  if (syncYearCache || fieldList.includes("yearBuilt") || fieldList.includes("hcad")) {
+    updateCachedParcelYearsForReviews(affectedEntries);
+  }
+  if (forcePrepare || (it && fieldList.length)) {
+    prepareAllCycles();
+  }
+  const ok = persistCycle(cycleKey);
+  queueCloudSyncPlatReviews(affectedEntries);
+  return ok;
+}
+
+function syncSavedWatchlistPropertyToMonitoringStores({
+  saved,
+  yearPlan,
+  parcelAssess = null,
+  prevParcelId = "",
+  prevHcads = [],
+  detachedSingleHcad = false,
+  reviewerId = "",
+  nowIso = "",
+}){
+  let syncedParcelIds = new Set();
+  let narrowerAgendaSyncedParcelIds = new Set();
+  if (S && S.cycles) {
+    const watchOwnParcelId = parcelAssess?.parcelId || "";
+    const {
+      touchedCycles,
+      orderedSyncedReviews,
+      narrowerAgendaSyncedParcelIds: narrowPids,
+      resolveReviewSyncOptions,
+    } = syncWatchlistPropertySaveToCycles({
+      saved,
+      yearPlan,
+      watchOwnParcelId,
+      prevParcelId,
+      prevHcads,
+      detachedSingleHcad,
+      cycles: S.cycles,
+      cycleOrder: S.cycleOrder,
+      reviewerId,
+      nowIso,
+      resolveAgendaContext: resolveAgendaParcelContext,
+      campusIndex: campusParcelIndex,
+    });
+    narrowerAgendaSyncedParcelIds = narrowPids;
+    for (const ck of touchedCycles) persistCycle(ck);
+    syncedParcelIds = queueCloudSyncPlatReviews(orderedSyncedReviews, {
+      resolveSyncOptions: resolveReviewSyncOptions,
+    });
+  }
+
+  const baseWatchParcelAssess =
+    parcelAssess || resolveMonitoringAssessment({ watchProp: saved });
+  const latestCloudParcel = baseWatchParcelAssess?.parcelId
+    ? monitoringParcelsById.get(baseWatchParcelAssess.parcelId) ||
+      baseWatchParcelAssess.rawCloudParcel
+    : baseWatchParcelAssess?.rawCloudParcel || null;
+  const watchParcelAssess = baseWatchParcelAssess
+    ? { ...baseWatchParcelAssess, rawCloudParcel: latestCloudParcel }
+    : null;
+  const watchOnlyPlan = planWatchlistOnlyCloudParcelPatch({
+    saved,
+    yearPlan,
+    watchParcelAssess,
+    syncedParcelIds,
+    narrowerAgendaSyncedParcelIds,
+    cachedParcelYear: latestCloudParcel?.year_built,
+    campusIndex: campusParcelIndex,
+  });
+  if (watchOnlyPlan) {
+    updateCachedParcelMetadataAndYear(watchOnlyPlan.parcelId, watchOnlyPlan.patch, {
+      updateYear: watchOnlyPlan.shouldUpdateYearCache,
+      updatedAt: watchOnlyPlan.shouldUpdateYearCache ? nowIso : "",
+    });
+    queueCloudSyncParcelDecision(
+      watchOnlyPlan.parcelId,
+      watchOnlyPlan.patch,
+      watchOnlyPlan.decidedAt
+    );
+  }
+  if (S && S.cycles) {
+    prepareAllCycles();
+  }
+}
+
+function applyPublishedOverrideYearSync({
+  capturedIt = null,
+  activeRev = null,
+  targetWp = null,
+  hcadNum = "",
+  isVacant = false,
+  suggestedYearBuilt = "",
+  publishNowIso = "",
+  stillOnTarget = false,
+}){
+  const targetAssess = capturedIt
+    ? resolveMonitoringAssessment({ platItem: capturedIt, review: activeRev, watchProp: targetWp })
+    : targetWp
+      ? resolveMonitoringAssessment({ watchProp: targetWp })
+      : null;
+  const {
+    targetWpCompatible,
+    parcelRelation,
+    agendaOwnParcelId,
+    includeWatchHcadsInSiteDemo,
+  } = resolveOverridePublishWatchContext({
+    capturedIt,
+    activeRev,
+    targetWp,
+    targetAssess,
+    campusIndex: campusParcelIndex,
+  });
+  const watchAssess = !capturedIt && targetWpCompatible ? targetAssess : null;
+  const watchAssessParcelId = watchAssess?.parcelId || "";
+  const allowWatchCloudMembersInSiteDemo = Boolean(
+    watchAssess &&
+      !cloudParcelHasSiblingHcadsOutsideWatch(
+        watchAssess.rawCloudParcel || watchAssess.parcel,
+        targetWp
+      )
+  );
+  const postSiteDemo =
+    capturedIt || targetWp
+      ? getSiteDemolitionOverrideState({
+          platItem: capturedIt,
+          review: activeRev,
+          extraHcads: [
+            hcadNum,
+            ...(includeWatchHcadsInSiteDemo ? [targetWp?.hcadAccount || ""] : []),
+            ...(allowWatchCloudMembersInSiteDemo && watchAssess?.rawCloudParcel?.related_hcads
+              ? [watchAssess.rawCloudParcel.related_hcads]
+              : []),
+            ...(allowWatchCloudMembersInSiteDemo && watchAssess?.parcel?.related_hcads
+              ? [watchAssess.parcel.related_hcads]
+              : []),
+          ],
+        })
+      : null;
+  const plan = applyPublishedOverrideYearSyncToStores({
+    override: {
+      hcadNum,
+      isVacant,
+      suggestedYearBuilt,
+      postSiteDemo,
+      publishNowIso,
+    },
+    store: {
+      capturedIt,
+      activeRev,
+      targetWp,
+      cycles: S?.cycles || null,
+      cycleOrder: S?.cycleOrder || [],
+      sourceCycleKey: capturedIt?._cycleKey || S?.cycleKey || "",
+      reviewerId: S?.reviewer || getStaffSession()?.email || "",
+    },
+    parcelContext: {
+      targetWpCompatible,
+      parcelRelation,
+      agendaOwnParcelId,
+      watchAssessParcelId,
+      targetParcelId: targetAssess?.parcelId || "",
+      rawCloudParcel: targetAssess?.rawCloudParcel || null,
+      campusIndex: campusParcelIndex,
+      resolveAgendaContext: resolveAgendaParcelContext,
+    },
+  });
+  if (targetWp && plan.allowWatchYearSync && plan.watchChanged) {
+    const syncProp = persistWatchlistPropertyEdit(targetWp);
+    queueCloudSyncWatchProperty(syncProp);
+  }
+  for (const ck of plan.touchedCycles) persistCycle(ck);
+  // Update cached monitoringParcelsById for every distinct touched peer parcelId BEFORE
+  // applyParcelAssessmentPatch runs prepareAllCycles(), so distinct peer cycles do not snap
+  // back to stale pre-publish cloud years on hydration.
+  if (plan.touchedPeerReviews.length) {
+    updateCachedParcelYearsForReviews(plan.touchedPeerReviews, publishNowIso);
+  }
+  const patchRes = applyParcelAssessmentPatch(plan.patchPayload, {
+    platItem: capturedIt,
+    watchProp: targetWpCompatible ? targetWp : null,
+    precomputedAssessment: targetAssess,
+    reRender: stillOnTarget,
+    skipFlushPending: true,
+  });
+  if (plan.touchedPeerReviews.length) {
+    queueCloudSyncPlatReviews(plan.touchedPeerReviews, {
+      initialParcelIds: [patchRes?.parcel?.parcel_id],
+    });
+  }
+  if (!patchRes && S && S.cycles) {
+    prepareAllCycles();
+  }
+  if (!stillOnTarget) {
+    const actCtx = getActivityViewContext();
+    updateModeButtons(actCtx);
+    if (view.mode === "watchlist") {
+      renderWatchlistSidebar(actCtx);
+    } else if (view.mode === "agenda" && S) {
+      renderList(actCtx);
+    }
+  }
+  if (capturedIt) {
+    persistCycle(capturedIt._cycleKey);
+  }
+  return patchRes;
+}
+
+function queueCloudSyncPlatReviews(
+  entries = [],
+  { overridePatchYear = undefined, resolveSyncOptions = null, initialParcelIds = [] } = {}
+){
+  const syncedParcelIds = new Set(Array.from(initialParcelIds || []).filter(Boolean));
+  for (const entry of entries || []) {
+    if (!entry?.cycleKey || !entry?.appNo) continue;
+    const resolvedOpts =
+      typeof resolveSyncOptions === "function" ? resolveSyncOptions(entry) || {} : {};
+    const pid = queueCloudSyncPlatReview(entry.cycleKey, entry.appNo, {
+      overridePatchYear:
+        resolvedOpts.overridePatchYear !== undefined
+          ? resolvedOpts.overridePatchYear
+          : overridePatchYear,
+      includeWatchProp: resolvedOpts.includeWatchProp !== false,
+      skipParcelIds: syncedParcelIds,
+    });
+    if (pid) syncedParcelIds.add(pid);
+  }
+  return syncedParcelIds;
+}
+
+function queueCloudSyncPlatReview(
+  cycleKey,
+  appNo,
+  { overridePatchYear = undefined, includeWatchProp = true, skipParcelIds = null } = {}
+){
+  const sess = getStaffSession();
+  if (!sess || !S || !cycleKey || !appNo) return "";
+  const ctx = resolveAgendaParcelContext(cycleKey, appNo, { includeWatchProp });
+  if (!ctx) return "";
+  const { r, it, assessment } = ctx;
+  if (skipParcelIds && assessment.parcelId && skipParcelIds.has(assessment.parcelId)) {
+    return "";
+  }
+  const { effectiveYear: effectiveSyncYear, safePatchYear } = resolveSafeAgendaCloudYear(it, r, {
+    assessment,
+    includeWatchProp,
+  });
+  const finalPatchYear = overridePatchYear !== undefined ? overridePatchYear : safePatchYear;
   const migrated = migrateLegacyTierToParcelFields(
     {
       tier: r.tier || "",
@@ -7599,12 +8300,21 @@ function queueCloudSyncPlatReview(cycleKey, appNo){
     },
     { isWatchlist: false, defaultThreatStage: 3 }
   );
+  const { hcad_num: resolvedCloudHcadNum, related_hcads: resolvedCloudRelatedHcads } =
+    resolveCloudSyncHcadFields({
+      parcelId: assessment.parcelId,
+      effectiveHcads: resolveAgendaEffectiveHcads(it, r),
+      rawCloudParcel: assessment.rawCloudParcel,
+      fallbackHcadNum: assessment.parcel.hcad_num,
+      fallbackRelatedHcads: assessment.parcel.related_hcads,
+      campusIndex: campusParcelIndex,
+    });
   const patch = {
     parcel_id: assessment.parcelId,
-    hcad_num: parseRelatedHcads([r.hcad || "", it.hcad || ""])[0] || assessment.parcel.hcad_num,
-    related_hcads: parseRelatedHcads([r.hcad || "", it.hcad || ""]).join("; ") || assessment.parcel.related_hcads,
-    primary_address: r.address || it.atlas?.primaryAddress || assessment.parcel.primary_address,
-    year_built: syncYearSuppressed ? 0 : (Number(effectiveSyncYear || 0) || assessment.parcel.year_built),
+    hcad_num: resolvedCloudHcadNum,
+    related_hcads: resolvedCloudRelatedHcads,
+    primary_address: resolveSafeAgendaCloudPrimaryAddress({ platItem: it, review: r, assessment }),
+    year_built: finalPatchYear,
     protection_level: assessment.parcel.protection_level,
     designation_summary:
       r.designation && r.designation !== DESIGNATIONS[0]
@@ -7617,6 +8327,10 @@ function queueCloudSyncPlatReview(cycleKey, appNo){
       .filter(Boolean)
       .join(" | "),
   };
+  updateCachedParcelMetadataAndYear(assessment.parcelId, patch, {
+    updateYear: true,
+    updatedAt: r.updated || "",
+  });
   if (r.tier) {
     patch.review_status = migrated.review_status;
     if (sess.role === "screener") {
@@ -7628,6 +8342,7 @@ function queueCloudSyncPlatReview(cycleKey, appNo){
     }
   }
   queueCloudSyncParcelDecision(assessment.parcelId, patch, assessment.decidedAt || "");
+  return assessment.parcelId || "";
 }
 
 function queueCloudSyncWatchProperty(prop){
@@ -7714,7 +8429,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
     try {
       let alData = getPermitAlertsPayloadCache();
       if (!alData) {
-        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261203a");
+        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261204a");
         if (alResp.ok) {
           alData = await alResp.json();
           setPermitAlertsPayloadCache(alData);
@@ -7773,7 +8488,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
 async function loadLiveAtlasCycle(forceReload){
   updateStaffAuthButtonUI();
   try {
-    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261203a";
+    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261204a";
     const [platResp, wlResp, alResp, actResp, bpResp] = await Promise.all([
       fetch("public/data/plat_agenda_monitor.json" + cacheQ, { cache: "no-cache" }),
       fetch("public/data/property_watchlist.json" + cacheQ, { cache: "no-cache" }),
@@ -8224,35 +8939,44 @@ document.addEventListener("click", async e => {
   const confirmWatchBtn = e.target.closest("#confirmTierWatchBtn");
   if (confirmWatchBtn) {
     if (!requireStaffAuth("confirming tier and syncing to Watchlist")) return;
-    confirmAndSyncPlatItemToWatchlist(confirmWatchBtn.dataset.occ, true, false, false, true);
+    confirmAndSyncPlatItemToWatchlist(confirmWatchBtn.dataset.occ, {
+      intent: "confirm",
+    });
     return;
   }
 
   const confirmT3Btn = e.target.closest("#confirmTier3Btn");
   if (confirmT3Btn) {
     if (!requireStaffAuth("confirming Tier 3")) return;
-    confirmAndSyncPlatItemToWatchlist(confirmT3Btn.dataset.occ, true, false, false, false);
+    confirmAndSyncPlatItemToWatchlist(confirmT3Btn.dataset.occ, { intent: "confirm" });
     return;
   }
 
   const confirmT3WatchBtn = e.target.closest("#confirmTier3WatchBtn");
   if (confirmT3WatchBtn) {
     if (!requireStaffAuth("confirming Tier 3 and adding to Watchlist")) return;
-    confirmAndSyncPlatItemToWatchlist(confirmT3WatchBtn.dataset.occ, true, false, false, true);
+    confirmAndSyncPlatItemToWatchlist(confirmT3WatchBtn.dataset.occ, {
+      intent: "confirm",
+      keepOnWatchlist: true,
+    });
     return;
   }
 
   const confirmT4Btn = e.target.closest("#confirmTier4Btn");
   if (confirmT4Btn) {
     if (!requireStaffAuth("confirming Tier 4")) return;
-    confirmAndSyncPlatItemToWatchlist(confirmT4Btn.dataset.occ, true, false, false, false);
+    confirmAndSyncPlatItemToWatchlist(confirmT4Btn.dataset.occ, { intent: "confirm" });
     return;
   }
 
   const promoteBtn = e.target.closest("#promoteWatchBtn");
   if (promoteBtn) {
     if (!requireStaffAuth("promoting an item to the Property Watchlist")) return;
-    confirmAndSyncPlatItemToWatchlist(promoteBtn.dataset.occ, true, true, false, true);
+    confirmAndSyncPlatItemToWatchlist(promoteBtn.dataset.occ, {
+      intent: "confirm",
+      jumpToWatchlist: true,
+      keepOnWatchlist: true,
+    });
     return;
   }
 
@@ -8353,15 +9077,45 @@ document.addEventListener("click", async e => {
     if (first.legalDescription && $("#we-legal") && !$("#we-legal").value.trim()) $("#we-legal").value = first.legalDescription;
     if (first.owner && $("#we-owner") && !$("#we-owner").value.trim()) $("#we-owner").value = first.owner;
     if (first.address && $("#we-addr") && !$("#we-addr").value.trim()) $("#we-addr").value = first.address;
-    const allStanding = parcels.flatMap(x => x.allYears || []).filter(y => y >= 1836 && y <= 2035).sort((a, b) => a - b);
-    const minYr = allStanding[0] || first.overrideYearBuilt || "";
-    if (minYr && $("#we-yr") && !$("#we-yr").value.trim()) $("#we-yr").value = String(minYr);
+    const liveEditProp = getRenderedWatchProp($("#detail"));
+    const prevLivePid = resolveWatchPropParcelId(liveEditProp, campusParcelIndex);
+    const storedLivePid = sanitizeMonitoringText(liveEditProp?.parcelId || "");
+    const liveIsExplicitCampus = isExplicitCampusIdentity({
+      parcelId: storedLivePid,
+      campusGroupId: liveEditProp?.campusGroupId || "",
+    });
+    const fetchWatchProp = {
+      ...(liveEditProp || {}),
+      parcelId: resolveParcelIdForHcadEdit(storedLivePid, ids),
+      hcadAccount: ids.join(", "),
+    };
+    const fetchParcelAssess = resolveMonitoringAssessment({
+      watchProp: fetchWatchProp,
+    });
+    const isSameParcelForFetch = isSameWatchlistParcelIdentity({
+      prevParcelId: prevLivePid,
+      nextParcelId: fetchParcelAssess.parcelId,
+      crossedDetachmentBoundary: Boolean(liveEditProp?.parcelDetachedByHuman),
+      prevIsExplicitCampus: liveIsExplicitCampus,
+      prevHcads: parseRelatedHcads(liveEditProp?.hcadAccount || ""),
+      nextHcads: ids,
+    });
+    const fetchCloudMatchesSite =
+      doesCloudParcelCoverSiteHcads(fetchParcelAssess.rawCloudParcel, ids) &&
+      !cloudParcelHasSiblingHcadsOutsideWatch(fetchParcelAssess.rawCloudParcel, fetchWatchProp);
+    const fetchAutofill = resolveFetchedWatchlistYearAutofill({
+      parcels,
+      rawCloudParcelYear: fetchCloudMatchesSite
+        ? (fetchParcelAssess.rawCloudParcel?.year_built ?? "")
+        : "",
+      watchProp: isSameParcelForFetch ? liveEditProp : null,
+      currentInputYear: $("#we-yr")?.value || "",
+    });
+    if (fetchAutofill.shouldPopulate && $("#we-yr")) {
+      $("#we-yr").value = fetchAutofill.targetYr;
+    }
     hcadInputEl.value = ids.join(", ");
-    toast(
-      minYr
-        ? `Populated HCAD metadata (oldest standing year: ${minYr}). Click Save Property Details to apply.`
-        : "Populated HCAD parcel metadata (vacant / unimproved parcel on tax roll). Click Save Property Details to apply."
-    );
+    toast(formatWatchlistHcadFetchToast(fetchAutofill));
     return;
   }
   if (e.target.closest("#saveEditWatchPropBtn")) {
@@ -8375,7 +9129,25 @@ document.addEventListener("click", async e => {
     p.propertyName = $("#we-name").value.trim() || p.address;
     p.platProjectName = $("#we-platname").value.trim();
     p.secondaryAddresses = $("#we-sec").value.split(",").map(s => s.trim()).filter(Boolean);
+    const prevStoredPid = sanitizeMonitoringText(p.parcelId || "");
+    const prevHcads = parseRelatedHcads(p.hcadAccount || "");
+    const prevParcelId = resolveWatchPropParcelId(p, campusParcelIndex);
+    const wasParcelDetachedByHuman = Boolean(p.parcelDetachedByHuman);
     p.hcadAccount = hcadParsed.hcadIds.length ? hcadParsed.hcadIds.join(", ") : $("#we-hcad").value.trim();
+    const {
+      detachedSingleHcad,
+      nextParcelId,
+      nextParcelDetachedByHuman,
+    } = planWatchlistHcadReassignment({
+      prevStoredParcelId: prevStoredPid,
+      prevHcads,
+      prevCampusGroupId: p.campusGroupId || "",
+      nextHcadIds: hcadParsed.hcadIds,
+    });
+    p.parcelId = nextParcelId;
+    if (nextParcelDetachedByHuman !== undefined) {
+      p.parcelDetachedByHuman = nextParcelDetachedByHuman;
+    }
     p.legalDescription = $("#we-legal").value.trim();
     const wasArchived = isArchivedWatchlistStatus(p.trackerStatus);
     const chosenTier = $("#we-tier").value;
@@ -8405,7 +9177,55 @@ document.addEventListener("click", async e => {
       p.archivedAt = "";
     }
     p.threatCategory = $("#we-threat").value;
-    p.yearBuilt = $("#we-yr").value.trim();
+    const clearGuardCampusIndex = detachedSingleHcad ? null : campusParcelIndex;
+    // Resolve next parcel identity before resolveMonitoringAssessment so switching parcels clears
+    // stale local yearClearedByHuman on `p` prior to computing preEditParcelAssess.parcel.year_built.
+    const nextResolvedPidForClearGuard = resolveWatchPropParcelId(p, clearGuardCampusIndex, {
+      allowUnparceledFallback: true,
+    });
+    const isSameParcelForSave = isSameWatchlistParcelIdentity({
+      prevParcelId,
+      nextParcelId: nextResolvedPidForClearGuard,
+      crossedDetachmentBoundary:
+        detachedSingleHcad || (wasParcelDetachedByHuman && hcadParsed.hcadIds.length > 0),
+      prevIsExplicitCampus: isExplicitCampusIdentity({
+        parcelId: prevStoredPid,
+        campusGroupId: p.campusGroupId || "",
+      }),
+      prevHcads,
+      nextHcads: hcadParsed.hcadIds,
+    });
+    const rawWatchYearInput = $("#we-yr").value;
+    if (!isSameParcelForSave && (p.yearClearedByHuman || !String(rawWatchYearInput ?? "").trim())) {
+      applyWatchPropertyYearTransition(p, { mode: "unset" });
+    }
+    const preEditParcelAssess = resolveMonitoringAssessment({
+      watchProp: p,
+      campusIndex: clearGuardCampusIndex,
+    });
+    const storedWatchPid = resolvePersistedParcelId(preEditParcelAssess.parcelId, {
+      prevStoredParcelId: prevStoredPid,
+      campusGroupId: p.campusGroupId || "",
+      hcadIds: hcadParsed.hcadIds,
+    });
+    if (storedWatchPid) {
+      p.parcelId = storedWatchPid;
+    }
+    const hasCloudParcelRow = Boolean(preEditParcelAssess.rawCloudParcel);
+    const fallbackParcelYear = resolveAssessmentFallbackYear(
+      preEditParcelAssess,
+      hcadParsed.hcadIds
+    );
+    const yearPlan = planWatchlistYearEdit({
+      prevYearBuilt: p.yearBuilt,
+      prevYearCleared: p.yearClearedByHuman,
+      rawInputYear: rawWatchYearInput,
+      hasCloudParcelRow,
+      fallbackParcelYear,
+    });
+    if (yearPlan.transitionArgs) {
+      applyWatchPropertyYearTransition(p, yearPlan.transitionArgs);
+    }
     p.yearRemodeled = $("#we-rem").value.trim();
     p.architect = $("#we-arch").value.trim();
     p.designation = $("#we-desig").value.trim();
@@ -8433,35 +9253,16 @@ document.addEventListener("click", async e => {
 
     const saved = persistWatchlistPropertyEdit(p);
     queueCloudSyncWatchProperty(saved);
-
-    // Sync tier & metadata back across ALL matching Biweekly Plat Monitor items (by appNo, HCAD, or address)
-    if (S && S.cycles) {
-      const syncRes = syncWatchlistTierToPlatReviews({
-        prop: saved,
-        newTier: saved.tier,
-        cycles: S.cycles,
-        cycleOrder: S.cycleOrder,
-        reviewer: reviewerId,
-        nowIso,
-      });
-      const touchedCycles = new Set();
-      for (const t of syncRes.touched) {
-        const cyc = S.cycles[t.cycleKey];
-        if (cyc && cyc.reviews[t.appNo]) {
-          cyc.reviews[t.appNo] = {
-            ...cyc.reviews[t.appNo],
-            address: saved.address || cyc.reviews[t.appNo].address,
-            hcad: saved.hcadAccount || cyc.reviews[t.appNo].hcad,
-            yearBuilt: String(saved.yearBuilt || cyc.reviews[t.appNo].yearBuilt || ""),
-            threatCategory: saved.threatCategory || cyc.reviews[t.appNo].threatCategory,
-          };
-        }
-        touchedCycles.add(t.cycleKey);
-        queueCloudSyncPlatReview(t.cycleKey, t.appNo);
-      }
-      for (const ck of touchedCycles) persistCycle(ck);
-      prepareAllCycles();
-    }
+    syncSavedWatchlistPropertyToMonitoringStores({
+      saved,
+      yearPlan,
+      parcelAssess: preEditParcelAssess,
+      prevParcelId,
+      prevHcads,
+      detachedSingleHcad,
+      reviewerId,
+      nowIso,
+    });
 
     view.editingWatchId = null;
     if (isArchivedWatchlistStatus(saved.trackerStatus) && (view.wlStatus === "ALL_ACTIVE" || view.wlStatus === "ONLY_ACTIVE" || view.wlStatus.startsWith("TIER_"))) {
@@ -9103,8 +9904,9 @@ document.addEventListener("click", async e => {
       const arch = ($("#wb-arch")?.value || "").trim();
       const cite = ($("#wb-cite")?.value || "").trim();
       const isVacant = Boolean($("#wb-suppress-vacant")?.checked);
-      const existingOv = hcadNum && atlasLookupSnapshot?.curatedOverrides
-        ? atlasLookupSnapshot.curatedOverrides[hcadNum] || null
+      const normalizedHcadNum = normalizeHcad13(hcadNum);
+      const existingOv = normalizedHcadNum
+        ? getEffectiveCuratedOverrides()[normalizedHcadNum] || null
         : null;
       const wbPayload = buildApprovedOverrideWritebackPayload({
         hcadNum,
@@ -9123,9 +9925,10 @@ document.addEventListener("click", async e => {
       if (getCurrentSessionIdentity() !== capturedSessionId) {
         return;
       }
-      if (atlasLookupSnapshot?.curatedOverrides && res?.override) {
-        atlasLookupSnapshot.curatedOverrides[res.overrideKey] = res.override;
-      }
+      const publishedOverrideKey = normalizeHcad13(res?.overrideKey || wbPayload.hcad_num || hcadNum);
+      const publishedOverrideEntry =
+        res?.override || buildCuratedOverrideCacheEntry(wbPayload, publishedOverrideKey);
+      recordSessionPublishedOverride(publishedOverrideKey, publishedOverrideEntry);
       if (isWatchlistMode && !isLiveWatchProperty(capturedWatchId)) {
         toast(`Published override for HCAD ${hcadNum} to Approved_Edits (removed Watchlist card left deleted).`);
         return;
@@ -9155,39 +9958,20 @@ document.addEventListener("click", async e => {
         });
         clearWatchlistDraftFields(capturedWatchId, unchangedIds);
       }
-      let publishedYear = isVacant ? 0 : Number(wbPayload.suggested_year_built || 0);
-      if (capturedIt) {
-        const activeRev = revFor(capturedIt, true);
-        if (isVacant) {
-          const postSiteDemo = getSiteDemolitionOverrideState(capturedIt, activeRev, [hcadNum]);
-          publishedYear = postSiteDemo.allDemolished ? 0 : (postSiteDemo.oldestRemainingYear || 0);
-        }
-        activeRev.yearBuilt = publishedYear >= 1836 ? String(publishedYear) : "";
-        markHumanEditedField(activeRev, "yearBuilt");
-        activeRev.updated = new Date().toISOString();
-        propagateEditedReviewFieldsAcrossCycles(capturedIt, ["yearBuilt"], { syncCloud: false });
-      }
-      const patchRes = applyParcelAssessmentPatch(
-        {
-          year_built: publishedYear,
-          atlas_writeback_summary: isVacant
-            ? `Published Vacant/Demolished suppression on ${hcadNum}`
-            : `Published Year ${wbPayload.suggested_year_built} on ${hcadNum}`,
-        },
-        { platItem: capturedIt, watchProp: capturedWp, reRender: stillOnTarget }
-      );
-      if (!stillOnTarget) {
-        const actCtx = getActivityViewContext();
-        updateModeButtons(actCtx);
-        if (view.mode === "watchlist") {
-          renderWatchlistSidebar(actCtx);
-        } else if (view.mode === "agenda" && S) {
-          renderList(actCtx);
-        }
-      }
-      if (capturedIt) {
-        persistCycle(capturedIt._cycleKey);
-      }
+      const publishNowIso = new Date().toISOString();
+      const activeRev = capturedIt ? revFor(capturedIt, true) : null;
+      const targetWp =
+        capturedWp || (capturedIt ? findLinkedWatchProp(capturedIt, activeRev) : null);
+      const patchRes = applyPublishedOverrideYearSync({
+        capturedIt,
+        activeRev,
+        targetWp,
+        hcadNum,
+        isVacant,
+        suggestedYearBuilt: wbPayload.suggested_year_built,
+        publishNowIso,
+        stillOnTarget,
+      });
       if (patchRes) {
         toast(`Published verified override for HCAD ${hcadNum} to Approved_Edits.`);
       } else {
@@ -9511,18 +10295,27 @@ document.addEventListener("keydown", e => {
 });
 
 let _pendingAgendaTextSave = null;
-function flushPendingAgendaTextEdit(){
+function flushPendingAgendaTextEdit({ syncLinkedWatchlist = true } = {}){
   if (!_pendingAgendaTextSave) return true;
   const { timer, cycleKey, app, occKey, fields } = _pendingAgendaTextSave;
   clearTimeout(timer);
   _pendingAgendaTextSave = null;
   const it = occKey ? findItemBySelection(occKey) : null;
-  if (it && fields && fields.size) {
-    propagateEditedReviewFieldsAcrossCycles(it, Array.from(fields));
-    prepareAllCycles();
+  const fieldList = fields ? Array.from(fields) : [];
+  const ok = commitAgendaReviewUpdate(cycleKey, app, {
+    it,
+    fields: fieldList,
+  });
+  if (syncLinkedWatchlist && it && fieldList.includes("yearBuilt")) {
+    const r = revFor(it);
+    const linkedWp = findLinkedWatchProp(it, r);
+    if (linkedWp) {
+      confirmAndSyncPlatItemToWatchlist(it._occKey, {
+        intent: "passive_edit",
+        skipRenderDetail: true,
+      });
+    }
   }
-  const ok = persistCycle(cycleKey);
-  queueCloudSyncPlatReview(cycleKey, app);
   const noteEl = $("#savedNote");
   if (noteEl) {
     noteEl.textContent = ok
@@ -9547,14 +10340,11 @@ function scheduleDebouncedAgendaTextSave(cycleKey, app, occKey, fieldKey){
   }, 250);
   _pendingAgendaTextSave = { timer, cycleKey, app, occKey, fields };
 }
-window.addEventListener("pagehide", flushPendingAgendaTextEdit);
-window.addEventListener("beforeunload", flushPendingAgendaTextEdit);
+window.addEventListener("pagehide", () => flushPendingAgendaTextEdit());
+window.addEventListener("beforeunload", () => flushPendingAgendaTextEdit());
 
 function markHumanEditedField(r, fieldKey){
-  if (!r || !fieldKey) return;
-  const set = new Set(Array.isArray(r.humanEditedFields) ? r.humanEditedFields.map(String) : []);
-  set.add(String(fieldKey));
-  r.humanEditedFields = Array.from(set);
+  mutateReviewFieldTag(r, "humanEditedFields", fieldKey, "add");
 }
 
 $("#detail").addEventListener("input", e => {
@@ -9636,12 +10426,17 @@ $("#detail").addEventListener("input", e => {
   const it = findItemBySelection(view.selected);
   if (!it) return;
   const r = revFor(it, true);
-  r[el.dataset.k] = el.value;
-  markHumanEditedField(r, el.dataset.k);
+  if (el.dataset.k === "yearBuilt") {
+    applyHumanYearInputToReview(r, el.value);
+  } else {
+    r[el.dataset.k] = el.value;
+    markHumanEditedField(r, el.dataset.k);
+  }
   r.updated = new Date().toISOString();
 
   // Mirror the two HCAD input boxes without replacing #detail or redrawing/resorting #list (F2-09)
   if (el.dataset.k === "hcad") {
+    r.parcelId = resolveParcelIdForHcadEdit(r.parcelId, el.value, { preserveCampus: false });
     const otherId = el.id === "r-hcad-inline" ? "#r-hcad" : "#r-hcad-inline";
     const otherEl = $(otherId);
     if (otherEl && document.activeElement !== otherEl && otherEl.value !== el.value) {
@@ -9811,47 +10606,53 @@ $("#detail").addEventListener("change", e => {
   }
   const it = findItemBySelection(view.selected);
   if (!it) return;
-  flushPendingAgendaTextEdit();
+  flushPendingAgendaTextEdit({ syncLinkedWatchlist: false });
   const r = revFor(it, true);
   const changedField = el.name === "tier" ? "tier" : el.dataset.k;
   if (!changedField) return;
 
   const linkedWpOnEdit = findLinkedWatchProp(it, r);
+  const canKeepLinkedConfirm = () =>
+    hasActiveConfirmedWatchlistLink(r, linkedWpOnEdit) &&
+    (r.tier === "1" || r.tier === "2" || shouldKeepLinkedWatchlistOnTier3(r, linkedWpOnEdit));
   if (el.name === "tier") {
     const prevTier = r.tier || "";
     r.tier = el.value;
     if (r.tier !== prevTier) {
       delete r.derivedFromParcel;
-      const keepLinkedConfirm = Boolean(
-        linkedWpOnEdit &&
-          linkedWpOnEdit.tierConfirmed &&
-          !isArchivedWatchlistStatus(linkedWpOnEdit.trackerStatus) &&
-          (r.tier === "1" || r.tier === "2")
-      );
-      r.tierConfirmed = keepLinkedConfirm;
-    } else if (linkedWpOnEdit && linkedWpOnEdit.tierConfirmed && !isArchivedWatchlistStatus(linkedWpOnEdit.trackerStatus) && (r.tier === "1" || r.tier === "2")) {
+      r.tierConfirmed = canKeepLinkedConfirm();
+    } else if (canKeepLinkedConfirm()) {
       r.tierConfirmed = true;
     }
+    markHumanEditedField(r, changedField);
+  } else if (changedField === "yearBuilt") {
+    applyHumanYearInputToReview(r, el.value);
   } else {
     r[changedField] = el.value;
-    if (linkedWpOnEdit && linkedWpOnEdit.tierConfirmed && !isArchivedWatchlistStatus(linkedWpOnEdit.trackerStatus) && (r.tier === "1" || r.tier === "2")) {
-      r.tierConfirmed = true;
+    if (changedField === "hcad") {
+      r.parcelId = resolveParcelIdForHcadEdit(r.parcelId, el.value, { preserveCampus: false });
     }
+    markHumanEditedField(r, changedField);
   }
-  markHumanEditedField(r, changedField);
   r.updated = new Date().toISOString();
 
-  propagateEditedReviewFieldsAcrossCycles(it, [changedField]);
-  prepareAllCycles();
-  const ok = persistCycle(it._cycleKey);
-  queueCloudSyncPlatReview(it._cycleKey, it.app);
+  const ok = commitAgendaReviewUpdate(it._cycleKey, it.app, {
+    it,
+    fields: [changedField],
+  });
 
   // Sync edits or tier downgrades if this plat item is already linked on the Watchlist
   const linkedWpAfterEdit = findLinkedWatchProp(it, r);
   if (linkedWpAfterEdit) {
     const isDiscrete = el.name === "tier" || el.tagName === "SELECT";
-    const keepOnWl = r.tier === "3" && String(linkedWpAfterEdit.tier || "") === "3" && !isArchivedWatchlistStatus(linkedWpAfterEdit.trackerStatus);
-    confirmAndSyncPlatItemToWatchlist(it._occKey, false, false, !isDiscrete, keepOnWl);
+    const syncOpts = {
+      intent: el.name === "tier" ? "tier_change" : "passive_edit",
+      skipRenderDetail: !isDiscrete,
+    };
+    if (el.name === "tier") {
+      syncOpts.keepOnWatchlist = shouldKeepLinkedWatchlistOnTier3(r, linkedWpAfterEdit);
+    }
+    confirmAndSyncPlatItemToWatchlist(it._occKey, syncOpts);
     if (el.name === "tier") {
       const radio = document.querySelector(`input[name=tier][value="${el.value}"]`);
       if (radio) radio.focus();
@@ -9873,29 +10674,15 @@ $("#detail").addEventListener("change", e => {
   }
   // Defer #tabs/#list innerHTML replacement past any in-flight mousedown->mouseup->click
   // when blurring a text field onto a sidebar row or tab (F2-09).
-  const refreshChrome = () => {
-    if (view.mode !== "agenda" || !S) return;
-    const listSc = $("#list")?.scrollTop || 0;
-    const actCtx = getActivityViewContext();
-    populateHeaderAndFilterControls();
-    updateModeButtons(actCtx);
-    const c = counts();
-    const items = getActiveItems();
-    renderAgendaFunnel(items, c);
-    renderDemoBenchmarksDrawer();
-    $("#tabs").innerHTML = GROUPS.map(([g, label, tip]) => `<button class="tab" role="tab" data-g="${g}" aria-selected="${view.group === g}" title="${esc(tip)}">${label}<span class="c">${c[g]}</span></button>`).join("");
-    renderList(actCtx);
-    if ($("#list")) $("#list").scrollTop = listSc;
-  };
   if (el.tagName === "SELECT") {
-    refreshChrome();
+    refreshAgendaChromeAndList({ preserveScroll: true });
     if (changedField === "threatCategory" || changedField === "designation") {
       const sc = $("#detail").scrollTop;
       renderDetail();
       $("#detail").scrollTop = sc;
     }
   } else {
-    setTimeout(refreshChrome, 0);
+    setTimeout(() => refreshAgendaChromeAndList({ preserveScroll: true }), 0);
   }
 });
 

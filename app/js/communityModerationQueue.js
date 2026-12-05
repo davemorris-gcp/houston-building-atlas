@@ -15,7 +15,7 @@ import {
   MONITORING_SCHEMA_CONTRACT,
   sanitizeMonitoringText,
   stripEmbeddedGeometryTag,
-} from "./parcelMonitoringModel.js?v=20261203a";
+} from "./parcelMonitoringModel.js?v=20261204a";
 
 export const DISPUTE_FLAG_TYPES = new Set([
   "PHOTO_MISATTRIBUTION_FLAG",

@@ -12,7 +12,7 @@ import {
   parseClerkLegalTokens,
   formatClerkPartyTokens,
   cleanClerkSubdivisionDesc,
-} from "./clerkSearchHelpers.js?v=20261203a";
+} from "./clerkSearchHelpers.js?v=20261204a";
 import {
   THREAT_CATEGORIES,
   parseHcadAccountList,
@@ -25,14 +25,30 @@ import {
   stripCorporateSuffixCommas,
   cleanEntityListString,
   canonicalPropertyAddressKey,
-} from "./platMonitorHelpers.js?v=20261203a";
+} from "./platMonitorHelpers.js?v=20261204a";
 import {
+  canonicalizeCampusId,
   classifyProtectionLevel,
   computeAttentionLevel,
   deriveLegacyTierFromParcel,
+  isCampusParcelId,
   migrateLegacyTierToParcelFields,
+  parseRelatedHcads,
   resolveCanonicalParcelId,
-} from "./parcelMonitoringModel.js?v=20261203a";
+} from "./parcelMonitoringModel.js?v=20261204a";
+import {
+  applyReviewYearTransition,
+  applyWatchPropertyYearTransition,
+  isWatchPropertyYearCleared,
+  normalizeNonZeroYearText,
+  resolveSyncYearTransitionArgs,
+} from "./yearBuiltStateHelpers.js?v=20261204a";
+import {
+  hasOverlappingHcads,
+  isIsoTimestampStrictlyNewer,
+  mutateReviewFieldTag,
+  unwrapCuratedOverridesMap,
+} from "./parcelIdentityPolicy.js?v=20261204a";
 
 export {
   stripCorporateSuffixCommas,
@@ -1577,9 +1593,17 @@ export function normalizeWatchProperty(rawProp = {}) {
       attention_level: attentionLevel,
     }) || tier;
 
+  const watchYearCleared = isWatchPropertyYearCleared(rawProp);
+  const rawHcadText = String(rawProp.hcadAccount ?? rawProp.hcad ?? rawProp.hcad_num ?? "").trim();
+  const parcelDetachedByHuman = Boolean(
+    rawProp.parcelDetachedByHuman &&
+      parseRelatedHcads(rawHcadText).length === 0 &&
+      !isCampusParcelId(resolvedParcelId)
+  );
   const normalized = {
     id,
     parcelId: resolvedParcelId,
+    parcelDetachedByHuman,
     propertyName,
     platProjectName: String(
       rawProp.platProjectName || (resolvedAppNo ? propertyName : "") || ""
@@ -1588,10 +1612,11 @@ export function normalizeWatchProperty(rawProp = {}) {
     secondaryAddresses: uniqueNonEmptyStrings(
       Array.isArray(rawProp.secondaryAddresses) ? rawProp.secondaryAddresses : []
     ),
-    hcadAccount: String(rawProp.hcadAccount ?? rawProp.hcad ?? rawProp.hcad_num ?? "").trim(),
+    hcadAccount: rawHcadText,
     legalDescription: String(rawProp.legalDescription || "").trim(),
     buildingId: String(rawProp.buildingId || "").trim(),
-    yearBuilt: rawProp.yearBuilt ?? "",
+    yearBuilt: watchYearCleared ? "" : (rawProp.yearBuilt ?? ""),
+    yearClearedByHuman: watchYearCleared,
     yearRemodeled: rawProp.yearRemodeled ?? "",
     architect: String(rawProp.architect || "").trim(),
     designation: String(rawProp.designation || "").trim(),
@@ -2273,7 +2298,23 @@ export function mergeDuplicateWatchlistPair(propA, propB) {
   merged.designFirm = primary.designFirm || secondary.designFirm || "";
   merged.architectEngineer = merged.designFirm;
   merged.legalDescription = primary.legalDescription || secondary.legalDescription || "";
-  merged.yearBuilt = primary.yearBuilt || secondary.yearBuilt || "";
+  const primaryYearCleared = isWatchPropertyYearCleared(primary);
+  const primaryStanding = primaryYearCleared ? "" : normalizeNonZeroYearText(primary.yearBuilt);
+  const secondaryYearCleared = isWatchPropertyYearCleared(secondary);
+  const secondaryStanding = secondaryYearCleared
+    ? ""
+    : normalizeNonZeroYearText(secondary.yearBuilt);
+  if (primaryYearCleared) {
+    applyWatchPropertyYearTransition(merged, { mode: "clear" });
+  } else if (primaryStanding) {
+    applyWatchPropertyYearTransition(merged, { mode: "set", yearText: primaryStanding });
+  } else if (secondaryStanding) {
+    applyWatchPropertyYearTransition(merged, { mode: "set", yearText: secondaryStanding });
+  } else if (secondaryYearCleared) {
+    applyWatchPropertyYearTransition(merged, { mode: "clear" });
+  } else {
+    applyWatchPropertyYearTransition(merged, { mode: "unset" });
+  }
   merged.designation = primary.designation || secondary.designation || "";
   merged.neighborhood = primary.neighborhood || secondary.neighborhood || "";
   merged.lat = primary.lat ?? secondary.lat ?? null;
@@ -2381,11 +2422,34 @@ export function dedupeWatchlistProperties(list = []) {
         return true;
       }
       const exHcads = parseHcadAccountList(existing.hcadAccount || "").hcadIds;
-      if (propHcads.length > 0 && exHcads.length > 0 && propHcads.some((h) => exHcads.includes(h))) {
+      const exCampus = isCampusParcelId(existing.parcelId)
+        ? canonicalizeCampusId(existing.parcelId)
+        : "";
+      const propCampus = isCampusParcelId(prop.parcelId)
+        ? canonicalizeCampusId(prop.parcelId)
+        : "";
+      if (exCampus && propCampus && exCampus !== propCampus) {
+        return false;
+      }
+      const hcadsOverlap = hasOverlappingHcads(propHcads, exHcads);
+      if (
+        (exCampus && !propCampus && propHcads.length > 0 && !hcadsOverlap) ||
+        (propCampus && !exCampus && exHcads.length > 0 && !hcadsOverlap)
+      ) {
+        return false;
+      }
+      const exHasParcel = exHcads.length > 0 || Boolean(exCampus);
+      const propHasParcel = propHcads.length > 0 || Boolean(propCampus);
+      if (
+        (existing.parcelDetachedByHuman === true && propHasParcel) ||
+        (prop.parcelDetachedByHuman === true && exHasParcel)
+      ) {
+        return false;
+      }
+      if (hcadsOverlap) {
         return true;
       }
-      const hcadsConflict =
-        propHcads.length > 0 && exHcads.length > 0 && !propHcads.some((h) => exHcads.includes(h));
+      const hcadsConflict = propHcads.length > 0 && exHcads.length > 0 && !hcadsOverlap;
       const exApps = getCanonicalPlatAppIds(existing);
       if (
         !hcadsConflict &&
@@ -2421,9 +2485,63 @@ export function dedupeWatchlistProperties(list = []) {
 }
 
 /**
- * Synchronize a tier change made on the Property Watchlist back across ALL matching cycle items
- * on the Biweekly Plat Monitor (F2-01, DF-5) via shared buildPlatMatchDescriptor +
- * arePlatItemsCrossCycleMatch, skipping post-anchor materially changed cycles across all tiers.
+ * Find all Biweekly Plat Review items across `cycles` linked to a Watchlist property dossier
+ * (by exact `sourceCycleKey` + `appNo` or `arePlatItemsCrossCycleMatch`), filtered by an
+ * optional `shouldIncludeItem({ cycleKey, item, review, exactSource })` predicate.
+ */
+export function findLinkedPlatReviewsForWatchProperty({
+  prop = null,
+  cycles = {},
+  cycleOrder = [],
+  sortCyclesChronologically = false,
+  shouldIncludeItem = null,
+} = {}) {
+  if (!prop || typeof prop !== "object" || !cycles || typeof cycles !== "object") {
+    return [];
+  }
+  const srcCycle = String(prop.sourceCycleKey || "").trim();
+  const propApp = String(prop.appNo || prop.sourcePlatApp || "").trim();
+  const propDesc = buildPlatMatchDescriptor(prop);
+  const baseOrderedCycles =
+    Array.isArray(cycleOrder) && cycleOrder.length > 0
+      ? cycleOrder.filter((ck) => Object.prototype.hasOwnProperty.call(cycles, ck))
+      : Object.keys(cycles);
+  const orderedCycles = sortCyclesChronologically
+    ? baseOrderedCycles.slice().sort()
+    : baseOrderedCycles;
+  const matches = [];
+  for (const ck of orderedCycles) {
+    const cyc = cycles[ck];
+    if (!cyc || !Array.isArray(cyc.items)) continue;
+    const reviews = cyc.reviews && typeof cyc.reviews === "object" ? cyc.reviews : {};
+    for (const linkedIt of cyc.items) {
+      const curLinkedRev = reviews[linkedIt.app] || {};
+      const exactSource = Boolean(
+        srcCycle && ck === srcCycle && propApp && linkedIt.app === propApp
+      );
+      if (!exactSource && !arePlatItemsCrossCycleMatch(propDesc, linkedIt, curLinkedRev)) continue;
+      if (
+        typeof shouldIncludeItem === "function" &&
+        !shouldIncludeItem({ cycleKey: ck, item: linkedIt, review: curLinkedRev, exactSource })
+      ) {
+        continue;
+      }
+      matches.push({
+        cycleKey: ck,
+        appNo: linkedIt.app,
+        item: linkedIt,
+        review: curLinkedRev,
+        exactSource,
+      });
+    }
+  }
+  return matches;
+}
+
+/**
+ * Propagate Watchlist tier changes/removals onto matching active/recent Biweekly Plat Review items
+ * on the Biweekly Plat Monitor (F2-01, DF-5) via shared `findLinkedPlatReviewsForWatchProperty`,
+ * skipping post-anchor materially changed cycles across all tiers and honoring `shouldSyncItem`.
  */
 export function syncWatchlistTierToPlatReviews({
   prop = {},
@@ -2433,6 +2551,7 @@ export function syncWatchlistTierToPlatReviews({
   reviewer = "",
   nowIso = "",
   respectNewerReviews = false,
+  shouldSyncItem = null,
 } = {}) {
   const cleanTier = ["1", "2", "3", "4"].includes(String(newTier || "").trim())
     ? String(newTier).trim()
@@ -2447,7 +2566,6 @@ export function syncWatchlistTierToPlatReviews({
 
   const ts = nowIso || new Date().toISOString();
   const srcCycle = String(prop.sourceCycleKey || "").trim();
-  const propApp = String(prop.appNo || prop.sourcePlatApp || "").trim();
   const propDesc = buildPlatMatchDescriptor(prop);
   const wpMs = Date.parse(prop.updatedAt || prop.archivedAt || "") || 0;
   const wpAnchorDay =
@@ -2460,82 +2578,131 @@ export function syncWatchlistTierToPlatReviews({
       .sort()
       .pop() || "";
 
-  const orderedCycles = (
-    Array.isArray(cycleOrder) && cycleOrder.length > 0
-      ? cycleOrder.filter((ck) => Object.prototype.hasOwnProperty.call(cycles, ck))
-      : Object.keys(cycles)
-  )
-    .slice()
-    .sort();
+  const matches = findLinkedPlatReviewsForWatchProperty({
+    prop,
+    cycles,
+    cycleOrder,
+    sortCyclesChronologically: true,
+    shouldIncludeItem: shouldSyncItem,
+  });
 
   const touched = [];
   let priorMatchedItem = null;
   let divergedAfterAnchor = false;
-  for (const ck of orderedCycles) {
+  for (const { cycleKey: ck, item: it, review: rawRev, exactSource } of matches) {
     const cyc = cycles[ck];
-    if (!cyc || !Array.isArray(cyc.items)) continue;
     if (!cyc.reviews || typeof cyc.reviews !== "object") cyc.reviews = {};
-    for (const it of cyc.items) {
-      const curRev = cyc.reviews[it.app] ? { ...cyc.reviews[it.app] } : {};
-      const exactSource = Boolean(srcCycle && ck === srcCycle && propApp && it.app === propApp);
-      if (!exactSource && !arePlatItemsCrossCycleMatch(propDesc, it, curRev)) continue;
-      const sameTrackedPlatApp =
-        propDesc.appIds.size > 0 &&
-        getCanonicalPlatAppIds(it).some((id) => propDesc.appIds.has(id));
-      if (
-        !exactSource &&
-        respectNewerReviews &&
-        wpAnchorDay &&
-        ck > wpAnchorDay &&
-        (divergedAfterAnchor ||
-          (!priorMatchedItem && !sameTrackedPlatApp) ||
-          (priorMatchedItem && detectMaterialPlatChanges(it, priorMatchedItem).length > 0))
-      ) {
-        divergedAfterAnchor = true;
+    const curRev = rawRev ? { ...rawRev } : {};
+    const sameTrackedPlatApp =
+      propDesc.appIds.size > 0 &&
+      getCanonicalPlatAppIds(it).some((id) => propDesc.appIds.has(id));
+    if (
+      !exactSource &&
+      respectNewerReviews &&
+      wpAnchorDay &&
+      ck > wpAnchorDay &&
+      (divergedAfterAnchor ||
+        (!priorMatchedItem && !sameTrackedPlatApp) ||
+        (priorMatchedItem && detectMaterialPlatChanges(it, priorMatchedItem).length > 0))
+    ) {
+      divergedAfterAnchor = true;
+      continue;
+    }
+    priorMatchedItem = it;
+    if (respectNewerReviews) {
+      const revIsMachineOnly = Boolean(
+        (curRev.autoEnriched === true || curRev.carriedConfirmedFromCycle) &&
+          !curRev.reviewer &&
+          !(Array.isArray(curRev.humanEditedFields) && curRev.humanEditedFields.length > 0) &&
+          !(curRev.tierConfirmed && !curRev.carriedConfirmedFromCycle)
+      );
+      const revMs = revIsMachineOnly ? 0 : Date.parse(curRev.updated || "") || 0;
+      if (revMs > 0 && (wpMs <= 0 || revMs >= wpMs)) {
+        if (
+          (curRev.tier === "1" || curRev.tier === "2") &&
+          Boolean(prop.tierConfirmed) &&
+          !isArchivedWatchlistStatus(prop) &&
+          !isCompletedWatchStatus &&
+          !curRev.tierConfirmed
+        ) {
+          curRev.tierConfirmed = true;
+          cyc.reviews[it.app] = curRev;
+        }
         continue;
       }
-      priorMatchedItem = it;
-      if (respectNewerReviews) {
-        const revIsMachineOnly = Boolean(
-          (curRev.autoEnriched === true || curRev.carriedConfirmedFromCycle) &&
-            !curRev.reviewer &&
-            !(Array.isArray(curRev.humanEditedFields) && curRev.humanEditedFields.length > 0) &&
-            !(curRev.tierConfirmed && !curRev.carriedConfirmedFromCycle)
-        );
-        const revMs = revIsMachineOnly ? 0 : Date.parse(curRev.updated || "") || 0;
-        if (revMs > 0 && (wpMs <= 0 || revMs >= wpMs)) {
-          if (
-            (curRev.tier === "1" || curRev.tier === "2") &&
-            Boolean(prop.tierConfirmed) &&
-            !isArchivedWatchlistStatus(prop) &&
-            !isCompletedWatchStatus &&
-            !curRev.tierConfirmed
-          ) {
-            curRev.tierConfirmed = true;
-            cyc.reviews[it.app] = curRev;
-          }
-          continue;
-        }
-      }
-
-      curRev.tier = cleanTier;
-      curRev.tierConfirmed =
-        cleanTier === "1" ||
-        cleanTier === "2" ||
-        (cleanTier === "3" && !isArchivedWatchlistStatus(prop) && Boolean(prop.tierConfirmed));
-      curRev.updated = ts;
-      if (reviewer) curRev.reviewer = reviewer;
-      const hf = new Set(
-        Array.isArray(curRev.humanEditedFields) ? curRev.humanEditedFields.map(String) : []
-      );
-      hf.add("tier");
-      curRev.humanEditedFields = Array.from(hf);
-      cyc.reviews[it.app] = curRev;
-      it._c = classifyPlatItem(it, curRev);
-      touched.push({ cycleKey: ck, appNo: it.app, review: curRev });
     }
+
+    curRev.tier = cleanTier;
+    curRev.tierConfirmed =
+      cleanTier === "1" ||
+      cleanTier === "2" ||
+      (cleanTier === "3" && !isArchivedWatchlistStatus(prop) && Boolean(prop.tierConfirmed));
+    if (isIsoTimestampStrictlyNewer(ts, curRev.updated)) curRev.updated = ts;
+    if (reviewer) curRev.reviewer = reviewer;
+    mutateReviewFieldTag(curRev, "humanEditedFields", "tier", "add");
+    cyc.reviews[it.app] = curRev;
+    it._c = classifyPlatItem(it, curRev);
+    touched.push({ cycleKey: ck, appNo: it.app, review: curRev });
   }
 
+  return { touched, cycles };
+}
+
+/**
+ * Synchronize a tri-state construction year transition (`mode`: `"set"` | `"clear"` | `"unset"`)
+ * from a Watchlist property dossier across all matching Biweekly Plat Review cycles without
+ * modifying review tiers. Optional `shouldSyncItem({ cycleKey, item, review })` predicate lets
+ * callers skip distinct-parcel Agenda items so Watchlist year edits stay parcel-isolated, and
+ * optional `resolveHumanLock({ cycleKey, item, review })` lets callers override `humanLock` per
+ * matched item (e.g. `"mark"` under wider `CAMPUS:*` / multi-HCAD cloud parcels) in one pass.
+ */
+export function syncWatchlistYearToPlatReviews({
+  prop = null,
+  cycles = {},
+  cycleOrder = [],
+  mode = "",
+  yearText = "",
+  nowIso = "",
+  shouldSyncItem = null,
+  resolveHumanLock = null,
+} = {}) {
+  if (!prop || typeof prop !== "object" || !cycles || typeof cycles !== "object" || !mode) {
+    return { touched: [], cycles };
+  }
+  // resolveSyncYearTransitionArgs defaults both humanLock and carriedTag to "clear" because
+  // Watchlist edits immediately sync to parcel-level Parcels.year_built, so future cloud
+  // restorations or resets can reconcile onto linked Agenda cycle reviews and
+  // linkCrossCycleHistory() will not mistake the synced year for a stale carried copy.
+  const transitionArgs = resolveSyncYearTransitionArgs({ mode, yearText });
+  if (!transitionArgs) {
+    return { touched: [], cycles };
+  }
+  const ts = nowIso || new Date().toISOString();
+  const matches = findLinkedPlatReviewsForWatchProperty({
+    prop,
+    cycles,
+    cycleOrder,
+    shouldIncludeItem: shouldSyncItem,
+  });
+  const touched = [];
+  for (const { cycleKey: ck, item: linkedIt, review: curLinkedRev } of matches) {
+    const cyc = cycles[ck];
+    if (!cyc.reviews || typeof cyc.reviews !== "object") cyc.reviews = {};
+    const nextLinkedRev = { ...curLinkedRev };
+    const humanLock =
+      typeof resolveHumanLock === "function"
+        ? resolveHumanLock({ cycleKey: ck, item: linkedIt, review: curLinkedRev })
+        : transitionArgs.humanLock;
+    const changed = applyReviewYearTransition(nextLinkedRev, {
+      ...transitionArgs,
+      humanLock,
+    });
+    if (!changed) continue;
+    if (isIsoTimestampStrictlyNewer(ts, nextLinkedRev.updated)) nextLinkedRev.updated = ts;
+    cyc.reviews[linkedIt.app] = nextLinkedRev;
+    linkedIt._c = classifyPlatItem(linkedIt, nextLinkedRev);
+    touched.push({ cycleKey: ck, appNo: linkedIt.app, review: nextLinkedRev });
+  }
   return { touched, cycles };
 }
 
@@ -3049,8 +3216,7 @@ export async function parseAndMatchDangerousBuildingsCsv(csvText, ctx = {}) {
     }
   }
 
-  const overridesObj =
-    ctx.curatedOverrides?.overrides || ctx.curatedOverrides || {};
+  const overridesObj = unwrapCuratedOverridesMap(ctx.curatedOverrides);
   const localHcadMap = ctx.localHcadMap instanceof Map ? ctx.localHcadMap : new Map();
 
   // Index point-based landmarks, Good Brick Awards, NRHP properties, and THC markers from overlays
