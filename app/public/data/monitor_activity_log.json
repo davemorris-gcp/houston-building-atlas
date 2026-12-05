@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-04T20:28:16Z",
-  "lastSweepAt": "2026-12-04T20:11:36Z",
+  "generatedAt": "2026-12-05T19:54:07Z",
+  "lastSweepAt": "2026-12-05T19:46:44Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-06",
+  "retentionFloorDate": "2026-09-07",
   "lastSweepHealth": {
-    "timestamp": "2026-12-04T20:11:36Z",
+    "timestamp": "2026-12-05T19:46:44Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -65,20 +65,38 @@
     }
   },
   "summary": {
-    "totalEvents": 1080,
-    "criticalCount": 479,
-    "warningCount": 244,
-    "infoCount": 357,
+    "totalEvents": 1099,
+    "criticalCount": 483,
+    "warningCount": 247,
+    "infoCount": 369,
     "byStream": {
       "watchlist": 0,
-      "agenda": 524,
+      "agenda": 525,
       "staff": 0,
-      "permits": 556
+      "permits": 574
     },
     "operationalNoticeCount": 24,
     "daysTracked": 90
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-05",
+      "lastRunAt": "2026-12-05T19:54:07Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 19,
+      "adverseEventCount": 4,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 1,
+        "staff": 0,
+        "permits": 18
+      }
+    },
     {
       "date": "2026-12-04",
       "lastRunAt": "2026-12-04T20:28:16Z",
@@ -1793,28 +1811,704 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-06",
-      "lastRunAt": "2026-09-06T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:0161990000001:2026006738",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-04",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026006738): Houston City Hall Annex",
+      "summary": "800 BAGBY ST (Built 1975): DSHS Notification #2026006738 filed 2026-12-04 (scheduled 2026-12-18 to 2027-01-16) by FH ARC ABATEMENT LLC | City Landmark: Houston City Hall Annex.",
+      "address": "800 BAGBY ST",
+      "hcad": "0161990000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_003257",
+      "lat": 29.762313,
+      "lng": -95.370309,
+      "yearBuilt": 1975,
+      "designation": "City Landmark: Houston City Hall Annex",
+      "links": [
+        {
+          "label": "DSHS #2026006738",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465788"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237861"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Houston City Hall Annex",
+        "address": "800 BAGBY ST",
+        "hcad_num": "0161990000001",
+        "related_hcads": [
+          "0161990000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_003257",
+        "year_built": 1975,
+        "yr_remodel": 0,
+        "architect": "Wilson, Morris, Crain & Anderson",
+        "style": "Late Modern Civic Building",
+        "neighborhood": "Downtown",
+        "historic_district": "",
+        "landmark_name": "Houston City Hall Annex",
+        "good_brick_summary": "",
+        "owner": "CITY OF HOUSTON",
+        "lat": 29.762313,
+        "lng": -95.370309,
+        "record": {
+          "notification_number": "2026006738",
+          "start_date": "2026-12-18",
+          "end_date": "2027-01-16",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2465788",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237861",
+          "filing_date": "2026-12-04",
+          "work_type": "Abatement",
+          "abatement_contractor": "FH ARC ABATEMENT LLC"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0752190170016:26099329",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-04",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26099329): 1404 ALDRICH ST",
+      "summary": "1404 ALDRICH ST (Built 1949): DEMO RES/ SEWER DISC issued 2026-12-04 to PACHECO JORGE.",
+      "address": "1404 ALDRICH ST",
+      "hcad": "0752190170016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0752190170016",
+      "lat": 29.79496,
+      "lng": -95.46413,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1404 ALDRICH ST",
+        "address": "1404 ALDRICH ST",
+        "hcad_num": "0752190170016",
+        "related_hcads": [
+          "0752190170016"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0752190170016",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79496,
+        "lng": -95.46413,
+        "record": {
+          "project_no": "26099329",
+          "date": "2026-12-04",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*MARTINEZ ACQUISITIONS LLC",
+          "buyer": "PACHECO JORGE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0350220420001:26106534",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-05",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106534): 618 E 10TH 1/2 ST",
+      "summary": "618 E 10TH 1/2 ST (Built 1926): DEMO RES/SEWER DISC issued 2026-12-05 to MURILLO MARCELINO.",
+      "address": "618 E 10TH 1/2 ST",
+      "hcad": "0350220420001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0350220420001",
+      "lat": 29.78961,
+      "lng": -95.3912,
+      "yearBuilt": 1926,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "618 E 10TH 1/2 ST",
+        "address": "618 E 10TH 1/2 ST",
+        "hcad_num": "0350220420001",
+        "related_hcads": [
+          "0350220420001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0350220420001",
+        "year_built": 1926,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78961,
+        "lng": -95.3912,
+        "record": {
+          "project_no": "26106534",
+          "date": "2026-12-05",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "* * *",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1917:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-05",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-17): Eastwood Street Villas (2026-1917)",
+      "summary": "Class 3 Final Plat (C3F) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1949.",
+      "address": "7108 EASTWOOD ST",
+      "hcad": "0332280550022",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1917",
+      "occKey": "2026-12-17::2026-1917",
+      "buildingId": "",
+      "lat": 29.6858,
+      "lng": -95.35616,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94023/OriginalFiles/Eastwood_Street_Villas-Replat.pdf?sv=2021-08-06&se=2051-10-18T18%3A31%3A50Z&sr=b&sp=r&sig=l4N1ie5iV%2FgiGNBAob47CGXygoTeiFBxhMduJHON35U%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1703_Eastwood-Street-Villas_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0015:denied-or-cor",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Denied / Certificate of Remediation): 303 Hawthorne St (Garage Apartment)",
+      "summary": "HAHC Meeting 2026-09-10 Item #16: Garage Apartment at 303 Hawthorne St (Historic District: Westmoreland) - Denied / Certificate of Remediation (Approval Partial Approval: Denial of).",
+      "address": "303 Hawthorne St",
+      "hcad": "0370290000003",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.742241,
+      "lng": -95.38318,
+      "yearBuilt": 1905,
+      "designation": "Historic District: Westmoreland",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0014:deferred",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Deferred): 1139 W Melwood Dr (Alteration - Windows Alteration - Addition,)",
+      "summary": "HAHC Meeting 2026-09-10 Item #15: Alteration - Windows Alteration - Addition, at 1139 W Melwood Dr (Historic District: Norhill) - Deferred (Deferred by Staff).",
+      "address": "1139 W Melwood Dr",
+      "hcad": "0621010000012",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.79448,
+      "lng": -95.38756,
+      "yearBuilt": 1920,
+      "designation": "Historic District: Norhill",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0007:denied-or-cor",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Denied / Certificate of Remediation): 1102 Winston St (Alteration - Foundation)",
+      "summary": "HAHC Meeting 2026-09-10 Item #8: Alteration - Foundation at 1102 Winston St (Historic District: Norhill) - Denied / Certificate of Remediation (Approval Denial of COA, Issuance of).",
+      "address": "1102 Winston St",
+      "hcad": "0620820000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.800994,
+      "lng": -95.386406,
+      "yearBuilt": 1925,
+      "designation": "Historic District: Norhill",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0013:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 932 W Temple St (Alteration - Addition)",
+      "summary": "HAHC Meeting 2026-09-10 Item #14: Alteration - Addition at 932 W Temple St (Historic District: Norhill) - Approved (Approval).",
+      "address": "932 W Temple St",
+      "hcad": "0621330190002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.792605,
+      "lng": -95.383938,
+      "yearBuilt": 1920,
+      "designation": "Historic District: Norhill",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0012:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 816 W Melwood Dr (Alteration - Addition)",
+      "summary": "HAHC Meeting 2026-09-10 Item #13: Alteration - Addition at 816 W Melwood Dr (Historic District: Norhill) - Approved (Approval).",
+      "address": "816 W Melwood Dr",
+      "hcad": "0621230000006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.79405,
+      "lng": -95.38168,
+      "yearBuilt": 1930,
+      "designation": "Historic District: Norhill",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0011:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 1650 Cortlandt St (Garage/Garage Apt.)",
+      "summary": "HAHC Meeting 2026-09-10 Item #12: Garage/Garage Apt. at 1650 Cortlandt St (Historic District: Houston Heights East) - Approved (Approval).",
+      "address": "1650 Cortlandt St",
+      "hcad": "0201110000026",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.801795,
+      "lng": -95.395273,
+      "yearBuilt": 1937,
+      "designation": "Historic District: Houston Heights East",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0009:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 941 Oxford St (Alteration - Doors, Windows)",
+      "summary": "HAHC Meeting 2026-09-10 Item #10: Alteration - Doors, Windows at 941 Oxford St (Historic District: Houston Heights South) - Approved (Approval).",
+      "address": "941 Oxford St",
+      "hcad": "0202220000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.788634,
+      "lng": -95.392267,
+      "yearBuilt": 1920,
+      "designation": "Historic District: Houston Heights South",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0008:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 1040 W Cottage St (Alteration - Addition)",
+      "summary": "HAHC Meeting 2026-09-10 Item #9: Alteration - Addition at 1040 W Cottage St (Historic District: Norhill) - Approved (COR for work performed without a COA and permit.).",
+      "address": "1040 W Cottage St",
+      "hcad": "0621090000010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.792074,
+      "lng": -95.385888,
+      "yearBuilt": 1930,
+      "designation": "Historic District: Norhill",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0006:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 3963 Del Monte Dr (New Construction - Pool House)",
+      "summary": "HAHC Meeting 2026-09-10 Item #7: New Construction - Pool House at 3963 Del Monte Dr (Landmark: Baldwin-Riddell House) - Approved (Approval).",
+      "address": "3963 Del Monte Dr",
+      "hcad": "0601620890016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.748996,
+      "lng": -95.444361,
+      "yearBuilt": 1940,
+      "designation": "Landmark: Baldwin-Riddell House",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0005:approved-conditions",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved with Conditions): 3963 Del Monte Dr (Alteration - Addition)",
+      "summary": "HAHC Meeting 2026-09-10 Item #6: Alteration - Addition at 3963 Del Monte Dr (Landmark: Baldwin-Riddell House) - Approved with Conditions (Approval w/ Conditions: that the existing ridge height remains at the existing height.).",
+      "address": "3963 Del Monte Dr",
+      "hcad": "0601620890016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.748996,
+      "lng": -95.444361,
+      "yearBuilt": 1940,
+      "designation": "Landmark: Baldwin-Riddell House",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0004:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 3023 Del Monte Dr (Alteration - Addition, Windows)",
+      "summary": "HAHC Meeting 2026-09-10 Item #5: Alteration - Addition, Windows at 3023 Del Monte Dr (Landmark: Mr. & Mrs. John P. Bullington House) - Approved (the rear windows may be replaced. All original windows visible from the public right-of- way on the front and side).",
+      "address": "3023 Del Monte Dr",
+      "hcad": "0601520310001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.750027,
+      "lng": -95.422119,
+      "yearBuilt": 1934,
+      "designation": "Landmark: Mr. & Mrs. John P. Bullington House",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0003:approved-conditions",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved with Conditions): 611 W 12th St (New Construction - Garage & Garage Apartment)",
+      "summary": "HAHC Meeting 2026-09-10 Item #4: New Construction - Garage & Garage Apartment at 611 W 12th St (Historic District: Houston Heights West) - Approved with Conditions (Approval Approval w/ Conditions: only).",
+      "address": "611 W 12th St",
+      "hcad": "0201770000038",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.792674,
+      "lng": -95.403856,
+      "yearBuilt": 1940,
+      "designation": "Historic District: Houston Heights West",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0002:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 611 W 12th St (New Construction - Single Family Residential)",
+      "summary": "HAHC Meeting 2026-09-10 Item #3: New Construction - Single Family Residential at 611 W 12th St (Historic District: Houston Heights West) - Approved (Approval).",
+      "address": "611 W 12th St",
+      "hcad": "0201770000038",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.792674,
+      "lng": -95.403856,
+      "yearBuilt": 1940,
+      "designation": "Historic District: Houston Heights West",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0001:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 1505 Tulane St (Garage)",
+      "summary": "HAHC Meeting 2026-09-10 Item #2: Garage at 1505 Tulane St (Historic District: Houston Heights West) - Approved (Approval).",
+      "address": "1505 Tulane St",
+      "hcad": "0201410000016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.798196,
+      "lng": -95.402913,
+      "yearBuilt": 1918,
+      "designation": "Historic District: Houston Heights West",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
+    {
+      "id": "hahc:filing:hahc_20260910_0000:approved",
+      "stream": "permits",
+      "kind": "hahc_filing_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-09-10",
+      "localDate": "2026-12-05",
+      "timestamp": "2026-12-05T19:54:07Z",
+      "discoveredAt": "2026-12-05T19:54:07Z",
+      "loggedAt": "",
+      "title": "HAHC COA Docket (Approved): 1505 Tulane St (Alteration - Addition New Construction -)",
+      "summary": "HAHC Meeting 2026-09-10 Item #1: Alteration - Addition New Construction - at 1505 Tulane St (Historic District: Houston Heights West) - Approved ((S UBJECT TO COMMISSION ACTION) Approval).",
+      "address": "1505 Tulane St",
+      "hcad": "0201410000016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": 29.798196,
+      "lng": -95.402913,
+      "yearBuilt": 1918,
+      "designation": "Historic District: Houston Heights West",
+      "links": [
+        {
+          "label": "HAHC Agenda / Action Minutes PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/HAHC_Minutes/2026/09.10.2026-HAHC-Minutes-DRAFT.pdf"
+        }
+      ]
+    },
     {
       "id": "permit:dshs:1102970000005:2026006729",
       "stream": "permits",
