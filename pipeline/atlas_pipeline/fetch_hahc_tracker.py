@@ -23,6 +23,7 @@ import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "pipeline") not in sys.path:
@@ -33,6 +34,93 @@ DATA_DIR = ROOT / "app" / "public" / "data"
 CACHE_DIR = ROOT / "pipeline" / "cache" / "hahc_pdfs"
 HAHC_PAGE_URL = "https://www.houstontx.gov/planning/Commissions/HAHC.html"
 USER_AGENT = "Mozilla/5.0 (compatible; PreservationHoustonAtlas/2.0)"
+MIN_TRACKER_YEAR = 2024
+
+_PLANNING_YEAR_DIR_RE = re.compile(r"/planning/(20\d{2})/", re.I)
+_MINUTES_YEAR_DIR_RE = re.compile(r"/hahc_minutes/(20\d{2})/", re.I)
+_ISO_DATE_YEAR_RE = re.compile(r"^(\d{4})-")
+_LEGACY_ACTIVE_FOLDER_RE = re.compile(r"/hahc_(?!minutes(?:[/_-]|$))([^/]+)/", re.I)
+_CODED_STAFF_REPORT_RE = re.compile(r"^([A-Z])(\d{1,2})[_-]", re.I)
+_LANDMARK_REPORT_RE = re.compile(r"^[A-Z][_-]", re.I)
+_FILENAME_HNUM_RE = re.compile(
+    r"^(?:[A-Z]\d{0,2}[_\-\s]+)?(?:HAHC[_\-\s]+)?(\d+)[A-Z]?(?:[_\-\s.]|$)",
+    re.I,
+)
+_FILENAME_PREFIX_AND_HNUM_RE = re.compile(
+    r"^(?:[A-Z]\d{0,2}[_\-\s]+)?(?:HAHC[_\-\s]+)?(?:\d+(?:-[A-Z]|[A-Z])?(?:[_\-\s]+|$))?",
+    re.I,
+)
+_EMBEDDED_DATE_RE = re.compile(
+    r"(?:^|[_\-\s])(?:\d{1,2}[._-]\d{1,2}[._-](?:20\d{2}|\d{2})|20\d{2})(?=[_\-\s.]|$)"
+)
+_AGENDA_SECTION_HEADER_PAT = (
+    r"[A-Z]\.\s*(?:CONSIDERATION|PUBLIC\s+HEARING|DIRECTOR|ADJOURN|\d+\.)"
+)
+_AGENDA_SECTION_HEADER_RE = re.compile(rf"^{_AGENDA_SECTION_HEADER_PAT}", re.I)
+_DESIGNATION_RE = re.compile(
+    r"LANDMARK\s+DESIGNATION\s+APPLICATION\s+FOR\s+(?P<name>[^,\n]+),\s*(?P<addr1>\d+[^\n,]*)",
+    re.I,
+)
+_CONTINUATION_STOP_RE = re.compile(
+    rf"^(?:{_AGENDA_SECTION_HEADER_PAT}|STAFF\b|COMMISSION\b|MOTION\b|SPEAKER\b|PUBLIC\b|ADJOURN\b|ACTION\b|APPROVED\b|DEFERRED\b|DENIED\b)",
+    re.I,
+)
+# Anchor strictly after leading house number so street suffixes (e.g. "1400 Main St.") never wrap.
+_WRAPPABLE_STREET_PREFIX_RE = re.compile(r"^\d+[A-Z]?\s+(?:[NSEW]|ST|MT)\.$", re.I)
+_NON_DOCKET_FILENAME_TOKENS = (
+    "schedule",
+    "speaker_rules",
+    "coa-fees",
+    "fees-information",
+)
+
+
+def _url_filename(url: str) -> str:
+    return urllib.parse.unquote(urllib.parse.urlsplit(url).path.split("/")[-1])
+
+
+def _has_tracked_year(pattern: re.Pattern[str], text: str) -> bool:
+    m = pattern.search(text)
+    return bool(m and int(m.group(1)) >= MIN_TRACKER_YEAR)
+
+
+def _parse_legacy_folder_date(folder_tok: str) -> tuple[str, int | None]:
+    """Parse `(iso_date_or_empty, year_or_none)` from a legacy `/hahc_<token>/` folder name.
+
+    Checks exact 8-digit `MMDDYYYY` and 6-digit `MMDDYY` before standalone 4-digit years so
+    dates like `120124` (containing `"2012"`) or `120523` (containing `"2052"`) never misparse.
+    """
+    m_mmddyyyy = re.match(r"^(\d{2})(\d{2})(20\d{2})$", folder_tok)
+    if m_mmddyyyy:
+        mm, dd, yyyy = int(m_mmddyyyy.group(1)), int(m_mmddyyyy.group(2)), int(m_mmddyyyy.group(3))
+        if 1 <= mm <= 12 and 1 <= dd <= 31:
+            return f"{yyyy:04d}-{mm:02d}-{dd:02d}", yyyy
+    m_mmddyy = re.match(r"^(\d{2})(\d{2})(\d{2})$", folder_tok)
+    if m_mmddyy:
+        mm, dd, yy = int(m_mmddyy.group(1)), int(m_mmddyy.group(2)), int(m_mmddyy.group(3))
+        if 1 <= mm <= 12 and 1 <= dd <= 31:
+            yyyy = 2000 + yy
+            return f"{yyyy:04d}-{mm:02d}-{dd:02d}", yyyy
+    m_yr4 = re.search(r"(?<!\d)(20\d{2})(?!\d)", folder_tok)
+    if m_yr4:
+        return "", int(m_yr4.group(1))
+    return "", None
+
+
+def _is_tracked_legacy_active_folder(url: str) -> bool:
+    """Match legacy `/hahc_<token>/` active packet folders from `MIN_TRACKER_YEAR` onward,
+    excluding `/hahc_minutes...` paths and pre-2024 folders (e.g., `/hahc_110523/`).
+    """
+    m = _LEGACY_ACTIVE_FOLDER_RE.search(url)
+    if not m:
+        return False
+    _, folder_year = _parse_legacy_folder_date(m.group(1))
+    if folder_year is not None:
+        return folder_year >= MIN_TRACKER_YEAR
+    mdate = parse_meeting_date_from_url_or_text(url, "")
+    if mdate:
+        return _has_tracked_year(_ISO_DATE_YEAR_RE, mdate)
+    return True
 
 STREET_SUFFIX_MAP = {
     "STREET": "ST",
@@ -137,7 +225,7 @@ def pdf_bytes_to_layout_text(data: bytes) -> str:
 
 
 def parse_meeting_date_from_url_or_text(url: str, text: str) -> str:
-    fname = urllib.parse.unquote(url.split("/")[-1])
+    fname = _url_filename(url)
     # Patterns: 10_08_2026, 09.10.2026, 05.09.24, hahc_100826
     m = re.search(r"(\d{1,2})[._-](\d{1,2})[._-](20\d{2})", fname)
     if m:
@@ -149,11 +237,11 @@ def parse_meeting_date_from_url_or_text(url: str, text: str) -> str:
         mm, dd, yy = int(m.group(1)), int(m.group(2)), int(m.group(3))
         if 1 <= mm <= 12 and 1 <= dd <= 31:
             return f"{2000 + yy:04d}-{mm:02d}-{dd:02d}"
-    m = re.search(r"hahc_(\d{2})(\d{2})(\d{2})", url, re.I)
-    if m:
-        mm, dd, yy = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        if 1 <= mm <= 12 and 1 <= dd <= 31:
-            return f"{2000 + yy:04d}-{mm:02d}-{dd:02d}"
+    m_legacy = _LEGACY_ACTIVE_FOLDER_RE.search(url)
+    if m_legacy:
+        legacy_iso, _ = _parse_legacy_folder_date(m_legacy.group(1))
+        if legacy_iso:
+            return legacy_iso
     months = {
         "JANUARY": 1, "FEBRUARY": 2, "MARCH": 3, "APRIL": 4, "MAY": 5, "JUNE": 6,
         "JULY": 7, "AUGUST": 8, "SEPTEMBER": 9, "OCTOBER": 10, "NOVEMBER": 11, "DECEMBER": 12,
@@ -238,25 +326,39 @@ def classify_outcome(raw_rec: str, is_active_agenda: bool) -> tuple[str, str]:
     return "approved", cleaned
 
 
+def _extract_designation_address(text: str, match: re.Match[str]) -> str:
+    """Return the designation street address, joining one indented continuation line unless
+    line 1 ends with a sentence period (excluding street prefixes like W., St., Mt.) or
+    line 2 starts an agenda section header or minutes directive.
+    """
+    addr1 = clean_ascii_punct(match.group("addr1"))
+    tail = text[match.end() :]
+    if tail.startswith("\n") and (
+        not addr1.endswith(".") or bool(_WRAPPABLE_STREET_PREFIX_RE.search(addr1))
+    ):
+        next_line = tail[1:].split("\n", 1)[0]
+        if next_line[:1] in (" ", "\t"):
+            cont = clean_ascii_punct(next_line.split(",", 1)[0])
+            if cont and not _CONTINUATION_STOP_RE.match(cont):
+                addr1 = f"{addr1} {cont}"
+    return re.sub(r"\s+HOUSTON.*$", "", addr1, flags=re.I).strip(" .")
+
+
 def parse_coa_tables_from_text(
     text: str,
     meeting_date: str,
     pdf_url: str,
     is_active_agenda: bool,
-    staff_report_lookup: dict[str, str],
+    staff_reports: StaffReportCatalog | None = None,
 ) -> list[dict]:
     items: list[dict] = []
     lines = text.splitlines()
+    catalog = staff_reports or StaffReportCatalog({}, [])
 
-    # 1. Extract standalone Landmark / Protected Landmark Designation public hearing blocks
-    designation_pat = re.compile(
-        r"LANDMARK\s+DESIGNATION\s+APPLICATION\s+FOR\s+([^,\n]+),\s*(\d+[^\n,]+)",
-        re.I,
-    )
-    for m in designation_pat.finditer(text):
-        lm_name = clean_ascii_punct(m.group(1))
-        addr = clean_ascii_punct(m.group(2))
-        addr = re.sub(r"\s+HOUSTON.*$", "", addr, flags=re.I).strip(" .")
+    # 1. Extract standalone Landmark / Protected Landmark Designation public hearing blocks.
+    for m in _DESIGNATION_RE.finditer(text):
+        lm_name = clean_ascii_punct(m.group("name"))
+        addr = _extract_designation_address(text, m)
         snippet = clean_ascii_punct(text[m.end() : m.end() + 650])
         is_plm = "PROTECTED LANDMARK" in snippet.upper()
         outcome = "pending_agenda" if is_active_agenda else "approved"
@@ -286,7 +388,11 @@ def parse_coa_tables_from_text(
                 "outcome_detail": detail,
                 "is_active_agenda": is_active_agenda,
                 "agenda_or_minutes_url": encode_url(pdf_url),
-                "staff_report_url": "",
+                "staff_report_url": (
+                    match_staff_report_url("PH", addr, catalog)
+                    if is_active_agenda
+                    else ""
+                ),
             }
         )
 
@@ -371,7 +477,7 @@ def parse_coa_tables_from_text(
                     or stripped.startswith("Commission action:")
                     or stripped.startswith("Motion:")
                     or stripped.startswith("Speaker(s):")
-                    or re.match(r"^[A-G]\.\s*(CONSIDERATION|PUBLIC HEARING|DIRECTOR|ADJOURN|\d+\.)", stripped, re.I)
+                    or _AGENDA_SECTION_HEADER_RE.match(stripped)
                     or stripped.startswith("PUBLIC COMMENTS")
                     or stripped.startswith("ADJOURNMENT")
                 ):
@@ -462,7 +568,7 @@ def parse_coa_tables_from_text(
 
                 sr_url = ""
                 if is_active_agenda:
-                    sr_url = match_staff_report_url(item_num, addr_str, staff_report_lookup)
+                    sr_url = match_staff_report_url(item_num, addr_str, catalog)
 
                 items.append(
                     {
@@ -486,18 +592,336 @@ def parse_coa_tables_from_text(
     return items
 
 
-def match_staff_report_url(item_num: str, addr_str: str, staff_report_lookup: dict[str, str]) -> str:
-    if item_num.isdigit():
-        code = f"A{int(item_num):02d}"
-        if code in staff_report_lookup:
-            return staff_report_lookup[code]
-    m = re.match(r"^(\d+)", addr_str.strip())
-    if m:
-        hnum = m.group(1)
-        for k, u in staff_report_lookup.items():
-            if f"_{hnum}_" in u or f"_{hnum}-" in u:
-                return u
+_STREET_SUFFIX_ALL = frozenset(STREET_SUFFIX_MAP.keys()) | frozenset(STREET_SUFFIX_MAP.values())
+# Multi-character directionals and street suffixes excluded from core street-name tokens;
+# single-character directionals (N/S/E/W) and unit letters (1718-B) are filtered by len(tok) >= 2.
+_STREET_SKIP_TOKENS = frozenset(
+    {
+        "NE",
+        "NW",
+        "SE",
+        "SW",
+        "NORTH",
+        "SOUTH",
+        "EAST",
+        "WEST",
+        "NORTHEAST",
+        "NORTHWEST",
+        "SOUTHEAST",
+        "SOUTHWEST",
+    }
+    | _STREET_SUFFIX_ALL
+)
+
+
+def _extract_filename_house_number(fname: str) -> str:
+    """Return the leading street house number from a staff report filename, or empty string."""
+    m = _FILENAME_HNUM_RE.search(fname)
+    return m.group(1) if m else ""
+
+
+_CARDINAL_SINGLE_LETTERS = frozenset({"N", "S", "E", "W"})
+
+
+def _extract_core_street_tokens_from_words(words: list[str]) -> list[str]:
+    """Extract core street tokens from normalized uppercase words using symmetric two-pass filtering.
+
+    Pass 1 keeps multi-character non-directional/non-suffix words plus numeric street tokens
+    (e.g. ``11`` in ``W 11 St`` or ``8`` in ``W 8 St``). Pass 2 falls back to multi-character
+    non-suffix words first (preserving ``North Blvd`` while dropping leading ``W`` or leaked unit
+    letters like ``B`` in ``1718-B North Blvd``), and when only single-character non-suffix tokens
+    remain, strips a leading cardinal directional if another token follows (``E Avenue B`` -> ``B``).
+    """
+    core = [tok for tok in words if (len(tok) >= 2 or tok.isdigit()) and tok not in _STREET_SKIP_TOKENS]
+    if core:
+        return core
+    non_suffix = [tok for tok in words if tok not in _STREET_SUFFIX_ALL]
+    multi_char = [tok for tok in non_suffix if len(tok) >= 2]
+    if multi_char:
+        return multi_char
+    if len(non_suffix) > 1 and non_suffix[0] in _CARDINAL_SINGLE_LETTERS:
+        return non_suffix[1:]
+    return non_suffix
+
+
+def _extract_core_street_tokens(addr_str: str) -> tuple[str, list[str]]:
+    """Return `(house_number, core_street_tokens)` stripped of directionals and street suffixes."""
+    hnum, rem = normalize_addr_tokens(addr_str)
+    if not hnum:
+        return "", []
+    return hnum, _extract_core_street_tokens_from_words(rem)
+
+
+_REPORT_BOILERPLATE_TOKENS = frozenset(
+    {
+        "HAHC",
+        "DRAFT",
+        "FINAL",
+        "ACTION",
+        "ADD",
+        "ADDITION",
+        "ALT",
+        "ALTERATION",
+        "NC",
+        "NEW",
+        "CONSTRUCTION",
+        "GARAGE",
+        "CARPORT",
+        "PORCH",
+        "SIGN",
+        "WINDOW",
+        "WINDOWS",
+        "DOOR",
+        "DOORS",
+        "SIDING",
+        "TRIM",
+        "REV",
+        "REVISION",
+        "COR",
+        "REMEDIATION",
+        "DEMO",
+        "DEMOLITION",
+        "RELOCATION",
+        "REPORT",
+        "STAFF",
+        "COA",
+        "PLM",
+        "LM",
+        "LANDMARK",
+        "PROTECTED",
+    }
+)
+
+
+def _extract_filename_street_tokens(fname: str) -> list[str]:
+    """Extract core street tokens from a staff report filename after stripping extension,
+    leading section/house-number prefix, embedded dates, and boilerplate action words.
+    """
+    stem = re.sub(r"\.pdf$", "", fname, flags=re.I)
+    rest = _FILENAME_PREFIX_AND_HNUM_RE.sub("", stem, count=1)
+    rest = _EMBEDDED_DATE_RE.sub(" ", rest)
+    words = [
+        tok
+        for tok in re.findall(r"[A-Z0-9]+", clean_ascii_punct(rest).upper())
+        if tok not in _REPORT_BOILERPLATE_TOKENS
+    ]
+    return _extract_core_street_tokens_from_words(words)
+
+
+def _filename_has_named_street(fname: str) -> bool:
+    """Return True if a staff report filename embeds a recognizable street name."""
+    return bool(_extract_filename_street_tokens(fname))
+
+
+def _filename_matches_street(fname: str, street_tokens: list[str]) -> bool:
+    if not street_tokens:
+        return False
+    fname_street_tokens = set(_extract_filename_street_tokens(fname))
+    return any(tok in fname_street_tokens for tok in street_tokens)
+
+
+def _first_exact_report(urls: list[str], hnum: str, street_tokens: list[str]) -> str:
+    """Return the first URL matching both leading house number and core street tokens."""
+    if not hnum or not street_tokens:
+        return ""
+    for u in urls:
+        fname = _url_filename(u)
+        if _extract_filename_house_number(fname) == hnum and _filename_matches_street(
+            fname, street_tokens
+        ):
+            return u
     return ""
+
+
+def _first_unnamed_street_report(urls: list[str], hnum: str) -> str:
+    """Return the first URL matching `hnum` whose filename embeds no named street."""
+    if not hnum:
+        return ""
+    for u in urls:
+        fname = _url_filename(u)
+        if _extract_filename_house_number(fname) == hnum and not _filename_has_named_street(fname):
+            return u
+    return ""
+
+
+def _url_sort_date_key(url: str) -> str:
+    """Extract an ISO-comparable date sort key, falling back to `/planning/YYYY/` or `/hahc_*YYYY*/` year."""
+    mdate = parse_meeting_date_from_url_or_text(url, "")
+    if mdate:
+        return mdate
+    m = _PLANNING_YEAR_DIR_RE.search(url)
+    if m:
+        return f"{m.group(1)}-00-00"
+    m_legacy = _LEGACY_ACTIVE_FOLDER_RE.search(url)
+    if m_legacy:
+        _, legacy_year = _parse_legacy_folder_date(m_legacy.group(1))
+        if legacy_year is not None:
+            return f"{legacy_year:04d}-00-00"
+    return ""
+
+
+def _sort_newest_first(urls: list[str]) -> list[str]:
+    return sorted(urls, key=_url_sort_date_key, reverse=True)
+
+
+class StaffReportCatalog(NamedTuple):
+    """Active-docket staff report PDFs separated by key namespace.
+
+    Attributes:
+        coded: Mapping from normalized section+item code (e.g. ``"A01"``, ``"B12"``)
+            to candidate URLs.
+        landmark: Uncoded single-letter landmark/public-hearing report URLs
+            (e.g. ``A_1818_Sunset_Blvd_Protected_Landmark_Report.pdf``).
+    """
+
+    coded: dict[str, list[str]]
+    landmark: list[str]
+
+    def match(self, item_num: str, addr_str: str) -> str:
+        """Match an active-agenda COA or public-hearing (`"PH"`) item to its staff report PDF.
+
+        Precedence rules:
+        1. `"PH"` public hearings scan only `self.landmark` (sorted newest-first, never numbered
+           COA reports) and require both leading house number and core street-token agreement
+           (returns `""` if either is absent).
+        2. Numeric COA items collect all `[A-Z]{NN}` section candidates sorted newest-first across
+           sections (stable alphabetical code order on date ties) and check house+street matches first.
+        3. All non-`"PH"` items next scan all remaining coded reports sorted newest-first requiring
+           house+street agreement.
+        4. Numeric misses finally fall back to house-number-only match on street-unnamed section
+           candidates, or to the sole section code's newest URL when its filename embeds no house number.
+        """
+        hnum, street_tokens = _extract_core_street_tokens(addr_str)
+
+        if item_num == "PH":
+            return _first_exact_report(_sort_newest_first(self.landmark), hnum, street_tokens)
+
+        matching_codes: list[str] = []
+        section_urls: list[str] = []
+        if item_num.isdigit():
+            suffix = f"{int(item_num):02d}"
+            matching_codes = [
+                code
+                for code in sorted(self.coded)
+                if len(code) == 3 and code[0].isalpha() and code[1:] == suffix
+            ]
+            section_urls = _sort_newest_first(
+                [u for code in matching_codes for u in self.coded[code]]
+            )
+            hit = _first_exact_report(section_urls, hnum, street_tokens)
+            if hit:
+                return hit
+
+        excluded = set(matching_codes)
+        other_coded = _sort_newest_first(
+            [u for code in sorted(self.coded) if code not in excluded for u in self.coded[code]]
+        )
+        hit = _first_exact_report(other_coded, hnum, street_tokens)
+        if hit:
+            return hit
+
+        if not section_urls:
+            return ""
+
+        hit = _first_unnamed_street_report(section_urls, hnum)
+        if hit:
+            return hit
+
+        if len(matching_codes) == 1:
+            candidate = section_urls[0]
+            if not _extract_filename_house_number(_url_filename(candidate)):
+                return candidate
+        return ""
+
+
+class ClassifiedHahcPagePdfs(NamedTuple):
+    """Classified PDF links scraped from HAHC.html.
+
+    Attributes:
+        active_agenda_pdfs: Active docket agenda PDFs sorted newest-first by date.
+        staff_reports: Structured active-docket staff reports (`StaffReportCatalog`).
+        guideline_updates: Active design-guideline redline/slide PDF metadata dicts.
+        minutes_pdfs: Meeting minutes PDFs from `MIN_TRACKER_YEAR` onward.
+    """
+
+    active_agenda_pdfs: list[str]
+    staff_reports: StaffReportCatalog
+    guideline_updates: list[dict[str, str]]
+    minutes_pdfs: list[str]
+
+
+def match_staff_report_url(
+    item_num: str,
+    addr_str: str,
+    staff_reports: StaffReportCatalog,
+) -> str:
+    """Delegate active-agenda staff report lookup to `staff_reports.match`."""
+    return staff_reports.match(item_num, addr_str)
+
+
+def classify_hahc_page_pdf_urls(pdf_urls: list[str]) -> ClassifiedHahcPagePdfs:
+    """Classify PDF links scraped from HAHC.html across legacy `/hahc_MMDDYY/` folders
+    and the City of Houston CMS `/planning/YYYY/` layout (`MIN_TRACKER_YEAR` onward).
+
+    Returns a `ClassifiedHahcPagePdfs` NamedTuple with active agendas and staff-report lists
+    sorted newest-first by embedded meeting date (falling back to `/planning/YYYY/` year) so
+    multi-meeting pages never let older PDFs overwrite the current docket.
+    """
+    active_agenda_pdfs: list[str] = []
+    coded_staff_reports: dict[str, list[str]] = defaultdict(list)
+    landmark_staff_reports: list[str] = []
+    guideline_updates: list[dict[str, str]] = []
+    minutes_pdfs: list[str] = []
+
+    for u in pdf_urls:
+        ul = u.lower()
+        fname = _url_filename(u)
+        fl = fname.lower()
+        if "ethics" in ul or "parkingmap" in ul:
+            continue
+        is_recent_planning_dir = _has_tracked_year(_PLANNING_YEAR_DIR_RE, ul)
+        is_legacy_active_folder = _is_tracked_legacy_active_folder(ul)
+        is_active_folder = is_legacy_active_folder or is_recent_planning_dir
+
+        if _has_tracked_year(_MINUTES_YEAR_DIR_RE, ul) or (
+            "minutes" in fl and is_active_folder
+        ):
+            minutes_pdfs.append(u)
+            continue
+
+        if not is_active_folder:
+            continue
+        if any(skip in fl for skip in _NON_DOCKET_FILENAME_TOKENS):
+            continue
+
+        if "agenda" in fl:
+            active_agenda_pdfs.append(u)
+            continue
+
+        m_code = _CODED_STAFF_REPORT_RE.match(fname)
+        if m_code:
+            code = f"{m_code.group(1).upper()}{int(m_code.group(2)):02d}"
+            coded_staff_reports[code].append(u)
+        elif _LANDMARK_REPORT_RE.match(fname) and ("landmark" in fl or "report" in fl):
+            landmark_staff_reports.append(u)
+        elif "redline" in fl or "guideline" in fl or ("update" in fl and "slides" in fl):
+            guideline_updates.append(
+                {
+                    "title": clean_ascii_punct(re.sub(r"\.pdf$", "", fname, flags=re.I).replace("_", " ")),
+                    "pdf_url": u,
+                }
+            )
+
+    sorted_coded = {code: _sort_newest_first(urls) for code, urls in coded_staff_reports.items()}
+    return ClassifiedHahcPagePdfs(
+        active_agenda_pdfs=_sort_newest_first(active_agenda_pdfs),
+        staff_reports=StaffReportCatalog(
+            coded=sorted_coded,
+            landmark=_sort_newest_first(landmark_staff_reports),
+        ),
+        guideline_updates=guideline_updates,
+        minutes_pdfs=minutes_pdfs,
+    )
 
 
 def normalize_addr_tokens(address: str) -> tuple[str, list[str]]:
@@ -671,34 +1095,11 @@ def main() -> None:
             if enc not in pdf_urls:
                 pdf_urls.append(enc)
 
-    # Identify active agenda folder (e.g., hahc_100826/)
-    active_packet_urls = [u for u in pdf_urls if "/hahc_" in u.lower()]
-    active_agenda_pdfs = [
-        u for u in active_packet_urls if "agenda" in u.lower()
-    ]
-    staff_report_lookup: dict[str, str] = {}
-    guideline_updates: list[dict] = []
-    for u in active_packet_urls:
-        fname = urllib.parse.unquote(u.split("/")[-1])
-        m = re.match(r"^(A\d{2})[_-]", fname, re.I)
-        if m:
-            staff_report_lookup[m.group(1).upper()] = u
-        elif "redline" in fname.lower() or "guideline" in fname.lower():
-            guideline_updates.append(
-                {
-                    "title": clean_ascii_punct(fname.replace(".pdf", "").replace("_", " ")),
-                    "pdf_url": u,
-                }
-            )
-
-    # Identify 2024, 2025, 2026 minutes PDFs (excluding Ethics Training)
-    minutes_pdfs: list[str] = []
-    for u in pdf_urls:
-        ul = u.lower()
-        if "ethics" in ul or "parkingmap" in ul:
-            continue
-        if ("/hahc_minutes/2026/" in ul or "/hahc_minutes/2025/" in ul or "/hahc_minutes/2024/" in ul or "minutes" in ul and "/hahc_" in ul):
-            minutes_pdfs.append(u)
+    classified = classify_hahc_page_pdf_urls(pdf_urls)
+    active_agenda_pdfs = classified.active_agenda_pdfs
+    staff_report_catalog = classified.staff_reports
+    guideline_updates = classified.guideline_updates
+    minutes_pdfs = classified.minutes_pdfs
 
     # Deduplicate same meeting date (prefer ACTION over DRAFT if both exist)
     by_date_pdf: dict[str, tuple[int, str, str]] = {}
@@ -709,7 +1110,7 @@ def main() -> None:
             print("  Skipping unreadable PDF:", u, exc)
             continue
         mdate = parse_meeting_date_from_url_or_text(u, txt)
-        if not mdate or not mdate.startswith(("2024-", "2025-", "2026-")):
+        if not _has_tracked_year(_ISO_DATE_YEAR_RE, mdate):
             continue
         prio = 2 if "action" in u.lower() else 1
         if mdate not in by_date_pdf or prio > by_date_pdf[mdate][0]:
@@ -726,7 +1127,7 @@ def main() -> None:
             current_cycle_date,
             current_agenda_url,
             is_active_agenda=True,
-            staff_report_lookup=staff_report_lookup,
+            staff_reports=staff_report_catalog,
         )
         print(f"Active HAHC Agenda ({current_cycle_date}): {len(ag_items)} items parsed")
         all_filings.extend(ag_items)
@@ -740,7 +1141,6 @@ def main() -> None:
             mdate,
             u,
             is_active_agenda=False,
-            staff_report_lookup={},
         )
         print(f"  Minutes {mdate}: {len(m_items)} items")
         all_filings.extend(m_items)
