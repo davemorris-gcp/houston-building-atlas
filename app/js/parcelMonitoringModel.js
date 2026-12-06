@@ -12,7 +12,7 @@
  *   recalculate automatically as filings arrive.
  */
 
-import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261204a";
+import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261206a";
 
 export { MONITORING_SCHEMA_CONTRACT };
 
@@ -290,11 +290,12 @@ export function normalizeHcad13(rawVal) {
   return base.padStart(13, "0");
 }
 
-export function parseDelimitedList(rawVal) {
+export function parseDelimitedList(rawVal, { splitArrayElements = false } = {}) {
   if (Array.isArray(rawVal)) {
-    return Array.from(
-      new Set(rawVal.map((v) => sanitizeMonitoringText(v)).filter(Boolean))
-    );
+    const items = splitArrayElements
+      ? rawVal.flatMap((v) => parseDelimitedList(v, { splitArrayElements: true }))
+      : rawVal.map((v) => sanitizeMonitoringText(v));
+    return Array.from(new Set(items.filter(Boolean)));
   }
   const s = sanitizeMonitoringText(rawVal);
   if (!s) return [];
@@ -519,20 +520,109 @@ function lookupAreaRecord(areasById, areaId) {
   if (Array.isArray(areasById)) {
     return areasById.find((a) => a && a.area_id === areaId) || null;
   }
-  if (typeof areasById === "object") return areasById[areaId] || null;
+  if (typeof areasById === "object") {
+    return Object.prototype.hasOwnProperty.call(areasById, areaId)
+      ? areasById[areaId] || null
+      : null;
+  }
   return null;
+}
+
+function normalizeAreaMatchKey(rawVal) {
+  const cleaned = sanitizeMonitoringText(rawVal)
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return "";
+  return cleaned
+    .replace(/^(?:GREATER|THE)\s+/, "")
+    .replace(/\s+AREA$/, "")
+    .trim();
+}
+
+/**
+ * Infer canonical `area_ids` from a parcel's Super Neighborhood or subdivision against
+ * `MONITORING_SCHEMA_CONTRACT.priorityAreaSeeds` (including contract-declared `aliases`)
+ * and hydrated `areasById` when no cloud `Parcels.area_ids` assignment has been stored yet.
+ */
+export function inferTrackedAreaIds({
+  superNeighborhood = "",
+  subdivisionName = "",
+  areasById = null,
+} = {}) {
+  const keysByAreaId = new Map();
+  const pushRec = (rec) => {
+    if (!rec || typeof rec !== "object") return;
+    const aid = sanitizeMonitoringText(rec.area_id || "");
+    if (!aid) return;
+    const labels = [rec.name, ...(Array.isArray(rec.aliases) ? rec.aliases : [])];
+    let keySet = keysByAreaId.get(aid);
+    for (const label of labels) {
+      const key = normalizeAreaMatchKey(label || "");
+      if (!key) continue;
+      if (!keySet) {
+        keySet = new Set();
+        keysByAreaId.set(aid, keySet);
+      }
+      keySet.add(key);
+    }
+  };
+  if (areasById instanceof Map) {
+    for (const rec of areasById.values()) pushRec(rec);
+  } else if (Array.isArray(areasById)) {
+    for (const rec of areasById) pushRec(rec);
+  } else if (areasById && typeof areasById === "object") {
+    for (const rec of Object.values(areasById)) pushRec(rec);
+  }
+  for (const seed of MONITORING_SCHEMA_CONTRACT.priorityAreaSeeds || []) {
+    pushRec(seed);
+  }
+  if (!keysByAreaId.size) return [];
+
+  const candidateTokens = [
+    ...parseDelimitedList(superNeighborhood, { splitArrayElements: true }),
+    ...parseDelimitedList(subdivisionName, { splitArrayElements: true }),
+  ];
+  const candidateKeys = new Set(candidateTokens.map(normalizeAreaMatchKey).filter(Boolean));
+  if (!candidateKeys.size) return [];
+
+  const matched = [];
+  for (const [areaId, keySet] of keysByAreaId.entries()) {
+    for (const ck of candidateKeys) {
+      if (keySet.has(ck)) {
+        matched.push(areaId);
+        break;
+      }
+    }
+  }
+  return matched;
+}
+
+export const CLEARED_AREA_IDS_SENTINEL = "none";
+
+export function isExplicitClearedAreaIds(areaIdsRaw = "") {
+  const tokens = parseDelimitedList(areaIdsRaw);
+  return tokens.length === 1 && tokens[0].toLowerCase() === CLEARED_AREA_IDS_SENTINEL;
+}
+
+function filterActiveAreaIds(areaIdsRaw = "") {
+  return parseDelimitedList(areaIdsRaw).filter(
+    (aid) => aid.toLowerCase() !== CLEARED_AREA_IDS_SENTINEL
+  );
 }
 
 /**
  * Aggregate multi-area rules across `parcel.area_ids`: highest `priority_status` rank
  * (`priority > candidate > standard`) and the most inclusive (`Math.max`) `age_rule_cutoff_year`.
+ * Explicit `CLEARED_AREA_IDS_SENTINEL` (`"none"`) tokens are treated as empty (outside tracked areas).
  */
 export function resolveEffectiveAreaContext(
   areaIdsRaw,
   areasById = null,
   defaultCutoffYear = MONITORING_SCHEMA_CONTRACT.defaultAgeCutoffYear
 ) {
-  const areaIds = parseDelimitedList(areaIdsRaw);
+  const areaIds = filterActiveAreaIds(areaIdsRaw);
   const ranks = MONITORING_SCHEMA_CONTRACT.enums.priorityStatusRanks;
   let bestStatus = "outside";
   let bestRank = 0;
@@ -579,6 +669,41 @@ export function resolveEffectiveAreaContext(
   };
 }
 
+export const DESIGNATION_PATTERNS = Object.freeze({
+  protectedLandmark: /\bprotected\s+landmark\b|\bplm\b/,
+  cityLandmark: /\bcity\s+landmark\b/,
+  cityHistoricDistrictExplicit: /\bcity\s+historic\s+district\b|\bcoh\s+historic\s+district\b/,
+  historicDistrictGeneric: /\bhistoric\s+district\b/,
+  potentialDistrict: /\bpotential\b/,
+  nrhpGeneric: /\bnational\s+register\b|\bnrhp\b/,
+  rthl: /\brecorded\s+texas\s+historic\s+landmark\b|\brthl\b/,
+  sal: /\bstate\s+antiquities\b|\bsal\b/,
+});
+
+export const PROTECTION_LEVEL_RANKS = Object.freeze({
+  none: 0,
+  limited: 1,
+  binding: 2,
+});
+
+/**
+ * Evaluate binding City of Houston Historic District patterns per delimited segment to prevent
+ * cross-segment bleed (e.g. NRHP or potential districts combined with binding districts).
+ * Keep in parity with `is_binding_historic_district_text` (parcel_monitoring_model.py) and
+ * `isBindingHistoricDistrictTextServer_` (apps_script/Code.cjs).
+ */
+export function isBindingHistoricDistrictText(rawText = "") {
+  const segments = parseDelimitedList(rawText).map((seg) => seg.toLowerCase());
+  return segments.some((seg) => {
+    if (DESIGNATION_PATTERNS.potentialDistrict.test(seg)) return false;
+    return (
+      DESIGNATION_PATTERNS.cityHistoricDistrictExplicit.test(seg) ||
+      (DESIGNATION_PATTERNS.historicDistrictGeneric.test(seg) &&
+        !DESIGNATION_PATTERNS.nrhpGeneric.test(seg))
+    );
+  });
+}
+
 /**
  * Classify municipal/statutory protection under COH Code of Ordinances Ch. 33:
  * - "binding": Protected Landmarks (PLM) and City of Houston Historic Districts require binding
@@ -598,18 +723,19 @@ export function classifyProtectionLevel(
   const s = sanitizeMonitoringText(designationSummary).toLowerCase();
   if (
     isProtectedLandmark ||
+    DESIGNATION_PATTERNS.protectedLandmark.test(s) ||
     inHistoricDistrict ||
-    /\bprotected\s+landmark\b|\bplm\b|\bcity\s+historic\s+district\b|\bcoh\s+historic\s+district\b/.test(s) ||
-    (/\bhistoric\s+district\b/.test(s) && !/\bnational\s+register\b|\bnrhp\b|\bpotential\b/.test(s))
+    isBindingHistoricDistrictText(s)
   ) {
     return "binding";
   }
   if (
     isCityLandmark ||
     isNrhp ||
-    /\bcity\s+landmark\b|\bnational\s+register\b|\bnrhp\b|\brecorded\s+texas\s+historic\s+landmark\b|\brthl\b|\bstate\s+antiquities\b|\bsal\b/.test(
-      s
-    )
+    DESIGNATION_PATTERNS.cityLandmark.test(s) ||
+    DESIGNATION_PATTERNS.nrhpGeneric.test(s) ||
+    DESIGNATION_PATTERNS.rthl.test(s) ||
+    DESIGNATION_PATTERNS.sal.test(s)
   ) {
     return "limited";
   }
@@ -629,7 +755,7 @@ export function computeContributingStatus(parcel = {}, areaContext = null) {
     areaContext ||
     resolveEffectiveAreaContext(parcel.area_ids, null, MONITORING_SCHEMA_CONTRACT.defaultAgeCutoffYear);
   const desig = sanitizeMonitoringText(parcel.designation_summary).toLowerCase();
-  const inDistrict = /\bhistoric\s+district\b/.test(desig);
+  const inDistrict = DESIGNATION_PATTERNS.historicDistrictGeneric.test(desig);
   if (!ctx.inTrackedArea && !inDistrict) {
     return "outside_area";
   }
@@ -813,37 +939,33 @@ export function advanceSweepThreatStage(parcel = {}, candidateStage = 0) {
   return Math.max(activePrev, activeCand);
 }
 
-/**
- * Deterministic Attention Level (`"act"` | `"watch"` | `"record"`) implementing Section 2.B:
- * - Stage `6` (`Outcome`) is strictly non-active (`1 <= threat_stage <= 5` bounds active threats).
- * - Binding COH Ch. 33 HAHC review (`protection_level === "binding"`) downgrades Stage `1..3`
- *   threats one notch from `"act"` to `"watch"`, while Stage `4..5` emergency bypasses stay `"act"`.
- * - Priority-area contributing buildings facing Stage `3..5` replats/splits elevate to `"watch"`
- *   unless closed or explicitly placed in `"recording_only"`.
- */
-export function computeAttentionLevel(
+function evaluateAttention(
   parcel = {},
   { asOfDateCst = "", nextHearingDateCst = "", areasById = null } = {}
 ) {
   const override = sanitizeMonitoringText(parcel.attention_override).toLowerCase();
   if (override && VALID_ATTENTION_SET.has(override)) {
-    return override;
+    return { level: override, explanation: `${override.toUpperCase()} (Staff override)` };
   }
 
   const advocacyStatus = sanitizeMonitoringText(parcel.advocacy_status).toLowerCase();
   const outcome = sanitizeMonitoringText(parcel.outcome).toLowerCase();
 
   if (advocacyStatus === "closed" || TERMINAL_OUTCOMES_SET.has(outcome)) {
-    return "record";
+    return {
+      level: "record",
+      explanation: `Record: Case closed${outcome ? ` (${outcome.replace(/_/g, " ")})` : ""}`,
+    };
   }
   if (advocacyStatus === "recording_only") {
-    return "record";
+    return { level: "record", explanation: "Record: Placed in Recording Only mode" };
   }
 
   const rawStage = Number(parcel.threat_stage);
-  const stage = Number.isFinite(rawStage) ? Math.trunc(rawStage) : 0;
+  const stage = Number.isFinite(rawStage) ? Math.max(0, Math.min(6, Math.trunc(rawStage))) : 0;
   const hasActiveStage = stage >= 1 && stage <= 5;
   const activeStage = hasActiveStage ? stage : 0;
+  const stageLabel = MONITORING_SCHEMA_CONTRACT.enums.threatStages[String(stage)] || "None";
 
   let hasUrgentHearing = false;
   if (stage !== 6 && asOfDateCst && nextHearingDateCst) {
@@ -865,6 +987,7 @@ export function computeAttentionLevel(
     sigConfirmed ||
     sigRecommended ||
     (revStatus === "needs_research" ? "needs_research" : "");
+  const effSigLabel = effSig.replace(/_/g, " ");
 
   const protection =
     sanitizeMonitoringText(parcel.protection_level).toLowerCase() ||
@@ -873,11 +996,26 @@ export function computeAttentionLevel(
   if (effSig === "high" || effSig === "moderate" || effSig === "needs_research") {
     if (hasActiveThreat) {
       if (protection === "binding" && activeStage <= 3) {
-        return "watch";
+        return {
+          level: "watch",
+          explanation:
+            activeStage >= 1
+              ? `Watch: Binding HAHC review moderates Stage ${activeStage} (${stageLabel})`
+              : `Watch: Binding HAHC review moderates upcoming hearing (${nextHearingDateCst})`,
+        };
       }
-      return "act";
+      return {
+        level: "act",
+        explanation:
+          activeStage === 0 && hasUrgentHearing
+            ? `Act: ${effSigLabel} significance + upcoming hearing (${nextHearingDateCst})`
+            : `Act: ${effSigLabel} significance + Stage ${activeStage} (${stageLabel})`,
+      };
     }
-    return "watch";
+    return {
+      level: "watch",
+      explanation: `Watch: ${effSigLabel} significance with no active threat filing yet`,
+    };
   }
 
   const areaCtx = resolveEffectiveAreaContext(parcel.area_ids, areasById);
@@ -885,77 +1023,61 @@ export function computeAttentionLevel(
     sanitizeMonitoringText(parcel.contributing_status).toLowerCase() ||
     computeContributingStatus(parcel, areaCtx);
 
+  if (protection === "binding" && contributing === "contributing" && hasActiveThreat) {
+    const bindingScopeLabel = isBindingHistoricDistrictText(parcel.designation_summary || "")
+      ? "in binding COH Historic District"
+      : "with binding Ch. 33 protection";
+    if (activeStage >= 4) {
+      return {
+        level: "act",
+        explanation: `Act: Contributing parcel ${bindingScopeLabel} facing Stage ${activeStage} (${stageLabel})`,
+      };
+    }
+    return {
+      level: "watch",
+      explanation:
+        activeStage >= 1
+          ? `Watch: Contributing parcel ${bindingScopeLabel} facing Stage ${activeStage} (${stageLabel})`
+          : `Watch: Contributing parcel ${bindingScopeLabel} with upcoming hearing (${nextHearingDateCst})`,
+    };
+  }
+
   if (
     areaCtx.priorityStatus === "priority" &&
     contributing === "contributing" &&
     activeStage >= 3 &&
     activeStage <= 5
   ) {
-    return "watch";
+    return {
+      level: "watch",
+      explanation: `Watch: Contributing parcel in Priority Area facing Stage ${activeStage} (${stageLabel})`,
+    };
   }
 
-  return "record";
+  return {
+    level: "record",
+    explanation: "Record: Logged for citywide survey and neighborhood metrics",
+  };
 }
 
-export function explainAttentionLevel(
-  parcel = {},
-  { asOfDateCst = "", nextHearingDateCst = "", areasById = null } = {}
-) {
-  const level = computeAttentionLevel(parcel, { asOfDateCst, nextHearingDateCst, areasById });
-  const override = sanitizeMonitoringText(parcel.attention_override).toLowerCase();
-  if (override && VALID_ATTENTION_SET.has(override)) {
-    return `${level.toUpperCase()} (Staff override)`;
-  }
-  const adv = sanitizeMonitoringText(parcel.advocacy_status).toLowerCase();
-  const outcome = sanitizeMonitoringText(parcel.outcome).toLowerCase();
-  if (adv === "closed" || TERMINAL_OUTCOMES_SET.has(outcome)) {
-    return `Record: Case closed${outcome ? ` (${outcome.replace(/_/g, " ")})` : ""}`;
-  }
-  if (adv === "recording_only") {
-    return "Record: Placed in Recording Only mode";
-  }
-  const stage = Math.max(0, Math.min(6, Math.trunc(Number(parcel.threat_stage) || 0)));
-  const activeStage = stage >= 1 && stage <= 5 ? stage : 0;
-  const stageLabel = MONITORING_SCHEMA_CONTRACT.enums.threatStages[String(stage)] || "None";
-  let hasUrgentHearing = false;
-  if (stage !== 6 && asOfDateCst && nextHearingDateCst) {
-    const deltaDays = calendarDaysBetween(asOfDateCst, nextHearingDateCst);
-    hasUrgentHearing =
-      deltaDays !== null &&
-      deltaDays >= 0 &&
-      deltaDays <= MONITORING_SCHEMA_CONTRACT.hearingUrgentWindowDays;
-  }
-  const sig =
-    sanitizeMonitoringText(parcel.significance_level) ||
-    sanitizeMonitoringText(parcel.recommended_significance) ||
-    (sanitizeMonitoringText(parcel.review_status) === "needs_research" ? "needs research" : "unreviewed");
-  const prot =
-    sanitizeMonitoringText(parcel.protection_level) ||
-    classifyProtectionLevel(parcel.designation_summary || "");
+/**
+ * Deterministic Attention Level (`"act"` | `"watch"` | `"record"`) implementing Section 2.B:
+ * - Stage `6` (`Outcome`) is strictly non-active (`1 <= threat_stage <= 5` bounds active threats).
+ * - Binding COH Ch. 33 HAHC review (`protection_level === "binding"`) downgrades Stage `1..3`
+ *   threats on rated parcels one notch from `"act"` to `"watch"`, while Stage `4..5` emergency
+ *   bypasses stay `"act"`.
+ * - Unreviewed contributing parcels inside binding COH Historic Districts facing an active threat
+ *   escalate to `"act"` at Stage `4..5` and `"watch"` at Stage `0..3` (evaluated before Priority
+ *   Area rules so overlapping Priority Area + Historic District Stage `4..5` threats stay `"act"`).
+ * - Priority-area contributing buildings facing Stage `3..5` replats/splits elevate to `"watch"`
+ *   unless closed or explicitly placed in `"recording_only"`.
+ */
+export function computeAttentionLevel(parcel = {}, opts = {}) {
+  return evaluateAttention(parcel, opts).level;
+}
 
-  if (level === "act") {
-    if (activeStage === 0 && hasUrgentHearing) {
-      return `Act: ${sig.replace(/_/g, " ")} significance + upcoming hearing (${nextHearingDateCst})`;
-    }
-    return `Act: ${sig.replace(/_/g, " ")} significance + Stage ${activeStage} (${stageLabel})`;
-  }
-  if (level === "watch") {
-    if (
-      (sig === "high" || sig === "moderate" || sig === "needs research") &&
-      prot === "binding" &&
-      (activeStage >= 1 || hasUrgentHearing) &&
-      activeStage <= 3
-    ) {
-      return activeStage >= 1
-        ? `Watch: Binding HAHC review moderates Stage ${activeStage} (${stageLabel})`
-        : `Watch: Binding HAHC review moderates upcoming hearing (${nextHearingDateCst})`;
-    }
-    if (sig === "high" || sig === "moderate" || sig === "needs research") {
-      return `Watch: ${sig} significance with no active threat filing yet`;
-    }
-    return `Watch: Contributing parcel in Priority Area facing Stage ${activeStage} (${stageLabel})`;
-  }
-  return `Record: Logged for citywide survey and neighborhood metrics`;
+export function explainAttentionLevel(parcel = {}, opts = {}) {
+  return evaluateAttention(parcel, opts).explanation;
 }
 
 /**
@@ -1267,8 +1389,9 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
     address: raw.primary_address || raw.address || "",
     name: raw.building_name || "",
   });
-  const areaIds = parseDelimitedList(raw.area_ids);
-  const areaCtx = resolveEffectiveAreaContext(areaIds, areasById);
+  const isClearedAreas = isExplicitClearedAreaIds(raw.area_ids);
+  const activeAreaIds = filterActiveAreaIds(raw.area_ids);
+  const areaCtx = resolveEffectiveAreaContext(activeAreaIds, areasById);
 
   const reviewStatusRaw = sanitizeMonitoringText(raw.review_status).toLowerCase();
   const reviewStatus = VALID_REVIEW_STATUS_SET.has(reviewStatusRaw)
@@ -1333,7 +1456,7 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
     year_built: yrNum || (isExplicitClearedYear ? CLEARED_YEAR_BUILT_SENTINEL : ""),
     hcad_year_built: hcadYrNum || "",
     subdivision_name: sanitizeMonitoringText(raw.subdivision_name || ""),
-    area_ids: areaIds.join("; "),
+    area_ids: activeAreaIds.length > 0 ? activeAreaIds.join("; ") : isClearedAreas ? CLEARED_AREA_IDS_SENTINEL : "",
     owner_of_record: sanitizeMonitoringText(raw.owner_of_record || ""),
     land_use_class: sanitizeMonitoringText(raw.land_use_class || ""),
     review_status: reviewStatus,
@@ -1368,8 +1491,68 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
 }
 
 /**
+ * Resolve merged `area_ids` across existing parcel state, incoming patch, and Priority Area
+ * neighborhood/subdivision inference in one pure helper:
+ * - Pipeline sweeps (`preserveExistingOverPatch: true`) keep existing curated `area_ids`
+ *   (including explicit `CLEARED_AREA_IDS_SENTINEL = "none"`) first and ignore `replaceAreaIds`.
+ * - Staff/Screener upserts (`preserveExistingOverPatch: false`) prefer a non-empty incoming
+ *   `patchAreaIds`, falling back to `existingAreaIds` (preserving `"none"` so subsequent unrelated
+ *   saves never resurrect exited Priority Areas from `subdivision_name`).
+ * - Explicit replacement (`replaceAreaIds === true` with `!preserveExistingOverPatch`) suppresses
+ *   both `existingAreaIds` and `existingSubdivisionName`, recomputing strictly from `patchAreaIds`,
+ *   `superNeighborhood`, and `patchSubdivisionName`, and returning `CLEARED_AREA_IDS_SENTINEL`
+ *   (`"none"`) when no tracked area matches so future saves and daily sweeps keep the exit durable.
+ */
+export function resolveMergedAreaIds({
+  existingAreaIds = "",
+  patchAreaIds = "",
+  superNeighborhood = "",
+  existingSubdivisionName = "",
+  patchSubdivisionName = "",
+  areasById = null,
+  preserveExistingOverPatch = false,
+  replaceAreaIds = false,
+} = {}) {
+  const effectiveReplace = Boolean(!preserveExistingOverPatch && replaceAreaIds === true);
+  const existingIsCleared = !effectiveReplace && isExplicitClearedAreaIds(existingAreaIds);
+  const patchIsCleared = isExplicitClearedAreaIds(patchAreaIds);
+  const cleanExisting =
+    effectiveReplace || existingIsCleared ? "" : filterActiveAreaIds(existingAreaIds).join("; ");
+  const cleanPatch = patchIsCleared ? "" : filterActiveAreaIds(patchAreaIds).join("; ");
+  if (preserveExistingOverPatch) {
+    if (existingIsCleared) return CLEARED_AREA_IDS_SENTINEL;
+    if (cleanExisting) return cleanExisting;
+    if (patchIsCleared) return CLEARED_AREA_IDS_SENTINEL;
+    if (cleanPatch) return cleanPatch;
+  } else {
+    if (cleanPatch) return cleanPatch;
+    if (patchIsCleared) return CLEARED_AREA_IDS_SENTINEL;
+    if (cleanExisting) return cleanExisting;
+    if (existingIsCleared) return CLEARED_AREA_IDS_SENTINEL;
+  }
+  const cleanPatchSub = sanitizeMonitoringText(patchSubdivisionName || "");
+  const cleanExistingSub = effectiveReplace
+    ? ""
+    : sanitizeMonitoringText(existingSubdivisionName || "");
+  const effectiveSub = cleanPatchSub || cleanExistingSub;
+  const inferred = inferTrackedAreaIds({
+    superNeighborhood,
+    subdivisionName: effectiveSub,
+    areasById,
+  });
+  if (inferred.length > 0) return inferred.join("; ");
+  return effectiveReplace ? CLEARED_AREA_IDS_SENTINEL : "";
+}
+
+/**
  * Column-partitioned row merger preventing concurrent daily sweeps (`actorRole === "pipeline"`)
  * or `Screener` recommendations from clobbering `Staff`-confirmed parcel judgments.
+ *
+ * For human merges (`actorRole` in `["screener", "staff"]`), passing
+ * `patch.replace_area_ids === true` invokes replacement semantics in `resolveMergedAreaIds`:
+ * both `existingParcel.area_ids` and `existingParcel.subdivision_name` are suppressed so exiting
+ * a Priority Area clears stale tracked areas and recomputes cleanly from the incoming patch alone.
+ * Pipeline sweeps always ignore `replace_area_ids`.
  */
 export function mergeParcelAndDecisionConcurrent({
   existingParcel = null,
@@ -1420,6 +1603,15 @@ export function mergeParcelAndDecisionConcurrent({
         }
       }
     }
+    mergedRaw.area_ids = resolveMergedAreaIds({
+      existingAreaIds: baseParcel.area_ids || "",
+      patchAreaIds: patch.area_ids || "",
+      superNeighborhood: patch.super_neighborhood || patch.neighborhood || "",
+      existingSubdivisionName: baseParcel.subdivision_name || "",
+      patchSubdivisionName: patch.subdivision_name || "",
+      areasById,
+      preserveExistingOverPatch: Boolean(existingParcel),
+    });
     mergedRaw.updated_at = ts;
     const nextParcel = normalizeParcelRecord(mergedRaw, {
       asOfDateCst: asOfDateCst || toChicagoCalendarDate(ts),
@@ -1557,11 +1749,26 @@ export function mergeParcelAndDecisionConcurrent({
         ([k, v]) =>
           v !== undefined &&
           !STAFF_ONLY_DECISION_COLS.has(k) &&
-          !SCREENER_DECISION_COLS.has(k)
+          !SCREENER_DECISION_COLS.has(k) &&
+          k !== "area_ids" &&
+          k !== "replace_area_ids"
       )
     ),
     parcel_id: nextDecision.parcel_id || baseParcel.parcel_id || patch.parcel_id || "",
     hcad_num: nextDecision.hcad_num || baseParcel.hcad_num || "",
+    ...(!existingParcel && patch.threat_stage === undefined && nextDecision.latest_app_no
+      ? { threat_stage: 3 }
+      : {}),
+    area_ids: resolveMergedAreaIds({
+      existingAreaIds: baseParcel.area_ids || "",
+      patchAreaIds: patch.area_ids || "",
+      superNeighborhood: patch.super_neighborhood || patch.neighborhood || "",
+      existingSubdivisionName: baseParcel.subdivision_name || "",
+      patchSubdivisionName: patch.subdivision_name || "",
+      areasById,
+      preserveExistingOverPatch: false,
+      replaceAreaIds: patch.replace_area_ids === true,
+    }),
     review_status: nextDecision.review_status,
     recommended_significance: nextDecision.recommended_significance,
     significance_level: nextDecision.significance_level,

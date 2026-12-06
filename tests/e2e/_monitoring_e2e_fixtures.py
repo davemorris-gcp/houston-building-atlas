@@ -175,7 +175,17 @@ def make_smoke_monitoring_webhook(
             return
         payload = json.loads(route.request.post_data or "{}")
         act = payload.get("action") or ""
-        if act == "pull_monitoring_state":
+        if act == "verify_admin":
+            resp = {
+                "ok": True,
+                "authorized": True,
+                "role": "staff",
+                "email": str(payload.get("email") or "staff@preservation.example.org"),
+                "displayLabel": "Preservation Staff",
+                "supportsRoamingSync": True,
+                "supportsPhase1Monitoring": True,
+            }
+        elif act == "pull_monitoring_state":
             resp: dict[str, Any] = {
                 "ok": True,
                 "authorized": True,
@@ -533,12 +543,15 @@ def setup_smoke_monitoring_page(
     *,
     agenda_mutator: Any = None,
     extra_seed_props: list[dict[str, Any]] | None = None,
+    extra_parcels_by_id: dict[str, dict[str, Any]] | None = None,
     delay_curated_overrides: bool = False,
     curated_overrides: dict[str, Any] | None = None,
+    seed_auth: bool = True,
 ) -> dict[str, Any]:
-    """Seed storage-only staff auth, synthetic 2-cycle Agenda fixture, empty static public/data
-    stubs, stateful Code.cjs-parity webhook, and per-HCAD synthetic ArcGIS mock."""
-    seed_staff_auth_in_browser_storage(page)
+    """Seed optional storage-only staff auth, synthetic 2-cycle Agenda fixture, empty static
+    public/data stubs, stateful Code.cjs-parity webhook, and per-HCAD synthetic ArcGIS mock."""
+    if seed_auth:
+        seed_staff_auth_in_browser_storage(page)
     seed_props = [
         {
             "id": "smoke-wl-2",
@@ -619,6 +632,9 @@ def setup_smoke_monitoring_page(
                 "threat_stage": 2,
             }
         )
+    if extra_parcels_by_id:
+        for ep_id, ep_raw in extra_parcels_by_id.items():
+            parcels_by_id[ep_id] = pmm.normalize_parcel_record(ep_raw)
 
     saved_parcel_patches: list[dict[str, Any]] = []
     saved_watch_dossiers: list[dict[str, Any]] = []
@@ -682,18 +698,22 @@ def setup_smoke_monitoring_page(
         )
 
     page.add_init_script("window.print = () => {};")
-    with page.expect_response(
-        lambda resp: "script.google.com/macros" in resp.url
-        and resp.request.method == "POST"
-        and '"pull_monitoring_state"' in (resp.request.post_data or ""),
-        timeout=15000,
-    ):
+    if seed_auth:
+        with page.expect_response(
+            lambda resp: "script.google.com/macros" in resp.url
+            and resp.request.method == "POST"
+            and '"pull_monitoring_state"' in (resp.request.post_data or ""),
+            timeout=15000,
+        ):
+            page.goto(f"{atlas_base_url}/plat-monitor.html?mode=agenda", wait_until="domcontentloaded")
+        page.wait_for_selector("#app:not(.hidden)", timeout=15000)
+        page.wait_for_function(
+            "() => document.documentElement.dataset.monitoringHydrated === '1'",
+            timeout=15000,
+        )
+    else:
         page.goto(f"{atlas_base_url}/plat-monitor.html?mode=agenda", wait_until="domcontentloaded")
-    page.wait_for_selector("#app:not(.hidden)", timeout=15000)
-    page.wait_for_function(
-        "() => document.documentElement.dataset.monitoringHydrated === '1'",
-        timeout=15000,
-    )
+        page.wait_for_selector("#app:not(.hidden)", timeout=15000)
     page.wait_for_selector('#tabs [data-g="all"]', timeout=15000)
     page.locator("#list .row, #list .list-empty").first.wait_for(
         state="attached", timeout=15000
@@ -708,4 +728,53 @@ def setup_smoke_monitoring_page(
         "saved_staff_records": saved_staff_records,
         "held_override_routes": held_override_routes,
         "next_server_iso": next_server_iso,
+    }
+
+
+def setup_real_committed_data_monitoring_page(
+    page: Any,
+    atlas_base_url: str,
+    *,
+    watchlist_by_id: dict[str, dict[str, Any]] | None = None,
+    parcels_by_id: dict[str, dict[str, Any]] | None = None,
+    viewport: tuple[int, int] = (1440, 900),
+) -> dict[str, Any]:
+    """Boot plat-monitor.html against the real committed public/data/* bundle with shared
+    Code.cjs-parity webhook mocks, external tile aborts, and hydrated staff auth."""
+    seed_staff_auth_in_browser_storage(page)
+    next_iso = make_monotonic_utc_clock()
+    wl_map: dict[str, dict[str, Any]] = dict(watchlist_by_id) if watchlist_by_id else {}
+    parcel_map: dict[str, dict[str, Any]] = dict(parcels_by_id) if parcels_by_id else {}
+    saved_parcel_patches: list[dict[str, Any]] = []
+    saved_watch_dossiers: list[dict[str, Any]] = []
+    saved_staff_records: list[dict[str, Any]] = []
+    webhook = make_smoke_monitoring_webhook(
+        parcels_by_id=parcel_map,
+        decisions_by_id={},
+        watchlist_by_id=wl_map,
+        staff_strategy_by_id={},
+        saved_parcel_patches=saved_parcel_patches,
+        saved_watch_dossiers=saved_watch_dossiers,
+        saved_staff_records=saved_staff_records,
+        next_server_iso=next_iso,
+    )
+    page.route("**/script.google.com/macros/**", webhook)
+    page.route("**/script.googleusercontent.com/**", webhook)
+    page.route("**://*.tile.openstreetmap.org/**", lambda r: r.abort())
+    page.route("**://server.arcgisonline.com/**", lambda r: r.abort())
+    page.set_viewport_size({"width": viewport[0], "height": viewport[1]})
+    page.goto(f"{atlas_base_url}/plat-monitor.html?mode=agenda", wait_until="domcontentloaded")
+    page.wait_for_selector("#app:not(.hidden)", timeout=20000)
+    page.wait_for_function(
+        "() => document.documentElement.dataset.monitoringHydrated === '1'",
+        timeout=15000,
+    )
+    page.wait_for_selector("#list .row", timeout=20000)
+    return {
+        "parcels_by_id": parcel_map,
+        "watchlist_by_id": wl_map,
+        "saved_parcel_patches": saved_parcel_patches,
+        "saved_watch_dossiers": saved_watch_dossiers,
+        "saved_staff_records": saved_staff_records,
+        "next_server_iso": next_iso,
     }

@@ -410,6 +410,142 @@
       "asOfDateCst": "2026-11-23",
       "nextHearingDateCst": "",
       "expectedAttention": "record"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_contributing_stage3_is_watch",
+      "parcel": {
+        "parcel_id": "0530390000003",
+        "year_built": 1923,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 3,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "2026-12-03",
+      "expectedAttention": "watch"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_contributing_stage0_urgent_hearing_is_watch",
+      "parcel": {
+        "parcel_id": "0530390000010",
+        "year_built": 1923,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 0,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "2026-12-03",
+      "expectedAttention": "watch"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_contributing_stage4_is_act",
+      "parcel": {
+        "parcel_id": "0530390000011",
+        "year_built": 1923,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 4,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "",
+      "expectedAttention": "act"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_contributing_stage5_is_act",
+      "parcel": {
+        "parcel_id": "0530390000004",
+        "year_built": 1923,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 5,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "",
+      "expectedAttention": "act"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_in_priority_area_stage5_is_act",
+      "parcel": {
+        "parcel_id": "0530390000005",
+        "year_built": 1925,
+        "area_ids": "area:priority:third_ward",
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 5,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "",
+      "expectedAttention": "act"
+    },
+    {
+      "id": "att_needs_research_stage0_watch",
+      "parcel": {
+        "parcel_id": "0530390000006",
+        "year_built": 1938,
+        "review_status": "assessed",
+        "significance_level": "needs_research",
+        "protection_level": "none",
+        "threat_stage": 0,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "",
+      "expectedAttention": "watch"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_vacant_non_contributing_is_record",
+      "parcel": {
+        "parcel_id": "0051290000009",
+        "year_built": 0,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 3,
+        "advocacy_status": "monitoring",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "",
+      "expectedAttention": "record"
+    },
+    {
+      "id": "att_unreviewed_binding_hd_contributing_recording_only_is_record",
+      "parcel": {
+        "parcel_id": "0530390000005",
+        "year_built": 1923,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 3,
+        "advocacy_status": "recording_only",
+        "outcome": ""
+      },
+      "asOfDateCst": "2026-11-23",
+      "nextHearingDateCst": "",
+      "expectedAttention": "record"
     }
   ],
   "chicagoDateVectors": [
@@ -593,6 +729,243 @@
         "attention_level": "record"
       },
       "expectedDerivedTier": "4"
+    }
+  ],
+  "areaInferenceVectors": [
+    {
+      "id": "area_inf_greater_third_ward",
+      "superNeighborhood": "GREATER THIRD WARD",
+      "subdivisionName": "",
+      "expectedAreaIds": ["area:priority:third_ward"]
+    },
+    {
+      "id": "area_inf_acres_home_comma_alias",
+      "superNeighborhood": "ACRES HOME,Acres Home",
+      "subdivisionName": "",
+      "expectedAreaIds": ["area:priority:acres_homes"]
+    },
+    {
+      "id": "area_inf_greater_fifth_ward",
+      "superNeighborhood": "GREATER FIFTH WARD",
+      "subdivisionName": "",
+      "expectedAreaIds": ["area:priority:fifth_ward"]
+    },
+    {
+      "id": "area_inf_sunnyside",
+      "superNeighborhood": "SUNNYSIDE",
+      "subdivisionName": "",
+      "expectedAreaIds": ["area:priority:sunnyside"]
+    },
+    {
+      "id": "area_inf_independence_heights",
+      "superNeighborhood": "INDEPENDENCE HEIGHTS",
+      "subdivisionName": "",
+      "expectedAreaIds": ["area:priority:independence_heights"]
+    },
+    {
+      "id": "area_inf_greater_heights_not_priority",
+      "superNeighborhood": "GREATER HEIGHTS",
+      "subdivisionName": "",
+      "expectedAreaIds": []
+    },
+    {
+      "id": "area_inf_second_ward_not_priority",
+      "superNeighborhood": "SECOND WARD",
+      "subdivisionName": "",
+      "expectedAreaIds": []
+    },
+    {
+      "id": "area_inf_subdivision_fallback",
+      "superNeighborhood": "",
+      "subdivisionName": "SUNNYSIDE",
+      "expectedAreaIds": ["area:priority:sunnyside"]
+    },
+    {
+      "id": "area_inf_hydrated_areas_without_aliases_still_uses_contract_alias",
+      "superNeighborhood": "ACRES HOME",
+      "subdivisionName": "",
+      "useSuiteAreasById": true,
+      "expectedAreaIds": ["area:priority:acres_homes"]
+    }
+  ],
+  "protectionVectors": [
+    {
+      "id": "prot_plm_binding",
+      "designationSummary": "Protected Landmark (Allen-Paul House)",
+      "expectedProtection": "binding"
+    },
+    {
+      "id": "prot_coh_hd_binding",
+      "designationSummary": "City historic district (Old Sixth Ward)",
+      "expectedProtection": "binding"
+    },
+    {
+      "id": "prot_nrhp_district_limited",
+      "designationSummary": "National Register Historic District",
+      "expectedProtection": "limited"
+    },
+    {
+      "id": "prot_potential_hd_none",
+      "designationSummary": "Potential Historic District",
+      "expectedProtection": "none"
+    },
+    {
+      "id": "prot_potential_city_hd_none",
+      "designationSummary": "Potential City Historic District (Eastwood)",
+      "expectedProtection": "none"
+    },
+    {
+      "id": "prot_potential_coh_hd_none",
+      "designationSummary": "Potential COH Historic District",
+      "expectedProtection": "none"
+    },
+    {
+      "id": "prot_city_hd_slash_nrhp_binding",
+      "designationSummary": "City Historic District / National Register",
+      "expectedProtection": "binding"
+    },
+    {
+      "id": "prot_codesig_nrhp_comma_hd_binding",
+      "designationSummary": "National Register (individual), Heights Historic District",
+      "expectedProtection": "binding"
+    },
+    {
+      "id": "prot_codesig_nrhp_semicolon_hd_binding",
+      "designationSummary": "National Register (individual); Heights Historic District",
+      "expectedProtection": "binding"
+    },
+    {
+      "id": "prot_city_landmark_limited",
+      "designationSummary": "City Landmark",
+      "expectedProtection": "limited"
+    },
+    {
+      "id": "prot_good_brick_none",
+      "designationSummary": "Good Brick Award",
+      "expectedProtection": "none"
+    }
+  ],
+  "areaMergeVectors": [
+    {
+      "id": "area_merge_replace_true_clears_existing_priority",
+      "existingAreaIds": "area:priority:acres_homes",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": true,
+      "expectedAreaIds": "none"
+    },
+    {
+      "id": "area_merge_replace_false_preserves_existing_priority",
+      "existingAreaIds": "area:priority:acres_homes",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": false,
+      "expectedAreaIds": "area:priority:acres_homes"
+    },
+    {
+      "id": "area_merge_replace_string_false_is_not_truthy_replace",
+      "existingAreaIds": "area:priority:acres_homes",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": "false",
+      "expectedAreaIds": "area:priority:acres_homes"
+    },
+    {
+      "id": "area_merge_pipeline_preserve_existing_beats_replace_true",
+      "existingAreaIds": "area:priority:acres_homes",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": true,
+      "replaceAreaIds": true,
+      "expectedAreaIds": "area:priority:acres_homes"
+    },
+    {
+      "id": "area_merge_replace_true_infers_new_priority_area",
+      "existingAreaIds": "area:priority:acres_homes",
+      "patchAreaIds": "",
+      "superNeighborhood": "GREATER THIRD WARD",
+      "existingSubdivisionName": "",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": true,
+      "expectedAreaIds": "area:priority:third_ward"
+    },
+    {
+      "id": "area_merge_replace_true_suppresses_existing_priority_subdivision",
+      "existingAreaIds": "area:priority:sunnyside",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "Sunnyside",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": true,
+      "expectedAreaIds": "none"
+    },
+    {
+      "id": "area_merge_replace_false_falls_back_to_existing_priority_subdivision",
+      "existingAreaIds": "",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "Sunnyside",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": false,
+      "expectedAreaIds": "area:priority:sunnyside"
+    },
+    {
+      "id": "area_merge_replace_true_honors_patch_priority_subdivision",
+      "existingAreaIds": "area:priority:acres_homes",
+      "patchAreaIds": "",
+      "superNeighborhood": "Midtown",
+      "existingSubdivisionName": "Acres Home",
+      "patchSubdivisionName": "Sunnyside",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": true,
+      "expectedAreaIds": "area:priority:sunnyside"
+    },
+    {
+      "id": "area_merge_pipeline_preserves_explicit_cleared_none_sentinel",
+      "existingAreaIds": "none",
+      "patchAreaIds": "",
+      "superNeighborhood": "GREATER THIRD WARD",
+      "existingSubdivisionName": "Sunnyside",
+      "patchSubdivisionName": "Sunnyside",
+      "preserveExistingOverPatch": true,
+      "replaceAreaIds": false,
+      "expectedAreaIds": "none"
+    },
+    {
+      "id": "area_merge_human_unrelated_save_preserves_explicit_cleared_none_sentinel",
+      "existingAreaIds": "none",
+      "patchAreaIds": "",
+      "superNeighborhood": "GREATER THIRD WARD",
+      "existingSubdivisionName": "Sunnyside",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": false,
+      "expectedAreaIds": "none"
+    },
+    {
+      "id": "area_merge_human_reentry_overrides_cleared_none_sentinel",
+      "existingAreaIds": "none",
+      "patchAreaIds": "area:priority:third_ward",
+      "superNeighborhood": "GREATER THIRD WARD",
+      "existingSubdivisionName": "Sunnyside",
+      "patchSubdivisionName": "",
+      "preserveExistingOverPatch": false,
+      "replaceAreaIds": false,
+      "expectedAreaIds": "area:priority:third_ward"
     }
   ]
 }

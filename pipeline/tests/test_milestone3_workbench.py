@@ -31,6 +31,7 @@ from typing import Any
 
 import pytest
 
+from tests._apps_script_node_runner import check_apps_script_syntax, run_apps_script_probe
 from atlas_pipeline.audit_historical_accuracy import build_historical_audit_queue_payload
 from atlas_pipeline.schema import (
     FIELD_SURVEY_CONDITION_RATINGS,
@@ -1253,25 +1254,16 @@ def test_post_review_apps_script_formula_hardening_and_survey_merge_guards(tmp_p
     assert "sanitizeSheetFormulaPrefix_(citationStr)" in APPS_SCRIPT_CODE
     assert "payload.review_status" not in APPS_SCRIPT_CODE
 
-    apps_js_file = tmp_path / "Code.gs.js"
-    apps_js_file.write_text(APPS_SCRIPT_CODE, encoding="utf-8")
-    node_bin = shutil.which("node") or "node"
-    syntax_res = subprocess.run([node_bin, "--check", str(apps_js_file)], capture_output=True, text=True, check=False)
+    syntax_res = check_apps_script_syntax(APPS_SCRIPT_CODE)
     assert syntax_res.returncode == 0, syntax_res.stderr
-    runtime_probe = subprocess.run(
-        [
-            node_bin,
-            "-e",
-            APPS_SCRIPT_CODE
-            + "\nconst assert = require('assert');"
-            + "\nassert.strictEqual(sanitizeSheetFormulaPrefix_('=B6'), \"'=B6\");"
-            + "\nassert.strictEqual(sanitizeSheetFormulaPrefix_(\"'''=B6\"), \"'=B6\");"
-            + "\nconst obj = extractBalancedTagJson_('note [FIELD_SURVEY_JSON:{\"survey_id\":\"S1\",\"address\":\"100 \\\\\"A\\\\\" St\"}]', '[FIELD_SURVEY_JSON:');"
-            + "\nassert.strictEqual(obj.survey_id, 'S1');"
-            + "\nassert.strictEqual(obj.address, '100 \"A\" St');",
-        ],
-        capture_output=True,
-        text=True,
+    runtime_probe = run_apps_script_probe(
+        APPS_SCRIPT_CODE,
+        "const assert = require('assert');\n"
+        "assert.strictEqual(sanitizeSheetFormulaPrefix_('=B6'), \"'=B6\");\n"
+        "assert.strictEqual(sanitizeSheetFormulaPrefix_(\"'''=B6\"), \"'=B6\");\n"
+        "const obj = extractBalancedTagJson_('note [FIELD_SURVEY_JSON:{\"survey_id\":\"S1\",\"address\":\"100 \\\\\"A\\\\\" St\"}]', '[FIELD_SURVEY_JSON:');\n"
+        "assert.strictEqual(obj.survey_id, 'S1');\n"
+        "assert.strictEqual(obj.address, '100 \"A\" St');\n",
         check=False,
     )
     assert runtime_probe.returncode == 0, runtime_probe.stderr

@@ -265,6 +265,7 @@ export const MONITORING_SCHEMA_CONTRACT = Object.freeze({
     {
       area_id: "area:priority:acres_homes",
       name: "Acres Homes",
+      aliases: ["Acres Home"],
       area_type: "neighborhood",
       priority_status: "priority",
       age_rule_cutoff_year: 1976,

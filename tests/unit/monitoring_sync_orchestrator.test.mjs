@@ -8,6 +8,11 @@ import {
 import { reconcileReviewYearFromCloudParcel } from "../../app/js/yearBuiltStateHelpers.js";
 import { resolveEffectiveParcelAssessment } from "../../app/js/monitoringWorkbenchUi.js";
 import {
+  planWatchlistOnlyCloudParcelPatch,
+  resolveSafeAgendaCloudPatchYear,
+  resolveSafeParcelCloudWriteFields,
+} from "../../app/js/parcelCloudWritePolicy.js";
+import {
   applyAgendaConfirmToReviewAndWatchProperty,
   applyAgendaDowngradeReviewState,
   applyAgendaFlushedYearToWatchProperty,
@@ -19,10 +24,8 @@ import {
   mintUniqueWatchlistId,
   planCloudHydrationReviewHcad,
   planWatchlistHcadReassignment,
-  planWatchlistOnlyCloudParcelPatch,
+  reconcileParcelSyncSettlement,
   resolveOverridePublishWatchContext,
-  resolveSafeAgendaCloudPatchYear,
-  resolveSafeAgendaCloudPrimaryAddress,
   shouldKeepLinkedWatchlistOnTier3,
   syncWatchlistPropertySaveToCycles,
   syncWatchlistTierOnlyToCycles,
@@ -1548,7 +1551,7 @@ test("override publishes isolate non-campus Watchlist dossiers, multi-HCAD Agend
         rawCloudParcel: null,
       },
     });
-    assert.equal(unhydratedVacantPlan.patchPayload.year_built, 1920);
+    assert.equal("year_built" in unhydratedVacantPlan.patchPayload, false);
   });
 });
 
@@ -1657,7 +1660,7 @@ test("resolveSafeAgendaCloudPatchYear advances past a demolished narrower cloud 
   );
 });
 
-test("resolveSafeAgendaCloudPrimaryAddress preserves shared CAMPUS/multi-HCAD cloud addresses and prefers cloud over unverified atlas", () => {
+test("resolveSafeParcelCloudWriteFields preserves shared CAMPUS/multi-HCAD cloud addresses and prefers cloud over unverified atlas", () => {
   const campusCloud = {
     parcel_id: "CAMPUS:ST_LUKE",
     hcad_num: "0111111111111",
@@ -1665,11 +1668,11 @@ test("resolveSafeAgendaCloudPrimaryAddress preserves shared CAMPUS/multi-HCAD cl
     primary_address: "3471 Westheimer Rd",
   };
   assert.equal(
-    resolveSafeAgendaCloudPrimaryAddress({
+    resolveSafeParcelCloudWriteFields({
       platItem: { app: "2026-9501", hcad: "0222222222222", atlas: { primaryAddress: "2100 Edloe St" } },
       review: { hcad: "0222222222222", address: "2100 Edloe St" },
       assessment: { parcelId: "CAMPUS:ST_LUKE", rawCloudParcel: campusCloud, parcel: { primary_address: "2100 Edloe St" } },
-    }),
+    }).patchFields.primary_address,
     "3471 Westheimer Rd"
   );
   // Single-lot parcel with blank review.address prefers established cloud address over atlas fallback
@@ -1680,20 +1683,20 @@ test("resolveSafeAgendaCloudPrimaryAddress preserves shared CAMPUS/multi-HCAD cl
     primary_address: "100 Verified Main St",
   };
   assert.equal(
-    resolveSafeAgendaCloudPrimaryAddress({
+    resolveSafeParcelCloudWriteFields({
       platItem: { app: "2026-9502", hcad: "0111111111111", atlas: { primaryAddress: "100 Raw Atlas St" } },
       review: { hcad: "0111111111111", address: "" },
       assessment: { parcelId: "0111111111111", rawCloudParcel: singleCloud, parcel: { primary_address: "100 Raw Atlas St" } },
-    }),
+    }).patchFields.primary_address,
     "100 Verified Main St"
   );
   // Explicit single-lot review.address updates single-lot parcel address
   assert.equal(
-    resolveSafeAgendaCloudPrimaryAddress({
+    resolveSafeParcelCloudWriteFields({
       platItem: { app: "2026-9502", hcad: "0111111111111", atlas: { primaryAddress: "100 Raw Atlas St" } },
       review: { hcad: "0111111111111", address: "102 Edited Main St" },
       assessment: { parcelId: "0111111111111", rawCloudParcel: singleCloud, parcel: {} },
-    }),
+    }).patchFields.primary_address,
     "102 Edited Main St"
   );
 });
@@ -2795,4 +2798,245 @@ test("syncWatchlistPropertySaveToCycles orders non-distinct reviews ahead of nar
       assert.equal(fallbackPlan.patch.primary_address, "200 NEW CAMPUS BLVD");
     }
   );
+});
+
+test("reconcileParcelSyncSettlement handles remapped unhydrated buffering, error recovery, conflict cleanup, and validation", async (t) => {
+  await t.test("buffers server-remapped unhydrated parcel under parcelId and hydrates canonical parcel_id on follow-up error", () => {
+    const parcelsById = new Map();
+    const decisionsByParcelId = new Map();
+    const committedUnhydratedById = new Map();
+    const pendingThreatStageById = new Map([["0111111111111", 5]]);
+
+    const batch1 = reconcileParcelSyncSettlement({
+      outcome: "success",
+      resp: {
+        ok: true,
+        parcel: {
+          parcel_id: "CAMPUS:EXAMPLE",
+          campus_group_id: "CAMPUS:EXAMPLE",
+          hcad_num: "0111111111111",
+          related_hcads: "0111111111111; 0222222222222",
+          year_built: 1922,
+          updated_at: "2026-12-06T17:00:00Z",
+        },
+        decision: { parcel_id: "CAMPUS:EXAMPLE", decided_at: "2026-12-06T17:00:00Z" },
+      },
+      meta: {
+        parcelId: "0111111111111",
+        hasNewerPendingEdit: true,
+        supersededByParcelId: "",
+      },
+      parcelsById,
+      decisionsByParcelId,
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+    assert.equal(batch1.shouldPersistRoleCache, false);
+    assert.equal(parcelsById.size, 0);
+    assert.equal(committedUnhydratedById.has("0111111111111"), true);
+    assert.equal(committedUnhydratedById.has("CAMPUS:EXAMPLE"), false);
+
+    const batch2Err = reconcileParcelSyncSettlement({
+      outcome: "error",
+      resp: { ok: false, error: "500" },
+      meta: {
+        parcelId: "0111111111111",
+        hasNewerPendingEdit: false,
+        supersededByParcelId: "",
+      },
+      parcelsById,
+      decisionsByParcelId,
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+    assert.equal(batch2Err.shouldPrepareCycles, true);
+    assert.equal(batch2Err.shouldPersistRoleCache, true);
+    assert.equal(batch2Err.shouldRenderIfNotTyping, true);
+    assert.equal(parcelsById.has("CAMPUS:EXAMPLE"), true);
+    assert.equal(parcelsById.has("0111111111111"), false);
+    assert.equal(parcelsById.get("CAMPUS:EXAMPLE").year_built, 1922);
+    assert.equal(committedUnhydratedById.size, 0);
+    assert.equal(pendingThreatStageById.size, 0);
+    assert.equal(batch2Err.campusIndex.byMemberHcad.get("0111111111111"), "CAMPUS:EXAMPLE");
+  });
+
+  await t.test("clears remapped buffered entry on follow-up conflict without leaking stale keys", () => {
+    const parcelsById = new Map();
+    const committedUnhydratedById = new Map();
+    const pendingThreatStageById = new Map([["0111111111111", 4]]);
+
+    reconcileParcelSyncSettlement({
+      outcome: "success",
+      resp: {
+        ok: true,
+        parcel: { parcel_id: "CAMPUS:EXAMPLE", hcad_num: "0111111111111", year_built: 1925 },
+      },
+      meta: { parcelId: "0111111111111", hasNewerPendingEdit: true, supersededByParcelId: "" },
+      parcelsById,
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+    assert.equal(committedUnhydratedById.size, 1);
+
+    const conflictRes = reconcileParcelSyncSettlement({
+      outcome: "conflict",
+      resp: { ok: false, conflict: true },
+      meta: { parcelId: "0111111111111", hasNewerPendingEdit: false, supersededByParcelId: "" },
+      parcelsById,
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+    assert.equal(conflictRes.shouldPersistRoleCache, false);
+    assert.equal(committedUnhydratedById.size, 0);
+    assert.equal(pendingThreatStageById.size, 0);
+  });
+
+  await t.test("does not buffer superseded unhydrated parcel when supersededByParcelId is set", () => {
+    const parcelsById = new Map();
+    const committedUnhydratedById = new Map();
+    const pendingThreatStageById = new Map();
+
+    reconcileParcelSyncSettlement({
+      outcome: "success",
+      resp: {
+        ok: true,
+        parcel: { parcel_id: "UNPARCELED:ADDR_123", year_built: 1930 },
+      },
+      meta: {
+        parcelId: "UNPARCELED:ADDR_123",
+        hasNewerPendingEdit: true,
+        supersededByParcelId: "0111111111111",
+      },
+      parcelsById,
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+    assert.equal(committedUnhydratedById.size, 0);
+  });
+
+  await t.test("final outcome: success hydrates parcel and decision, updates campusIndex, and clears transient maps for both parcelId and remapped parcel_id", () => {
+    const parcelsById = new Map();
+    const decisionsByParcelId = new Map();
+    const committedUnhydratedById = new Map([
+      ["0111111111111", { parcel_id: "CAMPUS:EXAMPLE", year_built: 1920 }],
+      ["CAMPUS:EXAMPLE", { parcel_id: "CAMPUS:EXAMPLE", year_built: 1920 }],
+    ]);
+    const pendingThreatStageById = new Map([
+      ["0111111111111", 5],
+      ["CAMPUS:EXAMPLE", 5],
+    ]);
+
+    const res = reconcileParcelSyncSettlement({
+      outcome: "success",
+      resp: {
+        ok: true,
+        parcel: {
+          parcel_id: "CAMPUS:EXAMPLE",
+          campus_group_id: "CAMPUS:EXAMPLE",
+          hcad_num: "0111111111111",
+          related_hcads: "0111111111111; 0222222222222",
+          year_built: 1922,
+          updated_at: "2026-12-06T17:10:00Z",
+        },
+        decision: { parcel_id: "CAMPUS:EXAMPLE", decided_at: "2026-12-06T17:10:00Z" },
+      },
+      meta: {
+        parcelId: "0111111111111",
+        hasNewerPendingEdit: false,
+        supersededByParcelId: "",
+      },
+      parcelsById,
+      decisionsByParcelId,
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+
+    assert.equal(res.shouldPrepareCycles, true);
+    assert.equal(res.shouldPersistRoleCache, true);
+    assert.equal(res.shouldRenderIfNotTyping, false);
+    assert.equal(parcelsById.get("CAMPUS:EXAMPLE")?.year_built, 1922);
+    assert.equal(decisionsByParcelId.get("CAMPUS:EXAMPLE")?.decided_at, "2026-12-06T17:10:00Z");
+    assert.equal(committedUnhydratedById.size, 0);
+    assert.equal(pendingThreatStageById.size, 0);
+    assert.equal(res.campusIndex.byMemberHcad.get("0111111111111"), "CAMPUS:EXAMPLE");
+    assert.equal(res.campusIndex.byMemberHcad.get("0222222222222"), "CAMPUS:EXAMPLE");
+  });
+
+  await t.test("final outcome: success skips shouldPrepareCycles on unchanged parcel and tolerates non-Map decisionsByParcelId", () => {
+    const existingParcel = {
+      parcel_id: "0111111111111",
+      hcad_num: "0111111111111",
+      year_built: 1930,
+      updated_at: "2026-12-06T17:15:00Z",
+    };
+    const parcelsById = new Map([["0111111111111", existingParcel]]);
+
+    const res = reconcileParcelSyncSettlement({
+      outcome: "success",
+      resp: {
+        ok: true,
+        parcel: { ...existingParcel },
+        decision: { parcel_id: "0111111111111", decided_at: "2026-12-06T17:15:00Z" },
+      },
+      meta: {
+        parcelId: "0111111111111",
+        hasNewerPendingEdit: false,
+        supersededByParcelId: "",
+      },
+      parcelsById,
+      decisionsByParcelId: {},
+      committedUnhydratedById: new Map(),
+      pendingThreatStageById: new Map(),
+    });
+
+    assert.equal(res.shouldPrepareCycles, false);
+    assert.equal(res.shouldPersistRoleCache, true);
+    assert.equal(res.shouldRenderIfNotTyping, false);
+  });
+
+  await t.test("outcome: error with only pendingThreatStageById clears pending stage and triggers re-render without persisting cache", () => {
+    const parcelsById = new Map();
+    const committedUnhydratedById = new Map();
+    const pendingThreatStageById = new Map([["0111111111111", 5]]);
+
+    const res = reconcileParcelSyncSettlement({
+      outcome: "error",
+      resp: { ok: false, error: "503" },
+      meta: {
+        parcelId: "0111111111111",
+        hasNewerPendingEdit: false,
+        supersededByParcelId: "",
+      },
+      parcelsById,
+      decisionsByParcelId: new Map(),
+      committedUnhydratedById,
+      pendingThreatStageById,
+    });
+
+    assert.equal(res.shouldPrepareCycles, true);
+    assert.equal(res.shouldPersistRoleCache, false);
+    assert.equal(res.shouldRenderIfNotTyping, true);
+    assert.equal(parcelsById.size, 0);
+    assert.equal(pendingThreatStageById.size, 0);
+  });
+
+  await t.test("throws RangeError for unsupported settlement outcome", () => {
+    assert.throws(
+      () => reconcileParcelSyncSettlement({ outcome: "cancelled", parcelsById: new Map() }),
+      RangeError
+    );
+  });
+
+  await t.test("returns no-op when parcelsById is omitted or not a Map", () => {
+    const sentinelIndex = { byMemberHcad: new Map() };
+    assert.deepEqual(
+      reconcileParcelSyncSettlement({ outcome: "success", currentCampusIndex: sentinelIndex }),
+      {
+        campusIndex: sentinelIndex,
+        shouldPrepareCycles: false,
+        shouldPersistRoleCache: false,
+        shouldRenderIfNotTyping: false,
+      }
+    );
+  });
 });

@@ -14,8 +14,8 @@ import {
   hydrateRoamingStateFromVerifyResponse,
   normalizeStaffEmail,
   pushCloudUserRoamingState,
-} from "./userRoamingState.js?v=20261204a";
-import { sanitizeMonitoringText } from "./parcelMonitoringModel.js?v=20261204a";
+} from "./userRoamingState.js?v=20261206a";
+import { sanitizeMonitoringText } from "./parcelMonitoringModel.js?v=20261206a";
 
 export const LS_ADMIN_SESSION_KEY = "ph_atlas_admin_session";
 export const LS_AUTH_CACHE_PREFIX = "phpam:auth_cache:";
@@ -1222,12 +1222,17 @@ export async function mountGoogleSignInButton(containerEl, opts = {}) {
  * calling `enqueue(pid, ...)` directly treats `pid` as standalone, detaching outgoing promotions
  * optimistically at enqueue time, committing the standalone state on success, and restoring any
  * prior server-committed promotion if the batch fails or is evicted.
+ *
+ * Settlement callback contract: `onSuccess(resp, meta)`, `onConflict(resp, meta)`, and
+ * `onError(resp, meta)` all receive uniform settlement metadata
+ * `{ parcelId, hasNewerPendingEdit, supersededByParcelId }` after batch settlement.
  */
 export function createParcelSyncCoordinator({
   debounceMs = 650,
   sendDecisionRpc,
   onSuccess = null,
   onConflict = null,
+  onError = null,
   scheduleTimer = (fn, ms) => setTimeout(fn, ms),
   cancelTimer = (id) => clearTimeout(id),
 } = {}) {
@@ -2957,6 +2962,32 @@ export function createParcelSyncCoordinator({
         }
       };
 
+      const buildSettlementMeta = () => {
+        const latestTargetPid = resolveLatestTargetPid(pid);
+        const isSuperseded = Boolean(latestTargetPid && latestTargetPid !== pid);
+        const ownFollowUpQueued = hasNewerOverlappingBatch(
+          pid,
+          batch.causalSeq,
+          batchTicket.seq
+        );
+        return {
+          parcelId: pid,
+          hasNewerPendingEdit: isSuperseded || ownFollowUpQueued,
+          supersededByParcelId: isSuperseded ? latestTargetPid : "",
+        };
+      };
+
+      // Capture settlement metadata after timestamp/lineage reconciliation and before
+      // `settleCompletedBatch` removes `batchTicket` and evicts uncommitted edges, so `onSuccess`,
+      // `onConflict`, and `onError` observe a single consistent ordering.
+      const settleAndNotify = (committedOk, callback, payload) => {
+        const meta = buildSettlementMeta();
+        settleCompletedBatch(committedOk);
+        if (typeof callback === "function") {
+          callback(payload, meta);
+        }
+      };
+
       const sendRpc = async () => {
         let res;
         try {
@@ -2987,13 +3018,20 @@ export function createParcelSyncCoordinator({
             ? { ...batch, rootReplacePid: "", patchPayload: wirePatch, lineageEdges: [] }
             : batch;
           const expectedTs = resolveBatchExpectedServerTs(pid, rec, batch);
-          res = await sendDecisionRpc({
-            parcelId: pid,
-            expectedUpdatedAt: expectedTs,
-            patch: wirePatch,
-            retryFn: sendRpc,
-          });
-          if (isBatchCancelled()) {
+          try {
+            res = await sendDecisionRpc({
+              parcelId: pid,
+              expectedUpdatedAt: expectedTs,
+              patch: wirePatch,
+              retryFn: sendRpc,
+            });
+          } catch (err) {
+            if (!isBatchCancelled()) {
+              settleAndNotify(false, onError, { ok: false, error: err?.message || String(err) });
+            }
+            throw err;
+          }
+          if (isBatchCancelled() || (res && res.cancelled)) {
             return res;
           }
           if (res && res.queuedForRetry) {
@@ -3014,35 +3052,20 @@ export function createParcelSyncCoordinator({
               batch.batchToken
             );
             reconcileCommittedBatchTimestamps(pid, srvPid, srvTs, lineageRoot, effectiveBatch);
-            const latestTargetPid = resolveLatestTargetPid(pid);
-            const isSuperseded = Boolean(latestTargetPid && latestTargetPid !== pid);
-            const ownFollowUpQueued = hasNewerOverlappingBatch(
-              pid,
-              batch.causalSeq,
-              batchTicket.seq
-            );
-            settleCompletedBatch(true);
-            if (typeof onSuccess === "function") {
-              onSuccess(res, {
-                hasNewerPendingEdit: isSuperseded || ownFollowUpQueued,
-                supersededByParcelId: isSuperseded ? latestTargetPid : "",
-              });
-            }
+            settleAndNotify(true, onSuccess, res);
           } else if (res && res.conflict) {
             reconcileConflictTimestamps(pid, effectiveBatch, res.currentDecision);
-            settleCompletedBatch(false);
-            if (typeof onConflict === "function") {
-              onConflict(res);
-            }
+            settleAndNotify(false, onConflict, res);
+          } else {
+            settleAndNotify(false, onError, res || { ok: false });
           }
           return res;
         } finally {
-          const committedOk = Boolean(
-            !isBatchCancelled() && res && res.ok && res.decision && res.decision.parcel_id
+          const stayQueuedForRetry = Boolean(
+            res && res.queuedForRetry && !res.cancelled && !isBatchCancelled()
           );
-          const stayQueuedForRetry = Boolean(res && res.queuedForRetry && !isBatchCancelled());
           if (!stayQueuedForRetry) {
-            settleCompletedBatch(committedOk);
+            settleCompletedBatch(false);
           }
         }
       };

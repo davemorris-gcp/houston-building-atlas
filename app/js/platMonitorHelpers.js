@@ -18,21 +18,23 @@ import {
   computePublicPlatSuggestedTier,
   deriveLegacyTierFromParcel,
   migrateLegacyTierToParcelFields,
+  parseDelimitedList,
   parseRelatedHcads,
-} from "./parcelMonitoringModel.js?v=20261204a";
+} from "./parcelMonitoringModel.js?v=20261206a";
 import {
   applyReviewYearTransition,
   extractStandingYearOrDecade,
   isReviewYearCleared,
   normalizeNonZeroYearText,
-} from "./yearBuiltStateHelpers.js?v=20261204a";
+} from "./yearBuiltStateHelpers.js?v=20261206a";
 import {
   hasHcadsOutsideSet,
   pruneStaleCarriedFromCycle,
   resolveAgendaEffectiveHcads,
   resolveParcelIdForHcadEdit,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261204a";
+} from "./parcelIdentityPolicy.js?v=20261206a";
+import { isUncheckedDesignation } from "./parcelDesignationPolicy.js?v=20261206a";
 
 export {
   classifyProtectionLevel,
@@ -939,6 +941,50 @@ export function classifyPlatItem(it = {}, reviewOverride = null, siteYearContext
 }
 
 /**
+ * Determine whether a classified plat item belongs in the requested Agenda queue tab.
+ * Unconfirmed City Historic District (`designated`) filings stay in `check` (`Needs Screening`)
+ * until explicitly confirmed by staff, while also remaining filterable under `designated`.
+ */
+export function isPlatItemInQueueGroup(
+  item,
+  groupKey,
+  { tier = "", isConfirmed = false } = {}
+) {
+  const grp = item?._c?.group || "";
+  if (groupKey === "all") return true;
+  if (groupKey === "t1" || groupKey === "t2" || groupKey === "t3" || groupKey === "t4") {
+    return String(tier || "") === groupKey[1];
+  }
+  if (groupKey === "check") {
+    return (grp === "check" || grp === "designated") && !isConfirmed;
+  }
+  return grp === groupKey;
+}
+
+/**
+ * Split and canonicalize raw City Super Neighborhood strings so mixed-case duplicates and
+ * slash-spacing variants (e.g. `"ACRES HOME,Acres Home"`, `"Greater OST/South Union"`) collapse
+ * cleanly into one canonical filter entry per neighborhood while preserving straddling multi-area
+ * plats (`"SOUTH ACRES / CRESTMONT PARK, SOUTH PARK"`).
+ */
+export function extractCanonicalNeighborhoods(rawSuperN = "") {
+  const out = [];
+  const seen = new Set();
+  for (const part of parseDelimitedList(rawSuperN)) {
+    const canon = part
+      .toUpperCase()
+      .replace(/\s*\/\s*/g, " / ")
+      .replace(/\s*-\s*/g, " - ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!canon || seen.has(canon)) continue;
+    seen.add(canon);
+    out.push(canon);
+  }
+  return out;
+}
+
+/**
  * Build a collision-free per-cycle item occurrence key (<cycleIso>::<appNo>).
  */
 export function buildOccurrenceKey(cycleKey, appNo) {
@@ -1717,7 +1763,7 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
 
           if (
             (!curVal && !itemHasOwnHcad) ||
-            (field === "designation" && curVal === "Not checked yet" && priorVal !== "Not checked yet")
+            (field === "designation" && isUncheckedDesignation(curVal) && !isUncheckedDesignation(priorVal))
           ) {
             shouldUpdate = true;
           } else if (carriedFields.has(field) && curVal !== priorVal) {
@@ -1903,6 +1949,16 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
   return cyclesMap;
 }
 
+function canPropagateDesignationToPeer(srcHcads, peerHcads) {
+  // Allow propagation onto earlier unparceled (zero-HCAD) peers or peers with the exact same
+  // HCAD set; block unparceled->parceled, narrower->wider, and wider->narrower cross-lot leaks.
+  return (
+    peerHcads.length === 0 ||
+    (!hasHcadsOutsideSet(peerHcads, srcHcads, { treatEmptyCoveredAsUncovered: true }) &&
+      !hasHcadsOutsideSet(srcHcads, peerHcads))
+  );
+}
+
 /**
  * Pure cross-cycle review field propagation helper shared by plat-monitor.html and unit tests.
  * Propagates edited review fields across matching filings in cyclesMap while protecting
@@ -2018,6 +2074,34 @@ export function propagatePlatReviewFieldsAcrossCycles(
           } else if (transitionChanged) {
             peerCarried.add("yearBuilt");
             changed = true;
+            carriedAnyFromSrc = true;
+          }
+          continue;
+        }
+        if (fk === "designation") {
+          const srcHcads = resolveAgendaEffectiveHcads(sourceItem, srcRev);
+          const peerHcads = resolveAgendaEffectiveHcads(peerIt, peerRev);
+          if (!canPropagateDesignationToPeer(srcHcads, peerHcads)) {
+            continue;
+          }
+          // Designation maps to parcel-level Parcels.designation_summary / protection_level across
+          // cycles; a newer edit or reset to "Not checked yet" supersedes stale peer human locks so
+          // earlier cycles cannot revert cloud designations or block Lookup Ages.
+          const val = String(srcRev.designation ?? "");
+          const isReset = !val.trim() || isUncheckedDesignation(val);
+          const hadPeerHuman = peerHuman.delete("designation");
+          if (hadPeerHuman) {
+            peerRev.humanEditedFields = Array.from(peerHuman);
+            changed = true;
+          }
+          if ((peerRev.designation || "") !== val) {
+            peerRev.designation = val;
+            changed = true;
+          }
+          if (isReset) {
+            if (peerCarried.delete("designation")) changed = true;
+          } else if (changed) {
+            peerCarried.add("designation");
             carriedAnyFromSrc = true;
           }
           continue;

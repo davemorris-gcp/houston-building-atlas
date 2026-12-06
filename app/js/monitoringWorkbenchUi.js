@@ -15,7 +15,6 @@
 import {
   MONITORING_SCHEMA_CONTRACT,
   buildCampusParcelIndex,
-  classifyProtectionLevel,
   deriveLegacyTierFromParcel,
   explainAttentionLevel,
   isCampusParcelId,
@@ -25,18 +24,26 @@ import {
   parseRelatedHcads,
   resolveCanonicalParcelId,
   resolveEffectiveAreaContext,
+  resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261204a";
+} from "./parcelMonitoringModel.js?v=20261206a";
+import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261206a";
 import {
+  canReuseWatchlistMetadataForAgenda,
   classifyWatchlistAgendaParcelRelation,
   cloudParcelHasSiblingHcadsOutsideWatch,
   doesCloudParcelCoverSiteHcads,
   resolveAgendaEffectiveHcads,
+  resolveWatchlistSpatialAreaInputs,
   selectEffectiveExplicitParcelId,
-} from "./parcelIdentityPolicy.js?v=20261204a";
-import { resolveAssessmentYearBuilt } from "./yearBuiltStateHelpers.js?v=20261204a";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261204a";
-import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261204a";
+} from "./parcelIdentityPolicy.js?v=20261206a";
+import {
+  extractStandingYear,
+  normalizeNonZeroYearText,
+  resolveAssessmentYearBuilt,
+} from "./yearBuiltStateHelpers.js?v=20261206a";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261206a";
+import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261206a";
 
 function renderConflictDiffPillsHtml(field) {
   const grouped =
@@ -208,6 +215,7 @@ export function resolveEffectiveParcelAssessment({
   watchProp = null,
   parcelsById = null,
   decisionsByParcelId = null,
+  pendingThreatStageByParcelId = null,
   campusIndex = null,
   areasById = null,
   asOfDateCst = "",
@@ -290,15 +298,21 @@ export function resolveEffectiveParcelAssessment({
 
   const cloudParcel = lookupMap(parcelsById, parcelId);
   const cloudDecision = lookupMap(decisionsByParcelId, parcelId);
+  const pendingThreatStage = lookupMap(pendingThreatStageByParcelId, parcelId);
 
-  const desigText = sanitizeMonitoringText(
-    cloudParcel?.designation_summary ||
-      (review?.designation && review.designation !== "Not checked yet" ? review.designation : "") ||
-      effectiveWatchProp?.designation ||
-      (Array.isArray(platItem?.atlas?.designations) ? platItem.atlas.designations.join(", ") : "") ||
-      platItem?.hd ||
-      ""
+  const allowWatchMetadata = Boolean(
+    effectiveWatchProp && (!platItem || canReuseWatchlistMetadataForAgenda(parcelRelation))
   );
+  const metadataWatchProp = allowWatchMetadata ? effectiveWatchProp : null;
+
+  const desigState = resolveParcelDesignationState({
+    platItem,
+    review,
+    cloudParcel,
+    watchProp: metadataWatchProp,
+    defaultDesignation: "",
+  });
+  const desigText = desigState.designationSummary;
   const cloudParcelForYear =
     doesCloudParcelCoverSiteHcads(cloudParcel, rawHcads) &&
     !(
@@ -358,6 +372,40 @@ export function resolveEffectiveParcelAssessment({
       ""
   );
 
+  const watchSpatialInputs = metadataWatchProp
+    ? resolveWatchlistSpatialAreaInputs(metadataWatchProp)
+    : null;
+  const watchNeighborhoodAuthoritative = Boolean(watchSpatialInputs?.suppressStatic);
+  const resolvedSuperNeighborhood = sanitizeMonitoringText(
+    watchNeighborhoodAuthoritative
+      ? watchSpatialInputs.superNeighborhood
+      : (metadataWatchProp ? metadataWatchProp.neighborhood : "") ||
+          platItem?.superN ||
+          platItem?.atlas?.superNeighborhoodMatch ||
+          watchSpatialInputs?.superNeighborhood ||
+          ""
+  );
+  const inferredSubdivisionForArea = watchNeighborhoodAuthoritative
+    ? ""
+    : platItem?.atlas?.subdivisionMatch ||
+      platItem?.prevSub ||
+      watchSpatialInputs?.subdivisionName ||
+      "";
+  // Read-time precedence: pass cloudParcel.area_ids as patchAreaIds (preserveExistingOverPatch: false)
+  // so cloud-confirmed tracked areas take precedence over Watchlist defaults, while honoring an
+  // unhydrated Watchlist human neighborhood edit (replaceAreaIds when !cloudParcel). Intentionally
+  // omit cloudParcel.subdivision_name from inference so explicitly cleared Priority Areas are never
+  // resurrected from static subdivision metadata.
+  const resolvedAreaIds = resolveMergedAreaIds({
+    existingAreaIds: watchSpatialInputs?.explicitAreaIds || "",
+    patchAreaIds: cloudParcel?.area_ids || "",
+    superNeighborhood: resolvedSuperNeighborhood,
+    patchSubdivisionName: inferredSubdivisionForArea,
+    areasById,
+    preserveExistingOverPatch: false,
+    replaceAreaIds: watchNeighborhoodAuthoritative && !cloudParcel,
+  });
+
   const rawMerged = {
     parcel_id: parcelId,
     hcad_num: cloudParcel?.hcad_num || rawHcads[0] || "",
@@ -373,9 +421,9 @@ export function resolveEffectiveParcelAssessment({
       cloudParcel?.subdivision_name ||
       platItem?.atlas?.subdivisionMatch ||
       platItem?.prevSub ||
-      effectiveWatchProp?.subdivisionMatch ||
+      watchSpatialInputs?.subdivisionName ||
       "",
-    area_ids: cloudParcel?.area_ids || "",
+    area_ids: resolvedAreaIds,
     owner_of_record:
       cloudParcel?.owner_of_record ||
       effectiveWatchProp?.ownerOfRecord ||
@@ -401,18 +449,20 @@ export function resolveEffectiveParcelAssessment({
         ? effectiveWatchProp.significanceBasis.join("; ")
         : ""),
     contributing_override:
-      cloudDecision?.contributing_override || cloudParcel?.contributing_override || "",
+      cloudDecision?.contributing_override ||
+      cloudParcel?.contributing_override ||
+      metadataWatchProp?.contributingOverride ||
+      "",
     integrity: cloudDecision?.integrity || cloudParcel?.integrity || "",
-    protection_level:
-      cloudParcel?.protection_level ||
-      effectiveWatchProp?.protectionLevel ||
-      classifyProtectionLevel(desigText, {
-        inHistoricDistrict: Boolean(platItem?.hd || effectiveWatchProp?.historicDistrict),
-      }),
+    protection_level: desigState.protectionLevel,
     designation_summary: desigText,
     threat_stage:
       cloudParcel?.threat_stage !== undefined && cloudParcel?.threat_stage !== ""
         ? Number(cloudParcel.threat_stage)
+        : pendingThreatStage !== null &&
+            pendingThreatStage !== undefined &&
+            pendingThreatStage !== ""
+        ? Number(pendingThreatStage)
         : effectiveWatchProp?.threatStage !== undefined
         ? Number(effectiveWatchProp.threatStage)
         : migratedFallback.threat_stage,
@@ -455,9 +505,12 @@ export function resolveEffectiveParcelAssessment({
     agendaOwnParcelId,
     parcelRelation,
     parcel,
+    designationState: desigState,
     rawCloudParcel: cloudParcel || null,
     compatibleWatchProp: effectiveWatchProp,
+    linkedWatchProp: watchProp || null,
     decision: cloudDecision || null,
+    superNeighborhood: resolvedSuperNeighborhood,
     areaContext,
     attentionLevel: parcel.attention_level,
     attentionExplanation,
@@ -844,6 +897,51 @@ export function renderSourceConflictWritebackCardHtml({
       }
     </section>
   `;
+}
+
+/**
+ * Derive synchronized initial `#r-year` (`reviewYear`) and `#wb-year` (`writebackYear`)
+ * values from one unified tri-state calculation so both inputs stay aligned across standing,
+ * overridden-vacant, and explicitly cleared parcels.
+ */
+export function resolveAgendaDetailYearValues({
+  primaryOvIsDemolished = false,
+  siteDemo = null,
+  reviewYearBuilt = "",
+  effectivePreScreenYear = "",
+} = {}) {
+  const suppressed = Boolean(siteDemo?.yearSuppressed);
+  const writebackYear =
+    primaryOvIsDemolished || suppressed ? "" : String(effectivePreScreenYear || "");
+  const reviewYear = suppressed
+    ? ""
+    : String(reviewYearBuilt || effectivePreScreenYear || "");
+  return { writebackYear, reviewYear };
+}
+
+/**
+ * Pure decision helper computing whether a `#r-year` edit or clear should mirror into `#wb-year`
+ * (owned by `renderSourceConflictWritebackCardHtml`) without overriding an active demolished/vacant
+ * suppression checkbox. Keeps `monitoringWorkbenchUi.js` strictly zero-DOM.
+ */
+export function computeSyncedWritebackYear(
+  rawVal,
+  { clearNonNumeric = false, suppressVacant = false } = {}
+) {
+  const cleanText = normalizeNonZeroYearText(rawVal);
+  if (!cleanText) {
+    return { shouldUpdate: true, value: "" };
+  }
+  const standing4 = extractStandingYear(cleanText);
+  if (standing4) {
+    return suppressVacant
+      ? { shouldUpdate: false, value: "" }
+      : { shouldUpdate: true, value: String(standing4) };
+  }
+  if (clearNonNumeric) {
+    return { shouldUpdate: true, value: "" };
+  }
+  return { shouldUpdate: false, value: "" };
 }
 
 /**

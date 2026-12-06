@@ -12,7 +12,7 @@ import {
   parseClerkLegalTokens,
   formatClerkPartyTokens,
   cleanClerkSubdivisionDesc,
-} from "./clerkSearchHelpers.js?v=20261204a";
+} from "./clerkSearchHelpers.js?v=20261206a";
 import {
   THREAT_CATEGORIES,
   parseHcadAccountList,
@@ -25,30 +25,45 @@ import {
   stripCorporateSuffixCommas,
   cleanEntityListString,
   canonicalPropertyAddressKey,
-} from "./platMonitorHelpers.js?v=20261204a";
+} from "./platMonitorHelpers.js?v=20261206a";
 import {
   canonicalizeCampusId,
-  classifyProtectionLevel,
   computeAttentionLevel,
+  computeContributingStatus,
   deriveLegacyTierFromParcel,
+  isBindingHistoricDistrictText,
   isCampusParcelId,
   migrateLegacyTierToParcelFields,
+  parseDelimitedList,
   parseRelatedHcads,
   resolveCanonicalParcelId,
-} from "./parcelMonitoringModel.js?v=20261204a";
+  resolveMergedAreaIds,
+  sanitizeMonitoringText,
+} from "./parcelMonitoringModel.js?v=20261206a";
+import {
+  EXPLICIT_NONE_DESIGNATION,
+  extractSpecificHistoricDistrictName,
+  hasBindingDistrictDesignation,
+  isPlaceholderDesignation,
+  isUncheckedDesignation,
+  normalizeHumanWatchlistDesignationInput,
+  resolveEffectiveDesignationAndProtection,
+} from "./parcelDesignationPolicy.js?v=20261206a";
 import {
   applyReviewYearTransition,
   applyWatchPropertyYearTransition,
+  extractStandingYear,
   isWatchPropertyYearCleared,
   normalizeNonZeroYearText,
   resolveSyncYearTransitionArgs,
-} from "./yearBuiltStateHelpers.js?v=20261204a";
+} from "./yearBuiltStateHelpers.js?v=20261206a";
 import {
   hasOverlappingHcads,
   isIsoTimestampStrictlyNewer,
   mutateReviewFieldTag,
+  resolveWatchlistSpatialAreaInputs,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261204a";
+} from "./parcelIdentityPolicy.js?v=20261206a";
 
 export {
   stripCorporateSuffixCommas,
@@ -1518,13 +1533,45 @@ export function normalizeWatchProperty(rawProp = {}) {
     address,
     name: propertyName,
   });
+  const rawDesig = String(rawProp.designation || "").trim();
+  const desigState = resolveEffectiveDesignationAndProtection({
+    watchDesignation: rawDesig,
+    historicDistrict: String(rawProp.historicDistrict || "").trim(),
+    storedProtectionLevel: rawProp.protectionLevel || rawProp.protection_level || "",
+    explicitNone: Boolean(rawProp.designationExplicitNone),
+    defaultDesignation: rawDesig,
+  });
+  const historicDistrict = desigState.historicDistrict;
+  const effectiveDesigForRules = desigState.designationSummary;
+  const protectionLevel = desigState.protectionLevel;
+  const designationExplicitNone = desigState.isExplicitNone;
+  const spatialInputs = resolveWatchlistSpatialAreaInputs(rawProp);
+  const neighborhoodEditedByHuman = spatialInputs.suppressStatic;
+  const resolvedNeighborhood = spatialInputs.superNeighborhood;
+  // Keep explicit custom areaIds distinct from neighborhood-inferred effectiveAreaIds so later
+  // Watchlist #we-nb neighborhood corrections are never shadowed by materialized derived areaIds,
+  // and pass replaceAreaIds when neighborhoodEditedByHuman is true to match Python migration.
+  const storedAreaIds = parseDelimitedList(spatialInputs.explicitAreaIds).join("; ");
+  const effectiveAreaIds = resolveMergedAreaIds({
+    existingAreaIds: storedAreaIds,
+    superNeighborhood: resolvedNeighborhood,
+    patchSubdivisionName: spatialInputs.subdivisionName,
+    replaceAreaIds: neighborhoodEditedByHuman,
+  });
+  const historicDistrictClearedByHuman = Boolean(
+    rawProp.historicDistrictClearedByHuman &&
+      !hasBindingDistrictDesignation(effectiveDesigForRules, historicDistrict)
+  );
+  const watchYearCleared = isWatchPropertyYearCleared(rawProp);
+  const effectiveYearBuiltRaw = watchYearCleared ? "" : (rawProp.yearBuilt ?? "");
+
   const migratedParcelDefaults = migrateLegacyTierToParcelFields(
     {
       tier,
       trackerStatus,
       removedFromWatchlist: isTombstone,
-      yearBuilt: rawProp.yearBuilt ?? "",
-      designation: rawProp.designation ?? "",
+      yearBuilt: effectiveYearBuiltRaw,
+      designation: effectiveDesigForRules,
       notes: rawProp.notes ?? "",
       removalReason: rawProp.removalReason ?? "",
       threatStage: rawProp.threatStage ?? rawProp.threat_stage,
@@ -1547,17 +1594,7 @@ export function normalizeWatchProperty(rawProp = {}) {
   const significanceBasis = Array.isArray(rawProp.significanceBasis)
     ? rawProp.significanceBasis.join("; ")
     : String(rawProp.significanceBasis ?? rawProp.significance_basis ?? "").trim();
-  const contributingStatus = String(
-    rawProp.contributingStatus ||
-      rawProp.contributing_status ||
-      migratedParcelDefaults.contributing_status
-  ).trim();
   const integrity = String(rawProp.integrity || "").trim();
-  const protectionLevel = String(
-    rawProp.protectionLevel ||
-      rawProp.protection_level ||
-      classifyProtectionLevel(String(rawProp.designation || ""))
-  ).trim();
   const advocacyStatus = String(
     rawProp.advocacyStatus || rawProp.advocacy_status || migratedParcelDefaults.advocacy_status
   ).trim();
@@ -1570,9 +1607,21 @@ export function normalizeWatchProperty(rawProp = {}) {
   const threatStage = Number.isFinite(Number(rawProp.threatStage ?? rawProp.threat_stage))
     ? Math.max(0, Math.min(6, Math.trunc(Number(rawProp.threatStage ?? rawProp.threat_stage))))
     : migratedParcelDefaults.threat_stage;
+  const contributingOverride = String(
+    rawProp.contributingOverride || rawProp.contributing_override || ""
+  ).trim();
+  const numericYearForRules = watchYearCleared ? 0 : extractStandingYear(effectiveYearBuiltRaw);
+  const contributingStatus = computeContributingStatus({
+    year_built: numericYearForRules,
+    designation_summary: effectiveDesigForRules,
+    area_ids: effectiveAreaIds,
+    contributing_override: contributingOverride,
+    outcome,
+  });
   const attentionLevel = computeAttentionLevel({
-    year_built: Number(String(rawProp.yearBuilt || "").slice(0, 4)) || 0,
-    designation_summary: String(rawProp.designation || ""),
+    year_built: numericYearForRules,
+    designation_summary: effectiveDesigForRules,
+    area_ids: effectiveAreaIds,
     review_status: reviewStatus,
     recommended_significance: recommendedSignificance,
     significance_level: significanceLevel,
@@ -1593,7 +1642,6 @@ export function normalizeWatchProperty(rawProp = {}) {
       attention_level: attentionLevel,
     }) || tier;
 
-  const watchYearCleared = isWatchPropertyYearCleared(rawProp);
   const rawHcadText = String(rawProp.hcadAccount ?? rawProp.hcad ?? rawProp.hcad_num ?? "").trim();
   const parcelDetachedByHuman = Boolean(
     rawProp.parcelDetachedByHuman &&
@@ -1615,11 +1663,19 @@ export function normalizeWatchProperty(rawProp = {}) {
     hcadAccount: rawHcadText,
     legalDescription: String(rawProp.legalDescription || "").trim(),
     buildingId: String(rawProp.buildingId || "").trim(),
-    yearBuilt: watchYearCleared ? "" : (rawProp.yearBuilt ?? ""),
+    yearBuilt: effectiveYearBuiltRaw,
     yearClearedByHuman: watchYearCleared,
     yearRemodeled: rawProp.yearRemodeled ?? "",
     architect: String(rawProp.architect || "").trim(),
-    designation: String(rawProp.designation || "").trim(),
+    // Intentionally retain rawDesig on stored `designation` so normalization does not rewrite
+    // legacy plain-text Watchlist labels, while `effectiveDesigForRules` drives derived
+    // protectionLevel, contributingStatus, and attentionLevel.
+    designation: designationExplicitNone ? EXPLICIT_NONE_DESIGNATION : rawDesig,
+    historicDistrict,
+    historicDistrictClearedByHuman,
+    designationExplicitNone,
+    areaIds: storedAreaIds,
+    neighborhoodEditedByHuman,
     ownerOfRecord: resolvedOwnerOfRecord,
     developer: cleanDev,
     buyerRelatedEntities: cleanEntityListString(String(rawProp.buyerRelatedEntities || "").trim()),
@@ -1634,6 +1690,7 @@ export function normalizeWatchProperty(rawProp = {}) {
     significanceLevel,
     significanceBasis,
     contributingStatus,
+    contributingOverride,
     integrity,
     protectionLevel,
     threatStage,
@@ -1650,9 +1707,7 @@ export function normalizeWatchProperty(rawProp = {}) {
     removalReason: isTombstone ? String(rawProp.removalReason || "").trim() : "",
     threatCategory,
     trackerStatus,
-    neighborhood: String(
-      rawProp.neighborhood || rawProp.superNeighborhoodMatch || ""
-    ).trim(),
+    neighborhood: resolvedNeighborhood,
     reportedBy: String(rawProp.reportedBy || "").trim(),
     phPastActions: String(rawProp.phPastActions || "").trim(),
     ilmsProjectNo: String(rawProp.ilmsProjectNo || "").trim(),
@@ -1711,6 +1766,138 @@ export function normalizeWatchProperty(rawProp = {}) {
 
   rebuildFindingsLog(normalized);
   return normalized;
+}
+
+/**
+ * Atomically apply all coupled Watchlist designation fields (`designation`, `historicDistrict`,
+ * `protectionLevel`, `designationExplicitNone`, and `historicDistrictClearedByHuman`) from
+ * `resolveEffectiveDesignationAndProtection`. Passing `clearHumanSuppression: true` (used when
+ * staff explicitly resets Agenda `#r-des` back to `"Not checked yet"`) unlatches
+ * `historicDistrictClearedByHuman` instead of locking it `true`.
+ */
+export function applyDesignationStateToWatchProperty(
+  target,
+  desigState,
+  { clearHumanSuppression = false } = {}
+) {
+  if (!target || typeof target !== "object" || !desigState || typeof desigState !== "object") {
+    return false;
+  }
+  const hadExplicitNone = Boolean(target.designationExplicitNone);
+  const hadPriorDistrict = hasBindingDistrictDesignation(
+    target.designation || "",
+    target.historicDistrict || ""
+  );
+  const nextDesig = sanitizeMonitoringText(desigState.designationSummary || "");
+  const nextHd = sanitizeMonitoringText(desigState.historicDistrict || "");
+  const nextProt =
+    sanitizeMonitoringText(desigState.protectionLevel || "none").toLowerCase() || "none";
+  const nextExplicitNone = Boolean(desigState.isExplicitNone);
+  let changed = false;
+  if ((target.designation || "") !== nextDesig) {
+    target.designation = nextDesig;
+    changed = true;
+  }
+  if ((target.historicDistrict || "") !== nextHd) {
+    target.historicDistrict = nextHd;
+    changed = true;
+  }
+  if ((target.protectionLevel || "") !== nextProt) {
+    target.protectionLevel = nextProt;
+    changed = true;
+  }
+  if (Boolean(target.designationExplicitNone) !== nextExplicitNone) {
+    target.designationExplicitNone = nextExplicitNone;
+    changed = true;
+  }
+  const nextIsDistrict = hasBindingDistrictDesignation(nextDesig, nextHd);
+  const nextHdCleared =
+    clearHumanSuppression || nextIsDistrict
+      ? false
+      : Boolean(
+          target.historicDistrictClearedByHuman ||
+            (hadExplicitNone && !nextExplicitNone) ||
+            hadPriorDistrict
+        );
+  if (Boolean(target.historicDistrictClearedByHuman) !== nextHdCleared) {
+    target.historicDistrictClearedByHuman = nextHdCleared;
+    changed = true;
+  }
+  return changed;
+}
+
+/**
+ * Apply a direct human Watchlist Designation (`#we-desig`) edit onto `prop` in place:
+ * - Compares raw sanitized input against `prop.designation` first so unchanged saves return
+ *   `false` as a strict no-op (preserving legacy bare `"None"` dossiers saved untouched).
+ * - Normalizes explicit human bare `"None"` input to `"None found"` via
+ *   `normalizeHumanWatchlistDesignationInput` so typing `"None"` latches
+ *   `designationExplicitNone: true` and suppresses Atlas/cloud resurrection.
+ * - Clearing to `""` clears `designation`, `historicDistrict`, `protectionLevel`, and
+ *   `designationExplicitNone` (while latching `historicDistrictClearedByHuman: true` when clearing a
+ *   prior Historic District); explicitly resetting to `"Not checked yet"` additionally unlatches
+ *   `historicDistrictClearedByHuman` (matching Agenda `#r-des` resets).
+ * - Non-district edits (e.g. `"Good Brick Award"`, `"City Landmark"`) clear `historicDistrict`,
+ *   latch `historicDistrictClearedByHuman` when clearing a prior district, and recalculate
+ *   `protectionLevel`.
+ * - District-mentioning edits synchronize `prop.historicDistrict` to any newly named specific
+ *   district (or preserve the existing district name when staff enters bare `"City historic district"`).
+ */
+export function applyWatchlistDirectDesignationEdit(prop, editedText = "") {
+  if (!prop || typeof prop !== "object") return false;
+  const rawCleanEdited = sanitizeMonitoringText(editedText);
+  const existingDesig = sanitizeMonitoringText(prop.designation || "");
+  if (rawCleanEdited === existingDesig) {
+    return false;
+  }
+  const cleanEdited = normalizeHumanWatchlistDesignationInput(rawCleanEdited);
+  if (!cleanEdited || isUncheckedDesignation(cleanEdited)) {
+    return applyDesignationStateToWatchProperty(
+      prop,
+      {
+        designationSummary: cleanEdited,
+        historicDistrict: "",
+        protectionLevel: "none",
+        isExplicitNone: false,
+      },
+      { clearHumanSuppression: isUncheckedDesignation(cleanEdited) }
+    );
+  }
+  const prevHd = sanitizeMonitoringText(prop.historicDistrict || "");
+  const editedIsSubstantive = !isPlaceholderDesignation(cleanEdited);
+  const editedIsDistrict = editedIsSubstantive && isBindingHistoricDistrictText(cleanEdited);
+  const explicitNewDistrict = editedIsDistrict ? extractSpecificHistoricDistrictName(cleanEdited) : "";
+  const keepHistoricDistrict = editedIsDistrict ? explicitNewDistrict || prevHd : "";
+  const desigState = resolveEffectiveDesignationAndProtection({
+    reviewDesignation: cleanEdited,
+    historicDistrict: keepHistoricDistrict,
+    storedProtectionLevel: "",
+    explicitNone: false,
+    defaultDesignation: editedIsSubstantive ? cleanEdited : "",
+  });
+  return applyDesignationStateToWatchProperty(prop, desigState);
+}
+
+/**
+ * Apply a direct human Watchlist Neighborhood (`#we-nb`) edit onto `prop` in place:
+ * - Compares sanitized values so unchanged saves return `false` without latching human override.
+ * - Normalizes `prop.neighborhood`, latches `prop.neighborhoodEditedByHuman = true`, clears
+ *   cached `prop.areaIds`, and clears stale `superNeighborhoodMatch` / `superNeighborhoodId`
+ *   derived from the prior location on any neighborhood change or clear.
+ */
+export function applyWatchlistDirectNeighborhoodEdit(prop, editedNeighborhood = "") {
+  if (!prop || typeof prop !== "object") return false;
+  const prevNb = sanitizeMonitoringText(prop.neighborhood || "");
+  const nextNb = sanitizeMonitoringText(editedNeighborhood);
+  if (nextNb === prevNb) {
+    return false;
+  }
+  prop.neighborhood = nextNb;
+  prop.neighborhoodEditedByHuman = true;
+  prop.areaIds = "";
+  prop.superNeighborhoodMatch = "";
+  prop.superNeighborhoodId = "";
+  return true;
 }
 
 /**
@@ -1874,15 +2061,50 @@ export function reconcileWatchlistProperty(staticProp, cloudProp, localProp) {
     if (!base.lng && sNorm.lng) base.lng = sNorm.lng;
     if (!base.coordSource && sNorm.coordSource) base.coordSource = sNorm.coordSource;
     if (!base.buildingId && sNorm.buildingId) base.buildingId = sNorm.buildingId;
+    let spatialOrDesigEnriched = false;
     if (!base.subdivisionMatch && sNorm.subdivisionMatch) {
       base.subdivisionMatch = sNorm.subdivisionMatch;
+      if (!base.neighborhoodEditedByHuman) spatialOrDesigEnriched = true;
     }
     if (!base.subdivisionId && sNorm.subdivisionId) base.subdivisionId = sNorm.subdivisionId;
-    if (!base.superNeighborhoodMatch && sNorm.superNeighborhoodMatch) {
+    if (
+      !base.neighborhoodEditedByHuman &&
+      !base.superNeighborhoodMatch &&
+      sNorm.superNeighborhoodMatch
+    ) {
       base.superNeighborhoodMatch = sNorm.superNeighborhoodMatch;
+      spatialOrDesigEnriched = true;
     }
-    if (!base.superNeighborhoodId && sNorm.superNeighborhoodId) {
+    if (
+      !base.neighborhoodEditedByHuman &&
+      !base.superNeighborhoodId &&
+      sNorm.superNeighborhoodId
+    ) {
       base.superNeighborhoodId = sNorm.superNeighborhoodId;
+    }
+    if (!base.neighborhoodEditedByHuman && !base.areaIds && sNorm.areaIds) {
+      base.areaIds = sNorm.areaIds;
+      spatialOrDesigEnriched = true;
+    }
+    if (
+      !base.designationExplicitNone &&
+      !base.historicDistrictClearedByHuman &&
+      !base.historicDistrict &&
+      sNorm.historicDistrict
+    ) {
+      base.historicDistrict = sNorm.historicDistrict;
+      spatialOrDesigEnriched = true;
+    }
+    if (spatialOrDesigEnriched) {
+      const reDerived = normalizeWatchProperty(base);
+      if (!base.neighborhoodEditedByHuman) {
+        base.neighborhood = reDerived.neighborhood;
+      }
+      base.areaIds = reDerived.areaIds;
+      base.protectionLevel = reDerived.protectionLevel;
+      base.contributingStatus = reDerived.contributingStatus;
+      base.attentionLevel = reDerived.attentionLevel;
+      base.derivedTier = reDerived.derivedTier;
     }
     if (!base.pcMeetingDate && sNorm.pcMeetingDate) base.pcMeetingDate = sNorm.pcMeetingDate;
     if (!base.sourceCycleKey && sNorm.sourceCycleKey) base.sourceCycleKey = sNorm.sourceCycleKey;

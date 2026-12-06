@@ -26,54 +26,62 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 try:
     from .parcel_monitoring_model import (
+        EXPLICIT_NONE_DESIGNATION,
         MONITORING_SCHEMA_CONTRACT,
         build_campus_parcel_index,
-        classify_protection_level,
         compact_history_json_fifo,
         compact_watchlist_dossier_json,
-        compute_attention_level,
-        compute_contributing_status,
         compute_threat_stage_from_events,
         derive_legacy_tier_from_parcel,
         detect_parcel_signal_flags,
         evaluate_historical_baseline_event,
+        format_historic_district_designation,
+        infer_tracked_area_ids,
+        is_binding_historic_district_text,
+        is_explicit_none_designation,
+        is_placeholder_designation,
         map_agency_or_permit_to_threat_stage,
         migrate_legacy_tier_to_parcel_fields,
-        mint_synthetic_unparceled_id,
         normalize_hcad13,
         normalize_parcel_record,
         parse_delimited_list,
         parse_related_hcads,
         resolve_canonical_parcel_id,
         resolve_effective_area_context,
+        resolve_merged_area_ids,
         sanitize_monitoring_text,
+        strip_binding_historic_district_segments,
         to_chicago_calendar_date,
     )
 except ImportError:
     if str(REPO_ROOT / "pipeline") not in sys.path:
         sys.path.insert(0, str(REPO_ROOT / "pipeline"))
     from atlas_pipeline.parcel_monitoring_model import (
+        EXPLICIT_NONE_DESIGNATION,
         MONITORING_SCHEMA_CONTRACT,
         build_campus_parcel_index,
-        classify_protection_level,
         compact_history_json_fifo,
         compact_watchlist_dossier_json,
-        compute_attention_level,
-        compute_contributing_status,
         compute_threat_stage_from_events,
         derive_legacy_tier_from_parcel,
         detect_parcel_signal_flags,
         evaluate_historical_baseline_event,
+        format_historic_district_designation,
+        infer_tracked_area_ids,
+        is_binding_historic_district_text,
+        is_explicit_none_designation,
+        is_placeholder_designation,
         map_agency_or_permit_to_threat_stage,
         migrate_legacy_tier_to_parcel_fields,
-        mint_synthetic_unparceled_id,
         normalize_hcad13,
         normalize_parcel_record,
         parse_delimited_list,
         parse_related_hcads,
         resolve_canonical_parcel_id,
         resolve_effective_area_context,
+        resolve_merged_area_ids,
         sanitize_monitoring_text,
+        strip_binding_historic_district_segments,
         to_chicago_calendar_date,
     )
 
@@ -529,24 +537,77 @@ def collect_atlas_known_high_parcels(
     return known
 
 
-def _match_area_ids_by_neighborhood_name(
-    neighborhood_text: str, areas: list[dict[str, Any]]
-) -> list[str]:
-    norm = _slug_area(neighborhood_text)
-    if not norm:
-        return []
-    matched: list[str] = []
-    aliases = {
-        "greater_fifth_ward": "fifth_ward",
-        "greater_third_ward": "third_ward",
-        "acres_home": "acres_homes",
-    }
-    canonical_norm = aliases.get(norm, norm)
-    for a in areas:
-        a_slug = _slug_area(a.get("name") or "")
-        if a_slug and (a_slug == canonical_norm or a_slug in canonical_norm or canonical_norm in a_slug):
-            matched.append(str(a["area_id"]))
-    return matched
+def _resolve_watchlist_migration_area_ids(
+    wp: dict[str, Any], areas_by_id: dict[str, dict[str, Any]]
+) -> str:
+    """Resolve migrated Watchlist `area_ids`, honoring `neighborhoodEditedByHuman` exits."""
+    nb_edited = bool(wp.get("neighborhoodEditedByHuman"))
+    super_nb = (
+        str(wp.get("neighborhood") or "")
+        if nb_edited
+        else str(wp.get("neighborhood") or wp.get("superNeighborhoodMatch") or "")
+    )
+    return resolve_merged_area_ids(
+        existing_area_ids=wp.get("areaIds") or wp.get("area_ids") or "",
+        super_neighborhood=super_nb,
+        patch_subdivision_name="" if nb_edited else str(wp.get("subdivisionMatch") or ""),
+        areas_by_id=areas_by_id,
+        replace_area_ids=nb_edited,
+    )
+
+
+def _append_binding_historic_district(desig_str: str, historic_district: str) -> str:
+    formatted_hd = format_historic_district_designation(historic_district)
+    if not formatted_hd or is_binding_historic_district_text(desig_str):
+        return desig_str
+    return f"{desig_str}; {formatted_hd}" if desig_str else formatted_hd
+
+
+def _resolve_watchlist_migration_designation(
+    wp: dict[str, Any],
+    known_meta: dict[str, Any] | None,
+) -> str:
+    """Resolve migrated Watchlist designation matching parcelDesignationPolicy.js precedence."""
+    raw_desig = sanitize_monitoring_text(wp.get("designation") or "")
+    if wp.get("designationExplicitNone") or (
+        wp.get("designationExplicitNone") is not False
+        and is_explicit_none_designation(raw_desig)
+    ):
+        return EXPLICIT_NONE_DESIGNATION
+    hd_cleared = bool(wp.get("historicDistrictClearedByHuman"))
+    desig_str = "" if is_placeholder_designation(raw_desig) else raw_desig
+    if not desig_str and known_meta:
+        known_joined = sanitize_monitoring_text("; ".join(known_meta["designations"]))
+        desig_str = strip_binding_historic_district_segments(known_joined) if hd_cleared else known_joined
+    if not hd_cleared:
+        desig_str = _append_binding_historic_district(desig_str, str(wp.get("historicDistrict") or ""))
+    return desig_str
+
+
+def _resolve_agenda_migration_designation(
+    rev: dict[str, Any],
+    ag_atlas: dict[str, Any],
+    known_meta: dict[str, Any] | None,
+    historic_district: str = "",
+    prior_designation: str = "",
+) -> str:
+    """Resolve migrated Agenda designation, honoring explicit 'None found' and preserving binding HD."""
+    raw_rev_desig = sanitize_monitoring_text(rev.get("designation") or "")
+    if is_explicit_none_designation(raw_rev_desig):
+        return EXPLICIT_NONE_DESIGNATION
+    if is_placeholder_designation(raw_rev_desig):
+        raw_rev_desig = ""
+    clean_prior = sanitize_monitoring_text(prior_designation)
+    if not raw_rev_desig and is_explicit_none_designation(clean_prior):
+        return EXPLICIT_NONE_DESIGNATION
+    prior_substantive = "" if is_placeholder_designation(clean_prior) else clean_prior
+    desig_str = sanitize_monitoring_text(
+        raw_rev_desig
+        or prior_substantive
+        or "; ".join(ag_atlas.get("designations") or [])
+        or ("; ".join(known_meta["designations"]) if known_meta else "")
+    )
+    return _append_binding_historic_district(desig_str, historic_district)
 
 
 def compile_migration_bundle(
@@ -640,17 +701,12 @@ def compile_migration_bundle(
             address=str(wp.get("address") or ""),
             name=str(wp.get("propertyName") or wid),
         )
-        area_ids = _match_area_ids_by_neighborhood_name(
-            str(wp.get("neighborhood") or wp.get("superNeighborhoodMatch") or ""),
-            areas,
-        )
+        area_ids = _resolve_watchlist_migration_area_ids(wp, areas_by_id)
         area_ctx = resolve_effective_area_context(area_ids, areas_by_id)
         known_high = any(h in known_high_by_hcad for h in hcads)
         known_meta = next((known_high_by_hcad[h] for h in hcads if h in known_high_by_hcad), None)
 
-        desig_str = sanitize_monitoring_text(wp.get("designation") or "")
-        if (not desig_str or desig_str.lower() in ("none", "not checked yet")) and known_meta:
-            desig_str = "; ".join(known_meta["designations"])
+        desig_str = _resolve_watchlist_migration_designation(wp, known_meta)
 
         added_at = sanitize_monitoring_text(
             (wp.get("keyDates") or {}).get("monitoringStarted")
@@ -726,7 +782,7 @@ def compile_migration_bundle(
                 "threatStage": active_stage,
             },
             is_watchlist=True,
-            atlas_known_high=known_high,
+            atlas_known_high=bool(known_high and not is_explicit_none_designation(desig_str)),
             area_context=area_ctx,
             default_threat_stage=active_stage,
         )
@@ -942,20 +998,29 @@ def compile_migration_bundle(
         if parcel_id.startswith("UNPARCELED:"):
             synthetic_unparceled_ids.add(parcel_id)
 
-        area_ids = _match_area_ids_by_neighborhood_name(
-            str(ag_item.get("superN") or ""), areas
+        area_ids = infer_tracked_area_ids(
+            super_neighborhood=str(ag_item.get("superN") or ag_atlas.get("superNeighborhoodMatch") or ""),
+            subdivision_name=str(ag_atlas.get("subdivisionMatch") or ag_item.get("prevSub") or ""),
+            areas_by_id=areas_by_id,
         )
-        area_ctx = resolve_effective_area_context(area_ids, areas_by_id)
         known_high = any(h in known_high_by_hcad for h in hcads)
         known_meta = next((known_high_by_hcad[h] for h in hcads if h in known_high_by_hcad), None)
 
-        desig_str = sanitize_monitoring_text(
-            rev.get("designation")
-            or "; ".join(ag_atlas.get("designations") or [])
-            or (" ".join(known_meta["designations"]) if known_meta else "")
+        existing_parcel = parcels_by_id.get(parcel_id)
+        has_watchlist_precedence = bool(
+            existing_parcel and existing_parcel.get("watch_property_id")
         )
-        if desig_str.lower() in ("not checked yet", "none found"):
-            desig_str = "; ".join(known_meta["designations"]) if known_meta else ""
+        prior_for_merge = (
+            existing_parcel if (existing_parcel and not has_watchlist_precedence) else None
+        )
+
+        desig_str = _resolve_agenda_migration_designation(
+            rev,
+            ag_atlas,
+            known_meta,
+            historic_district=str(ag_item.get("hd") or ""),
+            prior_designation=(prior_for_merge["designation_summary"] if prior_for_merge else ""),
+        )
 
         ev_id = f"EVT:chk-09:{cycle_key}_{app_no}:{parcel_id}"
         ev_date = sanitize_monitoring_text(
@@ -1008,17 +1073,30 @@ def compile_migration_bundle(
         yr_s = str(yr_raw)[:4]
         yr_num = int(yr_s) if yr_s.isdigit() else ""
 
+        has_human_tier = sanitize_monitoring_text(rev.get("tier") or "") in ("1", "2", "3", "4")
+        effective_desig = desig_str or (
+            prior_for_merge["designation_summary"] if prior_for_merge else ""
+        )
+        effective_yr = yr_num or (prior_for_merge["year_built"] if prior_for_merge else "")
+        effective_area_ids = resolve_merged_area_ids(
+            existing_area_ids=(prior_for_merge.get("area_ids") if prior_for_merge else ""),
+            patch_area_ids=area_ids,
+            areas_by_id=areas_by_id,
+            preserve_existing_over_patch=True,
+        )
+        effective_area_ctx = resolve_effective_area_context(effective_area_ids, areas_by_id)
+
         migrated_plat_fields = migrate_legacy_tier_to_parcel_fields(
             {
                 "tier": rev.get("tier") or "",
-                "yearBuilt": yr_num,
-                "designation": desig_str,
+                "yearBuilt": effective_yr,
+                "designation": effective_desig,
                 "why": combined_cycle_note,
                 "threatStage": 3,
             },
             is_watchlist=False,
-            atlas_known_high=known_high,
-            area_context=area_ctx,
+            atlas_known_high=bool(known_high and not is_explicit_none_designation(effective_desig)),
+            area_context=effective_area_ctx,
             default_threat_stage=3,
         )
 
@@ -1038,12 +1116,6 @@ def compile_migration_bundle(
             }
         )
 
-        existing_parcel = parcels_by_id.get(parcel_id)
-        has_watchlist_precedence = bool(
-            existing_parcel and existing_parcel.get("watch_property_id")
-        )
-        has_human_tier = sanitize_monitoring_text(rev.get("tier") or "") in ("1", "2", "3", "4")
-
         if not existing_parcel:
             parcels_by_id[parcel_id] = normalize_parcel_record(
                 {
@@ -1054,13 +1126,13 @@ def compile_migration_bundle(
                     "primary_address": primary_addr or item_name,
                     "perimeter_addresses": [],
                     "building_name": (known_meta or {}).get("building_name") or item_name,
-                    "year_built": yr_num,
+                    "year_built": effective_yr,
                     "hcad_year_built": yr_num,
                     "subdivision_name": sanitize_monitoring_text(ag_item.get("prevSub") or ""),
-                    "area_ids": area_ids,
+                    "area_ids": effective_area_ids,
                     "owner_of_record": sanitize_monitoring_text(ag_atlas.get("owner") or ""),
                     "land_use_class": sanitize_monitoring_text(ag_item.get("landUse") or ""),
-                    "designation_summary": desig_str,
+                    "designation_summary": effective_desig,
                     "added_at": sanitize_monitoring_text(
                         rev.get("updated") or p_entry.get("updatedAt") or now_iso
                     ),
@@ -1081,8 +1153,9 @@ def compile_migration_bundle(
                 {
                     **existing_parcel,
                     "primary_address": primary_addr or existing_parcel["primary_address"],
-                    "year_built": yr_num or existing_parcel["year_built"],
-                    "designation_summary": desig_str or existing_parcel["designation_summary"],
+                    "year_built": effective_yr,
+                    "area_ids": effective_area_ids,
+                    "designation_summary": effective_desig,
                     "updated_at": sanitize_monitoring_text(
                         rev.get("updated") or p_entry.get("updatedAt") or existing_parcel["updated_at"]
                     ),

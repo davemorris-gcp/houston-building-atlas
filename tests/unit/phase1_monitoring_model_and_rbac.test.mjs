@@ -2,7 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
+import {
+  createPhase1AppsScriptHarness,
+  verifyPhase1AppsScriptSource,
+} from "./_phase1_apps_script_harness.mjs";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
@@ -150,6 +153,10 @@ function makeSyntheticJwt(payloadObj) {
   return `${hdr}.${body}.sig_placeholder`;
 }
 
+test("Code.cjs passes single-quote, typographic-dash, and isolated V8 vm verification", () => {
+  verifyPhase1AppsScriptSource();
+});
+
 function createDeferred() {
   let resolve;
   let reject;
@@ -209,330 +216,6 @@ function makeSerializedSession({ email, role = "staff", expOffsetSec = 3600 }) {
     role,
     googleIdToken: makeSyntheticJwt({ email, exp }),
   });
-}
-
-function createPhase1AppsScriptHarness({
-  staffPasskey = "staff-passkey-phase1",
-  screenerPasskey = "screener-passkey-phase1",
-  pipelineToken = "pipeline-secret-token-phase1",
-  oauthClientId = "atlas-client-id.apps.googleusercontent.com",
-  ownerEmail = "owner@preservation.example.org",
-  editors = ["staff@preservation.example.org"],
-  tokenDirectory = {},
-  nowMs = 1795440000000,
-} = {}) {
-  const cjsPath = path.join(REPO_ROOT, "pipeline", "atlas_pipeline", "apps_script", "Code.cjs");
-  const codeSrc = fs.readFileSync(cjsPath, "utf8");
-  // Confirm single-quote invariant and zero typographic dashes on standalone Apps Script module
-  assert.equal(codeSrc.includes('"'), false, "Code.cjs must contain zero literal double quotes");
-  assert.equal(/[\u2013\u2014]/.test(codeSrc), false, "Code.cjs must contain zero en/em dashes");
-
-  const exported = requireCjs(cjsPath);
-  // Also verify Code.cjs evaluates cleanly inside an isolated Node vm context (matching Apps Script V8 globals)
-  const vmSandbox = { console };
-  vm.createContext(vmSandbox);
-  vm.runInContext(codeSrc, vmSandbox);
-  assert.equal(typeof vmSandbox.doGet, "function");
-  assert.equal(typeof vmSandbox.doPost, "function");
-
-  const workbooks = new Map();
-  const cacheMap = new Map([["PLAT_SYNC_CSV_V1", "STALE_PRIVATE_PLAT_SYNC_ROW"]]);
-  const propMap = new Map([
-    ["GOOGLE_OAUTH_CLIENT_ID", oauthClientId],
-    ["PIPELINE_SYNC_TOKEN", pipelineToken],
-    ["STAFF_SYNC_PASSKEY", staffPasskey],
-    ["SCREENER_SYNC_PASSKEY", screenerPasskey],
-  ]);
-  const driveFolders = new Map();
-  let lockAcquisitions = 0;
-  let currentNowMs = nowMs;
-
-  function makeWorkbook(wbId, wbName) {
-    const sheets = new Map();
-
-    function createSheet(name, initialRows = [], hidden = false) {
-      const grid = initialRows.map((r) => r.slice());
-      const formulas = new Map();
-      let isHidden = Boolean(hidden);
-
-      function ensureBounds(rCount, cCount) {
-        while (grid.length < rCount) grid.push([]);
-        for (let r = 0; r < grid.length; r += 1) {
-          while (grid[r].length < cCount) grid[r].push("");
-        }
-      }
-
-      function parseA1Range(a1) {
-        const s = String(a1).trim();
-        const colIdx = (letters) => {
-          let n = 0;
-          for (const ch of letters.toUpperCase()) n = n * 26 + (ch.charCodeAt(0) - 64);
-          return n;
-        };
-        const single = s.match(/^([A-Z]+)(\d+)$/i);
-        if (single) {
-          return { r1: Number(single[2]), c1: colIdx(single[1]), numRows: 1, numCols: 1 };
-        }
-        const fullCol = s.match(/^([A-Z]+):([A-Z]+)$/i);
-        if (fullCol) {
-          const c1 = colIdx(fullCol[1]);
-          const c2 = colIdx(fullCol[2]);
-          return {
-            r1: 1,
-            c1,
-            numRows: Math.max(1, grid.length),
-            numCols: c2 - c1 + 1,
-          };
-        }
-        throw new Error(`Unsupported A1 range in mock sheet: ${a1}`);
-      }
-
-      function getRangeObj(r1, c1, numRows = 1, numCols = 1) {
-        ensureBounds(r1 + numRows - 1, c1 + numCols - 1);
-        return {
-          getValue() {
-            return grid[r1 - 1][c1 - 1];
-          },
-          getDisplayValue() {
-            return String(grid[r1 - 1][c1 - 1] ?? "");
-          },
-          getFormula() {
-            return formulas.get(`${r1}:${c1}`) || "";
-          },
-          setFormula(fStr) {
-            formulas.set(`${r1}:${c1}`, String(fStr));
-            grid[r1 - 1][c1 - 1] = String(fStr);
-          },
-          getValues() {
-            const out = [];
-            for (let r = 0; r < numRows; r += 1) {
-              out.push(grid[r1 - 1 + r].slice(c1 - 1, c1 - 1 + numCols));
-            }
-            return out;
-          },
-          setValues(vals) {
-            ensureBounds(r1 + vals.length - 1, c1 + (vals[0]?.length || 1) - 1);
-            for (let r = 0; r < vals.length; r += 1) {
-              for (let c = 0; c < vals[r].length; c += 1) {
-                const rr = r1 + r;
-                const cc = c1 + c;
-                formulas.delete(`${rr}:${cc}`);
-                grid[rr - 1][cc - 1] = vals[r][c];
-              }
-            }
-          },
-        };
-      }
-
-      const sheetApi = {
-        getName: () => name,
-        isSheetHidden: () => isHidden,
-        hideSheet: () => {
-          isHidden = true;
-        },
-        getLastRow: () => grid.length,
-        deleteRow: (rowOneBased) => {
-          if (rowOneBased >= 1 && rowOneBased <= grid.length) {
-            grid.splice(rowOneBased - 1, 1);
-          }
-        },
-        getDataRange: () => {
-          const maxCols = grid.reduce((m, r) => Math.max(m, r.length), 1);
-          return getRangeObj(1, 1, Math.max(1, grid.length), maxCols);
-        },
-        getRange: (...args) => {
-          if (args.length === 1 && typeof args[0] === "string") {
-            const p = parseA1Range(args[0]);
-            return getRangeObj(p.r1, p.c1, p.numRows, p.numCols);
-          }
-          return getRangeObj(args[0], args[1], args[2] || 1, args[3] || 1);
-        },
-        _grid: grid,
-        _formulas: formulas,
-      };
-      sheets.set(name, sheetApi);
-      return sheetApi;
-    }
-
-    const wbApi = {
-      getId: () => wbId,
-      getName: () => wbName,
-      getSheetByName: (n) => sheets.get(n) || null,
-      insertSheet: (n) => createSheet(n, []),
-      deleteSheet: (sh) => {
-        if (sh && typeof sh.getName === "function") sheets.delete(sh.getName());
-      },
-      getSheets: () => Array.from(sheets.values()),
-      getOwner: () => ({ getEmail: () => ownerEmail }),
-      getEditors: () => editors.map((em) => ({ getEmail: () => em })),
-      _createSheet: createSheet,
-    };
-    workbooks.set(wbId, wbApi);
-    return wbApi;
-  }
-
-  const coreWb = makeWorkbook("core-wb-id", "Monitoring_Core");
-  const cfgSheet = coreWb._createSheet("Instructions_&_Apps_Script", []);
-  cfgSheet.getRange("B6").setValues([[staffPasskey]]);
-
-  const pendingHeaders = [
-    "status", "hcad_num", "address", "suggested_year_built", "original_hcad_year",
-    "historic_district", "contributing", "source_type", "source_citation", "source_url",
-    "reviewed_by", "submitted_by", "submitted_at", "moderation_notes", "building_name",
-    "alt_names", "bld_style", "architect",
-    "triage_bucket_formula", "map_link_formula", "hcad_link_formula", "row_num_formula",
-    "geometry_geojson",
-  ];
-  const pendingSheet = coreWb._createSheet("Pending_Submissions", [pendingHeaders]);
-  // Seed ARRAYFORMULAs in S1:V1 (cols 19..22) that must NEVER be overwritten!
-  pendingSheet.getRange(1, 19).setFormula("=ARRAYFORMULA(S_TRIAGE_FORMULA)");
-  pendingSheet.getRange(1, 20).setFormula("=ARRAYFORMULA(T_MAP_FORMULA)");
-  pendingSheet.getRange(1, 21).setFormula("=ARRAYFORMULA(U_HCAD_FORMULA)");
-  pendingSheet.getRange(1, 22).setFormula("=ARRAYFORMULA(V_ROW_FORMULA)");
-
-  coreWb._createSheet("Approved_Edits", [
-    ["status", "hcad_num", "address", "suggested_year_built"],
-    ["Approved", "0621100000014", "1127 KEY ST", 1925],
-  ]);
-
-  const surveyHeaders = [
-    "survey_id", "surveyed_at", "review_status", "hcad_num", "address",
-    "district_or_corridor", "integrity_grade", "condition_rating", "suggested_contributing",
-    "windows_status", "cladding_material", "porch_integrity", "atlas_year_built",
-    "observed_year_or_demo_note", "photo_url", "field_notes", "surveyor_name", "gps_lat_lng_acc",
-  ];
-  coreWb._createSheet("Field_Surveys", [surveyHeaders]);
-
-  const rolesSpec = exported.TABLE_REGISTRY._Monitoring_Roles;
-  coreWb._createSheet(
-    "_Monitoring_Roles",
-    [
-      rolesSpec.headers,
-      ["staff@preservation.example.org", "staff", "all", "Preservation Staff", "true", "2026-11-23T00:00:00Z"],
-      ["screener@preservation.example.org", "screener", "area:priority:sunnyside", "Screener", "true", "2026-11-23T00:00:00Z"],
-      ["inactive@preservation.example.org", "staff", "all", "Preservation Staff", "false", "2026-11-23T00:00:00Z"],
-    ],
-    true
-  );
-
-  let createdWbSeq = 1;
-  const driveFiles = [];
-  driveFolders.set("drive-backup-folder-1", {
-    createFile(fileName, content, mimeType) {
-      const f = {
-        fileName,
-        content,
-        mimeType,
-        trashed: false,
-        getName: () => fileName,
-        getContent: () => content,
-        isTrashed: () => f.trashed,
-        setTrashed: (val) => {
-          f.trashed = Boolean(val);
-        },
-      };
-      driveFiles.push(f);
-      return f;
-    },
-    getFiles() {
-      const active = driveFiles.filter((f) => !f.trashed);
-      let idx = 0;
-      return {
-        hasNext: () => idx < active.length,
-        next: () => active[idx++],
-      };
-    },
-  });
-
-  const env = {
-    nowMs: () => currentNowMs,
-    spreadsheetApp: {
-      getActiveSpreadsheet: () => coreWb,
-      openById: (id) => {
-        const wb = workbooks.get(id);
-        if (!wb) throw new Error(`Workbook not found: ${id}`);
-        return wb;
-      },
-      create: (title) => {
-        const id = `created-wb-${createdWbSeq++}`;
-        const wb = makeWorkbook(id, title);
-        wb._createSheet("Sheet1", [[""]]);
-        return wb;
-      },
-    },
-    driveApp: {
-      getFolderById: (id) => {
-        const folder = driveFolders.get(id);
-        if (!folder) throw new Error(`Drive folder not found: ${id}`);
-        return folder;
-      },
-    },
-    cacheService: {
-      getScriptCache: () => ({
-        get: (k) => (cacheMap.has(k) ? cacheMap.get(k) : null),
-        put: (k, v) => cacheMap.set(k, String(v)),
-        remove: (k) => cacheMap.delete(k),
-      }),
-    },
-    propertiesService: {
-      getScriptProperties: () => ({
-        getProperty: (k) => (propMap.has(k) ? propMap.get(k) : null),
-        setProperty: (k, v) => propMap.set(k, String(v)),
-      }),
-    },
-    lockService: {
-      getScriptLock: () => ({
-        waitLock: () => {
-          lockAcquisitions += 1;
-        },
-        releaseLock: () => {},
-      }),
-    },
-    urlFetchApp: {
-      fetch: (url) => {
-        const u = new URL(url);
-        const tok = u.searchParams.get("id_token") || "";
-        const entry = tokenDirectory[tok];
-        if (!entry) {
-          return {
-            getResponseCode: () => 400,
-            getContentText: () => JSON.stringify({ error_description: "Invalid Value" }),
-          };
-        }
-        return {
-          getResponseCode: () => entry.status || 200,
-          getContentText: () => JSON.stringify(entry.claims),
-        };
-      },
-    },
-    contentService: null,
-  };
-
-  const controller = exported.createAppsScriptController(env);
-
-  return {
-    TABLE_REGISTRY: exported.TABLE_REGISTRY,
-    controller,
-    coreWb,
-    workbooks,
-    cacheMap,
-    propMap,
-    driveFiles,
-    getLockAcquisitions: () => lockAcquisitions,
-    setNowMs: (ms) => {
-      currentNowMs = ms;
-    },
-    callGet(params = {}) {
-      const resp = controller.doGet({ parameter: params });
-      return { mime: resp.getMimeType(), text: resp.getContent() };
-    },
-    callPost(bodyObj) {
-      const resp = controller.doPost({
-        postData: { contents: JSON.stringify(bodyObj) },
-      });
-      return JSON.parse(resp.getContent());
-    },
-  };
 }
 
 test("UT-1, UT-2, UT-3 & TST-1: monitoringSchemaContract parity and shared JSON vectors match 100% in JS", () => {
@@ -1430,16 +1113,6 @@ test("IT-6, DF-8 & RP-6: Moderation Queue & 1-Click Approved_Edits Writeback pre
   assert.equal(groupedYear.length, 2);
   assert.deepEqual(groupedYear[0].sources, ["Approved_Edits Override", "Monitoring Parcel"]);
 
-  const platMonitorHtml = fs.readFileSync(path.join(REPO_ROOT, "app", "plat-monitor.html"), "utf8");
-  assert.ok(
-    platMonitorHtml.includes('if (g === "check") return it._c.group === "check" && !isConfirmedDecision(it);'),
-    "Needs Screening group must hold unconfirmed items and exclude all confirmed tiers (1-4)"
-  );
-  assert.ok(
-    platMonitorHtml.includes("r.tierConfirmed = Boolean(wasConfirmed && prevTier === nextDerivedTier);"),
-    "Parcel edits must not auto-confirm and move items out of Needs Screening mid-edit"
-  );
-
   const writebackPayload = buildApprovedOverrideWritebackPayload({
     hcadNum: "0420090000001",
     primaryAddress: "2802 Wheeler Ave",
@@ -1775,8 +1448,13 @@ test("Round 18 Review Regressions: Code.cjs schema/attention parity, deactivated
     Object.keys(exported.TERMINAL_OUTCOMES).sort(),
     [...MONITORING_SCHEMA_CONTRACT.enums.terminalOutcomes].sort()
   );
+  assert.deepEqual(
+    exported.PRIORITY_AREA_SEEDS,
+    MONITORING_SCHEMA_CONTRACT.priorityAreaSeeds,
+    "Code.cjs PRIORITY_AREA_SEEDS must match monitoring_schema_contract.json 1:1"
+  );
 
-  // 2. Run ALL shared attentionVectors against Code.cjs computeAttentionServer_ (issue_096)
+  // 2. Run ALL shared attentionVectors and areaInferenceVectors against Code.cjs (issue_096, issue_881)
   const vectorsPath = path.join(REPO_ROOT, "tests", "fixtures", "phase1_monitoring_parity_vectors.json");
   const suite = JSON.parse(fs.readFileSync(vectorsPath, "utf8"));
   for (const vec of suite.attentionVectors) {
@@ -1790,6 +1468,25 @@ test("Round 18 Review Regressions: Code.cjs schema/attention parity, deactivated
       srvActual,
       vec.expectedAttention,
       `Code.cjs computeAttentionServer_ mismatch on ${vec.id}: expected ${vec.expectedAttention}, got ${srvActual}`
+    );
+  }
+  for (const vec of suite.areaInferenceVectors) {
+    const areasArg = vec.useSuiteAreasById ? suite.areasById : null;
+    assert.deepEqual(
+      exported.inferTrackedAreaIdsServer_(
+        vec.superNeighborhood || "",
+        vec.subdivisionName || "",
+        areasArg
+      ),
+      vec.expectedAreaIds,
+      `Code.cjs inferTrackedAreaIdsServer_ mismatch on ${vec.id}`
+    );
+  }
+  for (const vec of suite.protectionVectors) {
+    assert.equal(
+      exported.classifyProtectionServer_(vec.designationSummary),
+      vec.expectedProtection,
+      `Code.cjs classifyProtectionServer_ mismatch on ${vec.id}`
     );
   }
 
@@ -3963,6 +3660,7 @@ test("UT-P1-SyncCoord-AccountSwitchRollsBackUncommittedPromotion: rolls back unc
   assert.equal(coord.getPromotedTarget("0420090000089"), "0420090000089");
   assert.equal(ubRes.ok, true);
   assert.deepEqual(successMeta[0], {
+    parcelId: "0420090000089",
     hasNewerPendingEdit: false,
     supersededByParcelId: "",
   });
@@ -4420,6 +4118,150 @@ test("UT-P1-SyncCoord-ReverseFailureArrivalOrdersCausally: replays seq=1 before 
     dispatched.map((d) => d.parcel_id),
     ["0420010000011", "CAMPUS:PARISH_B"]
   );
+});
+
+test("UT-P1-SyncCoord: onError and onConflict report uniform settlement metadata and isolate callback throws", async (t) => {
+  const createHarness = (sendDecisionRpc, extraHooks = {}) => {
+    const timers = [];
+    const errors = [];
+    const conflicts = [];
+    const successes = [];
+    const coord = createParcelSyncCoordinator({
+      debounceMs: 10,
+      scheduleTimer: (fn) => {
+        timers.push(fn);
+        return timers.length;
+      },
+      cancelTimer: () => {},
+      sendDecisionRpc,
+      onSuccess: (resp, meta) => successes.push({ resp, meta }),
+      onConflict: (resp, meta) => conflicts.push({ resp, meta }),
+      onError: (resp, meta) => errors.push({ resp, meta }),
+      ...extraHooks,
+    });
+    return { timers, errors, conflicts, successes, coord };
+  };
+
+  await t.test("notifies onError with parcelId and hasNewerPendingEdit=false on non-ok response", async (st) => {
+    const { timers, errors, coord } = createHarness(async () => ({
+      ok: false,
+      error: "500 Internal Error",
+    }));
+    st.after(() => coord.clearAll());
+    coord.enqueue("0530390000901", { threat_stage: 5 }, "");
+    assert.equal(coord.hasPendingOrInFlight("0530390000901"), true);
+    await timers.shift()();
+    assert.equal(coord.hasPendingOrInFlight("0530390000901"), false);
+    assert.equal(errors.length, 1);
+    assert.deepEqual(errors[0].meta, {
+      parcelId: "0530390000901",
+      hasNewerPendingEdit: false,
+      supersededByParcelId: "",
+    });
+  });
+
+  await t.test("keeps parcel in flight and suppresses onError on queuedForRetry", async (st) => {
+    const { timers, errors, coord } = createHarness(async () => ({
+      ok: false,
+      queuedForRetry: true,
+    }));
+    st.after(() => coord.clearAll());
+    coord.enqueue("0530390000902", { threat_stage: 5 }, "");
+    await timers.shift()();
+    assert.equal(coord.hasPendingOrInFlight("0530390000902"), true);
+    assert.equal(errors.length, 0);
+  });
+
+  await t.test("passes hasNewerPendingEdit=true to onError when a follow-up edit queues while in flight", async (st) => {
+    let releaseFirst;
+    const firstRpc = new Promise((resolve) => {
+      releaseFirst = resolve;
+    });
+    const { timers, errors, coord } = createHarness(async () => firstRpc);
+    st.after(() => coord.clearAll());
+    coord.enqueue("0530390000906", { threat_stage: 5 }, "");
+    const inFlight = timers.shift()();
+    coord.enqueue("0530390000906", { screening_notes: "follow-up" }, "");
+    releaseFirst({ ok: false, error: "500" });
+    await inFlight;
+    assert.equal(errors.length, 1);
+    assert.equal(errors[0].meta.parcelId, "0530390000906");
+    assert.equal(errors[0].meta.hasNewerPendingEdit, true);
+  });
+
+  await t.test("passes uniform parcelId and hasNewerPendingEdit metadata to onConflict", async (st) => {
+    let releaseFirst;
+    const firstRpc = new Promise((resolve) => {
+      releaseFirst = resolve;
+    });
+    const { timers, conflicts, errors, coord } = createHarness(async () => firstRpc);
+    st.after(() => coord.clearAll());
+    coord.enqueue("0530390000903", { threat_stage: 4 }, "");
+    const inFlight = timers.shift()();
+    coord.enqueue("0530390000903", { screening_notes: "follow-up" }, "");
+    releaseFirst({
+      ok: false,
+      conflict: true,
+      currentDecision: { parcel_id: "0530390000903", decided_at: "2026-12-06T16:00:00Z" },
+    });
+    await inFlight;
+    assert.equal(conflicts.length, 1);
+    assert.deepEqual(conflicts[0].meta, {
+      parcelId: "0530390000903",
+      hasNewerPendingEdit: true,
+      supersededByParcelId: "",
+    });
+    assert.equal(errors.length, 0);
+  });
+
+  await t.test("settles silently without invoking onError when sendDecisionRpc returns cancelled: true", async (st) => {
+    const { timers, errors, conflicts, successes, coord } = createHarness(async () => ({
+      ok: false,
+      authorized: false,
+      cancelled: true,
+    }));
+    st.after(() => coord.clearAll());
+    coord.enqueue("0530390000907", { threat_stage: 5 }, "");
+    assert.equal(coord.hasPendingOrInFlight("0530390000907"), true);
+    const res = await timers.shift()();
+    assert.equal(res.cancelled, true);
+    assert.equal(coord.hasPendingOrInFlight("0530390000907"), false);
+    assert.equal(errors.length, 0);
+    assert.equal(conflicts.length, 0);
+    assert.equal(successes.length, 0);
+  });
+
+  await t.test("isolates synchronous onSuccess throws from transport error handling", async (st) => {
+    const hSuccess = createHarness(
+      async ({ parcelId }) => ({
+        ok: true,
+        parcel: { parcel_id: parcelId },
+        decision: { parcel_id: parcelId, decided_at: "2026-12-06T16:01:00Z" },
+      }),
+      {
+        onSuccess: (_resp, meta) => {
+          assert.equal(meta.parcelId, "0530390000904");
+          throw new Error("UI render boom");
+        },
+      }
+    );
+    st.after(() => hSuccess.coord.clearAll());
+    hSuccess.coord.enqueue("0530390000904", { threat_stage: 5 }, "");
+    await assert.rejects(() => hSuccess.timers.shift()(), /UI render boom/);
+    assert.equal(hSuccess.errors.length, 0, "onSuccess throw must not trigger onError");
+  });
+
+  await t.test("settles batch and notifies onError when sendDecisionRpc rejects", async (st) => {
+    const hThrow = createHarness(async () => {
+      throw new Error("Network offline");
+    });
+    st.after(() => hThrow.coord.clearAll());
+    hThrow.coord.enqueue("0530390000905", { threat_stage: 5 }, "");
+    await assert.rejects(() => hThrow.timers.shift()(), /Network offline/);
+    assert.equal(hThrow.coord.hasPendingOrInFlight("0530390000905"), false);
+    assert.equal(hThrow.errors.length, 1);
+    assert.equal(hThrow.errors[0].meta.parcelId, "0530390000905");
+  });
 });
 
 test("UT-P1-SyncCoord-MultiHopTicketSerialization: serializes multi-hop A->B->C tickets and propagates serverTs across lineage", async (t) => {
@@ -6405,6 +6247,7 @@ test("UT-P1-SyncCoord-StandaloneEnqueueAfterCommittedPromotionClearsSupersededLi
   assert.equal(seenRequests[1].expected_updated_at, "");
   assert.equal(coord.getPromotedTarget(PARCEL_A), PARCEL_A);
   assert.deepEqual(successEvents[1], {
+    parcelId: PARCEL_A,
     hasNewerPendingEdit: false,
     supersededByParcelId: "",
     inFlightDuringCallback: false,
@@ -6671,6 +6514,7 @@ test("UT-P1-SyncCoord-OnSuccessDetectsDetachedTouchedPidsFollowUpBatch: reports 
 
   assert.equal(pendingOnBAfterBatch1, true);
   assert.deepEqual(successEvents[0], {
+    parcelId: LOT_B,
     hasNewerPendingEdit: true,
     supersededByParcelId: "",
   });

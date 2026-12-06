@@ -108,6 +108,14 @@ var TERMINAL_OUTCOMES_ = {
   saved: true, moved: true, no_longer_threatened: true
 };
 
+var PRIORITY_AREA_SEEDS_ = [
+  { area_id: 'area:priority:sunnyside', name: 'Sunnyside', area_type: 'neighborhood', priority_status: 'priority', age_rule_cutoff_year: 1976 },
+  { area_id: 'area:priority:acres_homes', name: 'Acres Homes', aliases: ['Acres Home'], area_type: 'neighborhood', priority_status: 'priority', age_rule_cutoff_year: 1976 },
+  { area_id: 'area:priority:fifth_ward', name: 'Fifth Ward', area_type: 'neighborhood', priority_status: 'priority', age_rule_cutoff_year: 1976 },
+  { area_id: 'area:priority:independence_heights', name: 'Independence Heights', area_type: 'neighborhood', priority_status: 'priority', age_rule_cutoff_year: 1976 },
+  { area_id: 'area:priority:third_ward', name: 'Third Ward', area_type: 'neighborhood', priority_status: 'priority', age_rule_cutoff_year: 1976 }
+];
+
 var ALLOWED_PREF_KEYS_ = {
   actStream: true, actGroupBy: true, lastMode: true, cycleViewMode: true,
   reviewerName: true, inspectorWide: true, ecosystemTheme: true, actRange: true
@@ -996,13 +1004,72 @@ function resolveMonitoringAuth_(env, ss, payload) {
 
 /* ---------- Server-Side Attention & History Compaction Helpers ---------- */
 
+function parseDelimitedListServer_(rawVal, splitArrayElements) {
+  var out = [];
+  var seen = Object.create(null);
+  var pushItem = function(item) {
+    var clean = sanitizeDashesServer_(item).trim();
+    if (clean && !seen[clean]) {
+      seen[clean] = true;
+      out.push(clean);
+    }
+  };
+  if (Array.isArray(rawVal)) {
+    for (var ai = 0; ai < rawVal.length; ai++) {
+      if (splitArrayElements) {
+        var sub = parseDelimitedListServer_(rawVal[ai], true);
+        for (var si = 0; si < sub.length; si++) pushItem(sub[si]);
+      } else {
+        pushItem(rawVal[ai]);
+      }
+    }
+    return out;
+  }
+  var s = sanitizeDashesServer_(rawVal).trim();
+  if (!s) return out;
+  var parts = s.split(/[;|,]+/);
+  for (var pi = 0; pi < parts.length; pi++) pushItem(parts[pi]);
+  return out;
+}
+
+var DESIGNATION_PATTERNS_ = {
+  protectedLandmark: /\bprotected\s+landmark\b|\bplm\b/,
+  cityLandmark: /\bcity\s+landmark\b/,
+  cityHistoricDistrictExplicit: /\bcity\s+historic\s+district\b|\bcoh\s+historic\s+district\b/,
+  historicDistrictGeneric: /\bhistoric\s+district\b/,
+  potentialDistrict: /\bpotential\b/,
+  nrhpGeneric: /\bnational\s+register\b|\bnrhp\b/,
+  rthl: /\brecorded\s+texas\s+historic\s+landmark\b|\brthl\b/,
+  sal: /\bstate\s+antiquities\b|\bsal\b/,
+};
+
+// Evaluate binding COH Historic District patterns per delimited segment to prevent
+// cross-segment bleed (e.g. NRHP or potential districts combined with binding districts).
+// Keep in parity with isBindingHistoricDistrictText (parcelMonitoringModel.js) and
+// is_binding_historic_district_text (parcel_monitoring_model.py).
+function isBindingHistoricDistrictTextServer_(rawText) {
+  var segs = parseDelimitedListServer_(rawText);
+  for (var i = 0; i < segs.length; i++) {
+    var seg = segs[i].toLowerCase();
+    if (!seg || DESIGNATION_PATTERNS_.potentialDistrict.test(seg)) continue;
+    if (DESIGNATION_PATTERNS_.cityHistoricDistrictExplicit.test(seg)) return true;
+    if (DESIGNATION_PATTERNS_.historicDistrictGeneric.test(seg) &&
+        !DESIGNATION_PATTERNS_.nrhpGeneric.test(seg)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function classifyProtectionServer_(desig) {
   var s = sanitizeDashesServer_(desig).toLowerCase();
-  if (/\bprotected\s+landmark\b|\bplm\b|\bcity\s+historic\s+district\b|\bcoh\s+historic\s+district\b/.test(s) ||
-      (/\bhistoric\s+district\b/.test(s) && !/\bnational\s+register\b|\bnrhp\b|\bpotential\b/.test(s))) {
+  if (DESIGNATION_PATTERNS_.protectedLandmark.test(s) || isBindingHistoricDistrictTextServer_(s)) {
     return 'binding';
   }
-  if (/\bcity\s+landmark\b|\bnational\s+register\b|\bnrhp\b|\brecorded\s+texas\s+historic\s+landmark\b|\brthl\b|\bstate\s+antiquities\b|\bsal\b/.test(s)) {
+  if (DESIGNATION_PATTERNS_.cityLandmark.test(s) ||
+      DESIGNATION_PATTERNS_.nrhpGeneric.test(s) ||
+      DESIGNATION_PATTERNS_.rthl.test(s) ||
+      DESIGNATION_PATTERNS_.sal.test(s)) {
     return 'limited';
   }
   return 'none';
@@ -1019,17 +1086,169 @@ function normalizeParcelThreatStageServer_(parcel) {
   return Number(parcel.threat_stage) === 6 ? 0 : parcel.threat_stage;
 }
 
+function normalizeAreaMatchKeyServer_(rawVal) {
+  var cleaned = sanitizeDashesServer_(rawVal)
+    .toUpperCase()
+    .replace(/[^A-Z0-9]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+  return cleaned
+    .replace(/^(?:GREATER|THE)\s+/, '')
+    .replace(/\s+AREA$/, '')
+    .trim();
+}
+
+function inferTrackedAreaIdsServer_(superNeighborhood, subdivisionName, areasMap) {
+  var keysByAreaId = Object.create(null);
+  var areaOrder = [];
+  var pushRec = function(rec) {
+    if (!rec || typeof rec !== 'object') return;
+    var aid = sanitizeDashesServer_(rec.area_id || '').trim();
+    if (!aid) return;
+    var labels = [rec.name || ''];
+    if (Array.isArray(rec.aliases)) {
+      for (var ai = 0; ai < rec.aliases.length; ai++) labels.push(rec.aliases[ai]);
+    }
+    for (var li = 0; li < labels.length; li++) {
+      var key = normalizeAreaMatchKeyServer_(labels[li]);
+      if (!key) continue;
+      if (!keysByAreaId[aid]) {
+        keysByAreaId[aid] = Object.create(null);
+        areaOrder.push(aid);
+      }
+      keysByAreaId[aid][key] = true;
+    }
+  };
+  if (Array.isArray(areasMap)) {
+    for (var aIdx = 0; aIdx < areasMap.length; aIdx++) pushRec(areasMap[aIdx]);
+  } else if (areasMap && typeof areasMap === 'object') {
+    for (var ak in areasMap) {
+      if (Object.prototype.hasOwnProperty.call(areasMap, ak)) pushRec(areasMap[ak]);
+    }
+  }
+  for (var si = 0; si < PRIORITY_AREA_SEEDS_.length; si++) {
+    pushRec(PRIORITY_AREA_SEEDS_[si]);
+  }
+  if (!areaOrder.length) return [];
+
+  var rawInputs = [superNeighborhood, subdivisionName];
+  var candidateKeys = Object.create(null);
+  var hasCand = false;
+  for (var ri = 0; ri < rawInputs.length; ri++) {
+    var parts = parseDelimitedListServer_(rawInputs[ri], true);
+    for (var pi = 0; pi < parts.length; pi++) {
+      var ck = normalizeAreaMatchKeyServer_(parts[pi]);
+      if (ck) {
+        candidateKeys[ck] = true;
+        hasCand = true;
+      }
+    }
+  }
+  if (!hasCand) return [];
+
+  var matched = [];
+  for (var oi = 0; oi < areaOrder.length; oi++) {
+    var candidateAid = areaOrder[oi];
+    var kMap = keysByAreaId[candidateAid];
+    for (var cKey in candidateKeys) {
+      if (kMap[cKey]) {
+        matched.push(candidateAid);
+        break;
+      }
+    }
+  }
+  return matched;
+}
+
+function lookupAreaRecordServer_(areasMap, areaId) {
+  if (!areasMap || !areaId) return null;
+  if (Array.isArray(areasMap)) {
+    for (var i = 0; i < areasMap.length; i++) {
+      if (areasMap[i] && areasMap[i].area_id === areaId) return areasMap[i];
+    }
+    return null;
+  }
+  if (typeof areasMap === 'object') {
+    return Object.prototype.hasOwnProperty.call(areasMap, areaId) ? (areasMap[areaId] || null) : null;
+  }
+  return null;
+}
+
+var CLEARED_AREA_IDS_SENTINEL_ = 'none';
+
+function isExplicitClearedAreaIdsServer_(rawVal) {
+  var tokens = parseDelimitedListServer_(rawVal);
+  return tokens.length === 1 && tokens[0].toLowerCase() === CLEARED_AREA_IDS_SENTINEL_;
+}
+
+function filterActiveAreaIdsServer_(rawVal) {
+  var tokens = parseDelimitedListServer_(rawVal);
+  var out = [];
+  for (var i = 0; i < tokens.length; i++) {
+    if (tokens[i].toLowerCase() !== CLEARED_AREA_IDS_SENTINEL_) {
+      out.push(tokens[i]);
+    }
+  }
+  return out;
+}
+
+/**
+ * Resolve merged `area_ids` across existing row, incoming patch, and Priority Area inference.
+ * Uniform options-object contract matching JS `resolveMergedAreaIds` and Python
+ * `resolve_merged_area_ids`:
+ * - Pipeline sweeps (`preserveExistingOverPatch: true`) preserve existing `area_ids` (including
+ *   explicit `CLEARED_AREA_IDS_SENTINEL_ = 'none'`) and ignore `replaceAreaIds`.
+ * - Human upserts (`preserveExistingOverPatch: false`) preserve existing `'none'` across unrelated
+ *   saves unless a non-empty `patchAreaIds` enters a tracked area.
+ * - When `opts.replaceAreaIds === true` (with `!opts.preserveExistingOverPatch`), suppresses both
+ *   `existingAreaIds` and `existingSubdivisionName` and returns `CLEARED_AREA_IDS_SENTINEL_`
+ *   (`'none'`) when no tracked area matches so future saves and daily sweeps keep the exit durable.
+ */
+function resolveMergedAreaIdsServer_(opts) {
+  var o = opts && typeof opts === 'object' ? opts : {};
+  var preserveExisting = Boolean(o.preserveExistingOverPatch);
+  var effectiveReplace = Boolean(!preserveExisting && o.replaceAreaIds === true);
+  var existingIsCleared = !effectiveReplace && isExplicitClearedAreaIdsServer_(o.existingAreaIds);
+  var patchIsCleared = isExplicitClearedAreaIdsServer_(o.patchAreaIds);
+  var cleanExisting = (effectiveReplace || existingIsCleared)
+    ? ''
+    : filterActiveAreaIdsServer_(o.existingAreaIds).join('; ');
+  var cleanPatch = patchIsCleared ? '' : filterActiveAreaIdsServer_(o.patchAreaIds).join('; ');
+  if (preserveExisting) {
+    if (existingIsCleared) return CLEARED_AREA_IDS_SENTINEL_;
+    if (cleanExisting) return cleanExisting;
+    if (patchIsCleared) return CLEARED_AREA_IDS_SENTINEL_;
+    if (cleanPatch) return cleanPatch;
+  } else {
+    if (cleanPatch) return cleanPatch;
+    if (patchIsCleared) return CLEARED_AREA_IDS_SENTINEL_;
+    if (cleanExisting) return cleanExisting;
+    if (existingIsCleared) return CLEARED_AREA_IDS_SENTINEL_;
+  }
+  var cleanPatchSub = sanitizeDashesServer_(o.patchSubdivisionName || '').trim();
+  var cleanExistingSub = effectiveReplace ? '' : sanitizeDashesServer_(o.existingSubdivisionName || '').trim();
+  var effectiveSub = cleanPatchSub || cleanExistingSub;
+  var inferred = inferTrackedAreaIdsServer_(
+    o.superNeighborhood || '',
+    effectiveSub,
+    o.areasById || null
+  );
+  if (inferred.length > 0) return inferred.join('; ');
+  return effectiveReplace ? CLEARED_AREA_IDS_SENTINEL_ : '';
+}
+
 function computeContributingServer_(parcel, areasMap) {
   var ov = String(parcel.contributing_override || '').trim().toLowerCase();
   if (ov === 'contributing' || ov === 'non_contributing' || ov === 'outside_area') return ov;
   var out = String(parcel.outcome || '').trim().toLowerCase();
   if (out === 'lost' || out === 'lost_before_review' || out === 'not_relevant') return 'non_contributing';
-  var areaIds = String(parcel.area_ids || '').split(/[;|,]+/).map(function(x) { return x.trim(); }).filter(Boolean);
+  var areaIds = filterActiveAreaIdsServer_(parcel.area_ids);
   var maxCutoff = 1976;
   var inArea = false;
   for (var i = 0; i < areaIds.length; i++) {
     inArea = true;
-    var aRec = areasMap && areasMap[areaIds[i]];
+    var aRec = lookupAreaRecordServer_(areasMap, areaIds[i]);
     if (aRec) {
       var c = Math.max(Number(aRec.age_rule_cutoff_year) || 0, Number(aRec.dev_period_end) || 0);
       if (c > maxCutoff) maxCutoff = c;
@@ -1070,7 +1289,8 @@ function computeAttentionServer_(parcel, areasMap, asOfYmd, nextHearingYmd) {
   if (adv === 'closed' || TERMINAL_OUTCOMES_[out]) return 'record';
   if (adv === 'recording_only') return 'record';
 
-  var st = Math.floor(Number(parcel.threat_stage) || 0);
+  var rawSt = Number(parcel.threat_stage);
+  var st = isFinite(rawSt) ? Math.max(0, Math.min(6, Math.floor(rawSt))) : 0;
   var hasActive = (st >= 1 && st <= 5);
   var activeSt = hasActive ? st : 0;
   var hasUrgentHearing = false;
@@ -1093,17 +1313,23 @@ function computeAttentionServer_(parcel, areasMap, asOfYmd, nextHearingYmd) {
     return 'watch';
   }
 
-  var areaIds = String(parcel.area_ids || '').split(/[;|,]+/).map(function(x) { return x.trim(); }).filter(Boolean);
+  var areaIds = filterActiveAreaIdsServer_(parcel.area_ids);
   var isPriority = false;
   for (var i = 0; i < areaIds.length; i++) {
     var aid = areaIds[i];
-    var ar = areasMap && areasMap[aid];
-    if (aid.indexOf('area:priority:') === 0 || (ar && String(ar.priority_status || '').toLowerCase() === 'priority')) {
+    var ar = lookupAreaRecordServer_(areasMap, aid);
+    var isAreaPriority = ar
+      ? String(ar.priority_status || '').trim().toLowerCase() === 'priority'
+      : aid.indexOf('area:priority:') === 0;
+    if (isAreaPriority) {
       isPriority = true;
       break;
     }
   }
   var contrib = String(parcel.contributing_status || '').trim().toLowerCase() || computeContributingServer_(parcel, areasMap);
+  if (prot === 'binding' && contrib === 'contributing' && hasActiveThreat) {
+    return activeSt >= 4 ? 'act' : 'watch';
+  }
   if (isPriority && contrib === 'contributing' && activeSt >= 3 && activeSt <= 5) return 'watch';
   return 'record';
 }
@@ -1873,7 +2099,7 @@ function handleUpsertParcelDecisionAction_(ctx) {
     rawLookupPid = normalizeHcadKeyServer_(String(patch.hcad_num).split(/[;|,]/)[0]);
   }
   var areasList = readTableObjects_(ss, TABLE_REGISTRY_.Areas);
-  var areasMap = {};
+  var areasMap = Object.create(null);
   for (var ai = 0; ai < areasList.length; ai++) areasMap[areasList[ai].area_id] = areasList[ai];
 
   var existingParcels = readTableObjects_(ss, TABLE_REGISTRY_.Parcels);
@@ -1967,13 +2193,15 @@ function handleUpsertParcelDecisionAction_(ctx) {
   for (var bk in baseP) { if (Object.prototype.hasOwnProperty.call(baseP, bk)) nextParcel[bk] = baseP[bk]; }
   var metaCols = [
     'hcad_num', 'campus_group_id', 'related_hcads', 'primary_address', 'perimeter_addresses',
-    'building_name', 'year_built', 'hcad_year_built', 'subdivision_name', 'area_ids',
+    'building_name', 'year_built', 'hcad_year_built', 'subdivision_name',
     'owner_of_record', 'land_use_class', 'protection_level', 'designation_summary',
     'threat_stage', 'signal_flags', 'watch_property_id'
   ];
   for (var mi = 0; mi < metaCols.length; mi++) {
     var mc = metaCols[mi];
-    if (patch[mc] !== undefined) nextParcel[mc] = patch[mc];
+    if (patch[mc] !== undefined) {
+      nextParcel[mc] = patch[mc];
+    }
   }
   nextParcel.parcel_id = parcelId;
   if (parcelId.indexOf('CAMPUS:') === 0) {
@@ -2000,7 +2228,23 @@ function handleUpsertParcelDecisionAction_(ctx) {
   nextParcel.protection_level = (rawProt === 'binding' || rawProt === 'limited' || rawProt === 'none')
     ? rawProt
     : classifyProtectionServer_(nextParcel.designation_summary || '');
+  if (!curParcel && patch.threat_stage === undefined && nextDec.latest_app_no) {
+    nextParcel.threat_stage = 3;
+  }
   nextParcel.threat_stage = normalizeParcelThreatStageServer_(nextParcel);
+  // When patch.replace_area_ids === true, resolveMergedAreaIdsServer_ suppresses both
+  // baseP.area_ids and baseP.subdivision_name so exiting a Priority Area recomputes strictly
+  // from patch.area_ids, patch.super_neighborhood/neighborhood, and patch.subdivision_name.
+  nextParcel.area_ids = resolveMergedAreaIdsServer_({
+    existingAreaIds: baseP.area_ids,
+    patchAreaIds: patch.area_ids,
+    superNeighborhood: patch.super_neighborhood || patch.neighborhood || '',
+    existingSubdivisionName: baseP.subdivision_name || '',
+    patchSubdivisionName: patch.subdivision_name || '',
+    areasById: areasMap,
+    preserveExistingOverPatch: false,
+    replaceAreaIds: patch.replace_area_ids === true
+  });
   var asOfYmd = String(payload.as_of_date_cst || toChicagoYmdServer_(env.nowMs ? env.nowMs() : null)).trim();
   var nextHearingYmd = String(patch.next_hearing_date_cst || payload.next_hearing_date_cst || '').trim();
   nextParcel.contributing_status = computeContributingServer_(nextParcel, areasMap);
@@ -2224,7 +2468,7 @@ function handlePipelinePushSweepResultsAction_(ctx) {
     upsertTableObjectsBatch_(ss, TABLE_REGISTRY_.Areas, payload.areas);
   }
   var areasNow = readTableObjects_(ss, TABLE_REGISTRY_.Areas);
-  var aMap = {};
+  var aMap = Object.create(null);
   for (var am = 0; am < areasNow.length; am++) aMap[areasNow[am].area_id] = areasNow[am];
   var sweepAsOfYmd = toChicagoYmdServer_(env.nowMs ? env.nowMs() : null);
 
@@ -2254,6 +2498,16 @@ function handlePipelinePushSweepResultsAction_(ctx) {
           sweepParcelReplaceMap[normIncPid] = exP.parcel_id;
         }
         seeded.threat_stage = normalizeParcelThreatStageServer_(seeded);
+        seeded.area_ids = resolveMergedAreaIdsServer_({
+          existingAreaIds: '',
+          patchAreaIds: incP.area_ids,
+          superNeighborhood: incP.super_neighborhood || incP.neighborhood || '',
+          existingSubdivisionName: '',
+          patchSubdivisionName: seeded.subdivision_name || '',
+          areasById: aMap,
+          preserveExistingOverPatch: false,
+          replaceAreaIds: false
+        });
         seeded.added_at = seeded.added_at || sweepTs;
         seeded.updated_at = seeded.updated_at || sweepTs;
         seeded.contributing_status = computeContributingServer_(seeded, aMap);
@@ -2286,6 +2540,16 @@ function handlePipelinePushSweepResultsAction_(ctx) {
             mergedP[mk] = incP[mk];
           }
         }
+        mergedP.area_ids = resolveMergedAreaIdsServer_({
+          existingAreaIds: exP.area_ids,
+          patchAreaIds: incP.area_ids,
+          superNeighborhood: incP.super_neighborhood || incP.neighborhood || '',
+          existingSubdivisionName: exP.subdivision_name || '',
+          patchSubdivisionName: incP.subdivision_name || '',
+          areasById: aMap,
+          preserveExistingOverPatch: true,
+          replaceAreaIds: false
+        });
         mergedP.threat_stage = normalizeParcelThreatStageServer_(mergedP);
         mergedP.contributing_status = computeContributingServer_(mergedP, aMap);
         mergedP.attention_level = computeAttentionServer_(mergedP, aMap, sweepAsOfYmd, String(incP.next_hearing_date_cst || ''));
@@ -2731,8 +2995,15 @@ if (typeof module !== 'undefined' && module.exports) {
     STAFF_ONLY_DECISION_COLS: STAFF_ONLY_DECISION_COLS_,
     STAFF_ONLY_WATCHLIST_DOSSIER_KEYS: STAFF_ONLY_WATCHLIST_DOSSIER_KEYS_,
     TERMINAL_OUTCOMES: TERMINAL_OUTCOMES_,
+    PRIORITY_AREA_SEEDS: PRIORITY_AREA_SEEDS_,
+    CLEARED_AREA_IDS_SENTINEL: CLEARED_AREA_IDS_SENTINEL_,
     POST_ACTION_HANDLERS: POST_ACTION_HANDLERS_,
+    classifyProtectionServer_: classifyProtectionServer_,
     computeAttentionServer_: computeAttentionServer_,
+    inferTrackedAreaIdsServer_: inferTrackedAreaIdsServer_,
+    isExplicitClearedAreaIdsServer_: isExplicitClearedAreaIdsServer_,
+    parseDelimitedListServer_: parseDelimitedListServer_,
+    resolveMergedAreaIdsServer_: resolveMergedAreaIdsServer_,
     normalizeHcadKeyServer_: normalizeHcadKeyServer_,
     createAppsScriptController: createAppsScriptController_,
     mergeUserRoamingStateServer_: mergeUserRoamingStateServer_,

@@ -1342,7 +1342,7 @@ test("UT-JS-6: neighborhood_scorecards.json decodes all boundaries across 10 fam
   const overlaysPayload = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "app", "public", "data", "overlays.json"), "utf8")
   );
-  assert.ok(ORGANIZER_CACHE_BUST >= "20261204a");
+  assert.ok(ORGANIZER_CACHE_BUST >= "20261206a");
   resetNeighborhoodScorecardsCache();
   const ds = await loadNeighborhoodScorecards({
     url: `public/data/neighborhood_scorecards.json?v=${ORGANIZER_CACHE_BUST}`,

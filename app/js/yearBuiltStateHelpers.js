@@ -14,7 +14,7 @@ import {
   normalizeHcad13,
   parseRelatedHcads,
   parseStandingYear,
-} from "./parcelMonitoringModel.js?v=20261204a";
+} from "./parcelMonitoringModel.js?v=20261206a";
 import {
   doesCloudParcelCoverSiteHcads,
   getCloudParcelMemberHcads,
@@ -26,7 +26,7 @@ import {
   isIsoTimestampStrictlyNewer,
   mutateReviewFieldTag,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261204a";
+} from "./parcelIdentityPolicy.js?v=20261206a";
 
 const CORE_YEAR_TRANSITION_MODES = new Set(["clear", "set", "unset"]);
 const VALID_REVIEW_YEAR_MODES = new Set([...CORE_YEAR_TRANSITION_MODES, "clear_cloud_flag"]);
@@ -144,6 +144,28 @@ export function isWatchPropertyYearCleared(watchProp) {
   if (!watchProp || typeof watchProp !== "object") return false;
   if (normalizeNonZeroYearText(watchProp.yearBuilt)) return false;
   return isExplicitClearedYearBuilt(watchProp.yearBuilt) || Boolean(watchProp.yearClearedByHuman);
+}
+
+/**
+ * Extract a Watchlist dossier's standing construction year (or decade start year when
+ * `includeDecades` is true) unless either the dossier or its cloud `Parcels` row explicitly
+ * cleared construction year (`0` / `yearClearedByHuman`).
+ */
+export function extractWatchPropUnblockedStandingYear(
+  watchProp,
+  rawCloudParcel = null,
+  { includeDecades = false } = {}
+) {
+  if (
+    !watchProp ||
+    isWatchPropertyYearCleared(watchProp) ||
+    isExplicitClearedYearBuilt(rawCloudParcel?.year_built)
+  ) {
+    return 0;
+  }
+  return includeDecades
+    ? extractStandingYearOrDecade(watchProp.yearBuilt)
+    : extractStandingYear(watchProp.yearBuilt);
 }
 
 function normalizeYearTransitionArgs(

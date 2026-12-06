@@ -13,7 +13,7 @@ import {
   normalizeHcad13,
   sanitizeMonitoringText,
   stripEmbeddedGeometryTag,
-} from "./parcelMonitoringModel.js?v=20261204a";
+} from "./parcelMonitoringModel.js?v=20261206a";
 import {
   extractStandingYear,
   extractStandingYearOrDecade,
@@ -21,7 +21,7 @@ import {
   isDemolishedOrVacantOverride,
   isReviewYearCleared,
   normalizeNonZeroYearText,
-} from "./yearBuiltStateHelpers.js?v=20261204a";
+} from "./yearBuiltStateHelpers.js?v=20261206a";
 
 function validHistoricYearOrZero(val) {
   if (val === null || val === undefined || typeof val === "boolean") return null;

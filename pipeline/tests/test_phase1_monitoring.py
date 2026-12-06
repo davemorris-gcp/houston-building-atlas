@@ -1480,3 +1480,1004 @@ def test_canonical_parcel_id_hcad_replacement_and_related_hcads_parity() -> None
     assert pmm.is_campus_parcel_id("0111111111111") is False
     assert pmm.is_unparceled_parcel_id("UNPARCELED:ADDR_1200_MAIN_ST") is True
     assert pmm.is_unparceled_parcel_id("0111111111111") is False
+
+
+def test_infer_tracked_area_ids_and_protection_shared_parity_vectors() -> None:
+    """1:1 parity for infer_tracked_area_ids and classify_protection_level against shared JSON vectors."""
+    suite = json.loads(VECTORS_PATH.read_text(encoding="utf-8"))
+    for vec in suite["areaInferenceVectors"]:
+        areas_arg = suite["areasById"] if vec.get("useSuiteAreasById") else None
+        actual = pmm.infer_tracked_area_ids(
+            super_neighborhood=vec.get("superNeighborhood", ""),
+            subdivision_name=vec.get("subdivisionName", ""),
+            areas_by_id=areas_arg,
+        )
+        assert actual == vec["expectedAreaIds"], (
+            f"infer_tracked_area_ids mismatch on {vec['id']}: expected {vec['expectedAreaIds']}, got {actual}"
+        )
+
+    for vec in suite["protectionVectors"]:
+        actual_prot = pmm.classify_protection_level(vec["designationSummary"])
+        assert actual_prot == vec["expectedProtection"], (
+            f"classify_protection_level mismatch on {vec['id']}: "
+            f"expected {vec['expectedProtection']}, got {actual_prot}"
+        )
+
+    for vec in suite["areaMergeVectors"]:
+        actual_merged = pmm.resolve_merged_area_ids(
+            existing_area_ids=vec["existingAreaIds"],
+            patch_area_ids=vec["patchAreaIds"],
+            super_neighborhood=vec["superNeighborhood"],
+            existing_subdivision_name=vec.get("existingSubdivisionName", ""),
+            patch_subdivision_name=vec.get("patchSubdivisionName", ""),
+            preserve_existing_over_patch=vec["preserveExistingOverPatch"],
+            replace_area_ids=vec["replaceAreaIds"],
+        )
+        assert actual_merged == vec["expectedAreaIds"], (
+            f"resolve_merged_area_ids mismatch on {vec['id']}: "
+            f"expected {vec['expectedAreaIds']!r}, got {actual_merged!r}"
+        )
+
+
+def test_resolve_merged_area_ids_precedence_and_list_normalization() -> None:
+    """Pure resolve_merged_area_ids enforces pipeline vs staff precedence and normalizes list/empty inputs."""
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids="area:priority:third_ward",
+            patch_area_ids="area:priority:sunnyside",
+            preserve_existing_over_patch=True,
+        )
+        == "area:priority:third_ward"
+    )
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids="area:priority:third_ward",
+            patch_area_ids="area:priority:sunnyside",
+            preserve_existing_over_patch=False,
+        )
+        == "area:priority:sunnyside"
+    )
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids="area:priority:third_ward",
+            patch_area_ids="",
+            preserve_existing_over_patch=False,
+        )
+        == "area:priority:third_ward"
+    )
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids="",
+            patch_area_ids="",
+            super_neighborhood="ACRES HOME",
+            preserve_existing_over_patch=True,
+        )
+        == "area:priority:acres_homes"
+    )
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids=["area:priority:third_ward", "area:priority:third_ward"],
+            patch_area_ids=("area:priority:sunnyside",),
+            preserve_existing_over_patch=True,
+        )
+        == "area:priority:third_ward"
+    )
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids=[],
+            patch_area_ids=["area:priority:sunnyside"],
+            preserve_existing_over_patch=True,
+        )
+        == "area:priority:sunnyside"
+    )
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids=[],
+            patch_area_ids=[],
+            super_neighborhood="GREATER THIRD WARD",
+            preserve_existing_over_patch=False,
+        )
+        == "area:priority:third_ward"
+    )
+
+
+def test_compile_migration_bundle_infers_priority_area_ids() -> None:
+    """compile_migration_bundle backfills Priority Area area_ids from legacy Watchlist neighborhoods."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={
+            "WATCH_PROP:w-acres": {
+                "id": "w-acres",
+                "propertyName": "Sample Acres Home House",
+                "address": "1100 SAMPLE ACRES ST",
+                "hcadAccount": "0999999000333",
+                "neighborhood": "ACRES HOME",
+                "yearBuilt": 1958,
+                "tier": "2",
+                "tierConfirmed": True,
+                "trackerStatus": "Monitoring",
+            }
+        }
+    )
+    migrated_parcel = next(p for p in bundle["parcels"] if p["parcel_id"] == "0999999000333")
+    assert "area:priority:acres_homes" in migrated_parcel["area_ids"]
+    assert migrated_parcel["contributing_status"] == "contributing"
+
+
+def test_merge_parcel_and_decision_concurrent_preserves_and_infers_area_ids() -> None:
+    """Blank patch area_ids preserves existing custom area_ids; omitted area_ids infers from super_neighborhood."""
+    preserved = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={
+            "parcel_id": "1172400000003",
+            "hcad_num": "1172400000003",
+            "year_built": 1952,
+            "area_ids": "area:priority:third_ward",
+            "threat_stage": 3,
+        },
+        patch={"parcel_id": "1172400000003", "area_ids": "", "screening_notes": "Preserve area_ids"},
+        actor_role="staff",
+        now_iso="2026-12-06T00:00:00Z",
+    )
+    assert preserved["ok"] is True
+    assert preserved["parcel"]["area_ids"] == "area:priority:third_ward"
+
+    inferred = pmm.merge_parcel_and_decision_concurrent(
+        patch={
+            "parcel_id": "1172400000004",
+            "hcad_num": "1172400000004",
+            "year_built": 1955,
+            "super_neighborhood": "ACRES HOME",
+            "threat_stage": 3,
+        },
+        actor_role="staff",
+        now_iso="2026-12-06T00:00:00Z",
+    )
+    assert inferred["ok"] is True
+    assert inferred["parcel"]["area_ids"] == "area:priority:acres_homes"
+
+    pipe_inferred = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={
+            "parcel_id": "1172400000005",
+            "hcad_num": "1172400000005",
+            "year_built": 1950,
+            "area_ids": "",
+            "threat_stage": 2,
+        },
+        patch={
+            "parcel_id": "1172400000005",
+            "super_neighborhood": "GREATER THIRD WARD",
+            "threat_stage": 3,
+        },
+        actor_role="pipeline",
+        now_iso="2026-12-06T00:00:00Z",
+    )
+    assert pipe_inferred["ok"] is True
+    assert pipe_inferred["parcel"]["area_ids"] == "area:priority:third_ward"
+    assert pipe_inferred["parcel"]["contributing_status"] == "contributing"
+    assert pipe_inferred["parcel"]["attention_level"] == "watch"
+
+
+def test_binding_hd_attention_precedence_and_stage_boundaries() -> None:
+    """Binding COH Historic District contributing parcels beat Priority Areas at Stage 4-5
+    and watch on Stage 0 urgent hearings and Stage 1-3 filings."""
+    hd_base = {
+        "parcel_id": "0530390000003",
+        "year_built": 1923,
+        "designation_summary": "City historic district (Sample Historic District)",
+        "review_status": "not_reviewed",
+        "significance_level": "",
+        "protection_level": "binding",
+        "threat_stage": 3,
+        "advocacy_status": "monitoring",
+        "outcome": "",
+    }
+    assert pmm.compute_attention_level(hd_base) == "watch"
+    assert "binding COH Historic District" in pmm.explain_attention_level(hd_base)
+
+    hd_stage0_hearing = {**hd_base, "threat_stage": 0}
+    assert (
+        pmm.compute_attention_level(
+            hd_stage0_hearing, as_of_date_cst="2026-11-23", next_hearing_date_cst="2026-12-03"
+        )
+        == "watch"
+    )
+    assert (
+        pmm.explain_attention_level(
+            hd_stage0_hearing, as_of_date_cst="2026-11-23", next_hearing_date_cst="2026-12-03"
+        )
+        == "Watch: Contributing parcel in binding COH Historic District with upcoming hearing (2026-12-03)"
+    )
+
+    for stage in (4, 5):
+        hd_priority_emergency = {
+            **hd_base,
+            "area_ids": "area:priority:third_ward",
+            "threat_stage": stage,
+        }
+        assert pmm.compute_attention_level(hd_priority_emergency) == "act"
+        assert (
+            f"Act: Contributing parcel in binding COH Historic District facing Stage {stage}"
+            in pmm.explain_attention_level(hd_priority_emergency)
+        )
+
+
+def test_explain_attention_level_normalization_and_needs_research() -> None:
+    """explain_attention_level normalizes needs_research and uppercase significance/protection."""
+    needs_res_stage0 = {
+        "parcel_id": "0530390000006",
+        "year_built": 1938,
+        "review_status": "assessed",
+        "significance_level": "needs_research",
+        "protection_level": "none",
+        "threat_stage": 0,
+        "advocacy_status": "monitoring",
+        "outcome": "",
+    }
+    assert pmm.compute_attention_level(needs_res_stage0) == "watch"
+    assert (
+        pmm.explain_attention_level(needs_res_stage0)
+        == "Watch: needs research significance with no active threat filing yet"
+    )
+
+    upper_high_binding = {
+        "parcel_id": "0530390000007",
+        "year_built": 1925,
+        "review_status": "assessed",
+        "significance_level": "HIGH",
+        "protection_level": "BINDING",
+        "threat_stage": 3,
+        "advocacy_status": "monitoring",
+        "outcome": "",
+    }
+    assert pmm.compute_attention_level(upper_high_binding) == "watch"
+    assert "Binding HAHC review moderates Stage 3" in pmm.explain_attention_level(upper_high_binding)
+
+
+def test_infer_tracked_area_ids_flattens_delimited_array_elements() -> None:
+    """infer_tracked_area_ids splits delimited strings inside list inputs while parse_delimited_list keeps elements intact by default."""
+    assert pmm.parse_delimited_list(["ACRES HOME,Acres Home"]) == ["ACRES HOME,Acres Home"]
+    assert pmm.parse_delimited_list(["ACRES HOME,Acres Home"], split_array_elements=True) == [
+        "ACRES HOME",
+        "Acres Home",
+    ]
+    assert pmm.infer_tracked_area_ids(super_neighborhood=["ACRES HOME,Acres Home"]) == [
+        "area:priority:acres_homes"
+    ]
+    assert pmm.infer_tracked_area_ids(super_neighborhood=["Midtown", "THIRD WARD; Sunnyside"]) == [
+        "area:priority:sunnyside",
+        "area:priority:third_ward",
+    ]
+
+
+def test_merge_parcel_and_decision_priority_area_exit_persists_across_saves_and_sweeps() -> None:
+    """replace_area_ids emits 'none' and resists resurrection on follow-up human saves and daily pipeline sweeps."""
+    assert (
+        pmm.resolve_merged_area_ids(
+            existing_area_ids="area:priority:acres_homes",
+            patch_area_ids="",
+            super_neighborhood="Midtown",
+            replace_area_ids=True,
+        )
+        == "none"
+    )
+    cleared_merge = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={
+            "parcel_id": "1172400000009",
+            "hcad_num": "1172400000009",
+            "year_built": 1950,
+            "subdivision_name": "Sunnyside",
+            "area_ids": "area:priority:sunnyside",
+            "threat_stage": 3,
+        },
+        patch={
+            "parcel_id": "1172400000009",
+            "area_ids": "",
+            "replace_area_ids": True,
+            "super_neighborhood": "Midtown",
+        },
+        actor_role="staff",
+        now_iso="2026-12-06T00:00:00Z",
+    )
+    assert cleared_merge["ok"] is True
+    assert cleared_merge["parcel"]["area_ids"] == "none"
+    assert cleared_merge["parcel"]["contributing_status"] == "outside_area"
+    follow_up_human = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=cleared_merge["parcel"],
+        existing_decision=cleared_merge["decision"],
+        patch={"parcel_id": "1172400000009", "screening_notes": "Unrelated note save"},
+        actor_role="staff",
+        now_iso="2026-12-06T01:00:00Z",
+    )
+    assert follow_up_human["ok"] is True
+    assert follow_up_human["parcel"]["area_ids"] == "none"
+    assert follow_up_human["parcel"]["contributing_status"] == "outside_area"
+    follow_up_sweep = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=follow_up_human["parcel"],
+        existing_decision=follow_up_human["decision"],
+        patch={
+            "parcel_id": "1172400000009",
+            "subdivision_name": "Sunnyside",
+            "super_neighborhood": "Sunnyside",
+            "threat_stage": 4,
+        },
+        actor_role="pipeline",
+        now_iso="2026-12-07T12:00:00Z",
+    )
+    assert follow_up_sweep["ok"] is True
+    assert follow_up_sweep["parcel"]["area_ids"] == "none"
+    assert follow_up_sweep["parcel"]["contributing_status"] == "outside_area"
+    assert follow_up_sweep["parcel"]["attention_level"] == "record"
+
+
+def test_classify_protection_level_checks_binding_hd_per_segment() -> None:
+    """Co-designated NRHP + Historic District evaluates per delimited segment without cross-segment bleed."""
+    assert (
+        pmm.classify_protection_level("National Register Historic District; City Historic District")
+        == "binding"
+    )
+    assert (
+        pmm.classify_protection_level("National Register Historic District; Good Brick Award")
+        == "limited"
+    )
+
+
+def test_explain_attention_level_distinguishes_binding_hd_from_protected_landmark() -> None:
+    """Binding Ch. 33 attention explanation distinguishes City Historic District vs non-district Protected Landmark."""
+    hd_rec = pmm.normalize_parcel_record(
+        {
+            "parcel_id": "1172400000010",
+            "hcad_num": "1172400000010",
+            "year_built": 1920,
+            "designation_summary": "City historic district (Old Sixth Ward)",
+            "threat_stage": 3,
+        }
+    )
+    assert hd_rec["attention_level"] == "watch"
+    assert "binding COH Historic District" in pmm.explain_attention_level(hd_rec)
+    pl_rec = pmm.normalize_parcel_record(
+        {
+            "parcel_id": "1172400000011",
+            "hcad_num": "1172400000011",
+            "year_built": 1935,
+            "designation_summary": "Protected Landmark",
+            "area_ids": "area:priority:third_ward",
+            "threat_stage": 4,
+        }
+    )
+    assert pl_rec["attention_level"] == "act"
+    pl_reason = pmm.explain_attention_level(pl_rec)
+    assert "binding Ch. 33 protection" in pl_reason
+    assert "Historic District" not in pl_reason
+
+
+def test_compile_migration_bundle_honors_watchlist_neighborhood_exit_and_custom_areas() -> None:
+    """Watchlist migration honors neighborhoodEditedByHuman exits and preserves explicit custom areaIds."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={
+            "w-exited": {
+                "id": "w-exited",
+                "propertyName": "Exited Priority Lot",
+                "hcadAccount": "0530390000801",
+                "neighborhood": "Midtown",
+                "neighborhoodEditedByHuman": True,
+                "subdivisionMatch": "SUNNYSIDE",
+                "superNeighborhoodMatch": "SUNNYSIDE",
+                "yearBuilt": "1948",
+                "tier": "2",
+                "tierConfirmed": True,
+            },
+            "w-custom": {
+                "id": "w-custom",
+                "propertyName": "Custom Corridor Site",
+                "hcadAccount": "0530390000802",
+                "neighborhood": "Midtown",
+                "areaIds": "area:candidate:boom_subdiv",
+                "yearBuilt": "1956",
+                "tier": "2",
+                "tierConfirmed": True,
+            },
+        },
+        legacy_plat_reviews={},
+        now_iso="2026-12-06T12:00:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    assert by_pid["0530390000801"]["area_ids"] == "none"
+    assert by_pid["0530390000801"]["contributing_status"] == "outside_area"
+    assert by_pid["0530390000802"]["area_ids"] == "area:candidate:boom_subdiv"
+
+
+def test_compile_migration_bundle_honors_human_designation_suppression_flags() -> None:
+    """Migration honors Watchlist designationExplicitNone, historicDistrictClearedByHuman (district-only),
+    and Agenda 'None found' without atlas_known_high overriding explicit 'None found'."""
+    overrides = {
+        "0530390000803": {
+            "hcad_num": "0530390000803",
+            "contributing": "City historic district (Old Sixth Ward)",
+            "landmark_name": "Sample Cleared District House",
+        },
+        "0530390000804": {
+            "hcad_num": "0530390000804",
+            "contributing": "Protected Landmark",
+            "landmark_name": "Sample Explicit None Landmark",
+        },
+        "0530390000805": {
+            "hcad_num": "0530390000805",
+            "contributing": "Protected Landmark",
+            "landmark_name": "Sample Agenda None Landmark",
+        },
+    }
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={
+            "w-hd-cleared": {
+                "id": "w-hd-cleared",
+                "propertyName": "Cleared District Lot",
+                "hcadAccount": "0530390000803",
+                "designation": "",
+                "historicDistrict": "Old Sixth Ward",
+                "historicDistrictClearedByHuman": True,
+                "yearBuilt": "1932",
+                "tier": "2",
+                "tierConfirmed": True,
+            },
+            "w-explicit-none": {
+                "id": "w-explicit-none",
+                "propertyName": "Explicit None Lot",
+                "hcadAccount": "0530390000804",
+                "designation": "None",
+                "designationExplicitNone": True,
+                "yearBuilt": "1935",
+                "tier": "3",
+                "tierConfirmed": True,
+            },
+        },
+        legacy_plat_reviews={
+            "PLAT_REV:2026-10-15::2026-9705": {
+                "cycleKey": "2026-10-15",
+                "app": "2026-9705",
+                "review": {
+                    "hcad": "0530390000805",
+                    "designation": "None found",
+                    "tier": "3",
+                    "tierConfirmed": True,
+                    "why": "Verified no historic designation",
+                },
+            }
+        },
+        overlays_data={
+            "landmarks": {
+                "features": [
+                    {"properties": {"hcad_num": "0530390000803", "name": "Sample Non-District City Landmark"}},
+                    {"properties": {"hcad_num": "0530390000804", "name": "Sample Overridden Landmark"}},
+                    {"properties": {"hcad_num": "0530390000805", "name": "Sample Agenda Overridden Landmark"}},
+                ]
+            }
+        },
+        curated_overrides=overrides,
+        now_iso="2026-12-06T12:30:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    # historicDistrictClearedByHuman strips binding Historic District while preserving non-district City Landmark
+    assert by_pid["0530390000803"]["designation_summary"] == "City Landmark"
+    assert by_pid["0530390000803"]["protection_level"] == "limited"
+    # Explicit human "None found" suppresses both designation backfill and atlas_known_high promotion
+    assert by_pid["0530390000804"]["designation_summary"] == "None found"
+    assert by_pid["0530390000804"]["protection_level"] == "none"
+    assert by_pid["0530390000804"]["significance_level"] != "high"
+    assert by_pid["0530390000805"]["designation_summary"] == "None found"
+    assert by_pid["0530390000805"]["protection_level"] == "none"
+    assert by_pid["0530390000805"]["significance_level"] != "high"
+
+
+def test_compile_migration_bundle_unchecked_agenda_falls_back_to_atlas_designations_and_semicolon_joins() -> None:
+    """Agenda reviews marked 'Not checked yet' or legacy bare 'None' fall back to atlas/curated designations joined with '; '."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={},
+        legacy_plat_reviews={
+            "PLAT_REV:2026-10-15::2026-9706": {
+                "cycleKey": "2026-10-15",
+                "app": "2026-9706",
+                "review": {
+                    "hcad": "0530390000806",
+                    "designation": "Not checked yet",
+                    "tier": "2",
+                    "tierConfirmed": True,
+                },
+            },
+            "PLAT_REV:2026-10-15::2026-9707": {
+                "cycleKey": "2026-10-15",
+                "app": "2026-9707",
+                "review": {
+                    "hcad": "0530390000807",
+                    "designation": "None",
+                    "tier": "2",
+                    "tierConfirmed": True,
+                },
+            },
+        },
+        plat_agenda_doc={
+            "cycles": {
+                "2026-10-15": {
+                    "items": [
+                        {
+                            "app": "2026-9706",
+                            "hcad": "0530390000806",
+                            "name": "Sample District Replat",
+                            "atlas": {
+                                "designations": ["City historic district (Old Sixth Ward)"],
+                                "earliestYearBuilt": 1922,
+                            },
+                        },
+                        {
+                            "app": "2026-9707",
+                            "hcad": "0530390000807",
+                            "name": "Sample Multi-Designation Replat",
+                            "atlas": {
+                                "designations": [],
+                                "earliestYearBuilt": 1920,
+                            },
+                        },
+                    ]
+                }
+            }
+        },
+        overlays_data={
+            "nrhp_properties": {"features": [{"properties": {"hcad_num": "0530390000807"}}]},
+            "good_brick_awards": {"features": [{"properties": {"hcad_num": "0530390000807"}}]},
+        },
+        curated_overrides={},
+        now_iso="2026-12-06T12:35:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    assert by_pid["0530390000806"]["designation_summary"] == "City historic district (Old Sixth Ward)"
+    assert by_pid["0530390000806"]["protection_level"] == "binding"
+    assert (
+        by_pid["0530390000807"]["designation_summary"]
+        == "National Register (individual); Good Brick Award"
+    )
+    assert by_pid["0530390000807"]["protection_level"] == "limited"
+
+
+def test_compile_migration_bundle_preserves_agenda_hd_and_watchlist_historic_district_parity() -> None:
+    """Migration preserves binding COH Historic Districts from ag_item['hd'] and wp['historicDistrict']
+    (including co-designated Good Brick parcels) and backfills unlatched machine 'None found' dossiers."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={
+            "w-codesig-hd": {
+                "id": "w-codesig-hd",
+                "propertyName": "Sample Co-Designated House",
+                "hcadAccount": "0530390000810",
+                "yearBuilt": "1923",
+                "neighborhood": "Washington Avenue Coalition",
+                "designation": "Good Brick Award",
+                "historicDistrict": "Old Sixth Ward",
+                "designationExplicitNone": False,
+                "historicDistrictClearedByHuman": False,
+                "tier": "3",
+                "tierConfirmed": True,
+            },
+            "w-unlatched-none-found": {
+                "id": "w-unlatched-none-found",
+                "propertyName": "Sample Unlatched Landmark",
+                "hcadAccount": "0530390000811",
+                "yearBuilt": "1928",
+                "designation": "None found",
+                "designationExplicitNone": False,
+                "historicDistrictClearedByHuman": False,
+                "tier": "2",
+                "tierConfirmed": True,
+            },
+            "w-hd-cleared-with-field": {
+                "id": "w-hd-cleared-with-field",
+                "propertyName": "Sample Cleared District Parcel",
+                "hcadAccount": "0530390000812",
+                "yearBuilt": "1930",
+                "designation": "",
+                "historicDistrict": "Old Sixth Ward",
+                "historicDistrictClearedByHuman": True,
+                "tier": "3",
+                "tierConfirmed": True,
+            },
+        },
+        legacy_plat_reviews={
+            "PLAT_REV:2026-10-15::DPV-26083840": {
+                "cycleKey": "2026-10-15",
+                "app": "DPV-26083840",
+                "review": {
+                    "hcad": "0530390000813",
+                    "designation": "Not checked yet",
+                },
+            },
+            "PLAT_REV:2026-10-15::DPV-26083841": {
+                "cycleKey": "2026-10-15",
+                "app": "DPV-26083841",
+                "review": {
+                    "hcad": "0530390000814",
+                    "designation": "Good Brick Award",
+                    "tier": "3",
+                    "tierConfirmed": True,
+                },
+            },
+            "PLAT_REV:2026-10-15::DPV-26083842": {
+                "cycleKey": "2026-10-15",
+                "app": "DPV-26083842",
+                "review": {
+                    "hcad": "0530390000815",
+                    "designation": "None found",
+                    "tier": "3",
+                    "tierConfirmed": True,
+                },
+            },
+        },
+        plat_agenda_doc={
+            "cycles": {
+                "2026-10-15": {
+                    "items": [
+                        {
+                            "app": "DPV-26083840",
+                            "hcad": "0530390000813",
+                            "name": "Sample Unchecked HD DPV",
+                            "hd": "Old Sixth Ward",
+                            "superN": "WASHINGTON AVENUE COALITION",
+                            "atlas": {"earliestYearBuilt": 1923, "designations": []},
+                        },
+                        {
+                            "app": "DPV-26083841",
+                            "hcad": "0530390000814",
+                            "name": "Sample Co-Designated HD DPV",
+                            "hd": "Old Sixth Ward",
+                            "superN": "WASHINGTON AVENUE COALITION",
+                            "atlas": {"earliestYearBuilt": 1923, "designations": []},
+                        },
+                        {
+                            "app": "DPV-26083842",
+                            "hcad": "0530390000815",
+                            "name": "Sample Explicit None HD DPV",
+                            "hd": "Old Sixth Ward",
+                            "superN": "WASHINGTON AVENUE COALITION",
+                            "atlas": {"earliestYearBuilt": 1923, "designations": []},
+                        },
+                    ]
+                }
+            }
+        },
+        curated_overrides={
+            "0530390000811": {
+                "hcad_num": "0530390000811",
+                "contributing": "City Landmark",
+                "landmark_name": "Sample Backfilled City Landmark",
+            }
+        },
+        as_of_date_cst="2026-10-15",
+        now_iso="2026-12-06T12:40:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    # Watchlist co-designated with historicDistrict preserves binding protection + contributing status
+    assert by_pid["0530390000810"]["designation_summary"] == "Good Brick Award; City historic district (Old Sixth Ward)"
+    assert by_pid["0530390000810"]["protection_level"] == "binding"
+    assert by_pid["0530390000810"]["contributing_status"] == "contributing"
+    # Watchlist unlatched machine-defaulted "None found" (designationExplicitNone=False) allows known_meta backfill
+    assert "City Landmark" in by_pid["0530390000811"]["designation_summary"]
+    assert by_pid["0530390000811"]["protection_level"] == "limited"
+    # Watchlist historicDistrictClearedByHuman=True suppresses historicDistrict re-attachment
+    assert by_pid["0530390000812"]["designation_summary"] == ""
+    assert by_pid["0530390000812"]["protection_level"] == "none"
+    # Agenda unchecked with ag_item["hd"] gets binding City Historic District + contributing + watch
+    assert by_pid["0530390000813"]["designation_summary"] == "City historic district (Old Sixth Ward)"
+    assert by_pid["0530390000813"]["protection_level"] == "binding"
+    assert by_pid["0530390000813"]["contributing_status"] == "contributing"
+    assert by_pid["0530390000813"]["attention_level"] == "watch"
+    # Agenda co-designated Good Brick Award + ag_item["hd"] preserves binding district
+    assert by_pid["0530390000814"]["designation_summary"] == "Good Brick Award; City historic district (Old Sixth Ward)"
+    assert by_pid["0530390000814"]["protection_level"] == "binding"
+    assert by_pid["0530390000814"]["contributing_status"] == "contributing"
+    # Agenda explicit "None found" still suppresses ag_item["hd"]
+    assert by_pid["0530390000815"]["designation_summary"] == "None found"
+    assert by_pid["0530390000815"]["protection_level"] == "none"
+
+
+def test_compile_migration_bundle_multicycle_preserves_protection_level_and_area_ids() -> None:
+    """Multi-cycle Plat Review migration preserves earlier protection_level, area_ids, and attention_level
+    when a later cycle carries 'Not checked yet' designation."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={},
+        legacy_plat_reviews={
+            "PLAT_REV:2026-10-29::2026-9801": {
+                "cycleKey": "2026-10-29",
+                "app": "2026-9801",
+                "review": {
+                    "hcad": "0621100000014",
+                    "designation": "Protected Landmark",
+                    "tier": "2",
+                    "tierConfirmed": True,
+                },
+            },
+            "PLAT_REV:2026-11-12::2026-9802": {
+                "cycleKey": "2026-11-12",
+                "app": "2026-9802",
+                "review": {
+                    "hcad": "0621100000014",
+                    "designation": "Not checked yet",
+                    "tier": "1",
+                    "tierConfirmed": True,
+                },
+            },
+        },
+        plat_agenda_doc={
+            "cycles": {
+                "2026-10-29": {
+                    "items": [
+                        {
+                            "app": "2026-9801",
+                            "hcad": "0621100000014",
+                            "name": "Sample Multi-Cycle Landmark",
+                            "superN": "GREATER THIRD WARD",
+                            "atlas": {"earliestYearBuilt": 1924, "designations": []},
+                        }
+                    ]
+                },
+                "2026-11-12": {
+                    "items": [
+                        {
+                            "app": "2026-9802",
+                            "hcad": "0621100000014",
+                            "name": "Sample Multi-Cycle Landmark",
+                            "superN": "",
+                            "atlas": {"earliestYearBuilt": 0, "designations": []},
+                        }
+                    ]
+                },
+            }
+        },
+        as_of_date_cst="2026-11-12",
+        now_iso="2026-12-06T14:55:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    row = by_pid["0621100000014"]
+    assert row["designation_summary"] == "Protected Landmark"
+    assert row["protection_level"] == "binding"
+    assert row["area_ids"] == "area:priority:third_ward"
+    assert row["year_built"] == 1924
+    assert row["attention_level"] == "watch"
+
+
+def test_merge_parcel_and_decision_concurrent_initializes_agenda_stage_3_and_preserves_live_stage_5() -> None:
+    """Omitting threat_stage initializes brand-new Agenda rows to Stage 3 while preserving live Stage 5."""
+    res_new = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=None,
+        existing_decision=None,
+        patch={
+            "parcel_id": "0530390000501",
+            "hcad_num": "0530390000501",
+            "latest_app_no": "2026-9950",
+            "significance_level": "high",
+        },
+        actor_role="staff",
+        now_iso="2026-12-06T14:55:00Z",
+    )
+    assert res_new["ok"] is True
+    assert res_new["parcel"]["threat_stage"] == 3
+
+    existing_stage5 = pmm.normalize_parcel_record(
+        {
+            "parcel_id": "0530390000501",
+            "hcad_num": "0530390000501",
+            "designation_summary": "City historic district (Old Sixth Ward)",
+            "protection_level": "binding",
+            "threat_stage": 5,
+        }
+    )
+    res_existing = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=existing_stage5,
+        existing_decision=None,
+        patch={
+            "parcel_id": "0530390000501",
+            "latest_app_no": "2026-9950",
+            "significance_level": "high",
+        },
+        actor_role="staff",
+        now_iso="2026-12-06T14:56:00Z",
+    )
+    assert res_existing["ok"] is True
+    assert res_existing["parcel"]["threat_stage"] == 5
+    assert res_existing["parcel"]["attention_level"] == "act"
+
+
+def test_compile_migration_bundle_preserves_legacy_watchlist_none_found_and_multicycle_agenda_none_found() -> None:
+    """Legacy Watchlist 'None found' without designationExplicitNone key and earlier-cycle Agenda 'None found' survive later unchecked cycles."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_watch_properties={
+            "w-legacy-none-found": {
+                "id": "w-legacy-none-found",
+                "propertyName": "Sample Legacy Cleared House",
+                "hcadAccount": "0530390000831",
+                "yearBuilt": "1925",
+                "designation": "None found",
+                "historicDistrict": "Heights",
+                "tier": "3",
+                "tierConfirmed": True,
+            },
+        },
+        legacy_plat_reviews={
+            "PLAT_REV:2026-10-15::2026-9831": {
+                "cycleKey": "2026-10-15",
+                "app": "2026-9831",
+                "review": {
+                    "hcad": "0530390000832",
+                    "designation": "None found",
+                    "tier": "3",
+                    "tierConfirmed": True,
+                },
+            },
+            "PLAT_REV:2026-11-12::2026-9832": {
+                "cycleKey": "2026-11-12",
+                "app": "2026-9832",
+                "review": {
+                    "hcad": "0530390000832",
+                    "designation": "Not checked yet",
+                    "tier": "3",
+                    "tierConfirmed": True,
+                },
+            },
+        },
+        plat_agenda_doc={
+            "cycles": {
+                "2026-10-15": {
+                    "items": [
+                        {
+                            "app": "2026-9831",
+                            "hcad": "0530390000832",
+                            "name": "Sample Cycle 1 Explicit None",
+                            "hd": "Heights",
+                            "atlas": {"earliestYearBuilt": 1924, "designations": ["City Landmark"]},
+                        }
+                    ]
+                },
+                "2026-11-12": {
+                    "items": [
+                        {
+                            "app": "2026-9832",
+                            "hcad": "0530390000832",
+                            "name": "Sample Cycle 2 Unchecked",
+                            "hd": "Heights",
+                            "atlas": {"earliestYearBuilt": 1924, "designations": ["City Landmark"]},
+                        }
+                    ]
+                },
+            }
+        },
+        curated_overrides={
+            "0530390000831": {
+                "hcad_num": "0530390000831",
+                "contributing": "City Landmark",
+                "landmark_name": "Sample Legacy Landmark",
+            },
+            "0530390000832": {
+                "hcad_num": "0530390000832",
+                "contributing": "City Landmark",
+                "landmark_name": "Sample Multi-Cycle Landmark",
+            },
+        },
+        as_of_date_cst="2026-11-12",
+        now_iso="2026-12-06T16:20:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    assert by_pid["0530390000831"]["designation_summary"] == "None found"
+    assert by_pid["0530390000831"]["protection_level"] == "none"
+    assert by_pid["0530390000831"]["significance_level"] != "high"
+    assert by_pid["0530390000832"]["designation_summary"] == "None found"
+    assert by_pid["0530390000832"]["protection_level"] == "none"
+    assert by_pid["0530390000832"]["significance_level"] != "high"
+
+
+def test_agenda_migration_preserves_prior_human_designation_on_later_unchecked_cycle() -> None:
+    """Later unchecked Agenda cycle must preserve a prior cycle's substantive human designation."""
+    bundle, _report = mpm.compile_migration_bundle(
+        legacy_plat_reviews={
+            "PLAT_REV:2026-10-15::2026-9841": {
+                "cycleKey": "2026-10-15",
+                "app": "2026-9841",
+                "review": {
+                    "hcad": "0530390000841",
+                    "tier": "1",
+                    "tierConfirmed": True,
+                    "designation": "Protected Landmark",
+                    "why": "Initial cycle verified landmark in district",
+                    "updated": "2026-10-14T10:00:00Z",
+                },
+            },
+            "PLAT_REV:2026-10-15::2026-9843": {
+                "cycleKey": "2026-10-15",
+                "app": "2026-9843",
+                "review": {
+                    "hcad": "0530390000842",
+                    "tier": "1",
+                    "tierConfirmed": True,
+                    "designation": "Protected Landmark",
+                    "why": "Initial cycle verified standalone landmark",
+                    "updated": "2026-10-14T10:00:00Z",
+                },
+            },
+            "PLAT_REV:2026-11-12::2026-9842": {
+                "cycleKey": "2026-11-12",
+                "app": "2026-9842",
+                "review": {
+                    "hcad": "0530390000841",
+                    "tier": "1",
+                    "tierConfirmed": True,
+                    "designation": "Not checked yet",
+                    "why": "Deferred to November",
+                    "updated": "2026-11-10T10:00:00Z",
+                },
+            },
+            "PLAT_REV:2026-11-12::2026-9844": {
+                "cycleKey": "2026-11-12",
+                "app": "2026-9844",
+                "review": {
+                    "hcad": "0530390000842",
+                    "tier": "1",
+                    "tierConfirmed": True,
+                    "designation": "Not checked yet",
+                    "why": "Deferred to November",
+                    "updated": "2026-11-10T10:00:00Z",
+                },
+            },
+        },
+        plat_agenda_doc={
+            "cycles": {
+                "2026-10-15": {
+                    "items": [
+                        {
+                            "app": "2026-9841",
+                            "hcad": "0530390000841",
+                            "name": "Sample District Landmark Cycle 1",
+                            "hd": "Heights",
+                            "atlas": {"earliestYearBuilt": 1918, "designations": []},
+                        },
+                        {
+                            "app": "2026-9843",
+                            "hcad": "0530390000842",
+                            "name": "Sample Non-HD Landmark Cycle 1",
+                            "hd": "",
+                            "atlas": {
+                                "earliestYearBuilt": 1915,
+                                "designations": ["1915 Red Book Site"],
+                            },
+                        },
+                    ]
+                },
+                "2026-11-12": {
+                    "items": [
+                        {
+                            "app": "2026-9842",
+                            "hcad": "0530390000841",
+                            "name": "Sample District Landmark Cycle 2",
+                            "hd": "Heights",
+                            "atlas": {"earliestYearBuilt": 1918, "designations": []},
+                        },
+                        {
+                            "app": "2026-9844",
+                            "hcad": "0530390000842",
+                            "name": "Sample Non-HD Landmark Cycle 2",
+                            "hd": "",
+                            "atlas": {
+                                "earliestYearBuilt": 1915,
+                                "designations": ["1915 Red Book Site"],
+                            },
+                        },
+                    ]
+                },
+            }
+        },
+        as_of_date_cst="2026-11-12",
+        now_iso="2026-12-06T16:42:00Z",
+    )
+    by_pid = {row["parcel_id"]: row for row in bundle["parcels"]}
+    assert "Protected Landmark" in by_pid["0530390000841"]["designation_summary"]
+    assert "Heights" in by_pid["0530390000841"]["designation_summary"]
+    assert by_pid["0530390000841"]["protection_level"] == "binding"
+
+    assert by_pid["0530390000842"]["designation_summary"] == "Protected Landmark"
+    assert by_pid["0530390000842"]["protection_level"] == "binding"
+
+
+
+

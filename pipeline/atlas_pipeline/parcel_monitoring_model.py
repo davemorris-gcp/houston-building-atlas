@@ -150,13 +150,18 @@ def normalize_hcad13(raw_val: Any) -> str:
     return base.zfill(13)
 
 
-def parse_delimited_list(raw_val: Any) -> list[str]:
-    if isinstance(raw_val, (list, tuple)):
+def parse_delimited_list(raw_val: Any, *, split_array_elements: bool = False) -> list[str]:
+    if isinstance(raw_val, (list, tuple, set)):
         seen: list[str] = []
         for item in raw_val:
-            c = sanitize_monitoring_text(item)
-            if c and c not in seen:
-                seen.append(c)
+            if split_array_elements:
+                for token in parse_delimited_list(item, split_array_elements=True):
+                    if token and token not in seen:
+                        seen.append(token)
+            else:
+                c = sanitize_monitoring_text(item)
+                if c and c not in seen:
+                    seen.append(c)
         return seen
     s = sanitize_monitoring_text(raw_val)
     if not s:
@@ -365,12 +370,28 @@ def _lookup_area_record(areas_by_id: Any, area_id: str) -> dict[str, Any] | None
     return None
 
 
+CLEARED_AREA_IDS_SENTINEL = "none"
+
+
+def is_explicit_cleared_area_ids(area_ids_raw: Any = "") -> bool:
+    tokens = parse_delimited_list(area_ids_raw)
+    return len(tokens) == 1 and tokens[0].lower() == CLEARED_AREA_IDS_SENTINEL
+
+
+def _filter_active_area_ids(area_ids_raw: Any = "") -> list[str]:
+    return [
+        aid
+        for aid in parse_delimited_list(area_ids_raw)
+        if aid.lower() != CLEARED_AREA_IDS_SENTINEL
+    ]
+
+
 def resolve_effective_area_context(
     area_ids_raw: Any,
     areas_by_id: Any = None,
     default_cutoff_year: int = int(MONITORING_SCHEMA_CONTRACT["defaultAgeCutoffYear"]),
 ) -> dict[str, Any]:
-    area_ids = parse_delimited_list(area_ids_raw)
+    area_ids = _filter_active_area_ids(area_ids_raw)
     ranks: dict[str, int] = MONITORING_SCHEMA_CONTRACT["enums"]["priorityStatusRanks"]
     best_status = "outside"
     best_rank = 0
@@ -411,6 +432,62 @@ def resolve_effective_area_context(
     }
 
 
+def _normalize_area_match_key(raw_val: Any) -> str:
+    cleaned = re.sub(r"[^A-Z0-9]+", " ", sanitize_monitoring_text(raw_val).upper()).strip()
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    if not cleaned:
+        return ""
+    stripped = re.sub(r"^(?:GREATER|THE)\s+", "", cleaned)
+    return re.sub(r"\s+AREA$", "", stripped).strip()
+
+
+def infer_tracked_area_ids(
+    *,
+    super_neighborhood: Any = "",
+    subdivision_name: Any = "",
+    areas_by_id: Any = None,
+) -> list[str]:
+    """Infer canonical area_ids matching JS `inferTrackedAreaIds` 1:1 using contract aliases."""
+    keys_by_area_id: dict[str, set[str]] = {}
+
+    def _push(rec: Any) -> None:
+        if not isinstance(rec, dict):
+            return
+        aid = sanitize_monitoring_text(rec.get("area_id") or "")
+        if not aid:
+            return
+        raw_aliases = rec.get("aliases")
+        labels: list[Any] = [rec.get("name") or ""]
+        if isinstance(raw_aliases, (list, tuple)):
+            labels.extend(raw_aliases)
+        for label in labels:
+            key = _normalize_area_match_key(label)
+            if not key:
+                continue
+            keys_by_area_id.setdefault(aid, set()).add(key)
+
+    if isinstance(areas_by_id, dict):
+        for rec in areas_by_id.values():
+            _push(rec)
+    elif isinstance(areas_by_id, list):
+        for rec in areas_by_id:
+            _push(rec)
+    for seed in MONITORING_SCHEMA_CONTRACT.get("priorityAreaSeeds") or []:
+        _push(seed)
+    if not keys_by_area_id:
+        return []
+
+    candidate_tokens = parse_delimited_list(
+        super_neighborhood, split_array_elements=True
+    ) + parse_delimited_list(subdivision_name, split_array_elements=True)
+    candidate_keys = {k for k in (_normalize_area_match_key(t) for t in candidate_tokens) if k}
+    if not candidate_keys:
+        return []
+    return [
+        aid for aid, key_set in keys_by_area_id.items() if any(ck in key_set for ck in candidate_keys)
+    ]
+
+
 CLEARED_YEAR_BUILT_SENTINEL = 0
 
 
@@ -439,6 +516,74 @@ def parse_standing_year(raw_val: Any) -> int:
     return yr_num if min_yr <= yr_num <= max_yr else 0
 
 
+_RE_PROTECTED_LANDMARK = re.compile(r"\bprotected\s+landmark\b|\bplm\b")
+_RE_CITY_LANDMARK = re.compile(r"\bcity\s+landmark\b")
+_RE_CITY_HISTORIC_DISTRICT_EXPLICIT = re.compile(
+    r"\bcity\s+historic\s+district\b|\bcoh\s+historic\s+district\b"
+)
+_RE_HISTORIC_DISTRICT_GENERIC = re.compile(r"\bhistoric\s+district\b")
+_RE_POTENTIAL_DISTRICT = re.compile(r"\bpotential\b")
+_RE_NRHP_GENERIC = re.compile(r"\bnational\s+register\b|\bnrhp\b")
+_RE_RTHL = re.compile(r"\brecorded\s+texas\s+historic\s+landmark\b|\brthl\b")
+_RE_SAL = re.compile(r"\bstate\s+antiquities\b|\bsal\b")
+
+
+UNCHECKED_DESIGNATION = "Not checked yet"
+EXPLICIT_NONE_DESIGNATION = "None found"
+PLACEHOLDER_DESIGNATIONS = frozenset({
+    "none",
+    UNCHECKED_DESIGNATION.lower(),
+    EXPLICIT_NONE_DESIGNATION.lower(),
+})
+
+
+def is_explicit_none_designation(raw_val: Any = "") -> bool:
+    """Return True when raw_val matches the explicit human-checked 'None found' sentinel."""
+    return sanitize_monitoring_text(raw_val).lower() == EXPLICIT_NONE_DESIGNATION.lower()
+
+
+def is_placeholder_designation(raw_val: Any = "") -> bool:
+    """Return True for non-substantive designation placeholders ('Not checked yet', 'None found', 'None')."""
+    return sanitize_monitoring_text(raw_val).lower() in PLACEHOLDER_DESIGNATIONS
+
+
+def is_binding_historic_district_text(raw_val: Any = "") -> bool:
+    """Evaluate binding City Historic District regexes per delimited segment to prevent cross-bleed.
+
+    Keep in parity with isBindingHistoricDistrictText (app/js/parcelMonitoringModel.js)
+    and isBindingHistoricDistrictTextServer_ (apps_script/Code.cjs).
+    """
+    for raw_seg in parse_delimited_list(raw_val):
+        seg = raw_seg.lower()
+        if not seg or _RE_POTENTIAL_DISTRICT.search(seg):
+            continue
+        if _RE_CITY_HISTORIC_DISTRICT_EXPLICIT.search(seg):
+            return True
+        if _RE_HISTORIC_DISTRICT_GENERIC.search(seg) and not _RE_NRHP_GENERIC.search(seg):
+            return True
+    return False
+
+
+def format_historic_district_designation(historic_district: Any = "") -> str:
+    """Format a raw Historic District name into its canonical City Historic District label."""
+    clean_hd = sanitize_monitoring_text(historic_district)
+    if not clean_hd:
+        return ""
+    if _RE_CITY_HISTORIC_DISTRICT_EXPLICIT.search(clean_hd.lower()):
+        return clean_hd
+    return f"City historic district ({clean_hd})"
+
+
+def strip_binding_historic_district_segments(raw_val: Any = "") -> str:
+    """Strip binding City Historic District segments while keeping non-district designations intact."""
+    kept = [
+        seg
+        for seg in parse_delimited_list(raw_val)
+        if not is_binding_historic_district_text(seg)
+    ]
+    return "; ".join(kept)
+
+
 def classify_protection_level(
     designation_summary: Any = "",
     *,
@@ -451,24 +596,18 @@ def classify_protection_level(
     s = sanitize_monitoring_text(designation_summary).lower()
     if (
         is_protected_landmark
+        or _RE_PROTECTED_LANDMARK.search(s)
         or in_historic_district
-        or re.search(
-            r"\bprotected\s+landmark\b|\bplm\b|\bcity\s+historic\s+district\b|\bcoh\s+historic\s+district\b",
-            s,
-        )
-        or (
-            re.search(r"\bhistoric\s+district\b", s)
-            and not re.search(r"\bnational\s+register\b|\bnrhp\b|\bpotential\b", s)
-        )
+        or is_binding_historic_district_text(s)
     ):
         return "binding"
     if (
         is_city_landmark
         or is_nrhp
-        or re.search(
-            r"\bcity\s+landmark\b|\bnational\s+register\b|\bnrhp\b|\brecorded\s+texas\s+historic\s+landmark\b|\brthl\b|\bstate\s+antiquities\b|\bsal\b",
-            s,
-        )
+        or _RE_CITY_LANDMARK.search(s)
+        or _RE_NRHP_GENERIC.search(s)
+        or _RE_RTHL.search(s)
+        or _RE_SAL.search(s)
     ):
         return "limited"
     return "none"
@@ -485,7 +624,7 @@ def compute_contributing_status(
         return "non_contributing"
     ctx = area_context or resolve_effective_area_context(parcel.get("area_ids"))
     desig = sanitize_monitoring_text(parcel.get("designation_summary")).lower()
-    in_district = bool(re.search(r"\bhistoric\s+district\b", desig))
+    in_district = bool(_RE_HISTORIC_DISTRICT_GENERIC.search(desig))
     if not ctx["inTrackedArea"] and not in_district:
         return "outside_area"
     yr = _safe_int(parcel.get("year_built"))
@@ -644,29 +783,31 @@ def advance_sweep_threat_stage(
     return max(active_prev, active_cand)
 
 
-def compute_attention_level(
+def _evaluate_attention(
     parcel: dict[str, Any],
     *,
     as_of_date_cst: str = "",
     next_hearing_date_cst: str = "",
     areas_by_id: Any = None,
-) -> str:
-    """Compute Attention Level (`act` | `watch` | `record`) matching JS `computeAttentionLevel` 1:1."""
+) -> tuple[str, str]:
+    """Single source of truth for deterministic Attention Level + human explanation."""
     override = sanitize_monitoring_text(parcel.get("attention_override")).lower()
     if override and override in _VALID_ATTENTION_SET:
-        return override
+        return override, f"{override.upper()} (Staff override)"
 
     advocacy_status = sanitize_monitoring_text(parcel.get("advocacy_status")).lower()
     outcome = sanitize_monitoring_text(parcel.get("outcome")).lower()
 
     if advocacy_status == "closed" or outcome in _TERMINAL_OUTCOMES_SET:
-        return "record"
+        suffix = f" ({outcome.replace('_', ' ')})" if outcome else ""
+        return "record", f"Record: Case closed{suffix}"
     if advocacy_status == "recording_only":
-        return "record"
+        return "record", "Record: Placed in Recording Only mode"
 
-    stage = _safe_int(parcel.get("threat_stage"))
+    stage = max(0, min(6, _safe_int(parcel.get("threat_stage"))))
     has_active_stage = 1 <= stage <= 5
     active_stage = stage if has_active_stage else 0
+    stage_label = MONITORING_SCHEMA_CONTRACT["enums"]["threatStages"].get(str(stage), "None")
 
     has_urgent_hearing = False
     if stage != 6 and as_of_date_cst and next_hearing_date_cst:
@@ -686,6 +827,7 @@ def compute_attention_level(
         or sig_recommended
         or ("needs_research" if rev_status == "needs_research" else "")
     )
+    eff_sig_label = eff_sig.replace("_", " ")
 
     protection = sanitize_monitoring_text(
         parcel.get("protection_level")
@@ -694,23 +836,77 @@ def compute_attention_level(
     if eff_sig in ("high", "moderate", "needs_research"):
         if has_active_threat:
             if protection == "binding" and active_stage <= 3:
-                return "watch"
-            return "act"
-        return "watch"
+                if active_stage >= 1:
+                    return (
+                        "watch",
+                        f"Watch: Binding HAHC review moderates Stage {active_stage} ({stage_label})",
+                    )
+                return (
+                    "watch",
+                    f"Watch: Binding HAHC review moderates upcoming hearing ({next_hearing_date_cst})",
+                )
+            if active_stage == 0 and has_urgent_hearing:
+                return (
+                    "act",
+                    f"Act: {eff_sig_label} significance + upcoming hearing ({next_hearing_date_cst})",
+                )
+            return "act", f"Act: {eff_sig_label} significance + Stage {active_stage} ({stage_label})"
+        return "watch", f"Watch: {eff_sig_label} significance with no active threat filing yet"
 
     area_ctx = resolve_effective_area_context(parcel.get("area_ids"), areas_by_id)
     contributing = sanitize_monitoring_text(
         parcel.get("contributing_status")
     ).lower() or compute_contributing_status(parcel, area_ctx)
 
+    if protection == "binding" and contributing == "contributing" and has_active_threat:
+        binding_scope_label = (
+            "in binding COH Historic District"
+            if is_binding_historic_district_text(parcel.get("designation_summary"))
+            else "with binding Ch. 33 protection"
+        )
+        if active_stage >= 4:
+            return (
+                "act",
+                f"Act: Contributing parcel {binding_scope_label} facing Stage {active_stage} ({stage_label})",
+            )
+        if active_stage >= 1:
+            return (
+                "watch",
+                f"Watch: Contributing parcel {binding_scope_label} facing Stage {active_stage} ({stage_label})",
+            )
+        return (
+            "watch",
+            f"Watch: Contributing parcel {binding_scope_label} with upcoming hearing ({next_hearing_date_cst})",
+        )
+
     if (
         area_ctx["priorityStatus"] == "priority"
         and contributing == "contributing"
         and 3 <= active_stage <= 5
     ):
-        return "watch"
+        return (
+            "watch",
+            f"Watch: Contributing parcel in Priority Area facing Stage {active_stage} ({stage_label})",
+        )
 
-    return "record"
+    return "record", "Record: Logged for citywide survey and neighborhood metrics"
+
+
+def compute_attention_level(
+    parcel: dict[str, Any],
+    *,
+    as_of_date_cst: str = "",
+    next_hearing_date_cst: str = "",
+    areas_by_id: Any = None,
+) -> str:
+    """Compute Attention Level (`act` | `watch` | `record`) matching JS `computeAttentionLevel` 1:1."""
+    level, _ = _evaluate_attention(
+        parcel,
+        as_of_date_cst=as_of_date_cst,
+        next_hearing_date_cst=next_hearing_date_cst,
+        areas_by_id=areas_by_id,
+    )
+    return level
 
 
 def explain_attention_level(
@@ -720,63 +916,14 @@ def explain_attention_level(
     next_hearing_date_cst: str = "",
     areas_by_id: Any = None,
 ) -> str:
-    level = compute_attention_level(
+    """Return plain-English explanation of `compute_attention_level` from the unified evaluator."""
+    _, explanation = _evaluate_attention(
         parcel,
         as_of_date_cst=as_of_date_cst,
         next_hearing_date_cst=next_hearing_date_cst,
         areas_by_id=areas_by_id,
     )
-    override = sanitize_monitoring_text(parcel.get("attention_override")).lower()
-    if override and override in _VALID_ATTENTION_SET:
-        return f"{level.upper()} (Staff override)"
-    adv = sanitize_monitoring_text(parcel.get("advocacy_status")).lower()
-    outcome = sanitize_monitoring_text(parcel.get("outcome")).lower()
-    if adv == "closed" or outcome in _TERMINAL_OUTCOMES_SET:
-        suffix = f" ({outcome.replace('_', ' ')})" if outcome else ""
-        return f"Record: Case closed{suffix}"
-    if adv == "recording_only":
-        return "Record: Placed in Recording Only mode"
-    stage = max(0, min(6, _safe_int(parcel.get("threat_stage"))))
-    active_stage = stage if 1 <= stage <= 5 else 0
-    stage_label = MONITORING_SCHEMA_CONTRACT["enums"]["threatStages"].get(str(stage), "None")
-    has_urgent_hearing = False
-    if stage != 6 and as_of_date_cst and next_hearing_date_cst:
-        delta_days = calendar_days_between(as_of_date_cst, next_hearing_date_cst)
-        has_urgent_hearing = (
-            delta_days is not None
-            and 0 <= delta_days <= int(MONITORING_SCHEMA_CONTRACT["hearingUrgentWindowDays"])
-        )
-    sig = (
-        sanitize_monitoring_text(parcel.get("significance_level"))
-        or sanitize_monitoring_text(parcel.get("recommended_significance"))
-        or (
-            "needs research"
-            if sanitize_monitoring_text(parcel.get("review_status")) == "needs_research"
-            else "unreviewed"
-        )
-    )
-    prot = sanitize_monitoring_text(
-        parcel.get("protection_level")
-    ) or classify_protection_level(parcel.get("designation_summary") or "")
-
-    if level == "act":
-        if active_stage == 0 and has_urgent_hearing:
-            return f"Act: {sig.replace('_', ' ')} significance + upcoming hearing ({next_hearing_date_cst})"
-        return f"Act: {sig.replace('_', ' ')} significance + Stage {active_stage} ({stage_label})"
-    if level == "watch":
-        if (
-            sig in ("high", "moderate", "needs research")
-            and prot == "binding"
-            and (active_stage >= 1 or has_urgent_hearing)
-            and active_stage <= 3
-        ):
-            if active_stage >= 1:
-                return f"Watch: Binding HAHC review moderates Stage {active_stage} ({stage_label})"
-            return f"Watch: Binding HAHC review moderates upcoming hearing ({next_hearing_date_cst})"
-        if sig in ("high", "moderate", "needs research"):
-            return f"Watch: {sig} significance with no active threat filing yet"
-        return f"Watch: Contributing parcel in Priority Area facing Stage {active_stage} ({stage_label})"
-    return "Record: Logged for citywide survey and neighborhood metrics"
+    return explanation
 
 
 def migrate_legacy_tier_to_parcel_fields(
@@ -1096,8 +1243,9 @@ def normalize_parcel_record(
         address=str(raw.get("primary_address") or raw.get("address") or ""),
         name=str(raw.get("building_name") or ""),
     )
-    area_ids = parse_delimited_list(raw.get("area_ids"))
-    area_ctx = resolve_effective_area_context(area_ids, areas_by_id)
+    is_cleared_areas = is_explicit_cleared_area_ids(raw.get("area_ids"))
+    active_area_ids = _filter_active_area_ids(raw.get("area_ids"))
+    area_ctx = resolve_effective_area_context(active_area_ids, areas_by_id)
 
     review_status_raw = sanitize_monitoring_text(raw.get("review_status")).lower()
     review_status = (
@@ -1168,7 +1316,9 @@ def normalize_parcel_record(
         or (CLEARED_YEAR_BUILT_SENTINEL if is_explicit_cleared_year else ""),
         "hcad_year_built": hcad_yr_num or "",
         "subdivision_name": sanitize_monitoring_text(raw.get("subdivision_name") or ""),
-        "area_ids": "; ".join(area_ids),
+        "area_ids": "; ".join(active_area_ids)
+        if active_area_ids
+        else (CLEARED_AREA_IDS_SENTINEL if is_cleared_areas else ""),
         "owner_of_record": sanitize_monitoring_text(raw.get("owner_of_record") or ""),
         "land_use_class": sanitize_monitoring_text(raw.get("land_use_class") or ""),
         "review_status": review_status,
@@ -1202,6 +1352,69 @@ def normalize_parcel_record(
     return normalized
 
 
+def resolve_merged_area_ids(
+    *,
+    existing_area_ids: Any = "",
+    patch_area_ids: Any = "",
+    super_neighborhood: Any = "",
+    existing_subdivision_name: Any = "",
+    patch_subdivision_name: Any = "",
+    areas_by_id: Any = None,
+    preserve_existing_over_patch: bool = False,
+    replace_area_ids: bool = False,
+) -> str:
+    """Resolve merged `area_ids` across existing row, incoming patch, and Priority Area inference.
+
+    - Pipeline sweeps (`preserve_existing_over_patch=True`) preserve existing `area_ids` (including
+      `CLEARED_AREA_IDS_SENTINEL = "none"`) and ignore `replace_area_ids`.
+    - Human upserts (`preserve_existing_over_patch=False`) preserve existing `"none"` across
+      unrelated saves unless a non-empty `patch_area_ids` enters a tracked area.
+    - When `replace_area_ids is True` and `preserve_existing_over_patch` is False, suppresses both
+      `existing_area_ids` and `existing_subdivision_name` and emits `CLEARED_AREA_IDS_SENTINEL`
+      (`"none"`) when no tracked area matches so future saves and daily sweeps keep the exit durable.
+    """
+    effective_replace = (not preserve_existing_over_patch) and (replace_area_ids is True)
+    existing_is_cleared = (not effective_replace) and is_explicit_cleared_area_ids(existing_area_ids)
+    patch_is_cleared = is_explicit_cleared_area_ids(patch_area_ids)
+    clean_existing = (
+        ""
+        if (effective_replace or existing_is_cleared)
+        else "; ".join(_filter_active_area_ids(existing_area_ids))
+    )
+    clean_patch = "" if patch_is_cleared else "; ".join(_filter_active_area_ids(patch_area_ids))
+    if preserve_existing_over_patch:
+        if existing_is_cleared:
+            return CLEARED_AREA_IDS_SENTINEL
+        if clean_existing:
+            return clean_existing
+        if patch_is_cleared:
+            return CLEARED_AREA_IDS_SENTINEL
+        if clean_patch:
+            return clean_patch
+    else:
+        if clean_patch:
+            return clean_patch
+        if patch_is_cleared:
+            return CLEARED_AREA_IDS_SENTINEL
+        if clean_existing:
+            return clean_existing
+        if existing_is_cleared:
+            return CLEARED_AREA_IDS_SENTINEL
+    clean_patch_sub = sanitize_monitoring_text(patch_subdivision_name or "")
+    clean_existing_sub = (
+        "" if effective_replace else sanitize_monitoring_text(existing_subdivision_name or "")
+    )
+    effective_sub = clean_patch_sub or clean_existing_sub
+    inferred = infer_tracked_area_ids(
+        super_neighborhood=super_neighborhood,
+        subdivision_name=effective_sub,
+        areas_by_id=areas_by_id,
+    )
+    if inferred:
+        return "; ".join(inferred)
+    return CLEARED_AREA_IDS_SENTINEL if effective_replace else ""
+
+
 def merge_parcel_and_decision_concurrent(
     *,
     existing_parcel: dict[str, Any] | None = None,
@@ -1214,7 +1427,14 @@ def merge_parcel_and_decision_concurrent(
     as_of_date_cst: str = "",
     areas_by_id: Any = None,
 ) -> dict[str, Any]:
-    """Column-partitioned row merger matching JS `mergeParcelAndDecisionConcurrent` 1:1."""
+    """Column-partitioned row merger matching JS `mergeParcelAndDecisionConcurrent` 1:1.
+
+    For human merges (`actor_role` in `("screener", "staff")`), passing
+    `patch["replace_area_ids"] is True` invokes replacement semantics in `resolve_merged_area_ids`:
+    both `existing_parcel["area_ids"]` and `existing_parcel["subdivision_name"]` are suppressed so
+    exiting a Priority Area clears stale tracked areas and recomputes cleanly from the incoming
+    patch alone. Pipeline sweeps always ignore `replace_area_ids`.
+    """
     role = sanitize_monitoring_text(actor_role).lower()
     if role not in ("pipeline", "screener", "staff"):
         return {
@@ -1258,6 +1478,17 @@ def merge_parcel_and_decision_concurrent(
             for col in _PIPELINE_MACHINE_PARCEL_COLS:
                 if col in patch_obj and patch_obj[col] is not None:
                     merged_raw[col] = patch_obj[col]
+        merged_raw["area_ids"] = resolve_merged_area_ids(
+            existing_area_ids=base_parcel.get("area_ids") or "",
+            patch_area_ids=patch_obj.get("area_ids") or "",
+            super_neighborhood=patch_obj.get("super_neighborhood")
+            or patch_obj.get("neighborhood")
+            or "",
+            existing_subdivision_name=base_parcel.get("subdivision_name") or "",
+            patch_subdivision_name=patch_obj.get("subdivision_name") or "",
+            areas_by_id=areas_by_id,
+            preserve_existing_over_patch=existing_parcel is not None,
+        )
         merged_raw["updated_at"] = ts
         next_parcel = normalize_parcel_record(
             merged_raw,
@@ -1404,6 +1635,8 @@ def merge_parcel_and_decision_concurrent(
         if v is not None
         and k not in _STAFF_ONLY_DECISION_COLS
         and k not in _SCREENER_DECISION_COLS
+        and k != "area_ids"
+        and k != "replace_area_ids"
     }
     merged_parcel_raw: dict[str, Any] = {
         **base_parcel,
@@ -1413,6 +1646,23 @@ def merge_parcel_and_decision_concurrent(
         or patch_obj.get("parcel_id")
         or "",
         "hcad_num": next_decision["hcad_num"] or base_parcel.get("hcad_num") or "",
+        **(
+            {"threat_stage": 3}
+            if (not existing_parcel and "threat_stage" not in non_decision_patch and next_decision["latest_app_no"])
+            else {}
+        ),
+        "area_ids": resolve_merged_area_ids(
+            existing_area_ids=base_parcel.get("area_ids") or "",
+            patch_area_ids=patch_obj.get("area_ids") or "",
+            super_neighborhood=patch_obj.get("super_neighborhood")
+            or patch_obj.get("neighborhood")
+            or "",
+            existing_subdivision_name=base_parcel.get("subdivision_name") or "",
+            patch_subdivision_name=patch_obj.get("subdivision_name") or "",
+            areas_by_id=areas_by_id,
+            preserve_existing_over_patch=False,
+            replace_area_ids=patch_obj.get("replace_area_ids") is True,
+        ),
         "review_status": next_decision["review_status"],
         "recommended_significance": next_decision["recommended_significance"],
         "significance_level": next_decision["significance_level"],

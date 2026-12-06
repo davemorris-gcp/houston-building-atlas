@@ -5,6 +5,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  computeSyncedWritebackYear,
+  resolveAgendaDetailYearValues,
+} from "../../app/js/monitoringWorkbenchUi.js";
+
+import {
   CARRY_FORWARD_REVIEW_FIELDS,
   HCAD_PUBLIC_QUERY_OUT_FIELDS,
   HCAD_RESIDENTIAL_GRADE_OUT_FIELDS,
@@ -16,6 +21,8 @@ import {
   computeGeoJsonCentroid,
   resolveParcelsMetadataFromSources,
   classifyPlatItem,
+  isPlatItemInQueueGroup,
+  extractCanonicalNeighborhoods,
   buildOccurrenceKey,
   parseOccurrenceKey,
   normalizeContinuityPlatName,
@@ -67,6 +74,7 @@ import {
   buildDefaultChecklist,
   findChecklistRow,
   buildAssistedPortalPillsModel,
+  applyWatchlistDirectNeighborhoodEdit,
   normalizeWatchProperty,
   serializeWatchPropertyForSync,
   stringifyWatchPropertyForSheetCell,
@@ -3229,7 +3237,96 @@ test("data_sources_catalog.json registers coh_plattracker_gis_polygons as active
   );
 });
 
+test("isPlatItemInQueueGroup keeps unconfirmed designated plats in Needs Screening and excludes screened-out/ETJ rows", () => {
+  const desigItem = { _c: { group: "designated" } };
+  assert.equal(isPlatItemInQueueGroup(desigItem, "check", { tier: "2", isConfirmed: false }), true);
+  assert.equal(isPlatItemInQueueGroup(desigItem, "designated", { tier: "2", isConfirmed: false }), true);
+  assert.equal(isPlatItemInQueueGroup(desigItem, "check", { tier: "2", isConfirmed: true }), false);
+  assert.equal(isPlatItemInQueueGroup(desigItem, "designated", { tier: "2", isConfirmed: true }), true);
+  assert.equal(isPlatItemInQueueGroup(desigItem, "t2", { tier: "2", isConfirmed: true }), true);
 
+  assert.equal(isPlatItemInQueueGroup({ _c: { group: "check" } }, "check", { tier: "1", isConfirmed: false }), true);
+  assert.equal(isPlatItemInQueueGroup({ _c: { group: "check" } }, "check", { tier: "1", isConfirmed: true }), false);
+  assert.equal(isPlatItemInQueueGroup({ _c: { group: "out" } }, "check", { tier: "", isConfirmed: false }), false);
+  assert.equal(isPlatItemInQueueGroup({ _c: { group: "etj" } }, "check", { tier: "", isConfirmed: false }), false);
+});
 
+test("extractCanonicalNeighborhoods collapses mixed-case and slash duplicates while splitting straddling plats", () => {
+  assert.deepEqual(extractCanonicalNeighborhoods("ACRES HOME,Acres Home"), ["ACRES HOME"]);
+  assert.deepEqual(extractCanonicalNeighborhoods("Greater OST/South Union"), ["GREATER OST / SOUTH UNION"]);
+  assert.deepEqual(extractCanonicalNeighborhoods("GREATER OST / SOUTH UNION"), ["GREATER OST / SOUTH UNION"]);
+  assert.deepEqual(extractCanonicalNeighborhoods("KINGWOOD AREA,Kingwood Area"), ["KINGWOOD AREA"]);
+  assert.deepEqual(extractCanonicalNeighborhoods("SPRING BRANCH EAST,Spring Branch East"), ["SPRING BRANCH EAST"]);
+  assert.deepEqual(extractCanonicalNeighborhoods("SOUTH ACRES / CRESTMONT PARK, SOUTH PARK"), [
+    "SOUTH ACRES / CRESTMONT PARK",
+    "SOUTH PARK",
+  ]);
+  assert.deepEqual(extractCanonicalNeighborhoods(""), []);
+});
 
+test("applyWatchlistDirectNeighborhoodEdit normalizes neighborhood, latches neighborhoodEditedByHuman, and clears areaIds, superNeighborhoodMatch, and superNeighborhoodId", () => {
+  const prop = normalizeWatchProperty({
+    id: "wl-direct-nb-edit",
+    parcelId: "0530390000903",
+    address: "903 SAMPLE NB ST",
+    hcadAccount: "0530390000903",
+    yearBuilt: "1945",
+    neighborhood: "Greater Third Ward",
+    superNeighborhoodMatch: "Greater Third Ward",
+    superNeighborhoodId: "67",
+    areaIds: "area:priority:third_ward",
+  });
+  assert.equal(applyWatchlistDirectNeighborhoodEdit(prop, "  Greater Third Ward  "), false);
+  assert.equal(prop.neighborhoodEditedByHuman, false);
 
+  assert.equal(applyWatchlistDirectNeighborhoodEdit(prop, " Midtown "), true);
+  assert.equal(prop.neighborhood, "Midtown");
+  assert.equal(prop.neighborhoodEditedByHuman, true);
+  assert.equal(prop.areaIds, "");
+  assert.equal(prop.superNeighborhoodMatch, "");
+  assert.equal(prop.superNeighborhoodId, "");
+
+  assert.equal(applyWatchlistDirectNeighborhoodEdit(prop, ""), true);
+  assert.equal(prop.neighborhood, "");
+  assert.equal(prop.neighborhoodEditedByHuman, true);
+  assert.equal(prop.areaIds, "");
+  assert.equal(prop.superNeighborhoodMatch, "");
+  assert.equal(prop.superNeighborhoodId, "");
+});
+
+test("Pure writeback year helpers (resolveAgendaDetailYearValues, computeSyncedWritebackYear)", () => {
+  assert.deepEqual(
+    resolveAgendaDetailYearValues({
+      primaryOvIsDemolished: false,
+      siteDemo: { yearSuppressed: false },
+      reviewYearBuilt: "1930",
+      effectivePreScreenYear: "1930",
+    }),
+    { writebackYear: "1930", reviewYear: "1930" }
+  );
+  assert.deepEqual(
+    resolveAgendaDetailYearValues({
+      primaryOvIsDemolished: true,
+      siteDemo: { yearSuppressed: true },
+      reviewYearBuilt: "1930",
+      effectivePreScreenYear: "1930",
+    }),
+    { writebackYear: "", reviewYear: "" }
+  );
+
+  // Pure computeSyncedWritebackYear truth table
+  assert.deepEqual(computeSyncedWritebackYear("1939"), { shouldUpdate: true, value: "1939" });
+  assert.deepEqual(computeSyncedWritebackYear(""), { shouldUpdate: true, value: "" });
+  assert.deepEqual(computeSyncedWritebackYear("c. 1930s", { clearNonNumeric: false }), {
+    shouldUpdate: false,
+    value: "",
+  });
+  assert.deepEqual(computeSyncedWritebackYear("c. 1930s", { clearNonNumeric: true }), {
+    shouldUpdate: true,
+    value: "",
+  });
+  assert.deepEqual(computeSyncedWritebackYear("1939", { suppressVacant: true }), {
+    shouldUpdate: false,
+    value: "",
+  });
+});

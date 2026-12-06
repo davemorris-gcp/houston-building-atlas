@@ -15,7 +15,7 @@ import {
   parseRelatedHcads,
   resolveCanonicalParcelId,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261204a";
+} from "./parcelMonitoringModel.js?v=20261206a";
 
 /**
  * Return `true` when `v` is a non-null, non-array plain object.
@@ -717,6 +717,20 @@ export function classifyWatchlistAgendaParcelRelation({
 }
 
 /**
+ * Shared Agenda-vs-Watchlist relation gate for reusing Watchlist designation/neighborhood metadata
+ * on an Agenda item: requires both `allowMetadataAndYearSync` and `allowAgendaToWatchYearSync !== false`
+ * so `pre_hcad_same_app`, `campus_contains_agenda`, `shared_hcad_assemblage`, and zero-HCAD
+ * `unparceled_agenda` filings targeting multi-HCAD dossiers stay isolated symmetrically.
+ */
+export function canReuseWatchlistMetadataForAgenda(parcelRelation = null) {
+  return Boolean(
+    !parcelRelation ||
+      (parcelRelation.allowMetadataAndYearSync &&
+        parcelRelation.allowAgendaToWatchYearSync !== false)
+  );
+}
+
+/**
  * Extract the deduplicated list of 13-digit member HCAD accounts represented by a cloud
  * `Parcels` record (`hcad_num` + `related_hcads`).
  */
@@ -909,6 +923,30 @@ function selectCloudSyncRelatedHcads({
     fallbackRelatedHcads ||
     normEffective.join("; ")
   );
+}
+
+/**
+ * Resolve Watchlist spatial area inputs (`superNeighborhood`, `subdivisionName`,
+ * `explicitAreaIds`, and `suppressStatic`) with consistent `neighborhoodEditedByHuman`
+ * fallback suppression across normalization, read-time assessment, and cloud patch builders.
+ */
+export function resolveWatchlistSpatialAreaInputs(
+  watchProp = null,
+  { forceSuppressStatic = false } = {}
+) {
+  const suppressStatic = Boolean(forceSuppressStatic || watchProp?.neighborhoodEditedByHuman);
+  return {
+    suppressStatic,
+    superNeighborhood: sanitizeMonitoringText(
+      suppressStatic
+        ? watchProp?.neighborhood || ""
+        : watchProp?.neighborhood || watchProp?.superNeighborhoodMatch || ""
+    ),
+    subdivisionName: suppressStatic
+      ? ""
+      : sanitizeMonitoringText(watchProp?.subdivisionMatch || ""),
+    explicitAreaIds: sanitizeMonitoringText(watchProp?.areaIds || watchProp?.area_ids || ""),
+  };
 }
 
 /**

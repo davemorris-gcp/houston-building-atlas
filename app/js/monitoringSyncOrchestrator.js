@@ -2,46 +2,52 @@
  * Zero-DOM in-memory multi-store synchronization orchestrators shared by `app/plat-monitor.html`
  * (`monitoringSyncOrchestrator.js`).
  *
- * Depends strictly downward on `parcelMonitoringModel.js`, `parcelIdentityPolicy.js`,
- * `yearBuiltStateHelpers.js`, `platMonitorHelpers.js`, and `watchlistSyncHelpers.js` (never on UI
- * rendering modules) so every parcel-isolation, HCAD-reassignment, cloud-hydration, tier-sync,
- * Agenda confirmation, Watchlist-only parcel-patch, optimistic cache update, and `Approved_Edits`
- * publish invariant is directly unit-testable in Node without DOM or network I/O. Several
- * orchestrators mutate caller-owned `cycles`, review, Watchlist, or `parcelsById` structures in
- * place as documented on each function.
+ * Depends strictly downward on `parcelMonitoringModel.js`, `parcelDesignationPolicy.js`,
+ * `parcelIdentityPolicy.js`, `parcelCloudWritePolicy.js`, `yearBuiltStateHelpers.js`,
+ * `platMonitorHelpers.js`, and `watchlistSyncHelpers.js` (never on UI rendering modules) so
+ * every parcel-isolation, HCAD-reassignment, cloud-hydration, tier-sync, Agenda confirmation,
+ * Watchlist-only parcel-patch, optimistic cache update, and `Approved_Edits` publish invariant
+ * is directly unit-testable in Node without DOM or network I/O. Several orchestrators mutate
+ * caller-owned `cycles`, review, Watchlist, or `parcelsById` structures in place as documented
+ * on each function.
  */
 
 import {
   buildCampusParcelIndex,
-  CLEARED_YEAR_BUILT_SENTINEL,
   isCampusParcelId,
-  isExplicitClearedYearBuilt,
   isUnparceledParcelId,
   normalizeHcad13,
   normalizeParcelRecord,
   parseRelatedHcads,
-  parseStandingYear,
   resolveCanonicalParcelId,
+  resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261204a";
+} from "./parcelMonitoringModel.js?v=20261206a";
+import {
+  DESIGNATION_OPTIONS,
+  isPlaceholderDesignation,
+  isUncheckedDesignation,
+  resolveDesignationSelectOption,
+  resolveEffectiveDesignationAndProtection,
+  resolveParcelDesignationState,
+  stripBindingHistoricDistrictSegments,
+} from "./parcelDesignationPolicy.js?v=20261206a";
 import {
   applyReviewYearTransition,
   applyWatchPropertyYearTransition,
   extractStandingYear,
   extractStandingYearOrDecade,
+  extractWatchPropUnblockedStandingYear,
   isReviewYearCleared,
-  isWatchPropertyYearCleared,
   normalizeNonZeroYearText,
   resolveLinkedReviewPatchYear,
   resolvePublishedOverrideYear,
-} from "./yearBuiltStateHelpers.js?v=20261204a";
+} from "./yearBuiltStateHelpers.js?v=20261206a";
 import {
   asPlainObject,
+  canReuseWatchlistMetadataForAgenda,
   classifyWatchlistAgendaParcelRelation,
   cloudParcelHasSiblingHcadsOutsideWatch,
-  doesCloudParcelCoverSiteHcads,
-  doesHcadSetCover,
-  getCloudParcelMemberHcads,
   hasCarriedField,
   hasHcadsOutsideSet,
   hasHumanEditedField,
@@ -59,18 +65,22 @@ import {
   resolvePersistedParcelId,
   resolveScopedWatchlistMemberHcads,
   resolveWatchPropParcelId,
-  resolveWatchlistMemberHcads,
-} from "./parcelIdentityPolicy.js?v=20261204a";
+} from "./parcelIdentityPolicy.js?v=20261206a";
+import {
+  resolvePublishedOverrideParcelYear,
+  shouldPreserveExistingStandingForUncoveredSiblings,
+} from "./parcelCloudWritePolicy.js?v=20261206a";
 import {
   propagatePlatReviewFieldsAcrossCycles,
   stripCorporateSuffixCommas,
-} from "./platMonitorHelpers.js?v=20261204a";
+} from "./platMonitorHelpers.js?v=20261206a";
 import {
+  applyDesignationStateToWatchProperty,
   findLinkedPlatReviewsForWatchProperty,
   isArchivedWatchlistStatus,
   syncWatchlistTierToPlatReviews,
   syncWatchlistYearToPlatReviews,
-} from "./watchlistSyncHelpers.js?v=20261204a";
+} from "./watchlistSyncHelpers.js?v=20261206a";
 
 /**
  * Returns `true` when a Watchlist dossier's `ownerOfRecord` is blank, a placeholder (`See HCAD` /
@@ -246,167 +256,64 @@ function createTierOnlyReviewSyncOptionsResolver(classify, resolveAgendaContext 
   };
 }
 
-function extractWatchPropUnblockedStandingYear(
-  watchProp,
-  rawCloudParcel = null,
-  { includeDecades = false } = {}
-) {
-  if (
-    !watchProp ||
-    isWatchPropertyYearCleared(watchProp) ||
-    isExplicitClearedYearBuilt(rawCloudParcel?.year_built)
-  ) {
-    return 0;
-  }
-  return includeDecades
-    ? extractStandingYearOrDecade(watchProp.yearBuilt)
-    : extractStandingYear(watchProp.yearBuilt);
-}
-
-// Resolves parcel members and standing construction year for a target parcelId, optionally
-// falling back to an unhydrated non-campus Watchlist dossier when `includeNonCampusWatchFallback`
-// is enabled (default keeps fallback campus-scoped for `resolvePublishedOverrideParcelYear`).
-function resolveCampusAwareParcelStandingContext({
-  parcelId = "",
-  rawCloudParcel = null,
-  watchProp = null,
-  campusIndex = null,
-  includeNonCampusWatchFallback = false,
-} = {}) {
-  const isCampus = isCampusParcelId(parcelId);
-  const useWatchFallback = !rawCloudParcel && (isCampus || includeNonCampusWatchFallback);
-  const parcelMembers = isCampus
-    ? resolveWatchlistMemberHcads(parcelId, watchProp?.hcadAccount || "", campusIndex, rawCloudParcel)
-    : useWatchFallback
-      ? parseRelatedHcads(watchProp?.hcadAccount || "")
-      : getCloudParcelMemberHcads(rawCloudParcel);
-  const existingCloudStanding = parseStandingYear(rawCloudParcel?.year_built);
-  const fallbackWatchStanding = useWatchFallback
-    ? extractWatchPropUnblockedStandingYear(watchProp, rawCloudParcel)
-    : 0;
-  return {
-    isCampus,
-    parcelMembers,
-    existingStandingYear: existingCloudStanding || fallbackWatchStanding,
-  };
-}
-
 /**
- * Guard Agenda-mode cloud `Parcels.year_built` writes against two cross-lot corruption cases:
- *   1. Uncovered siblings on `CAMPUS:*` or shared non-campus multi-HCAD cloud rows (including
- *      unset `CAMPUS:*` rows backed by a standing-decade Watchlist dossier): prevents single-lot
- *      or unparceled plats from wiping, unsetting, or overwriting an older historic year while
- *      still permitting older-year restorations or writing a standing year onto an unset/cleared
- *      cloud row.
- *   2. Multi-HCAD Agenda expansion overlapping a narrower already-researched cloud parcel:
- *      prevents an unedited, non-cleared review from erasing the narrower parcel's standing
- *      `year_built` to `""` or replacing it with a newer unverified HCAD/Atlas fallback year,
- *      while still permitting older sibling years, explicit human edits, demolition clears (`0`),
- *      or partial-demolition precedence when `siteDemo` proves every member of the narrower cloud
- *      row is demolished.
+ * Resolve the canonical `<select id="r-des">` option for newly looked-up multi-HCAD designations
+ * without leaking `CAMPUS:*` / distinct-assemblage Watchlist flags or letting stale Watchlist text
+ * shadow freshly fetched `evalDesignations`. Returns `""` when no designation should be written.
  */
-export function resolveSafeAgendaCloudPatchYear({
+export function resolveMultiHcadLookupDesignation({
   platItem = null,
   review = null,
-  assessment = null,
-  patchYear = "",
-  linkedWatchProp = null,
-  siteDemo = null,
+  hcadIds = [],
+  agendaOwnParcelId = "",
+  evalDesignations = [],
+  linkedWatch = null,
   campusIndex = null,
+  validOptions = DESIGNATION_OPTIONS,
 } = {}) {
-  const pid = sanitizeMonitoringText(assessment?.parcelId || "");
-  if (!pid) return patchYear;
-  const agendaHcads = platItem ? resolveAgendaEffectiveHcads(platItem, review) : [];
-  const { isCampus, parcelMembers, existingStandingYear } = resolveCampusAwareParcelStandingContext({
-    parcelId: pid,
-    rawCloudParcel: assessment?.rawCloudParcel,
-    watchProp: linkedWatchProp,
-    campusIndex,
-    includeNonCampusWatchFallback: true,
+  const desigs = Array.isArray(evalDesignations) ? evalDesignations.filter(Boolean) : [];
+  if (!desigs.length) return "";
+  if (hasHumanEditedField(review, "designation")) return "";
+  const revDesig = sanitizeMonitoringText(review?.designation || "");
+  if (revDesig && !isUncheckedDesignation(revDesig)) return "";
+
+  const isSameParcelWatch = Boolean(
+    linkedWatch &&
+      canReuseWatchlistMetadataForAgenda(
+        classifyWatchlistAgendaParcelRelation({
+          watchProp: linkedWatch,
+          agendaOwnParcelId,
+          agendaHcads: hcadIds,
+          agendaAppNo: platItem?.app || "",
+          campusIndex,
+        })
+      )
+  );
+  if (isSameParcelWatch && linkedWatch.designationExplicitNone) {
+    return "";
+  }
+  const suppressDistrict = Boolean(
+    isSameParcelWatch && linkedWatch.historicDistrictClearedByHuman
+  );
+  const filteredDesigs = suppressDistrict
+    ? desigs.map((d) => stripBindingHistoricDistrictSegments(d)).filter(Boolean)
+    : desigs;
+  const effectiveHd = suppressDistrict ? "" : platItem?.hd || "";
+  const lookupDesigState = resolveEffectiveDesignationAndProtection({
+    reviewDesignation: "",
+    atlasDesignations: filteredDesigs,
+    historicDistrict: effectiveHd,
+    explicitNone: false,
+    defaultDesignation: "",
   });
-  if (
-    !hasUncoveredSiblingHcads(parcelMembers, agendaHcads, {
-      treatEmptyCoveredAsUncovered: true,
-    })
-  ) {
-    // Expanding a non-cleared, non-demolished Agenda review onto a wider multi-HCAD list that
-    // overlaps an already-researched narrower cloud parcel must not erase that parcel's standing
-    // year_built to "" or overwrite it with a newer unverified HCAD/Atlas fallback when the review
-    // carries no local year text (unless siteDemo proves every narrower cloud member demolished).
-    const rawCloud = assessment?.rawCloudParcel || null;
-    const fallbackStandingPatchYear = parseStandingYear(patchYear);
-    const narrowerCloudProvenDemolished = Boolean(
-      siteDemo?.anyDemolished && doesHcadSetCover(siteDemo.demolishedIds, parcelMembers)
-    );
-    const patchWouldRegressNarrowerCloud =
-      patchYear === "" ||
-      isExplicitClearedYearBuilt(patchYear) ||
-      fallbackStandingPatchYear > existingStandingYear;
-    if (
-      rawCloud &&
-      existingStandingYear > 0 &&
-      patchWouldRegressNarrowerCloud &&
-      !narrowerCloudProvenDemolished &&
-      !isReviewYearCleared(review) &&
-      !normalizeNonZeroYearText(review?.yearBuilt) &&
-      !doesCloudParcelCoverSiteHcads(rawCloud, agendaHcads) &&
-      hasOverlappingHcads(parcelMembers, agendaHcads)
-    ) {
-      return rawCloud.year_built;
-    }
-    return patchYear;
+  if (lookupDesigState.isExplicitNone || !lookupDesigState.designationSummary) {
+    return "";
   }
-  const preservedParcelYear = assessment?.rawCloudParcel
-    ? assessment.rawCloudParcel.year_built
-    : existingStandingYear || "";
-  const standingPatchYear = parseStandingYear(patchYear);
-  if (standingPatchYear > 0) {
-    const watchDecadeStartYr =
-      isCampus ||
-      !assessment?.rawCloudParcel ||
-      !cloudParcelHasSiblingHcadsOutsideWatch(assessment?.rawCloudParcel, linkedWatchProp)
-        ? extractWatchPropUnblockedStandingYear(linkedWatchProp, assessment?.rawCloudParcel, {
-            includeDecades: true,
-          })
-        : 0;
-    const effectiveStandingFloor = existingStandingYear || watchDecadeStartYr;
-    if (!effectiveStandingFloor || standingPatchYear <= effectiveStandingFloor) {
-      return patchYear;
-    }
-    return preservedParcelYear;
-  }
-  return preservedParcelYear;
-}
-
-/**
- * Resolve a safe `primary_address` for Agenda-mode cloud `Parcels` patches and optimistic cache
- * updates: preserves an established `rawCloudParcel.primary_address` whenever `assessment.parcelId`
- * is a `CAMPUS:*` record or `rawCloudParcel` has uncovered sibling HCADs outside the Agenda plat,
- * and otherwise prefers an explicit `review.address` before falling back to cloud, Atlas, or
- * assessment addresses.
- */
-export function resolveSafeAgendaCloudPrimaryAddress({
-  platItem = null,
-  review = null,
-  assessment = null,
-} = {}) {
-  const rawCloud = assessment?.rawCloudParcel || null;
-  const agendaHcads = platItem ? resolveAgendaEffectiveHcads(platItem, review) : [];
-  const preserveSharedAddress = Boolean(
-    rawCloud?.primary_address &&
-      (isCampusParcelId(assessment?.parcelId || "") ||
-        hasUncoveredSiblingHcads(getCloudParcelMemberHcads(rawCloud), agendaHcads, {
-          treatEmptyCoveredAsUncovered: true,
-        }))
-  );
-  if (preserveSharedAddress) return rawCloud.primary_address;
-  return (
-    review?.address ||
-    rawCloud?.primary_address ||
-    platItem?.atlas?.primaryAddress ||
-    assessment?.parcel?.primary_address ||
-    ""
-  );
+  return resolveDesignationSelectOption({
+    reviewDesignation: "",
+    designationState: lookupDesigState,
+    validOptions,
+  });
 }
 
 /**
@@ -550,7 +457,9 @@ function mergeAgendaMetadataIntoWatchProperty(
     siteYearState = null,
     resolvedAddress = "",
     resolvedHcad = "",
-    resolvedDesignation = "",
+    designationState = null,
+    designationSyncMode = "backfill",
+    clearHumanSuppression = false,
     resolvedThreat = "",
     campusIndex = null,
   } = {}
@@ -596,12 +505,22 @@ function mergeAgendaMetadataIntoWatchProperty(
       }
     }
   }
-  if (
-    resolvedDesignation &&
-    (!existing.designation || existing.designation === "None" || existing.designation === "None found")
-  ) {
-    if (existing.designation !== resolvedDesignation) {
-      existing.designation = resolvedDesignation;
+  if (designationState && designationSyncMode !== "none") {
+    const watchHasProtectedDesignation =
+      Boolean(existing.designationExplicitNone) ||
+      Boolean(existing.historicDistrictClearedByHuman) ||
+      Boolean(existing.historicDistrict) ||
+      Boolean(existing.designation && !isPlaceholderDesignation(existing.designation));
+    const canApplyDesig =
+      designationSyncMode === "overwrite"
+        ? true
+        : !watchHasProtectedDesignation && !designationState.isExplicitNone;
+    if (
+      canApplyDesig &&
+      applyDesignationStateToWatchProperty(existing, designationState, {
+        clearHumanSuppression: Boolean(clearHumanSuppression),
+      })
+    ) {
       changed = true;
     }
   }
@@ -645,10 +564,13 @@ export function applyAgendaFlushedYearToWatchProperty({
 
 /**
  * Apply a passive Agenda metadata/year edit onto an existing Watchlist dossier in place while
- * honoring `allowAgendaToWatchYearSync` (`same_parcel`, single-HCAD `unparceled_agenda`, and
- * `pre_hcad_same_app` sync, whereas `campus_contains_agenda`, `shared_hcad_assemblage`, and
- * zero-HCAD Agenda filings targeting multi-HCAD or multi-member `CAMPUS:*` dossiers preserve the
- * dossier's construction year and member HCAD list).
+ * honoring `allowAgendaToWatchYearSync` for year/HCAD (`same_parcel`, single-HCAD
+ * `unparceled_agenda`, and `pre_hcad_same_app`) and stricter `allowMetadataAndYearSync` for
+ * designation/protection sync (so `pre_hcad_same_app`, `campus_contains_agenda`,
+ * `shared_hcad_assemblage`, and zero-HCAD Agenda filings targeting multi-HCAD or multi-member
+ * `CAMPUS:*` dossiers never overwrite or unlatch the dossier's designation/protection state). When
+ * `designationEdited` is `false` on a compatible single-parcel dossier, passive sync backfills
+ * only unprotected blank/placeholder designations.
  */
 export function applyAgendaPassiveEditToWatchProperty({
   existing = null,
@@ -657,24 +579,36 @@ export function applyAgendaPassiveEditToWatchProperty({
   siteYearState = null,
   resolvedAddress = "",
   resolvedHcad = "",
-  resolvedDesignation = "",
+  designationState = null,
+  designationEdited = false,
+  clearHumanSuppression = false,
   resolvedThreat = "",
   agendaOwnParcelId = "",
   campusIndex = null,
 } = {}) {
   if (!existing) return false;
-  const allowYearAndHcadSync = canAgendaSyncYearAndHcadToWatchProperty({
-    watchProp: existing,
-    platItem,
-    review,
-    agendaOwnParcelId,
-    campusIndex,
-  });
+  const rel = platItem
+    ? classifyWatchlistAgendaParcelRelation({
+        watchProp: existing,
+        agendaOwnParcelId,
+        agendaHcads: resolveAgendaEffectiveHcads(platItem, review),
+        agendaAppNo: platItem?.app || "",
+        campusIndex,
+      })
+    : null;
+  const allowYearAndHcadSync = rel ? Boolean(rel.allowAgendaToWatchYearSync) : true;
+  const allowDesigSync = canReuseWatchlistMetadataForAgenda(rel);
   return mergeAgendaMetadataIntoWatchProperty(existing, {
     siteYearState: allowYearAndHcadSync ? siteYearState : null,
     resolvedAddress,
     resolvedHcad: allowYearAndHcadSync ? resolvedHcad : "",
-    resolvedDesignation,
+    designationState: allowDesigSync ? designationState : null,
+    designationSyncMode: allowDesigSync
+      ? designationEdited
+        ? "overwrite"
+        : "backfill"
+      : "none",
+    clearHumanSuppression: Boolean(allowDesigSync && clearHumanSuppression),
     resolvedThreat,
     campusIndex,
   });
@@ -692,8 +626,13 @@ function markReviewExplicitTierConfirmation(review, { clearReReviewReason = true
 
 /**
  * Apply Tier 1/2/3-keep confirmation transitions to an Agenda review (and optionally an existing
- * compatible Watchlist dossier) in place while enforcing `campus_contains_agenda` year/HCAD
- * isolation.
+ * compatible Watchlist dossier) in place while enforcing:
+ * - Year/HCAD isolation (`allowAgendaToWatchYearSync`) on `campus_contains_agenda`,
+ *   `shared_hcad_assemblage`, and zero-HCAD Agenda filings targeting multi-HCAD dossiers,
+ * - Stricter designation/protection isolation (`allowMetadataAndYearSync`) on `pre_hcad_same_app`
+ *   dossiers, using `"backfill"` mode when `#r-des` is unchecked and `"overwrite"` only on
+ *   explicit `#r-des` selections, and
+ * - Preservation of `existing.neighborhood` when `existing.neighborhoodEditedByHuman` is latched.
  *
  * @param {Object} [params]
  * @param {Object|null} [params.review=null] Mutable Agenda review object.
@@ -703,7 +642,7 @@ function markReviewExplicitTierConfirmation(review, { clearReReviewReason = true
  * @param {boolean} [params.explicitConfirm=false] True when staff explicitly confirmed the tier.
  * @param {Object|null} [params.siteYearState=null] Resolved site construction-year state.
  * @param {Object} [params.resolvedMeta={}] Optional pre-resolved metadata bag:
- *   `{ resolvedAddress="", resolvedHcad="", resolvedDesig="", resolvedThreat="", resolvedNb="",
+ *   `{ resolvedAddress="", resolvedHcad="", designationState=null, resolvedThreat="", resolvedNb="",
  *      cleanHcadOwner="", cleanDeveloper="", cleanDesignFirm="", pcIso="", hearingIso="" }`.
  * @param {string} [params.agendaOwnParcelId=""] Agenda item's own canonical parcel ID.
  * @param {string} [params.nowIso=""] ISO-8601 timestamp for updated fields.
@@ -764,18 +703,23 @@ export function applyAgendaConfirmToReviewAndWatchProperty({
       existing.trackerStatus = "Monitoring";
     }
 
-    const allowYearAndHcadSync = canAgendaSyncYearAndHcadToWatchProperty({
+    const confirmRel = classifyWatchlistAgendaParcelRelation({
       watchProp: existing,
-      platItem,
-      review,
       agendaOwnParcelId,
+      agendaHcads: platItem ? resolveAgendaEffectiveHcads(platItem, review) : [],
+      agendaAppNo: platItem?.app || "",
       campusIndex,
     });
+    const allowYearAndHcadSync = Boolean(confirmRel.allowAgendaToWatchYearSync);
+    const allowDesigSync = canReuseWatchlistMetadataForAgenda(confirmRel);
+    const revDesigClean = sanitizeMonitoringText(review?.designation || "");
+    const revHasExplicitDesig = Boolean(revDesigClean && !isUncheckedDesignation(revDesigClean));
     mergeAgendaMetadataIntoWatchProperty(existing, {
       siteYearState: allowYearAndHcadSync ? siteYearState : null,
       resolvedAddress: meta.resolvedAddress || "",
       resolvedHcad: allowYearAndHcadSync ? meta.resolvedHcad || "" : "",
-      resolvedDesignation: meta.resolvedDesig || "",
+      designationState: allowDesigSync ? meta.designationState || null : null,
+      designationSyncMode: allowDesigSync ? (revHasExplicitDesig ? "overwrite" : "backfill") : "none",
       resolvedThreat: meta.resolvedThreat || "",
       campusIndex,
     });
@@ -783,7 +727,9 @@ export function applyAgendaConfirmToReviewAndWatchProperty({
     const at = platItem?.atlas || {};
     if (!existing.propertyName) existing.propertyName = platItem?.name || meta.resolvedAddress || "";
     existing.platProjectName = platItem?.name || existing.platProjectName || "";
-    if (meta.resolvedNb && !existing.neighborhood) existing.neighborhood = meta.resolvedNb;
+    if (meta.resolvedNb && !existing.neighborhood && !existing.neighborhoodEditedByHuman) {
+      existing.neighborhood = meta.resolvedNb;
+    }
     const ownerMissing = isOwnerMissingOrCopiedFromApplicant(existing);
     if (meta.cleanHcadOwner && ownerMissing) {
       existing.ownerOfRecord = meta.cleanHcadOwner;
@@ -859,12 +805,22 @@ function createNonDistinctReviewMetadataSyncer({
   saved,
   watchOwnParcelId,
   isParcelReassigned,
+  designationChanged = false,
   cycles,
   classifyEntry,
   resolveAgendaContext = null,
   nowIso = "",
 }) {
   const metadataSyncedKeys = new Set();
+  const watchSyncedDesignation = designationChanged
+    ? resolveParcelDesignationState({
+        platItem: null,
+        review: null,
+        cloudParcel: null,
+        watchProp: saved,
+        defaultDesignation: sanitizeMonitoringText(saved.designation || ""),
+      }).designationSummary
+    : undefined;
   return (cycleKey, appNo, { createIfMissing = false } = {}) => {
     const entryKey = `${cycleKey}::${appNo}`;
     if (metadataSyncedKeys.has(entryKey)) return false;
@@ -900,12 +856,28 @@ function createNonDistinctReviewMetadataSyncer({
     const nextParcelId = persistedWatchPid || baseRev.parcelId;
     const nextAddress = saved.address || baseRev.address;
     const nextThreat = saved.threatCategory || baseRev.threatCategory;
+    const nextDesignation = designationChanged ? watchSyncedDesignation : baseRev.designation;
+    const isNextDesigSubstantiveOrExplicitNone = Boolean(
+      nextDesignation && !isUncheckedDesignation(nextDesignation)
+    );
+    const desigTagShouldBeRemoved = Boolean(
+      designationChanged &&
+        !isNextDesigSubstantiveOrExplicitNone &&
+        hasHumanEditedField(baseRev, "designation")
+    );
+    const designationSyncChanged = Boolean(
+      designationChanged &&
+        (sanitizeMonitoringText(nextDesignation || "") !==
+          sanitizeMonitoringText(baseRev.designation || "") ||
+          desigTagShouldBeRemoved)
+    );
     const parcelIdentityChanged = nextParcelId !== baseRev.parcelId || nextHcad !== prevHcad;
     const changed =
       !existingRev ||
       parcelIdentityChanged ||
       nextAddress !== baseRev.address ||
-      nextThreat !== baseRev.threatCategory;
+      nextThreat !== baseRev.threatCategory ||
+      designationSyncChanged;
     if (changed) {
       const shouldAdvanceUpdated = Boolean(
         nowIso && isIsoTimestampStrictlyNewer(nowIso, baseRev.updated)
@@ -916,8 +888,17 @@ function createNonDistinctReviewMetadataSyncer({
         address: nextAddress,
         hcad: nextHcad,
         threatCategory: nextThreat,
+        ...(designationChanged ? { designation: nextDesignation } : {}),
         ...(shouldAdvanceUpdated ? { updated: nowIso } : {}),
       };
+      if (designationChanged) {
+        mutateReviewFieldTag(
+          cyc.reviews[appNo],
+          "humanEditedFields",
+          "designation",
+          isNextDesigSubstantiveOrExplicitNone ? "add" : "remove"
+        );
+      }
     }
     if (parcelIdentityChanged && typeof resolveAgendaContext === "function") {
       // When an HCAD-only promotion or reassignment attaches a review with an existing local
@@ -1107,11 +1088,11 @@ function collectNarrowerAgendaSyncedParcelIds({
   campusIndex,
 }) {
   const narrowerPids = new Set();
+  if (!orderedSyncedReviews.length) return narrowerPids;
   const watchMembers = resolveScopedWatchlistMemberHcads(saved, watchOwnParcelId, campusIndex);
   const savedIsExplicitCampus = isExplicitCampusIdentity(saved);
-  if (watchMembers.length === 0 && !savedIsExplicitCampus) return narrowerPids;
 
-  const fullyCoveredNonDistinctPids = new Set();
+  const fallbackVetoedPids = new Set();
   for (const entry of orderedSyncedReviews) {
     const { ctx, relation } = classifyEntry(entry.cycleKey, entry.appNo);
     // Re-resolve non-distinct entries after syncMetadata: classifyEntry caches the pre-metadata
@@ -1124,22 +1105,33 @@ function collectNarrowerAgendaSyncedParcelIds({
     const effectiveHcads = effectiveCtx
       ? resolveAgendaEffectiveHcads(effectiveCtx.it, effectiveCtx.r)
       : [];
+    const agendaHasSiblingsOutsideWatch =
+      !savedIsExplicitCampus && hasHcadsOutsideSet(effectiveHcads, watchMembers);
+    if (agendaHasSiblingsOutsideWatch) {
+      fallbackVetoedPids.add(entryPid);
+      continue;
+    }
     const agendaNarrowerThanWatch =
       watchMembers.length > 0 &&
       hasHcadsOutsideSet(watchMembers, effectiveHcads, {
         treatEmptyCoveredAsUncovered: true,
       });
-    // Explicit CAMPUS:* Agenda syncs preserve shared cloud primary_address, and narrower Agenda
-    // HCAD subsets omit wider Watchlist members; keep both eligible for Watchlist-only fallback.
+    // Explicit CAMPUS:* Agenda syncs preserve shared cloud primary_address, narrower Agenda
+    // HCAD subsets omit wider Watchlist members, and relations barring Agenda metadata reuse
+    // (e.g. unparceled Agenda on a multi-HCAD Watchlist) cannot carry #we-desig / #we-nb edits;
+    // keep all three eligible for Watchlist-only fallback unless the synced Agenda entry covers
+    // sibling HCADs outside a non-campus Watchlist dossier.
     const needsWatchFallback =
-      agendaNarrowerThanWatch || (savedIsExplicitCampus && isCampusParcelId(entryPid));
+      agendaNarrowerThanWatch ||
+      (savedIsExplicitCampus && isCampusParcelId(entryPid)) ||
+      !canReuseWatchlistMetadataForAgenda(relation);
     if (needsWatchFallback) {
       narrowerPids.add(entryPid);
     } else if (!relation.isDistinct) {
-      fullyCoveredNonDistinctPids.add(entryPid);
+      fallbackVetoedPids.add(entryPid);
     }
   }
-  for (const pid of fullyCoveredNonDistinctPids) {
+  for (const pid of fallbackVetoedPids) {
     narrowerPids.delete(pid);
   }
   return narrowerPids;
@@ -1149,9 +1141,11 @@ function collectNarrowerAgendaSyncedParcelIds({
  * Synchronize a saved Watchlist property edit onto linked Biweekly Plat Review cycles in place
  * using unified parcel-relation classification, returning exact cycle keys to persist,
  * ordered review entries to cloud-sync, parcel IDs requiring a Watchlist-only fallback patch
- * (`narrowerAgendaSyncedParcelIds`: narrower Agenda subsets omitting wider Watchlist HCADs and
- * explicit `CAMPUS:*` parcels whose Agenda sync preserves shared cloud `primary_address`), and a
- * per-entry sync option resolver.
+ * (`narrowerAgendaSyncedParcelIds`: narrower Agenda subsets omitting wider Watchlist HCADs,
+ * explicit `CAMPUS:*` parcels whose Agenda sync preserves shared cloud `primary_address`, or
+ * metadata-reuse-barred relations such as an unparceled Agenda on a multi-HCAD Watchlist,
+ * excluding wider/overlapping non-campus Agenda syncs covering sibling HCADs outside the
+ * Watchlist and fully covering non-distinct Agenda syncs), and a per-entry sync option resolver.
  *
  * @param {Object} [params]
  * @param {Object|null} [params.saved] Saved Watchlist dossier record.
@@ -1160,6 +1154,7 @@ function collectNarrowerAgendaSyncedParcelIds({
  * @param {string} [params.prevParcelId=""] Prior parcel ID before this Watchlist edit.
  * @param {Array<string>|string} [params.prevHcads=[]] Prior HCAD accounts before this edit.
  * @param {boolean} [params.detachedSingleHcad=false] True when a non-campus card explicitly cleared its HCADs.
+ * @param {boolean} [params.designationChanged=false] True when the Watchlist edit modified designation/protection fields.
  * @param {Object|null} [params.cycles=null] Mutable cycle map updated in place.
  * @param {Array<string>} [params.cycleOrder=[]] Ordered cycle keys to scan.
  * @param {string} [params.reviewerId=""] Reviewer label for tier-sync updates.
@@ -1181,6 +1176,7 @@ export function syncWatchlistPropertySaveToCycles({
   prevParcelId = "",
   prevHcads = [],
   detachedSingleHcad = false,
+  designationChanged = false,
   cycles = null,
   cycleOrder = [],
   reviewerId = "",
@@ -1237,6 +1233,7 @@ export function syncWatchlistPropertySaveToCycles({
     saved,
     watchOwnParcelId,
     isParcelReassigned,
+    designationChanged,
     cycles,
     classifyEntry,
     resolveAgendaContext,
@@ -1252,7 +1249,7 @@ export function syncWatchlistPropertySaveToCycles({
   const hasAddedHcads = hasHcadsOutsideSet(normSavedHcads, normPrevHcads, {
     treatEmptyCoveredAsUncovered: true,
   });
-  if (isParcelReassigned || hasAddedHcads) {
+  if (isParcelReassigned || hasAddedHcads || designationChanged) {
     syncLinkedReviewMetadataForWatchlist({
       saved,
       cycles,
@@ -1314,167 +1311,6 @@ export function syncWatchlistPropertySaveToCycles({
     orderedSyncedReviews,
     narrowerAgendaSyncedParcelIds,
     resolveReviewSyncOptions,
-  };
-}
-
-function resolveWatchlistOnlyPatchYearDecision({
-  shouldWriteYear,
-  syncedByNarrowerAgenda,
-  cloudHasUncoveredSiblings,
-  cloudRowCoversWatchParcel,
-  blockYearForNarrowerAgenda,
-  nextPatchMembersKey,
-  rawCloudMembersKey,
-  saved,
-  yearPlan,
-  rawCloud,
-  cachedParcelYear,
-}) {
-  if (shouldWriteYear) {
-    return {
-      includeYear: true,
-      yearBuilt: yearPlan?.nextParcelYear,
-      shouldUpdateYearCache: true,
-    };
-  }
-  // Omit year_built on unseeded narrower-Agenda syncs so the metadata-only cloud patch cannot
-  // clobber a concurrent server row with "" before local cache hydration.
-  if (syncedByNarrowerAgenda && !rawCloud && cachedParcelYear === undefined) {
-    return {
-      includeYear: false,
-      yearBuilt: undefined,
-      shouldUpdateYearCache: false,
-    };
-  }
-  // Expanding a narrower single-lot cleared (0) cloud row to cover wider Watchlist HCADs must
-  // never promote the stale 0 sentinel onto standing sibling lots: unset ("") when a narrower
-  // Agenda sync blocks Watchlist year writes or when the Watchlist holds only a decade/blank
-  // value, otherwise promote the Watchlist's exact/circa standing year.
-  const expandingNarrowerClearedCloud = Boolean(
-    !cloudHasUncoveredSiblings &&
-      rawCloud &&
-      !cloudRowCoversWatchParcel &&
-      nextPatchMembersKey !== rawCloudMembersKey &&
-      isExplicitClearedYearBuilt(rawCloud.year_built) &&
-      !isWatchPropertyYearCleared(saved)
-  );
-  if (expandingNarrowerClearedCloud) {
-    return {
-      includeYear: true,
-      yearBuilt: blockYearForNarrowerAgenda
-        ? ""
-        : extractWatchPropUnblockedStandingYear(saved, null) || "",
-      shouldUpdateYearCache: true,
-    };
-  }
-  return {
-    includeYear: true,
-    yearBuilt: rawCloud ? rawCloud.year_built : cachedParcelYear,
-    shouldUpdateYearCache: false,
-  };
-}
-
-/**
- * Pure planner for Watchlist-only cloud `Parcels` patches when a Watchlist save did not already
- * sync `watchParcelAssess.parcelId` through a non-distinct linked Agenda review, or when the
- * parcel remains in `narrowerAgendaSyncedParcelIds` (narrower Agenda HCAD subsets omitting wider
- * Watchlist members, or explicit `CAMPUS:*` parcels whose Agenda sync preserves shared cloud
- * `primary_address`). Persists new parcel rows, year edits, and HCAD-membership / address metadata
- * changes while guarding both multi-HCAD cloud rows with uncovered siblings and narrower
- * single-lot Agenda rows against cross-lot year leaks.
- *
- * @returns {({ parcelId: string, shouldUpdateYearCache: boolean, decidedAt: string, patch: Object }|null)}
- *   `patch.year_built` is intentionally omitted on unseeded narrower-Agenda metadata-only patches.
- */
-export function planWatchlistOnlyCloudParcelPatch({
-  saved = null,
-  yearPlan = null,
-  watchParcelAssess = null,
-  syncedParcelIds = null,
-  narrowerAgendaSyncedParcelIds = null,
-  cachedParcelYear = undefined,
-  campusIndex = null,
-} = {}) {
-  if (!saved || !watchParcelAssess?.parcelId) return null;
-  const pid = watchParcelAssess.parcelId;
-  const syncedByNarrowerAgenda = Boolean(
-    narrowerAgendaSyncedParcelIds && narrowerAgendaSyncedParcelIds.has(pid)
-  );
-  if (syncedParcelIds && syncedParcelIds.has(pid) && !syncedByNarrowerAgenda) return null;
-
-  const watchHcads = parseRelatedHcads(saved.hcadAccount || "");
-  const { hcad_num: watchPatchHcadNum, related_hcads: watchPatchRelatedHcads } =
-    resolveCloudSyncHcadFields({
-      parcelId: pid,
-      effectiveHcads: watchHcads,
-      rawCloudParcel: watchParcelAssess.rawCloudParcel,
-      fallbackHcadNum: watchParcelAssess.parcel?.hcad_num || "",
-      fallbackRelatedHcads: watchParcelAssess.parcel?.related_hcads || "",
-      campusIndex,
-    });
-  const rawCloud = watchParcelAssess.rawCloudParcel || null;
-  const watchIsExplicitCampus = isExplicitCampusIdentity(saved);
-  const cloudHasUncoveredSiblings = cloudParcelHasSiblingHcadsOutsideWatch(rawCloud, saved);
-  const watchNextAddress =
-    cloudHasUncoveredSiblings && rawCloud?.primary_address
-      ? rawCloud.primary_address
-      : saved.address || watchParcelAssess.parcel?.primary_address || "";
-  const rawCloudMembers = getCloudParcelMemberHcads(rawCloud);
-  const rawCloudMembersKey = rawCloudMembers.join("; ");
-  const nextPatchMembersKey = parseRelatedHcads([
-    watchPatchHcadNum,
-    watchPatchRelatedHcads,
-  ]).join("; ");
-  const cloudRowCoversWatchParcel = Boolean(
-    (Boolean(rawCloud) && isCampusParcelId(pid) && watchIsExplicitCampus) ||
-      doesHcadSetCover(rawCloudMembers, watchHcads)
-  );
-  const needsNarrowerAgendaMetadataPatch = Boolean(
-    syncedByNarrowerAgenda && !cloudRowCoversWatchParcel
-  );
-  const blockYearForNarrowerAgenda = Boolean(
-    needsNarrowerAgendaMetadataPatch && !yearPlan?.watchYearInputChanged
-  );
-  const addressChanged = Boolean(
-    !cloudHasUncoveredSiblings &&
-      rawCloud &&
-      saved.address &&
-      sanitizeMonitoringText(watchNextAddress).toUpperCase() !==
-        sanitizeMonitoringText(rawCloud.primary_address || "").toUpperCase()
-  );
-  const watchMetadataChanged = Boolean(
-    (needsNarrowerAgendaMetadataPatch && !rawCloud) ||
-      (rawCloud && (nextPatchMembersKey !== rawCloudMembersKey || addressChanged))
-  );
-  const shouldWriteYear = Boolean(
-    yearPlan?.shouldSyncParcel && !cloudHasUncoveredSiblings && !blockYearForNarrowerAgenda
-  );
-  if (!shouldWriteYear && !watchMetadataChanged) return null;
-
-  const yearDecision = resolveWatchlistOnlyPatchYearDecision({
-    shouldWriteYear,
-    syncedByNarrowerAgenda,
-    cloudHasUncoveredSiblings,
-    cloudRowCoversWatchParcel,
-    blockYearForNarrowerAgenda,
-    nextPatchMembersKey,
-    rawCloudMembersKey,
-    saved,
-    yearPlan,
-    rawCloud,
-    cachedParcelYear,
-  });
-  return {
-    parcelId: pid,
-    shouldUpdateYearCache: yearDecision.shouldUpdateYearCache,
-    decidedAt: watchParcelAssess.decidedAt || "",
-    patch: {
-      parcel_id: pid,
-      hcad_num: watchPatchHcadNum,
-      related_hcads: watchPatchRelatedHcads,
-      primary_address: watchNextAddress,
-      ...(yearDecision.includeYear ? { year_built: yearDecision.yearBuilt } : {}),
-    },
   };
 }
 
@@ -1566,28 +1402,6 @@ export function resolveOverridePublishWatchContext({
       targetWpCompatible && parcelRelation.allowMetadataAndYearSync
     ),
   };
-}
-
-function shouldPreserveExistingStandingForUncoveredSiblings({
-  hasUncoveredSiblings = false,
-  existingStandingYr = 0,
-  standingPublishedYear = 0,
-  effectiveVacant = false,
-  memberHcads = [],
-  postSiteDemo = null,
-}) {
-  if (!hasUncoveredSiblings || existingStandingYr <= 0) return false;
-  // When postSiteDemo inspected every member HCAD and proved existingStandingYr belonged to a
-  // demolished lot, allow the site year to advance (to oldestRemainingYear) or unset (to "" when
-  // the remaining standing sibling has an unknown build year).
-  const provenOldestLotDemolition = Boolean(
-    effectiveVacant &&
-      doesHcadSetCover(postSiteDemo?.hcadIds, memberHcads) &&
-      Array.isArray(postSiteDemo?.demolishedYears) &&
-      postSiteDemo.demolishedYears.includes(existingStandingYr)
-  );
-  if (provenOldestLotDemolition) return false;
-  return !standingPublishedYear || standingPublishedYear > existingStandingYr;
 }
 
 function syncPublishedOverrideAgendaReview({ override, store, publishState }) {
@@ -1746,88 +1560,6 @@ function syncPublishedOverrideWatchProperty({ override, store, parcelContext, pu
   return { watchChanged, touchedCycles, touchedPeerReviews };
 }
 
-function resolvePublishedOverrideParcelYear({
-  resolvedTargetPid,
-  rawCloudParcel,
-  watchPropForTargetParcel,
-  capturedIt,
-  activeRev,
-  campusIndex,
-  publishCoveredHcads,
-  basePublishedParcelYear,
-  standingPublishedYear,
-  effectiveVacant,
-  postSiteDemo,
-}) {
-  const { parcelMembers: cloudMembers, existingStandingYear: existingParcelStandingYr } =
-    resolveCampusAwareParcelStandingContext({
-      parcelId: resolvedTargetPid,
-      rawCloudParcel,
-      watchProp: watchPropForTargetParcel,
-      campusIndex,
-    });
-  const agendaMembers = capturedIt ? resolveAgendaEffectiveHcads(capturedIt, activeRev) : [];
-  const effectiveParcelMembers = parseRelatedHcads([
-    ...cloudMembers,
-    ...(watchPropForTargetParcel ? [watchPropForTargetParcel.hcadAccount || ""] : []),
-    ...agendaMembers,
-  ]);
-  const hasUncoveredSiblings = hasUncoveredSiblingHcads(effectiveParcelMembers, publishCoveredHcads, {
-    treatEmptyCoveredAsUncovered: true,
-  });
-  const cloudExplicitCleared = isExplicitClearedYearBuilt(rawCloudParcel?.year_built);
-  const minPositiveYear = (...years) => {
-    const positive = years.filter((yr) => yr > 0);
-    return positive.length ? Math.min(...positive) : 0;
-  };
-  const extractReviewUnblockedStandingYear = ({ includeDecades = false } = {}) => {
-    if (cloudExplicitCleared || !activeRev || isReviewYearCleared(activeRev)) return 0;
-    return includeDecades
-      ? extractStandingYearOrDecade(activeRev.yearBuilt)
-      : extractStandingYear(activeRev.yearBuilt);
-  };
-  let effectiveExistingStandingYr = existingParcelStandingYr;
-  if (!effectiveExistingStandingYr && !rawCloudParcel) {
-    const watchExactStandingYr = extractWatchPropUnblockedStandingYear(
-      watchPropForTargetParcel,
-      null
-    );
-    const agendaExactStandingYr = extractReviewUnblockedStandingYear();
-    effectiveExistingStandingYr = minPositiveYear(watchExactStandingYr, agendaExactStandingYr);
-  }
-  const preservesCloudStanding = (existingStandingYr) =>
-    shouldPreserveExistingStandingForUncoveredSiblings({
-      hasUncoveredSiblings,
-      existingStandingYr,
-      standingPublishedYear,
-      effectiveVacant,
-      memberHcads: effectiveParcelMembers,
-      postSiteDemo,
-    });
-  let publishedParcelYear = basePublishedParcelYear;
-  if (preservesCloudStanding(effectiveExistingStandingYr)) {
-    publishedParcelYear = effectiveExistingStandingYr;
-  } else if (hasUncoveredSiblings && effectiveExistingStandingYr <= 0) {
-    if (cloudExplicitCleared && effectiveVacant) {
-      publishedParcelYear = CLEARED_YEAR_BUILT_SENTINEL;
-    } else if (isExplicitClearedYearBuilt(basePublishedParcelYear)) {
-      publishedParcelYear = "";
-    } else {
-      const targetWpDecadeStartYr = extractWatchPropUnblockedStandingYear(
-        watchPropForTargetParcel,
-        rawCloudParcel,
-        { includeDecades: true }
-      );
-      const agendaDecadeStartYr = extractReviewUnblockedStandingYear({ includeDecades: true });
-      const comparisonDecadeYr = minPositiveYear(targetWpDecadeStartYr, agendaDecadeStartYr);
-      if (preservesCloudStanding(comparisonDecadeYr)) {
-        publishedParcelYear = "";
-      }
-    }
-  }
-  return { cloudMembers, existingParcelStandingYr, publishedParcelYear };
-}
-
 /**
  * Zero-DOM in-memory multi-store mutation orchestrator for `Approved_Edits` override publishes
  * across Agenda and Watchlist modes. Mutates `store.activeRev`, `store.targetWp`, and linked peer
@@ -1854,14 +1586,14 @@ function resolvePublishedOverrideParcelYear({
  * @returns {{
  *   effectiveVacant: boolean,
  *   standingPublishedYear: number,
- *   publishedParcelYear: (number|string),
+ *   publishedParcelYear: (number|string|undefined),
  *   publishedTransition: (Object|null),
  *   allowWatchYearSync: boolean,
  *   reviewChanged: boolean,
  *   watchChanged: boolean,
  *   touchedCycles: Set<string>,
  *   touchedPeerReviews: Array<Object>,
- *   patchPayload: { year_built: (number|string), atlas_writeback_summary: string }
+ *   patchPayload: { year_built?: (number|string), atlas_writeback_summary: string }
  * }}
  */
 export function applyPublishedOverrideYearSyncToStores({
@@ -1953,6 +1685,7 @@ export function applyPublishedOverrideYearSyncToStores({
       resolvedTargetPid,
       rawCloudParcel: normParcelContext.rawCloudParcel,
       watchPropForTargetParcel,
+      linkedWatchPropForGuard: normStore.targetWp || null,
       capturedIt: normStore.capturedIt,
       activeRev: normStore.activeRev,
       campusIndex: normParcelContext.campusIndex,
@@ -1988,7 +1721,7 @@ export function applyPublishedOverrideYearSyncToStores({
   const touchedCycles = new Set([...agendaSync.touchedCycles, ...watchSync.touchedCycles]);
   const touchedPeerReviews = [...agendaSync.touchedPeerReviews, ...watchSync.touchedPeerReviews];
   const patchPayload = {
-    year_built: publishedParcelYear,
+    ...(publishedParcelYear !== undefined ? { year_built: publishedParcelYear } : {}),
     atlas_writeback_summary: effectiveVacant
       ? `Published Vacant/Demolished suppression on ${normOverride.hcadNum}`
       : `Published Year ${standingPublishedYear || normOverride.suggestedYearBuilt} on ${normOverride.hcadNum}`,
@@ -2012,15 +1745,18 @@ export function applyPublishedOverrideYearSyncToStores({
  * Zero-DOM in-memory optimistic `parcelsById` cache updater. Mutates `parcelsById` in place only
  * when `parcelId` already exists in the map (missing keys are a no-op) and at least one of
  * `hcad_num`, `related_hcads`, `primary_address`, `year_built` (when `updateYear` is true and
- * `patch.year_built !== undefined`), or monotonic `updatedAt` changes; returns a rebuilt
- * `campusIndex` whenever HCAD membership changes.
+ * `patch.year_built !== undefined`), `designation_summary`, `protection_level`,
+ * `subdivision_name`, `area_ids` / `super_neighborhood` / `neighborhood` / `replace_area_ids`,
+ * or monotonic `updatedAt` changes; returns a rebuilt `campusIndex` whenever HCAD membership
+ * changes.
  *
  * @param {Object} [params]
  * @param {Map<string, Object>|null} [params.parcelsById=null] Mutable cloud `Parcels` map.
  * @param {Map<string, Object>|null} [params.areasById=null] Optional priority areas lookup map.
  * @param {string} [params.parcelId=""] Target parcel key in `parcelsById`.
  * @param {Object} [params.patch={}] Partial cloud parcel patch (`hcad_num`, `related_hcads`,
- *   `primary_address`, `year_built`).
+ *   `primary_address`, `year_built`, `designation_summary`, `protection_level`,
+ *   `subdivision_name`, `area_ids`, `super_neighborhood`, `neighborhood`, `replace_area_ids`).
  * @param {boolean} [params.updateYear=false] Whether defined `patch.year_built` should replace cached year.
  * @param {string} [params.updatedAt=""] Candidate ISO-8601 timestamp (advances monotonically).
  * @param {Object|null} [params.currentCampusIndex=null] Existing indexed campus lookup map.
@@ -2059,12 +1795,46 @@ export function applyOptimisticParcelCacheUpdate({
     updateYear && safePatch.year_built !== undefined
       ? safePatch.year_built
       : cachedParcel.year_built;
+  const nextDesigSummary =
+    safePatch.designation_summary !== undefined
+      ? sanitizeMonitoringText(safePatch.designation_summary)
+      : cachedParcel.designation_summary;
+  const nextProtLevel =
+    safePatch.protection_level !== undefined
+      ? sanitizeMonitoringText(safePatch.protection_level).toLowerCase()
+      : cachedParcel.protection_level;
+  const nextSubdivision =
+    safePatch.subdivision_name !== undefined
+      ? sanitizeMonitoringText(safePatch.subdivision_name)
+      : cachedParcel.subdivision_name;
+  const replaceAreaIds = safePatch.replace_area_ids === true;
+  const nextAreaIds =
+    safePatch.area_ids !== undefined ||
+    safePatch.super_neighborhood !== undefined ||
+    safePatch.neighborhood !== undefined ||
+    safePatch.subdivision_name !== undefined ||
+    replaceAreaIds
+      ? resolveMergedAreaIds({
+          existingAreaIds: cachedParcel.area_ids || "",
+          patchAreaIds: safePatch.area_ids || "",
+          superNeighborhood: safePatch.super_neighborhood || safePatch.neighborhood || "",
+          existingSubdivisionName: cachedParcel.subdivision_name || "",
+          patchSubdivisionName: safePatch.subdivision_name || "",
+          areasById,
+          preserveExistingOverPatch: false,
+          replaceAreaIds,
+        })
+      : cachedParcel.area_ids;
   const membershipChanged =
     nextHcadNum !== cachedParcel.hcad_num || nextRelatedHcads !== cachedParcel.related_hcads;
   if (
     !membershipChanged &&
     nextAddress === cachedParcel.primary_address &&
     cachedParcel.year_built === nextYear &&
+    nextDesigSummary === cachedParcel.designation_summary &&
+    nextProtLevel === cachedParcel.protection_level &&
+    nextSubdivision === cachedParcel.subdivision_name &&
+    nextAreaIds === cachedParcel.area_ids &&
     !shouldAdvanceTs
   ) {
     return { changed: false, membershipChanged: false, campusIndex: currentCampusIndex };
@@ -2078,6 +1848,10 @@ export function applyOptimisticParcelCacheUpdate({
         related_hcads: nextRelatedHcads,
         primary_address: nextAddress,
         year_built: nextYear,
+        designation_summary: nextDesigSummary,
+        protection_level: nextProtLevel,
+        subdivision_name: nextSubdivision,
+        area_ids: nextAreaIds,
         ...(shouldAdvanceTs ? { updated_at: cleanUpdatedAt } : {}),
       },
       { areasById }
@@ -2087,4 +1861,135 @@ export function applyOptimisticParcelCacheUpdate({
     ? buildCampusParcelIndex(Array.from(parcelsById.values()))
     : currentCampusIndex;
   return { changed: true, membershipChanged, campusIndex };
+}
+
+/**
+ * Reconcile local monitoring stores (`parcelsById`, `decisionsByParcelId`,
+ * `committedUnhydratedById`, and `pendingThreatStageById`) when a `parcelSyncCoordinator` batch
+ * settles with `"success"`, `"conflict"`, or `"error"`.
+ *
+ * - Buffers unhydrated committed server parcels under `parcelId` (matching `onError`/`onConflict`
+ *   lookup keys) while a non-superseded follow-up edit is still pending, so a subsequent failed
+ *   edit hydrates the committed parcel under its canonical `committed.parcel_id`.
+ * - Clears transient entries across both `parcelId` and `resp.parcel.parcel_id` on final settlement.
+ * - Rebuilds `campusIndex` whenever `parcelsById` is hydrated or updated.
+ *
+ * @param {Object} [params]
+ * @param {"success"|"conflict"|"error"} [params.outcome="error"] Settlement status from coordinator.
+ * @param {Object|null} [params.resp=null] Server RPC response payload.
+ * @param {Object} [params.meta={}] Coordinator settlement metadata (`parcelId`, `hasNewerPendingEdit`, `supersededByParcelId`).
+ * @param {Map<string, Object>|null} [params.parcelsById=null] Mutable hydrated `Parcels` cache;
+ *   returns a no-op settlement result without mutating any store if omitted or not a `Map`.
+ * @param {Map<string, Object>|null} [params.decisionsByParcelId=null] Mutable `Decisions` cache.
+ * @param {Map<string, Object>|Object|null} [params.areasById=null] Priority areas lookup map.
+ * @param {Map<string, Object>|null} [params.committedUnhydratedById=null] Unhydrated committed-parcel buffer.
+ * @param {Map<string, number>|null} [params.pendingThreatStageById=null] Pending unhydrated `threat_stage` cache.
+ * @param {Object|null} [params.currentCampusIndex=null] Existing indexed campus lookup map.
+ * @returns {{ campusIndex: Object|null, shouldPrepareCycles: boolean, shouldPersistRoleCache: boolean, shouldRenderIfNotTyping: boolean }}
+ * @throws {RangeError} When `outcome` is not `"success"`, `"conflict"`, or `"error"`.
+ */
+export function reconcileParcelSyncSettlement({
+  outcome = "error",
+  resp = null,
+  meta = {},
+  parcelsById = null,
+  decisionsByParcelId = null,
+  areasById = null,
+  committedUnhydratedById = null,
+  pendingThreatStageById = null,
+  currentCampusIndex = null,
+} = {}) {
+  if (outcome !== "success" && outcome !== "conflict" && outcome !== "error") {
+    throw new RangeError(`Unsupported parcel sync settlement outcome: ${outcome}`);
+  }
+  const noopResult = {
+    campusIndex: currentCampusIndex,
+    shouldPrepareCycles: false,
+    shouldPersistRoleCache: false,
+    shouldRenderIfNotTyping: false,
+  };
+  if (!(parcelsById instanceof Map)) {
+    return noopResult;
+  }
+  const { parcelId = "", hasNewerPendingEdit = false, supersededByParcelId = "" } = meta || {};
+  const rawRespParcel = resp && resp.parcel && resp.parcel.parcel_id ? resp.parcel : null;
+  const settledPid = rawRespParcel ? rawRespParcel.parcel_id : parcelId || "";
+  const clearTransientKeys = (...pids) => {
+    let clearedPending = false;
+    for (const id of new Set(pids.filter(Boolean))) {
+      committedUnhydratedById?.delete(id);
+      if (pendingThreatStageById?.delete(id)) {
+        clearedPending = true;
+      }
+    }
+    return clearedPending;
+  };
+  const hydrateParcel = (rawParcel) => {
+    const targetPid = rawParcel.parcel_id;
+    const prevParcel = parcelsById.get(targetPid);
+    const nextParcel = normalizeParcelRecord(rawParcel, { areasById });
+    const yearOrVersionChanged = prevParcel
+      ? prevParcel.year_built !== nextParcel.year_built ||
+        String(prevParcel.updated_at || "") !== String(nextParcel.updated_at || "")
+      : nextParcel.year_built !== "" || Boolean(nextParcel.updated_at);
+    parcelsById.set(targetPid, nextParcel);
+    return {
+      yearOrVersionChanged,
+      campusIndex: buildCampusParcelIndex(Array.from(parcelsById.values())),
+    };
+  };
+
+  if (hasNewerPendingEdit) {
+    if (
+      outcome === "success" &&
+      !supersededByParcelId &&
+      rawRespParcel &&
+      !parcelsById.has(rawRespParcel.parcel_id)
+    ) {
+      committedUnhydratedById?.set(parcelId || rawRespParcel.parcel_id, rawRespParcel);
+    }
+    return noopResult;
+  }
+
+  if (outcome === "conflict") {
+    clearTransientKeys(settledPid, parcelId);
+    return noopResult;
+  }
+
+  if (outcome === "error") {
+    if (!parcelId) return noopResult;
+    const committed = committedUnhydratedById?.get(parcelId) || null;
+    const committedPid = committed?.parcel_id || parcelId;
+    const hadPending = clearTransientKeys(parcelId, committedPid);
+    let hydratedFromCommitted = false;
+    let campusIndex = currentCampusIndex;
+    if (committed && !parcelsById.has(committedPid)) {
+      campusIndex = hydrateParcel({ ...committed, parcel_id: committedPid }).campusIndex;
+      hydratedFromCommitted = true;
+    }
+    return {
+      campusIndex,
+      shouldPrepareCycles: hydratedFromCommitted || hadPending,
+      shouldPersistRoleCache: hydratedFromCommitted,
+      shouldRenderIfNotTyping: hydratedFromCommitted || hadPending,
+    };
+  }
+
+  clearTransientKeys(settledPid, parcelId);
+  let parcelYearOrVersionChanged = false;
+  let campusIndex = currentCampusIndex;
+  if (rawRespParcel) {
+    const hydrated = hydrateParcel(rawRespParcel);
+    parcelYearOrVersionChanged = hydrated.yearOrVersionChanged;
+    campusIndex = hydrated.campusIndex;
+  }
+  if (decisionsByParcelId instanceof Map && resp?.decision?.parcel_id) {
+    decisionsByParcelId.set(resp.decision.parcel_id, resp.decision);
+  }
+  return {
+    campusIndex,
+    shouldPrepareCycles: parcelYearOrVersionChanged,
+    shouldPersistRoleCache: true,
+    shouldRenderIfNotTyping: false,
+  };
 }

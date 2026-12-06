@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 import pytest
+
+from tests._apps_script_node_runner import run_apps_script_dopost_probe
 
 from atlas_pipeline.schema import (
     DEMOLISHED_REPLACED_ISSUE,
@@ -423,114 +424,22 @@ def test_python_and_apps_script_vacant_marker_parity(
     )
     assert actual_py is expected_suppress
 
-    harness = """
-const vm = require("node:vm");
-const appsScriptCode = process.env.APPS_SCRIPT_CODE;
+    row = run_apps_script_dopost_probe(
+        APPS_SCRIPT_CODE,
+        """
 const payload = JSON.parse(process.env.TEST_PAYLOAD);
-const writtenRows = [];
-const mockSheet = {
-  getRange() {
-    return {
-      getValues: () => [["hcad_num"]],
-      getValue: () => "test-passkey",
-      setValues(rows) { writtenRows.push(rows[0]); },
-    };
-  },
-};
-const sandbox = {
-  LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
-  SpreadsheetApp: {
-    getActiveSpreadsheet: () => ({
-      getOwner: () => ({ getEmail: () => "admin@preservationhouston.org" }),
-      getEditors: () => [],
-      getSheetByName: () => mockSheet,
-      insertSheet: () => mockSheet,
-    }),
-  },
-  ContentService: {
-    MimeType: { JSON: "application/json", CSV: "text/csv" },
-    createTextOutput(txt) { return { text: txt, setMimeType() { return this; } }; },
-  },
-  UrlFetchApp: { fetch: () => ({ getResponseCode: () => 400 }) },
-  JSON, String, Number, Boolean, Date, RegExp, Math, isFinite, encodeURIComponent,
-};
-vm.createContext(sandbox);
-vm.runInContext(appsScriptCode, sandbox);
-sandbox.doPost({ postData: { contents: JSON.stringify(payload) } });
-process.stdout.write(JSON.stringify(writtenRows[0]));
-"""
-    proc = subprocess.run(
-        ["node", "-e", harness],
-        env={
-            "PATH": "/usr/local/bin:/usr/bin:/bin",
-            "APPS_SCRIPT_CODE": APPS_SCRIPT_CODE,
-            "TEST_PAYLOAD": json.dumps(payload),
-        },
-        capture_output=True,
-        text=True,
-        check=True,
+process.stdout.write(JSON.stringify(post(payload)));
+""",
+        env={"TEST_PAYLOAD": json.dumps(payload)},
     )
-    row = json.loads(proc.stdout)
     assert row[3] == expected_sheet_yr
 
 
 def test_apps_script_dopost_handles_vacant_zero_blank_year_and_quick_flags() -> None:
     """UT-2: Execute APPS_SCRIPT_CODE doPost(e) in Node VM across vacant=0, blank-year vacant, replacement, and quick flags."""
-    harness = """
-const vm = require("node:vm");
-const appsScriptCode = process.env.APPS_SCRIPT_CODE;
-const writtenRows = [];
-const mockSheet = {
-  getRange(a1OrRow) {
-    if (a1OrRow === "B:B") {
-      return { getValues: () => [["hcad_num"]] };
-    }
-    if (a1OrRow === "B6") {
-      return { getValue: () => "test-passkey" };
-    }
-    return {
-      setValues(rows) {
-        writtenRows.push(rows[0]);
-      },
-    };
-  },
-};
-const sandbox = {
-  LockService: {
-    getScriptLock: () => ({ waitLock() {}, releaseLock() {} }),
-  },
-  SpreadsheetApp: {
-    getActiveSpreadsheet: () => ({
-      getOwner: () => ({ getEmail: () => "admin@preservationhouston.org" }),
-      getEditors: () => [],
-      getSheetByName: () => mockSheet,
-      insertSheet: () => mockSheet,
-    }),
-  },
-  ContentService: {
-    MimeType: { JSON: "application/json", CSV: "text/csv" },
-    createTextOutput(txt) {
-      return { text: txt, setMimeType() { return this; } };
-    },
-  },
-  UrlFetchApp: { fetch: () => ({ getResponseCode: () => 400 }) },
-  JSON,
-  String,
-  Number,
-  Boolean,
-  Date,
-  RegExp,
-  encodeURIComponent,
-};
-vm.createContext(sandbox);
-vm.runInContext(appsScriptCode, sandbox);
-
-function post(payload) {
-  const before = writtenRows.length;
-  sandbox.doPost({ postData: { contents: JSON.stringify(payload) } });
-  return writtenRows[before];
-}
-
+    out = run_apps_script_dopost_probe(
+        APPS_SCRIPT_CODE,
+        """
 const results = {
   explicitZero: post({
     hcad_num: "0621100000014",
@@ -581,15 +490,8 @@ const results = {
   }),
 };
 process.stdout.write(JSON.stringify(results));
-"""
-    proc = subprocess.run(
-        ["node", "-e", harness],
-        env={"PATH": "/usr/local/bin:/usr/bin:/bin", "APPS_SCRIPT_CODE": APPS_SCRIPT_CODE},
-        capture_output=True,
-        text=True,
-        check=True,
+""",
     )
-    out = json.loads(proc.stdout)
     # Column D (index 3) is year_built in Google Sheet
     assert out["explicitZero"][3] == 0
     assert out["blankYearVacantIssue"][3] == 0
