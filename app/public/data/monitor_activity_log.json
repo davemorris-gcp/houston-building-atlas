@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T19:54:07Z",
-  "lastSweepAt": "2026-12-05T19:46:44Z",
+  "generatedAt": "2026-12-06T19:50:46Z",
+  "lastSweepAt": "2026-12-06T19:45:02Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-07",
+  "retentionFloorDate": "2026-09-08",
   "lastSweepHealth": {
-    "timestamp": "2026-12-05T19:46:44Z",
+    "timestamp": "2026-12-06T19:45:02Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-10"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -39,10 +41,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": ""
+        "error": "TDLR TABS (1226 W PIERCE): HTTP request failed or timed out; TDLR TABS (1230 W PIERCE): HTTP request failed or timed out; TDLR TABS (627 E 14TH): HTTP request failed or timed out; TDLR TABS (2038 SUL ROSS): HTTP request failed or timed out"
       },
       "chk-13": {
         "status": "ok",
@@ -66,19 +68,39 @@
   },
   "summary": {
     "totalEvents": 1099,
-    "criticalCount": 483,
-    "warningCount": 247,
+    "criticalCount": 484,
+    "warningCount": 246,
     "infoCount": 369,
     "byStream": {
       "watchlist": 0,
-      "agenda": 525,
+      "agenda": 524,
       "staff": 0,
-      "permits": 574
+      "permits": 575
     },
-    "operationalNoticeCount": 24,
+    "operationalNoticeCount": 25,
     "daysTracked": 90
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-06",
+      "lastRunAt": "2026-12-06T19:50:46Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-10"
+      ],
+      "allOk": false,
+      "eventCount": 1,
+      "adverseEventCount": 1,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 1
+      }
+    },
     {
       "date": "2026-12-05",
       "lastRunAt": "2026-12-05T19:54:07Z",
@@ -1792,28 +1814,97 @@
         "staff": 0,
         "permits": 2
       }
-    },
-    {
-      "date": "2026-09-07",
-      "lastRunAt": "2026-09-07T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 1,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 1,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0731000350014:26106951",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-05",
+      "localDate": "2026-12-06",
+      "timestamp": "2026-12-06T19:50:46Z",
+      "discoveredAt": "2026-12-06T19:50:46Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106951): 1630 GARDENIA DR",
+      "summary": "1630 GARDENIA DR (Built 1949): RES DEMO/SEWER DISC issued 2026-12-05 to PALMERO SERGIO.",
+      "address": "1630 GARDENIA DR",
+      "hcad": "0731000350014",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731000350014",
+      "lat": 29.82631,
+      "lng": -95.44195,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1630 GARDENIA DR",
+        "address": "1630 GARDENIA DR",
+        "hcad_num": "0731000350014",
+        "related_hcads": [
+          "0731000350014"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731000350014",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.82631,
+        "lng": -95.44195,
+        "record": {
+          "project_no": "26106951",
+          "date": "2026-12-05",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*FEDERAL NATIONAL MORTGAGE ASSOCIATION",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-06:degraded:chk-10",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-06",
+      "localDate": "2026-12-06",
+      "timestamp": "2026-12-06T19:45:02Z",
+      "discoveredAt": "2026-12-06T19:45:02Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TDLR Architectural Barriers (TABS) (TDLR TABS (1226 W PIERCE): HTTP request failed or timed out; TDLR TABS (1230 W PIERCE): HTTP request failed or timed out; TDLR TABS (627 E 14TH): HTTP request failed or timed out; TDLR TABS (2038 SUL ROSS): HTTP request failed or timed out). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:dshs:0161990000001:2026006738",
       "stream": "permits",
@@ -52737,41 +52828,6 @@
         {
           "label": "Public Hearing Notice PDF",
           "url": "https://www.houstontx.gov/planning/notices/2026/2026-1485_Mill-Ridge-Village-Sec-1_PHS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1481:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-07",
-      "localDate": "2026-09-07",
-      "timestamp": "2026-09-07T12:00:00Z",
-      "discoveredAt": "2026-09-07T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Jutland Homes (2026-1481)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-10-29.",
-      "address": "",
-      "hcad": "0770330040011",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1481",
-      "occKey": "2026-10-29::2026-1481",
-      "buildingId": "",
-      "lat": 29.66236,
-      "lng": -95.35181,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93754/OriginalFiles/Jutland_Homes.pdf?sv=2021-08-06&se=2051-09-08T03%3A20%3A37Z&sr=b&sp=r&sig=jfXOYQ7M659GmIQYp8Llcwr%2FgV1fMPS94YVKLwtTxig%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1481-Jutland-Homes-PH.pdf"
         }
       ]
     }

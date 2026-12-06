@@ -2,16 +2,18 @@
   "schemaVersion": "2.0-public-stub",
   "requiresAuth": true,
   "privacyNotice": "Internal Significance assessments, Watchlist investigative dossiers, and Staff-Only strategy notes require authenticated Preservation Houston Staff or Screener sign-in.",
-  "updatedAt": "2026-12-05T19:46:44Z",
-  "lastAutoSweepAt": "2026-12-05T19:46:44Z",
+  "updatedAt": "2026-12-06T19:45:02Z",
+  "lastAutoSweepAt": "2026-12-06T19:45:02Z",
   "lastSweepHealth": {
-    "timestamp": "2026-12-05T19:46:44Z",
+    "timestamp": "2026-12-06T19:45:02Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-10"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -38,10 +40,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": ""
+        "error": "TDLR TABS (1226 W PIERCE): HTTP request failed or timed out; TDLR TABS (1230 W PIERCE): HTTP request failed or timed out; TDLR TABS (627 E 14TH): HTTP request failed or timed out; TDLR TABS (2038 SUL ROSS): HTTP request failed or timed out"
       },
       "chk-13": {
         "status": "ok",

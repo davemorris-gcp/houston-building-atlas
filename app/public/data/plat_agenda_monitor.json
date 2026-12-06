@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-05T19:46:39Z",
+  "generatedAt": "2026-12-06T19:44:57Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -199970,10 +199970,10 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 36,
-        "gisPolygonMatchCount": 46,
+        "gisPolygonMatchCount": 47,
         "gisAutoHcadCount": 41,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 46,
+        "cycleFilingOnlyCount": 47,
         "toCheckCount": 0,
         "preEnrichedCount": 40,
         "designatedCount": 0,
@@ -210642,6 +210642,165 @@
             "inCity": true
           },
           "continuityKey": "app:2026-1940",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "Crossing at FM 723",
+          "app": "2026-1941",
+          "pcDate": "2026-12-17",
+          "pcDateIso": "2026-12-17",
+          "submitted": "2026-12-05",
+          "submittedIso": "2026-12-05",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "5.7915",
+          "lots": "0",
+          "hcad": "",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-1941",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-12-05",
+            "uploadDateIso": "2026-12-05",
+            "lotCount": 0,
+            "reserveCount": 2,
+            "acreage": 5.7915,
+            "centroid": [
+              -95.811516,
+              29.696294
+            ],
+            "interiorPoint": [
+              -95.811516,
+              29.696294
+            ],
+            "bbox": [
+              -95.812772,
+              29.695643,
+              -95.810493,
+              29.696929
+            ],
+            "polygon": [
+              [
+                [
+                  -95.810601,
+                  29.696929
+                ],
+                [
+                  -95.810493,
+                  29.695643
+                ],
+                [
+                  -95.812765,
+                  29.695945
+                ],
+                [
+                  -95.812772,
+                  29.696291
+                ],
+                [
+                  -95.812212,
+                  29.696796
+                ],
+                [
+                  -95.810601,
+                  29.696929
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 0
+          },
+          "occurrenceKey": "2026-12-17::2026-1941",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.811516,
+            "lat": 29.696294,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1941",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2026-12-17",
