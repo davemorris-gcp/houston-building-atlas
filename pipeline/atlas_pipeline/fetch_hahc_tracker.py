@@ -18,6 +18,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -193,12 +194,26 @@ def clean_ascii_punct(text: str) -> str:
 
 def encode_url(url: str) -> str:
     parsed = urllib.parse.urlsplit(url.strip())
+    scheme = parsed.scheme or "https"
+    netloc = parsed.netloc
+    # Bare houstontx.gov apex intermittently fails DNS resolution on CI runners;
+    # canonicalize to https://www.houstontx.gov so fetches and emitted links stay reliable.
+    if netloc.lower() == "houstontx.gov":
+        netloc = "www.houstontx.gov"
+        scheme = "https"
+    elif netloc.lower() == "www.houstontx.gov" and scheme.lower() == "http":
+        scheme = "https"
     path = urllib.parse.quote(urllib.parse.unquote(parsed.path), safe="/:@")
     query = urllib.parse.quote(urllib.parse.unquote(parsed.query), safe="=&")
-    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, query, ""))
+    return urllib.parse.urlunsplit((scheme, netloc, path, query, ""))
 
 
-def fetch_bytes(url: str, timeout: int = 25) -> bytes:
+def _is_retryable_http_status(code: int) -> bool:
+    """Return True only for rate-limit (429) and 5xx transient server errors."""
+    return code == 429 or code >= 500
+
+
+def fetch_bytes(url: str, timeout: int = 25, retries: int = 3) -> bytes:
     enc = encode_url(url)
     if CACHE_DIR.parent.exists():
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -210,11 +225,26 @@ def fetch_bytes(url: str, timeout: int = 25) -> bytes:
     else:
         cp = None
 
-    req = urllib.request.Request(enc, headers={"User-Agent": USER_AGENT})
-    data = urllib.request.urlopen(req, timeout=timeout).read()
-    if cp is not None and not enc.endswith(".html") and len(data) > 200:
-        cp.write_bytes(data)
-    return data
+    last_err: Exception | None = None
+    attempts = max(1, int(retries))
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(enc, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                data = resp.read()
+            if cp is not None and not enc.endswith(".html") and len(data) > 200:
+                cp.write_bytes(data)
+            return data
+        except urllib.error.HTTPError as exc:
+            if not _is_retryable_http_status(exc.code):
+                raise
+            last_err = exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_err = exc
+        if attempt + 1 < attempts:
+            time.sleep(1.0 * (2**attempt))
+    assert last_err is not None
+    raise last_err
 
 
 def pdf_bytes_to_layout_text(data: bytes) -> str:
@@ -306,6 +336,9 @@ def classify_app_category(app_type: str, is_designation: bool = False) -> str:
     return "addition_alteration"
 
 
+_COR_TOKEN_RE = re.compile(r"\bC\.?O\.?R\.?\b|REMEDIATION|WITHOUT\s+A\s+COA", re.I)
+
+
 def classify_outcome(raw_rec: str, is_active_agenda: bool) -> tuple[str, str]:
     cleaned = clean_ascii_punct(raw_rec)
     if is_active_agenda and not cleaned:
@@ -313,11 +346,21 @@ def classify_outcome(raw_rec: str, is_active_agenda: bool) -> tuple[str, str]:
     u = cleaned.upper()
     if not u:
         return ("pending_agenda", "Scheduled for HAHC Public Hearing") if is_active_agenda else ("approved", "Approved")
-    if "DENIAL" in u or "DENIED" in u or "ISSUANCE OF COR" in u or "DENIAL/COR" in u or "DENIAL. COR" in u:
+    # Certificate of Remediation (COR) for unpermitted work always routes to denied_or_cor,
+    # even when phrased as "COR for work performed without a COA" or "Approval and Issuance of COR".
+    if _COR_TOKEN_RE.search(cleaned):
         return "denied_or_cor", cleaned
+    # Partial approvals frequently state "Partial Approval: Denial of X, allowance of Y";
+    # classify them as conditional/partial approval before checking generic "DENIAL".
+    if "PARTIAL" in u:
+        return "approved_conditions", cleaned
+    if "DENIAL" in u or "DENIED" in u or "DENY" in u:
+        return "denied_or_cor", cleaned
+    if "NO RECOMMENDATION" in u:
+        return ("pending_agenda", cleaned) if is_active_agenda else ("deferred", cleaned)
     if "DEFER" in u or "WITHDRAW" in u or "NO ACTION" in u:
         return "deferred", cleaned
-    if "COND" in u or "PARTIAL" in u:
+    if "COND" in u:
         return "approved_conditions", cleaned
     if "APPROV" in u or "FORWARD" in u or "ACCEPT" in u:
         return "approved", cleaned
@@ -344,6 +387,456 @@ def _extract_designation_address(text: str, match: re.Match[str]) -> str:
     return re.sub(r"\s+HOUSTON.*$", "", addr1, flags=re.I).strip(" .")
 
 
+_COL_NUM = 0
+_COL_ADDR = 1
+_COL_TYPE = 2
+_COL_DIST = 3
+_COL_REC = 4
+_TABLE_DATA_COLS = (_COL_ADDR, _COL_TYPE, _COL_DIST, _COL_REC)
+
+_COL_STARTER_PATTERNS: dict[int, re.Pattern[str]] = {
+    _COL_ADDR: re.compile(r"^\d{1,5}(?:-[A-Za-z]|[A-Za-z])?\s+[A-Za-z0-9]"),
+    _COL_TYPE: re.compile(
+        r"^(?:Alteration|New\s+Construction|Demolition|Relocation|Addition|Revision|"
+        r"Mandatory|Protected\s+Landmark|Landmark|Certificate\s+of)\b",
+        re.I,
+    ),
+    _COL_DIST: re.compile(
+        r"^(?:Houston\s+Heights|Norhill|Woodland\s+Heights|Westmoreland|Avondale|"
+        r"Broadacres|Courtlandt|First\s+Montrose|Freedmen|Freeland|Glenbrook|"
+        r"High\s+First\s+Ward|Highland\s+Village|Main\s+Street|Near\s+Northside|"
+        r"Old\s+Sixth\s+Ward|Riverside|Shadow\s*Lawn|Starkweather|Germantown|"
+        r"Boulevard\s+Oaks|Audubon|Fifth\s+Ward|Independence\s+Heights|"
+        r"West\s+Eleventh|PLM|LM|Landmark)\b",
+        re.I,
+    ),
+    _COL_REC: re.compile(
+        r"^(?:Approval|Approved|Partial\s+Approval|Denial|Denied|Deny\b|"
+        r"Deferred|Defer\b|Withdrawn|Withdraw|No\s+Action|No\s+Recommendation|"
+        r"Issuance\s+of\s+COR|C\.?O\.?R\.?|Conditional|Forward|Recommend)\b",
+        re.I,
+    ),
+}
+
+_INCOMPLETE_TAIL_RE = re.compile(
+    r"(?:[,:\-;/(\u2013\u2014]|\b(?:and|or|of|with|without|to|for|the|a|an|in|on|at|by|"
+    r"from|as|no|not|does|meet|satisfy|w/))\s*$",
+    re.I,
+)
+
+_STANDALONE_COMPLETE_REC_RE = re.compile(
+    r"^(?:Approval|Approved|Denial|Denied|Deferred(?:\s+by\s+Staff)?|Withdrawn|No\s+Action)\.?\s*$",
+    re.I,
+)
+
+_TABLE_SUBHEADER_WORDS_RE = re.compile(
+    r"^(?:historic|district(?:/plm/lm)?|plm/lm|or|landmark|staff|recommendations?)"
+    r"(?:\s+(?:historic|district(?:/plm/lm)?|plm/lm|or|landmark|staff|recommendations?))*$",
+    re.I,
+)
+_TABLE_FOOTNOTE_STOP_RE = re.compile(r"^\*?\s*NOTE\s*:", re.I)
+_TABLE_SUBJECT_SUBHEADER_RE = re.compile(
+    r"^\(\s*SUBJECT\s+TO\s+COMMISSION\s+ACTION\s*\)$",
+    re.I,
+)
+_PDF_DOCUSIGN_RE = re.compile(r"^Docusign\s+Envelope\s+ID:", re.I)
+_PDF_PAGE_NUM_RE = re.compile(r"^HAHC\s+\d+\s+of\s+\d+$", re.I)
+
+
+def _is_pdf_page_chrome(stripped: str) -> bool:
+    return bool(_PDF_DOCUSIGN_RE.match(stripped) or _PDF_PAGE_NUM_RE.match(stripped))
+
+
+def _normalize_item_num(raw_num: str) -> str:
+    s = raw_num.strip()
+    return str(int(s)) if s.isdigit() else s
+
+
+def _cell_starts_new_row(col_idx: int, text: str) -> bool:
+    stripped = text.strip()
+    if not stripped:
+        return False
+    # Wrapped mid-sentence continuations in text columns start lowercase; genuine row starters do not.
+    if col_idx in (_COL_TYPE, _COL_DIST, _COL_REC) and stripped[0].islower():
+        return False
+    pat = _COL_STARTER_PATTERNS.get(col_idx)
+    return bool(pat and pat.match(stripped))
+
+
+def _cell_ends_incomplete(text: str) -> bool:
+    return bool(_INCOMPLETE_TAIL_RE.search(text.strip()))
+
+
+class _NextAnchorContext(NamedTuple):
+    has_on_anchor: bool
+    remaining_after: int
+    dist_prev: int
+    dist_next: int
+
+
+def _should_attach_below_line(
+    col_idx: int,
+    cand: str,
+    has_prev: bool,
+    prev_tail: str,
+    taken_below: int,
+    expected_below: int,
+    next_ctx: _NextAnchorContext | None = None,
+) -> bool:
+    """Decide whether a below-anchor candidate line belongs to the preceding row cell."""
+    incomplete = has_prev and _cell_ends_incomplete(prev_tail)
+    starts_new = _cell_starts_new_row(col_idx, cand)
+    next_needs_line = bool(next_ctx and not next_ctx.has_on_anchor and next_ctx.remaining_after == 0)
+
+    # 1. Symmetric completion of a vertically centered cell takes priority over standalone
+    # recommendation guards and secondary clause starters (e.g. "Denial." / "Issuance of COR"
+    # or final-row "Approval" / "w/conditions"), while never stealing a new house-number
+    # street address or the sole line needed above an empty-anchor next row.
+    if taken_below < expected_below:
+        if col_idx == _COL_ADDR and starts_new and not incomplete:
+            return False
+        if next_needs_line and starts_new and not incomplete:
+            return False
+        return True
+
+    # 2. Hard starter boundary after symmetric completion is satisfied.
+    if has_prev and starts_new and not incomplete:
+        return False
+
+    # 3. Continue mid-phrase incomplete tails unless this is the sole starter line for an empty next anchor.
+    if incomplete:
+        return not (next_needs_line and starts_new)
+
+    # 4. Complete 1-line standalone recommendation (e.g. "Approval", "Denial") never steals extra lines.
+    if col_idx == _COL_REC and has_prev and _STANDALONE_COMPLETE_REC_RE.match(prev_tail):
+        return False
+
+    # 5. Trailing lines past the last anchor stop once symmetric lines and incomplete tails are exhausted.
+    if next_ctx is None:
+        return False
+
+    # 6. Inter-anchor proximity fallback (ties favor next_a, never prev_a).
+    if next_needs_line:
+        return False
+    return next_ctx.dist_prev < next_ctx.dist_next
+
+
+def _assign_table_columns_to_anchors(
+    table_rows_raw: list[tuple[str, str, str, str, str]],
+    anchor_indices: list[int],
+) -> dict[int, list[list[int]]]:
+    """Assign wrapped continuation lines to row anchors independently per column.
+
+    HAHC PDF tables vertically center multi-line cells around each row's anchor line:
+    a 1-line cell sits on the anchor (0 above, 0 below); a 2-line cell has 1 above and
+    1 below (empty on anchor); a 3-line cell has 1 above, 1 on anchor, 1 below; a 4-line
+    cell has 2 above and 2 below. Tracking `n_above` per column lets each cell claim its
+    exact symmetric below-lines without bleeding starter lines across adjacent rows.
+    """
+    num_anchors = len(anchor_indices)
+    assigned: dict[int, list[list[int]]] = {
+        col_idx: [[] for _ in range(num_anchors)] for col_idx in _TABLE_DATA_COLS
+    }
+
+    for col_idx in _TABLE_DATA_COLS:
+        col_assigned = assigned[col_idx]
+        n_above = [0] * num_anchors
+
+        # Lines immediately preceding the first anchor
+        a0 = anchor_indices[0]
+        pre0 = [k for k in range(max(0, a0 - 3), a0) if table_rows_raw[k][col_idx]]
+        col_assigned[0].extend(pre0)
+        n_above[0] = len(pre0)
+        if table_rows_raw[a0][col_idx]:
+            col_assigned[0].append(a0)
+
+        # Gaps strictly between consecutive anchors
+        for pos in range(1, num_anchors):
+            prev_a = anchor_indices[pos - 1]
+            next_a = anchor_indices[pos]
+            gap = [k for k in range(prev_a + 1, next_a) if table_rows_raw[k][col_idx]]
+            prev_lines = col_assigned[pos - 1]
+            expected_below = n_above[pos - 1]
+            next_has_on_anchor = bool(table_rows_raw[next_a][col_idx])
+
+            taken_below = 0
+            for idx_g, k in enumerate(gap):
+                cand = table_rows_raw[k][col_idx]
+                prev_tail = table_rows_raw[prev_lines[-1]][col_idx] if prev_lines else ""
+                next_ctx = _NextAnchorContext(
+                    has_on_anchor=next_has_on_anchor,
+                    remaining_after=len(gap) - idx_g - 1,
+                    dist_prev=k - prev_a,
+                    dist_next=next_a - k,
+                )
+                if not _should_attach_below_line(
+                    col_idx,
+                    cand,
+                    bool(prev_lines),
+                    prev_tail,
+                    taken_below,
+                    expected_below,
+                    next_ctx=next_ctx,
+                ):
+                    break
+                prev_lines.append(k)
+                taken_below += 1
+
+            to_next = gap[taken_below:]
+            col_assigned[pos].extend(to_next)
+            n_above[pos] = len(to_next)
+            if table_rows_raw[next_a][col_idx]:
+                col_assigned[pos].append(next_a)
+
+        # Trailing continuation lines after the last anchor
+        last_pos = num_anchors - 1
+        last_a = anchor_indices[last_pos]
+        last_lines = col_assigned[last_pos]
+        taken_trail = 0
+        for k in range(last_a + 1, min(len(table_rows_raw), last_a + 4)):
+            cand = table_rows_raw[k][col_idx]
+            if not cand:
+                continue
+            prev_tail = table_rows_raw[last_lines[-1]][col_idx] if last_lines else ""
+            if not _should_attach_below_line(
+                col_idx,
+                cand,
+                bool(last_lines),
+                prev_tail,
+                taken_trail,
+                n_above[last_pos],
+                next_ctx=None,
+            ):
+                break
+            last_lines.append(k)
+            taken_trail += 1
+
+    return assigned
+
+
+def _is_table_anchor_row(
+    table_rows_raw: list[tuple[str, str, str, str, str]],
+    idx: int,
+) -> bool:
+    """Return True if row `idx` anchors a COA item (including vertically centered multi-line rows)."""
+    row = table_rows_raw[idx]
+    if not re.match(r"^(\d{1,2}|\*)$", row[_COL_NUM]):
+        return False
+    if re.search(r"\d", row[_COL_ADDR]):
+        return True
+    row_has_data = any(row[c] for c in (_COL_TYPE, _COL_DIST, _COL_REC))
+    for adj_idx in (idx - 1, idx + 1):
+        if 0 <= adj_idx < len(table_rows_raw):
+            adj = table_rows_raw[adj_idx]
+            if not adj[_COL_NUM] and re.search(r"\d", adj[_COL_ADDR]):
+                if row_has_data or any(adj[c] for c in (_COL_TYPE, _COL_DIST, _COL_REC)):
+                    return True
+    return False
+
+
+_MINUTES_ITEM_HEADER_RE = re.compile(
+    r"^[ \t]*([A-G])\.?\s*(\d{1,2})\.?\s+(\d{1,5}(?:-[A-Za-z]|[A-Za-z])?\s+[^\n]+)$",
+    re.M,
+)
+_MINUTES_NEXT_ITEM_LINE_RE = re.compile(r"^[A-G]\.?\s*\d{1,2}\.?\s+\d", re.I)
+_MINUTES_CONFIRM_STAFF_RE = re.compile(
+    r"\b(?:approv\w*|accept\w*)\s+staff(?:'s|\u2019s)?\s+recommendations?\b|\bas\s+written\b|\bas\s+recommended\b|\bper\s+staff\b",
+    re.I,
+)
+_MINUTES_NEGATE_OR_OVERRIDE_RE = re.compile(
+    r"\b(?:did\s+not|do(?:es)?\s+not|not\s+(?:accept\w*|approv\w*)|declin\w*|deni(?:ed|al)|deny|defer\w*|withdraw\w*|partial)\b",
+    re.I,
+)
+# Distinguish newly added Commission conditions/amendments/exceptions from routine adoptions of
+# already-listed staff conditions ("with conditions listed", "with the conditions.", "per staff").
+_MINUTES_COMMISSION_MODIFIER_RE = re.compile(
+    r"\b(?:"
+    r"with\s+(?:the\s+)?(?:additional\s+|following\s+)?condition(?:s|ed)?\b"
+    r"(?!\s*(?:[.;!?]|$|listed\b|recommended\b|as\s+written\b|and\s+accept\w*|per\s+staff\b|staff\s+conditions\b))"
+    r"|with\s+(?:the\s+)?(?:amendment|exception|modification)\b"
+    r"|conditioned\s+upon\b"
+    r")",
+    re.I,
+)
+_MINUTES_COMMON_STOP_RE = re.compile(
+    r"^(?:Speaker\(s\):|Motion:|PUBLIC\s+COMMENTS|ADJOURNMENT)",
+    re.I,
+)
+_MINUTES_STOP_FIELD_RE = re.compile(
+    r"^(?:Speaker\(s\):|Motion:|Second:|Vote:|Opposed|Abstain|AGENDA\s+WAS|PUBLIC\s+COMMENTS|ADJOURNMENT)",
+    re.I,
+)
+_MINUTES_FIELD_HEADER_RE = re.compile(
+    r"^(?:Staff\s+recommendation|Commission\s+action)(?:\(s\)|s)?(?:\s+for\s+[^:]+)?:",
+    re.I,
+)
+_MINUTES_STAFF_REC_RE = re.compile(r"^Staff\s+recommendation(?:\(s\)|s)?:\s*(.*)$", re.I)
+_MINUTES_COMM_ACTION_RE = re.compile(
+    r"^Commission\s+action(?:\(s\)|s)?"
+    r"(?:\s+for\s+(?:both\s+)?(?:items?\s+)?"
+    r"([A-G]\.?\s*\d{1,2}(?:\s*(?:,\s*(?:and|&)|,|&|and)\s*[A-G]\.?\s*\d{1,2})*))?\s*:\s*(.*)$",
+    re.I,
+)
+_MINUTES_JOINT_REF_TOKEN_RE = re.compile(r"([A-G])\.?\s*(\d{1,2})", re.I)
+_MINUTES_OMNIBUS_CONSENT_RE = re.compile(
+    r"(?:\ball\s+items\s+listed\s+above\b|\b(?:all\s+)?item(?:\(s\)|s)?\s+[A-G]\.?,?\s*(?:No\.?'?s\.?\s*)?\d+\s*,)",
+    re.I,
+)
+
+
+def _extract_minutes_commission_actions(text: str) -> dict[tuple[str, str], tuple[str, str]]:
+    """Extract (item_num, house_num) -> (staff_rec, commission_action) from Minutes detail blocks."""
+    actions: dict[tuple[str, str], tuple[str, str]] = {}
+    headers = list(_MINUTES_ITEM_HEADER_RE.finditer(text))
+    section_ref_to_key: dict[tuple[str, str], tuple[str, str]] = {}
+    parsed_headers: list[tuple[int, re.Match[str], str, str]] = []
+    for idx, hm in enumerate(headers):
+        sec_letter = hm.group(1).upper()
+        item_num = _normalize_item_num(hm.group(2))
+        addr_line = clean_ascii_punct(hm.group(3))
+        house_num, _ = normalize_addr_tokens(addr_line)
+        if not house_num:
+            continue
+        parsed_headers.append((idx, hm, item_num, house_num))
+        section_ref_to_key[(sec_letter, item_num)] = (item_num, house_num)
+
+    joint_actions: list[tuple[list[tuple[str, str]], str]] = []
+    for idx, hm, item_num, house_num in parsed_headers:
+        block_end = headers[idx + 1].start() if idx + 1 < len(headers) else min(len(text), hm.end() + 1800)
+        block = text[hm.end() : block_end]
+
+        staff_parts: list[str] = []
+        comm_parts: list[str] = []
+        joint_refs: list[tuple[str, str]] = []
+        mode = ""
+        for raw_ln in block.splitlines():
+            s = clean_ascii_punct(raw_ln)
+            if not s or _is_pdf_page_chrome(s):
+                continue
+            if _MINUTES_NEXT_ITEM_LINE_RE.match(s):
+                break
+            if _MINUTES_STOP_FIELD_RE.match(s):
+                if mode == "comm":
+                    break
+                mode = ""
+                continue
+            m_sr = _MINUTES_STAFF_REC_RE.match(s)
+            if m_sr:
+                mode = "staff"
+                if m_sr.group(1):
+                    staff_parts.append(m_sr.group(1))
+                continue
+            m_ca = _MINUTES_COMM_ACTION_RE.match(s)
+            if m_ca:
+                mode = "comm"
+                if m_ca.group(1):
+                    joint_refs = [
+                        (ref_sec.upper(), _normalize_item_num(ref_num))
+                        for ref_sec, ref_num in _MINUTES_JOINT_REF_TOKEN_RE.findall(m_ca.group(1))
+                    ]
+                if m_ca.group(2):
+                    comm_parts.append(m_ca.group(2))
+                continue
+            if mode == "staff":
+                staff_parts.append(s)
+            elif mode == "comm":
+                comm_parts.append(s)
+
+        staff_rec = clean_ascii_punct(" ".join(staff_parts))
+        comm_act = clean_ascii_punct(" ".join(comm_parts))
+        if staff_rec and _MINUTES_OMNIBUS_CONSENT_RE.search(staff_rec):
+            staff_rec = ""
+        if comm_act and _MINUTES_OMNIBUS_CONSENT_RE.search(comm_act):
+            comm_act = ""
+            joint_refs = []
+        if staff_rec or comm_act:
+            actions[(item_num, house_num)] = (staff_rec, comm_act)
+        if joint_refs and comm_act:
+            joint_actions.append((joint_refs, comm_act))
+
+    for joint_refs, comm_act in joint_actions:
+        for ref_pair in joint_refs:
+            target_key = section_ref_to_key.get(ref_pair)
+            if not target_key:
+                continue
+            prev_sr, prev_ca = actions.get(target_key, ("", ""))
+            if not prev_ca:
+                actions[target_key] = (prev_sr, comm_act)
+
+    return actions
+
+
+def _truncate_action_detail(detail: str, limit: int = 150) -> str:
+    return detail if len(detail) <= limit else (detail[: limit - 3].rstrip() + "...")
+
+
+def _reconcile_minutes_rec_and_action(
+    table_rec: str,
+    staff_rec: str,
+    comm_act: str,
+) -> tuple[str, str]:
+    """Reconcile summary-table recommendation with authoritative Minutes Commission action."""
+    effective_staff = "" if (staff_rec and _MINUTES_OMNIBUS_CONSENT_RE.search(staff_rec)) else staff_rec
+    effective_comm = "" if (comm_act and _MINUTES_OMNIBUS_CONSENT_RE.search(comm_act)) else comm_act
+    best_staff = effective_staff if len(effective_staff) > len(table_rec) else (table_rec or effective_staff)
+    if not effective_comm:
+        return classify_outcome(best_staff, is_active_agenda=False)
+    if _MINUTES_CONFIRM_STAFF_RE.search(effective_comm) and not _MINUTES_NEGATE_OR_OVERRIDE_RE.search(effective_comm):
+        if not _MINUTES_COMMISSION_MODIFIER_RE.search(effective_comm):
+            # Commission explicitly adopted staff's recommendation as written.
+            return classify_outcome(best_staff or effective_comm, is_active_agenda=False)
+        # Commission adopted staff's recommendation with added conditions, amendments, or exceptions.
+        # Keep staff's denied_or_cor/deferred outcome when Minutes say "Approved staff recommendation
+        # ... with additional condition" on a Denial/COR item (e.g. 2024-06-20 #8).
+        staff_out, _ = classify_outcome(best_staff, is_active_agenda=False) if best_staff else ("", "")
+        comm_out, det = classify_outcome(effective_comm, is_active_agenda=False)
+        summary = _truncate_action_detail(det)
+        if staff_out in ("denied_or_cor", "deferred") and comm_out in ("approved", "approved_conditions"):
+            prefix = "Denial / COR - Commission Action: " if staff_out == "denied_or_cor" else "Commission Action: "
+            return staff_out, f"{prefix}{summary}"
+        final_out = "approved_conditions" if comm_out == "approved" else comm_out
+        return final_out, f"Commission Action: {summary}"
+    # Commission took an independent or overriding action (e.g., Deferred, Denied, Approved with conditions).
+    out, det = classify_outcome(effective_comm, is_active_agenda=False)
+    return out, f"Commission Action: {_truncate_action_detail(det)}"
+
+
+def _is_table_terminator(stripped: str, *, after_blank: bool = False) -> bool:
+    """Return True when a line terminates the current tabular COA section."""
+    if (
+        _MINUTES_FIELD_HEADER_RE.match(stripped)
+        or _TABLE_FOOTNOTE_STOP_RE.match(stripped)
+        or _MINUTES_COMMON_STOP_RE.match(stripped)
+    ):
+        return True
+    if after_blank:
+        return bool(re.match(r"^[A-G]\.\s+[A-Z0-9]", stripped) or _AGENDA_SECTION_HEADER_RE.match(stripped))
+    return bool(_AGENDA_SECTION_HEADER_RE.match(stripped))
+
+
+def _is_repeated_table_header(stripped: str, raw: str, prev_raw_low: str, has_rows: bool) -> bool:
+    """Return True when a line is page chrome or a repeated table column subheader."""
+    if (
+        _is_pdf_page_chrome(stripped)
+        or _TABLE_SUBJECT_SUBHEADER_RE.match(stripped)
+        or ("address" in raw.lower() and "application type" in raw.lower())
+    ):
+        return True
+    low = stripped.lower()
+    if (
+        _TABLE_SUBHEADER_WORDS_RE.match(stripped)
+        and any(w in low for w in ("district", "plm", "landmark", "recommendation"))
+        and len(stripped.split()) <= 5
+        and (
+            low not in ("recommendation", "recommendations")
+            or not has_rows
+            or ("address" in prev_raw_low and "application type" in prev_raw_low)
+        )
+    ):
+        return True
+    return False
+
+
 def parse_coa_tables_from_text(
     text: str,
     meeting_date: str,
@@ -359,7 +852,7 @@ def parse_coa_tables_from_text(
     for m in _DESIGNATION_RE.finditer(text):
         lm_name = clean_ascii_punct(m.group("name"))
         addr = _extract_designation_address(text, m)
-        snippet = clean_ascii_punct(text[m.end() : m.end() + 650])
+        snippet = clean_ascii_punct(text[max(0, m.start() - 40) : m.end() + 650])
         is_plm = "PROTECTED LANDMARK" in snippet.upper()
         outcome = "pending_agenda" if is_active_agenda else "approved"
         if "DENI" in snippet.upper():
@@ -397,6 +890,7 @@ def parse_coa_tables_from_text(
         )
 
     # 2. Parse tabular COA sections using 2+-space token spans assigned to column centers
+    minutes_actions = {} if is_active_agenda else _extract_minutes_commission_actions(text)
     i = 0
     n = len(lines)
     while i < n:
@@ -437,17 +931,16 @@ def parse_coa_tables_from_text(
             if b_rec and b_rec[0] > b_dist[0] + 8:
                 col_defs.append(("rec", float(b_rec[0]), (b_rec[0] + b_rec[1]) / 2.0))
 
-            # Advance past multi-line header rows
+            # Advance past multi-line header rows using the canonical subheader predicate
             i += 1
-            while i < n and (
-                not lines[i].strip()
-                or (
-                    any(w in lines[i] for w in ("District", "Landmark", "Recommendation"))
-                    and not re.search(r"^\s*(\d{1,2}|\*)\s{2,}\d", lines[i])
-                    and not re.search(r"\b(Alteration|New Construction|Demolition|Relocation)\b", lines[i], re.I)
-                )
-            ):
-                i += 1
+            while i < n:
+                raw_hdr = lines[i].replace("\x0c", "")
+                st_hdr = raw_hdr.strip()
+                prev_hdr_low = lines[i - 1].lower() if i > 0 else ""
+                if not st_hdr or _is_repeated_table_header(st_hdr, raw_hdr, prev_hdr_low, has_rows=False):
+                    i += 1
+                    continue
+                break
 
             table_rows_raw: list[tuple[str, str, str, str, str]] = []
             while i < n:
@@ -457,41 +950,16 @@ def parse_coa_tables_from_text(
                     look = i + 1
                     while look < min(n, i + 8) and not lines[look].strip():
                         look += 1
-                    if look < n:
-                        nxt = lines[look].strip()
-                        if (
-                            nxt.startswith("Staff recommendation:")
-                            or nxt.startswith("Staff Recommendation:")
-                            or nxt.startswith("Commission action:")
-                            or re.match(r"^[A-G]\.\s+[A-Z0-9]", nxt)
-                            or nxt.startswith("PUBLIC COMMENTS")
-                            or nxt.startswith("ADJOURNMENT")
-                        ):
-                            break
+                    if look < n and _is_table_terminator(lines[look].strip(), after_blank=True):
+                        break
                     i += 1
                     continue
 
-                if (
-                    stripped.startswith("Staff recommendation:")
-                    or stripped.startswith("Staff Recommendation:")
-                    or stripped.startswith("Commission action:")
-                    or stripped.startswith("Motion:")
-                    or stripped.startswith("Speaker(s):")
-                    or _AGENDA_SECTION_HEADER_RE.match(stripped)
-                    or stripped.startswith("PUBLIC COMMENTS")
-                    or stripped.startswith("ADJOURNMENT")
-                ):
+                if _is_table_terminator(stripped, after_blank=False):
                     break
 
-                if (
-                    stripped.startswith("Docusign Envelope ID:")
-                    or re.match(r"^HAHC\s+\d+\s+of\s+\d+$", stripped)
-                    or ("address" in raw.lower() and "application type" in raw.lower())
-                    or (
-                        any(w in stripped.lower() for w in ("district/plm/lm", "recommendation", "or landmark"))
-                        and len(stripped.split()) <= 4
-                    )
-                ):
+                prev_raw_low = lines[i - 1].lower() if i > 0 else ""
+                if _is_repeated_table_header(stripped, raw, prev_raw_low, bool(table_rows_raw)):
                     i += 1
                     continue
 
@@ -529,42 +997,44 @@ def parse_coa_tables_from_text(
                 i += 1
 
             anchor_indices = [
-                idx
-                for idx, r in enumerate(table_rows_raw)
-                if re.match(r"^(\d{1,2}|\*)$", r[0]) and re.search(r"\d", r[1])
+                idx for idx in range(len(table_rows_raw)) if _is_table_anchor_row(table_rows_raw, idx)
             ]
             if not anchor_indices:
                 continue
 
-            anchor_set = set(anchor_indices)
-            for pos_a, a in enumerate(anchor_indices):
-                prev_a = anchor_indices[pos_a - 1] if pos_a > 0 else -999
-                next_a = anchor_indices[pos_a + 1] if pos_a + 1 < len(anchor_indices) else 999999
-                assigned_indices = []
-                for idx_r in range(max(0, a - 2), min(len(table_rows_raw), a + 3)):
-                    if idx_r == a:
-                        assigned_indices.append(idx_r)
-                    elif idx_r not in anchor_set:
-                        # Assign continuation line to closest anchor
-                        d_curr = abs(idx_r - a)
-                        d_prev = abs(idx_r - prev_a)
-                        d_next = abs(idx_r - next_a)
-                        if d_curr < d_prev and d_curr <= d_next:
-                            assigned_indices.append(idx_r)
+            col_assigned = _assign_table_columns_to_anchors(table_rows_raw, anchor_indices)
 
-                item_num = table_rows_raw[a][0]
-                addr_str = clean_ascii_punct(" ".join(table_rows_raw[k][1] for k in assigned_indices if table_rows_raw[k][1]))
-                type_str = clean_ascii_punct(" ".join(table_rows_raw[k][2] for k in assigned_indices if table_rows_raw[k][2]))
-                dist_str = clean_ascii_punct(" ".join(table_rows_raw[k][3] for k in assigned_indices if table_rows_raw[k][3]))
-                rec_str = clean_ascii_punct(" ".join(table_rows_raw[k][4] for k in assigned_indices if table_rows_raw[k][4]))
+            for pos_a, a in enumerate(anchor_indices):
+                item_num = _normalize_item_num(table_rows_raw[a][_COL_NUM])
+                addr_str = clean_ascii_punct(
+                    " ".join(table_rows_raw[k][_COL_ADDR] for k in col_assigned[_COL_ADDR][pos_a] if table_rows_raw[k][_COL_ADDR])
+                )
+                type_str = clean_ascii_punct(
+                    " ".join(table_rows_raw[k][_COL_TYPE] for k in col_assigned[_COL_TYPE][pos_a] if table_rows_raw[k][_COL_TYPE])
+                )
+                dist_str = clean_ascii_punct(
+                    " ".join(table_rows_raw[k][_COL_DIST] for k in col_assigned[_COL_DIST][pos_a] if table_rows_raw[k][_COL_DIST])
+                )
+                rec_str = clean_ascii_punct(
+                    " ".join(table_rows_raw[k][_COL_REC] for k in col_assigned[_COL_REC][pos_a] if table_rows_raw[k][_COL_REC])
+                )
 
                 addr_str = addr_str.rstrip(".,;")
-                if not re.match(r"^\d+\s*\S+", addr_str):
+                house_num, rem_tokens = normalize_addr_tokens(addr_str)
+                if not house_num or not rem_tokens:
                     continue
 
                 hd_name, lm_name = normalize_district_name(dist_str)
                 app_cat = classify_app_category(type_str)
-                outcome, outcome_detail = classify_outcome(rec_str, is_active_agenda)
+                if not is_active_agenda and (item_num, house_num) in minutes_actions:
+                    staff_rec_blk, comm_act_blk = minutes_actions[(item_num, house_num)]
+                    outcome, outcome_detail = _reconcile_minutes_rec_and_action(
+                        rec_str,
+                        staff_rec_blk,
+                        comm_act_blk,
+                    )
+                else:
+                    outcome, outcome_detail = classify_outcome(rec_str, is_active_agenda)
 
                 sr_url = ""
                 if is_active_agenda:
@@ -1062,23 +1532,40 @@ class ParcelGeocoder:
         return ""
 
 
-def verify_urls_head(urls: list[str]) -> dict[str, int]:
+def _probe_url_status_once(enc: str, timeout: int = 15) -> int:
+    """Probe a URL once via HEAD, falling back to a 64-byte Range GET on HTTP 405."""
+    try:
+        req = urllib.request.Request(enc, method="HEAD", headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status
+    except urllib.error.HTTPError as e:
+        if e.code != 405:
+            return e.code
+        try:
+            req = urllib.request.Request(enc, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-64"})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return resp.status
+        except urllib.error.HTTPError as e2:
+            return e2.code
+        except (urllib.error.URLError, TimeoutError, OSError):
+            return 0
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return 0
+
+
+def verify_urls_head(urls: list[str], retries: int = 2) -> dict[str, int]:
     results: dict[str, int] = {}
+    attempts = max(1, int(retries))
     for u in urls:
         enc = encode_url(u)
-        try:
-            req = urllib.request.Request(enc, method="HEAD", headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                results[enc] = resp.status
-        except urllib.error.HTTPError as e:
-            if e.code == 405:
-                req = urllib.request.Request(enc, headers={"User-Agent": USER_AGENT, "Range": "bytes=0-64"})
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    results[enc] = resp.status
-            else:
-                results[enc] = e.code
-        except Exception:
-            results[enc] = 0
+        status = 0
+        for attempt in range(attempts):
+            status = _probe_url_status_once(enc, timeout=15)
+            if not (status == 0 or _is_retryable_http_status(status)):
+                break
+            if attempt + 1 < attempts:
+                time.sleep(0.8 * (attempt + 1))
+        results[enc] = status
     return results
 
 
@@ -1145,7 +1632,8 @@ def main() -> None:
         print(f"  Minutes {mdate}: {len(m_items)} items")
         all_filings.extend(m_items)
 
-    print(f"Total raw HAHC items parsed across {len(by_date_pdf) + (1 if current_cycle_date else 0)} meetings: {len(all_filings)}")
+    distinct_raw_meetings = len({it["meeting_date"] for it in all_filings if it.get("meeting_date")})
+    print(f"Total raw HAHC items parsed across {distinct_raw_meetings} meetings: {len(all_filings)}")
 
     overlays = json.loads((DATA_DIR / "overlays.json").read_text())
     search_index = json.loads((DATA_DIR / "search_index.json").read_text())
@@ -1319,7 +1807,7 @@ def main() -> None:
             "guideline_updates": guideline_updates,
         },
         "summary": {
-            "meetings_parsed": len(by_date_pdf) + (1 if current_cycle_date else 0),
+            "meetings_parsed": len({f["meeting_date"] for f in geocoded_filings if f.get("meeting_date")}),
             "total_filings": len(geocoded_filings),
             "unique_parcels": len(features),
             "active_agenda_parcels": sum(1 for feat in features if feat["properties"]["has_active_agenda"]),
@@ -1332,6 +1820,11 @@ def main() -> None:
             "approved_filings": out_counts["approved"],
             "approved_conditions_filings": out_counts["approved_conditions"],
             "denied_or_cor_filings": out_counts["denied_or_cor"],
+            "denied_or_demo_filings": sum(
+                1
+                for f in geocoded_filings
+                if f["outcome"] == "denied_or_cor" or f["app_category"] == "demolition_relocation"
+            ),
             "deferred_filings": out_counts["deferred"],
         },
         "district_precedents": district_precedents,

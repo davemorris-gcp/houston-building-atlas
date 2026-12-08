@@ -32,3 +32,4 @@ import "./monitoring_sync_orchestrator.test.mjs";
 import "./shared_parcel_cloud_write_guards.test.mjs";
 import "./cross_cycle_and_watchlist_designation_sync.test.mjs";
 import "./cross_cycle_and_watchlist_sync.test.mjs";
+import "./hahc_badges.test.mjs";

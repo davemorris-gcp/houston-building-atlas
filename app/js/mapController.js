@@ -14,7 +14,7 @@ import {
   resolveSanbornMaterialColors,
   SANBORN_MATERIAL_ITEMS,
   USE_CATEGORY_ITEMS,
-} from "./palettes.js?v=20261206a";
+} from "./palettes.js?v=20261208a";
 import {
   buildAnnexationFilterExpression,
   buildFeatureFilterExpression,
@@ -33,7 +33,8 @@ import {
   resolveActiveAnnexationDecade,
   resolveActiveWardEra,
   toOverlayDataKey,
-} from "./filterStore.js?v=20261206a";
+} from "./filterStore.js?v=20261208a";
+import { formatHahcOverlayTooltipBadge } from "./hahcHelpers.js?v=20261208a";
 import {
   METERS_PER_DEGREE_LAT,
   OVERRIDE_MODE_ADDITIVE_POLYGON,
@@ -53,8 +54,8 @@ import {
   isSingleShardReplaceOverride,
   isEntitySuppressedByOverrides,
   loadCuratedOverrides,
-} from "./curatedEdits.js?v=20261206a";
-import { fetchHcadLiveRecord } from "./hcadLink.js?v=20261206a";
+} from "./curatedEdits.js?v=20261208a";
+import { fetchHcadLiveRecord } from "./hcadLink.js?v=20261208a";
 import {
   buildUnifiedParcelCollection,
   collectMinBuildingYearsByHcad,
@@ -63,11 +64,11 @@ import {
   mapHcadStateClassToUseCategory,
   matchHcadParcelFeaturesByAddressQuery,
   normalizeHcad13,
-} from "./hcadViewportParcels.js?v=20261206a";
+} from "./hcadViewportParcels.js?v=20261208a";
 import {
   CH42_BLOCKFACE_ROLE_PROP,
   PINNED_ROLLUP_CONFIG_BY_LAYER,
-} from "./preservationOrganizer.js?v=20261206a";
+} from "./preservationOrganizer.js?v=20261208a";
 
 /**
  * Convert Esri JSON polygon rings (clockwise exterior rings with signed shoelace area <= 0
@@ -736,14 +737,14 @@ export class AtlasMapController {
       platWatchRes,
       hahcTrackerRes,
     ] = await Promise.all([
-      fetch("public/data/buildings.geojson?v=20261206a"),
-      fetch("public/data/parcels.geojson?v=20261206a"),
-      fetch("public/data/overlays.json?v=20261206a"),
-      fetch("public/data/pmtiles_manifest.json?v=20261206a").catch(() => null),
+      fetch("public/data/buildings.geojson?v=20261208a"),
+      fetch("public/data/parcels.geojson?v=20261208a"),
+      fetch("public/data/overlays.json?v=20261208a"),
+      fetch("public/data/pmtiles_manifest.json?v=20261208a").catch(() => null),
       loadCuratedOverrides(),
-      fetch("public/data/active_permit_alerts.json?v=20261206a").catch(() => null),
-      fetch("public/data/plat_agenda_monitor.json?v=20261206a").catch(() => null),
-      fetch("public/data/hahc_coa_tracker.json?v=20261206a").catch(() => null),
+      fetch("public/data/active_permit_alerts.json?v=20261208a").catch(() => null),
+      fetch("public/data/plat_agenda_monitor.json?v=20261208a").catch(() => null),
+      fetch("public/data/hahc_coa_tracker.json?v=20261208a").catch(() => null),
     ]);
 
     const buildingsFC = await buildingsRes.json();
@@ -1936,7 +1937,7 @@ export class AtlasMapController {
   _addMapLibreSourcesAndLayers() {
     const overlays = this.overlaysData;
     const cacheBust =
-      (this.pmtilesManifest && this.pmtilesManifest.cache_bust) || "20261206a";
+      (this.pmtilesManifest && this.pmtilesManifest.cache_bust) || "20261208a";
     const pmtilesUrl = new URL(
       `public/data/houston_atlas.pmtiles?v=${encodeURIComponent(cacheBust)}`,
       window.location.href
@@ -7209,11 +7210,7 @@ export class AtlasMapController {
       } else if (p.overlay_layer === "red_book_1915") {
         badge = `1915 Red Book · ${p.category_label || "Heritage Site"}`;
       } else if (p.overlay_layer === "hahc_coa_filings") {
-        badge = p.has_active_agenda
-          ? `HAHC Active Agenda (${p.latest_meeting_date || "Oct 8, 2026"})`
-          : `HAHC COA & Designations (${Number(p.filings_count) || 1} filing${
-              Number(p.filings_count) === 1 ? "" : "s"
-            })`;
+        badge = formatHahcOverlayTooltipBadge(p);
       } else if (p.overlay_layer === "portfolio_work") {
         badge = p.is_lost
           ? `Portfolio Work · Demolished (${

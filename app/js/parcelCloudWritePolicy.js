@@ -24,11 +24,11 @@ import {
   PROTECTION_LEVEL_RANKS,
   resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261206a";
+} from "./parcelMonitoringModel.js?v=20261208a";
 import {
   isUncheckedDesignation,
   resolveParcelDesignationState,
-} from "./parcelDesignationPolicy.js?v=20261206a";
+} from "./parcelDesignationPolicy.js?v=20261208a";
 import {
   extractStandingYear,
   extractStandingYearOrDecade,
@@ -36,7 +36,7 @@ import {
   isReviewYearCleared,
   isWatchPropertyYearCleared,
   normalizeNonZeroYearText,
-} from "./yearBuiltStateHelpers.js?v=20261206a";
+} from "./yearBuiltStateHelpers.js?v=20261208a";
 import {
   asPlainObject,
   canReuseWatchlistMetadataForAgenda,
@@ -52,7 +52,7 @@ import {
   resolveWatchPropParcelId,
   resolveWatchlistMemberHcads,
   resolveWatchlistSpatialAreaInputs,
-} from "./parcelIdentityPolicy.js?v=20261206a";
+} from "./parcelIdentityPolicy.js?v=20261208a";
 
 /**
  * Resolve orthogonal cloud/campus member HCADs and standing construction-year primitives for

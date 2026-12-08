@@ -1288,7 +1288,7 @@
   </div>
 
   <script type="module">
-    import { renderArchitectureDiagramSectionHtml } from "./js/architectureDiagram.js?v=20261206a";
+    import { renderArchitectureDiagramSectionHtml } from "./js/architectureDiagram.js?v=20261208a";
 
     let catalog = null;
     const initialHash = String(window.location.hash || "").toLowerCase();
@@ -2312,7 +2312,7 @@
 
     async function init() {
       applyTheme();
-      const resp = await fetch("public/data/data_sources_catalog.json?v=20261206a");
+      const resp = await fetch("public/data/data_sources_catalog.json?v=20261208a");
       catalog = await resp.json();
       renderDiagram();
       const hashMatch = String(window.location.hash || "").match(/(?:visual|feed)=([a-z0-9_]+)/i);

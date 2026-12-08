@@ -26,8 +26,8 @@ import {
   resolveEffectiveAreaContext,
   resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261206a";
-import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261206a";
+} from "./parcelMonitoringModel.js?v=20261208a";
+import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261208a";
 import {
   canReuseWatchlistMetadataForAgenda,
   classifyWatchlistAgendaParcelRelation,
@@ -36,14 +36,14 @@ import {
   resolveAgendaEffectiveHcads,
   resolveWatchlistSpatialAreaInputs,
   selectEffectiveExplicitParcelId,
-} from "./parcelIdentityPolicy.js?v=20261206a";
+} from "./parcelIdentityPolicy.js?v=20261208a";
 import {
   extractStandingYear,
   normalizeNonZeroYearText,
   resolveAssessmentYearBuilt,
-} from "./yearBuiltStateHelpers.js?v=20261206a";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261206a";
-import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261206a";
+} from "./yearBuiltStateHelpers.js?v=20261208a";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261208a";
+import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261208a";
 
 function renderConflictDiffPillsHtml(field) {
   const grouped =

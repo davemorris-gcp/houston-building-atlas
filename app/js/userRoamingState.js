@@ -12,7 +12,7 @@
  * (`tests/unit/run_all.mjs`) verify every merge, compaction, and network-fallback path.
  */
 
-import { parseIsoEpochMs, sanitizeActivityText } from "./activityLogHelpers.js?v=20261206a";
+import { parseIsoEpochMs, sanitizeActivityText } from "./activityLogHelpers.js?v=20261208a";
 
 export const ROAMING_SCHEMA_VERSION = 1;
 export const ROAMING_STORAGE_PREFIX = "ph_atlas_roaming_user_v1:";

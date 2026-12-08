@@ -604,7 +604,7 @@ import {
   formatDemolitionPolicyBriefText,
   formatDemolitionPolicyBriefRichHtml,
   buildDemolitionBenchmarksTablesHtml,
-} from "./js/platMonitorHelpers.js?v=20261206a";
+} from "./js/platMonitorHelpers.js?v=20261208a";
 
 import {
   TRACKER_STATUSES,
@@ -645,7 +645,7 @@ import {
   parseCsvRfc4180,
   parseAndMatchDangerousBuildingsCsv,
   buildDangerousBuildingsNotificationText,
-} from "./js/watchlistSyncHelpers.js?v=20261206a";
+} from "./js/watchlistSyncHelpers.js?v=20261208a";
 
 import {
   ACTIVITY_STREAM_META,
@@ -666,18 +666,18 @@ import {
   sanitizeActivityEventForRender,
   formatActivityBriefingText,
   formatExternalAgencySweepError,
-} from "./js/activityLogHelpers.js?v=20261206a";
+} from "./js/activityLogHelpers.js?v=20261208a";
 
 import {
   buildAddressShardUrl,
   decodeGzipJsonResponse,
   decompressAddressShardBytes,
   normalizeAddressShardPrefix,
-} from "./js/clerkSearchHelpers.js?v=20261206a";
+} from "./js/clerkSearchHelpers.js?v=20261208a";
 
 import {
   explainWatchlistCheckText,
-} from "./js/permitPlainEnglish.js?v=20261206a";
+} from "./js/permitPlainEnglish.js?v=20261208a";
 
 import {
   DEFAULT_SHEET_WEBHOOK_URL,
@@ -697,13 +697,13 @@ import {
   saveLocalUserRoamingState,
   pushCloudUserRoamingState,
   syncUserRoamingStateWithCloud,
-} from "./js/userRoamingState.js?v=20261206a";
+} from "./js/userRoamingState.js?v=20261208a";
 
 import {
   computeHoustonDowntownContext,
   ensureSpatialContextThumbnailsInitialized,
   renderSpatialContextThumbnailHtml,
-} from "./js/spatialContextThumbnails.js?v=20261206a";
+} from "./js/spatialContextThumbnails.js?v=20261208a";
 
 import {
   buildCampusParcelIndex,
@@ -719,14 +719,14 @@ import {
   preserveStaffOnlyWatchlistFields,
   resolveCanonicalParcelId,
   sanitizeMonitoringText,
-} from "./js/parcelMonitoringModel.js?v=20261206a";
+} from "./js/parcelMonitoringModel.js?v=20261208a";
 
 import {
   DESIGNATION_OPTIONS,
   isUncheckedDesignation,
   resolveDesignationSelectOption,
   resolveParcelDesignationState,
-} from "./js/parcelDesignationPolicy.js?v=20261206a";
+} from "./js/parcelDesignationPolicy.js?v=20261208a";
 
 import {
   classifyWatchlistAgendaParcelRelation,
@@ -746,7 +746,7 @@ import {
   resolveWatchPropParcelId,
   unwrapCuratedOverridesMap,
   canReuseWatchlistMetadataForAgenda,
-} from "./js/parcelIdentityPolicy.js?v=20261206a";
+} from "./js/parcelIdentityPolicy.js?v=20261208a";
 
 import {
   collectOptimisticPeerDesignationUpdates,
@@ -757,7 +757,7 @@ import {
   resolveSafeAgendaCloudPatchYear,
   resolveSafeParcelCloudWriteFields,
   resolveSharedParcelHcadGuard,
-} from "./js/parcelCloudWritePolicy.js?v=20261206a";
+} from "./js/parcelCloudWritePolicy.js?v=20261208a";
 
 import {
   applyHumanYearInputToReview,
@@ -774,7 +774,7 @@ import {
   resolveAssessmentFallbackYear,
   resolveEffectiveParcelYearLabel,
   resolveFetchedWatchlistYearAutofill,
-} from "./js/yearBuiltStateHelpers.js?v=20261206a";
+} from "./js/yearBuiltStateHelpers.js?v=20261208a";
 
 import {
   callMonitoringRpc,
@@ -792,21 +792,21 @@ import {
   signOutMonitoringSession,
   subscribeCrossTabAuthChanges,
   verifyAndSignInMonitoring,
-} from "./js/monitoringAuthClient.js?v=20261206a";
+} from "./js/monitoringAuthClient.js?v=20261208a";
 
 import {
   buildApprovedOverrideWritebackPayload,
   buildCuratedOverrideCacheEntry,
   detectParcelSourceConflicts,
   resolveDefaultWritebackBuildingName,
-} from "./js/sourceConflictResolver.js?v=20261206a";
+} from "./js/sourceConflictResolver.js?v=20261208a";
 
 import {
   MODERATION_CATEGORIES,
   buildModerationDecisionPayload,
   classifyModerationQueueItem,
   filterModerationQueueItems,
-} from "./js/communityModerationQueue.js?v=20261206a";
+} from "./js/communityModerationQueue.js?v=20261208a";
 
 import {
   STORY_CHECK_STEPS,
@@ -823,7 +823,7 @@ import {
   resolveAgendaDetailYearValues,
   resolveEffectiveParcelAssessment,
   serializeStoryCheck,
-} from "./js/monitoringWorkbenchUi.js?v=20261206a";
+} from "./js/monitoringWorkbenchUi.js?v=20261208a";
 
 import {
   applyAgendaConfirmToReviewAndWatchProperty,
@@ -843,9 +843,9 @@ import {
   shouldKeepLinkedWatchlistOnTier3,
   syncWatchlistPropertySaveToCycles,
   syncWatchlistTierOnlyToCycles,
-} from "./js/monitoringSyncOrchestrator.js?v=20261206a";
+} from "./js/monitoringSyncOrchestrator.js?v=20261208a";
 
-import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261206a";
+import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261208a";
 
 ensureSpatialContextThumbnailsInitialized();
 
@@ -1392,7 +1392,7 @@ function requestAtlasLookupHydration(){
 
 function ensureMonitorManifest(){
   if (!monitorManifestPromise) {
-    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261206a")
+    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261208a")
       .then(r => r.ok ? r.json() : null)
       .catch(() => null);
   }
@@ -1404,10 +1404,10 @@ async function ensureLocalAtlasLookupContext(){
   if (!atlasLookupCachePromise) {
     atlasLookupCachePromise = (async () => {
       const [ovRes, bldRes, pclRes, ovlRes] = await Promise.all([
-        fetch("public/data/curated_overrides.json?v=20261206a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/buildings.geojson?v=20261206a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/parcels.geojson?v=20261206a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/overlays.json?v=20261206a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/curated_overrides.json?v=20261208a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/buildings.geojson?v=20261208a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/parcels.geojson?v=20261208a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/overlays.json?v=20261208a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
       ]);
       const localHcadMap = new Map();
       const ingestFc = (fc) => {
@@ -2840,7 +2840,7 @@ async function copyCurrentActivityBriefing(){
 function ensureLazyHahcTrackerLoaded(){
   if (hahcFetchStarted) return;
   hahcFetchStarted = true;
-  fetch("public/data/hahc_coa_tracker.json?v=20261206a")
+  fetch("public/data/hahc_coa_tracker.json?v=20261208a")
     .then(r => (r.ok ? r.json() : null))
     .then(data => {
       if (data && typeof data === "object") {
@@ -8728,7 +8728,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
     try {
       let alData = getPermitAlertsPayloadCache();
       if (!alData) {
-        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261206a");
+        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261208a");
         if (alResp.ok) {
           alData = await alResp.json();
           setPermitAlertsPayloadCache(alData);
@@ -8787,7 +8787,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
 async function loadLiveAtlasCycle(forceReload){
   updateStaffAuthButtonUI();
   try {
-    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261206a";
+    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261208a";
     const [platResp, wlResp, alResp, actResp, bpResp] = await Promise.all([
       fetch("public/data/plat_agenda_monitor.json" + cacheQ, { cache: "no-cache" }),
       fetch("public/data/property_watchlist.json" + cacheQ, { cache: "no-cache" }),

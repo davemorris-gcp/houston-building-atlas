@@ -11599,6 +11599,7 @@ body {
   color: #d1fae5;
 }
 
+.hahc-outcome-badge.approved_conditions,
 .hahc-outcome-badge.approved_with_conditions {
   background: rgba(20, 184, 166, 0.22);
   border: 1px solid rgba(45, 212, 191, 0.5);
