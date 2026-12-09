@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T19:50:46Z",
-  "lastSweepAt": "2026-12-06T19:45:02Z",
+  "generatedAt": "2026-12-09T01:36:53Z",
+  "lastSweepAt": "2026-12-09T00:50:03Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-08",
+  "retentionFloorDate": "2026-09-10",
   "lastSweepHealth": {
-    "timestamp": "2026-12-06T19:45:02Z",
+    "timestamp": "2026-12-09T00:50:03Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 7,
@@ -44,7 +44,7 @@
         "status": "failed",
         "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": "TDLR TABS (1226 W PIERCE): HTTP request failed or timed out; TDLR TABS (1230 W PIERCE): HTTP request failed or timed out; TDLR TABS (627 E 14TH): HTTP request failed or timed out; TDLR TABS (2038 SUL ROSS): HTTP request failed or timed out"
+        "error": "TDLR TABS (407 ELEANOR): HTTP request failed or timed out; TDLR TABS (2101 TRAVIS): HTTP request failed or timed out; TDLR TABS (3827 BROADWAY): HTTP request failed or timed out"
       },
       "chk-13": {
         "status": "ok",
@@ -67,20 +67,40 @@
     }
   },
   "summary": {
-    "totalEvents": 1099,
-    "criticalCount": 484,
-    "warningCount": 246,
-    "infoCount": 369,
+    "totalEvents": 1119,
+    "criticalCount": 502,
+    "warningCount": 245,
+    "infoCount": 372,
     "byStream": {
       "watchlist": 0,
-      "agenda": 524,
+      "agenda": 526,
       "staff": 0,
-      "permits": 575
+      "permits": 593
     },
-    "operationalNoticeCount": 25,
-    "daysTracked": 90
+    "operationalNoticeCount": 26,
+    "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-08",
+      "lastRunAt": "2026-12-09T01:36:53Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-10"
+      ],
+      "allOk": false,
+      "eventCount": 25,
+      "adverseEventCount": 20,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 5,
+        "staff": 0,
+        "permits": 20
+      }
+    },
     {
       "date": "2026-12-06",
       "lastRunAt": "2026-12-06T19:50:46Z",
@@ -1776,47 +1796,1498 @@
         "staff": 0,
         "permits": 17
       }
-    },
-    {
-      "date": "2026-09-09",
-      "lastRunAt": "2026-09-09T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
-    },
-    {
-      "date": "2026-09-08",
-      "lastRunAt": "2026-09-08T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 5,
-      "adverseEventCount": 2,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 3,
-        "staff": 0,
-        "permits": 2
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:1407710010001:2026006770",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "TX DSHS Demolition Filing (#2026006770): 4301 AUSTIN ST",
+      "summary": "4301 AUSTIN ST (Built 1955): DSHS Notification #2026006770 filed 2026-12-07 (scheduled 2026-12-21 to 2026-12-23).",
+      "address": "4301 AUSTIN ST",
+      "hcad": "1407710010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1407710010001",
+      "lat": 29.73235,
+      "lng": -95.37886,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026006770",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466079"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237925"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "4301 AUSTIN ST",
+        "address": "4301 AUSTIN ST",
+        "hcad_num": "1407710010001",
+        "related_hcads": [
+          "1407710010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1407710010001",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73235,
+        "lng": -95.37886,
+        "record": {
+          "notification_number": "2026006770",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-23",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466079",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237925",
+          "filing_date": "2026-12-07",
+          "work_type": "Demolition"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0581500890004:2026006886",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "TX DSHS Demolition Filing (#2026006886): 1313 S LOOP W",
+      "summary": "1313 S LOOP W (Built 1976): DSHS Notification #2026006886 filed 2026-12-08 (scheduled 2026-12-22 to 2026-12-30).",
+      "address": "1313 S LOOP W",
+      "hcad": "0581500890004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0581500890004",
+      "lat": 29.67973,
+      "lng": -95.39651,
+      "yearBuilt": 1976,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026006886",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466820"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238091"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "1313 S LOOP W",
+        "address": "1313 S LOOP W",
+        "hcad_num": "0581500890004",
+        "related_hcads": [
+          "0581500890004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0581500890004",
+        "year_built": 1976,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.67973,
+        "lng": -95.39651,
+        "record": {
+          "notification_number": "2026006886",
+          "start_date": "2026-12-22",
+          "end_date": "2026-12-30",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466820",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238091",
+          "filing_date": "2026-12-08",
+          "work_type": "Demolition"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0461780000010:2026006801",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "TX DSHS Demolition Filing (#2026006801): 15930 JOHN F KENNEDY BLVD",
+      "summary": "15930 JOHN F KENNEDY BLVD (Built 1968): DSHS Notification #2026006801 filed 2026-12-07 (scheduled 2026-12-21 to 2026-12-31).",
+      "address": "15930 JOHN F KENNEDY BLVD",
+      "hcad": "0461780000010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0461780000010",
+      "lat": 29.95113,
+      "lng": -95.33122,
+      "yearBuilt": 1968,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026006801",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466216"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237970"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "15930 JOHN F KENNEDY BLVD",
+        "address": "15930 JOHN F KENNEDY BLVD",
+        "hcad_num": "0461780000010",
+        "related_hcads": [
+          "0461780000010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0461780000010",
+        "year_built": 1968,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.95113,
+        "lng": -95.33122,
+        "record": {
+          "notification_number": "2026006801",
+          "start_date": "2026-12-21",
+          "end_date": "2026-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466216",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237970",
+          "filing_date": "2026-12-07",
+          "work_type": "Demolition",
+          "facility_owner": "TEXAS PETROLEUM GROUP"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0400280000100:2026006799",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "TX DSHS Demolition Filing (#2026006799): 2417 SABINE ST",
+      "summary": "2417 SABINE ST (Built 1940): DSHS Notification #2026006799 filed 2026-12-07 (scheduled 2026-12-21 to 2027-01-08).",
+      "address": "2417 SABINE ST",
+      "hcad": "0400280000100",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0400280000100",
+      "lat": 29.77834,
+      "lng": -95.3763,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026006799",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466200"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237967"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "2417 SABINE ST",
+        "address": "2417 SABINE ST",
+        "hcad_num": "0400280000100",
+        "related_hcads": [
+          "0400280000100"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0400280000100",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77834,
+        "lng": -95.3763,
+        "record": {
+          "notification_number": "2026006799",
+          "start_date": "2026-12-21",
+          "end_date": "2027-01-08",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2466200",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=237967",
+          "filing_date": "2026-12-07",
+          "work_type": "Demolition",
+          "facility_owner": "Sagis Ventures, PLLC"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0970330000025:26105809",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105809): 13822 SAINT MARYS LN",
+      "summary": "13822 SAINT MARYS LN (Built 1967): DEMO RES/SEWER DISC issued 2026-12-07 to MONREAL CELESTINO.",
+      "address": "13822 SAINT MARYS LN",
+      "hcad": "0970330000025",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0970330000025",
+      "lat": 29.78226,
+      "lng": -95.58733,
+      "yearBuilt": 1967,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "13822 SAINT MARYS LN",
+        "address": "13822 SAINT MARYS LN",
+        "hcad_num": "0970330000025",
+        "related_hcads": [
+          "0970330000025"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0970330000025",
+        "year_built": 1967,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78226,
+        "lng": -95.58733,
+        "record": {
+          "project_no": "26105809",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "***",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0932130000641:26106592",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106592): 10011 SUGAR HILL DR",
+      "summary": "10011 SUGAR HILL DR (Built 1962): DEMO RES/SEWER DISC issued 2026-12-07 to MCPHERSON JOHN.",
+      "address": "10011 SUGAR HILL DR",
+      "hcad": "0932130000641",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0932130000641",
+      "lat": 29.75297,
+      "lng": -95.54929,
+      "yearBuilt": 1962,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "10011 SUGAR HILL DR",
+        "address": "10011 SUGAR HILL DR",
+        "hcad_num": "0932130000641",
+        "related_hcads": [
+          "0932130000641"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0932130000641",
+        "year_built": 1962,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.75297,
+        "lng": -95.54929,
+        "record": {
+          "project_no": "26106592",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "STROEHLEIN JOHN A",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0882360000005:26107501",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107501): 7311 GUILDFORD RD",
+      "summary": "7311 GUILDFORD RD (Built 1956): RES DEMO/SEWER DISC issued 2026-12-07 to GONZALES CORNELIO.",
+      "address": "7311 GUILDFORD RD",
+      "hcad": "0882360000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0882360000005",
+      "lat": 29.69946,
+      "lng": -95.51382,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7311 GUILDFORD RD",
+        "address": "7311 GUILDFORD RD",
+        "hcad_num": "0882360000005",
+        "related_hcads": [
+          "0882360000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0882360000005",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69946,
+        "lng": -95.51382,
+        "record": {
+          "project_no": "26107501",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "DAVEY ALFRED R",
+          "buyer": "GONZALES CORNELIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0823740000004:26106587",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106587): 4749 REDSTART ST",
+      "summary": "4749 REDSTART ST (Built 1955): DEMO RES/SEWER DISC issued 2026-12-07 to MCPHERSON JOHN.",
+      "address": "4749 REDSTART ST",
+      "hcad": "0823740000004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0823740000004",
+      "lat": 29.66067,
+      "lng": -95.45925,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4749 REDSTART ST",
+        "address": "4749 REDSTART ST",
+        "hcad_num": "0823740000004",
+        "related_hcads": [
+          "0823740000004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0823740000004",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.66067,
+        "lng": -95.45925,
+        "record": {
+          "project_no": "26106587",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "PIERSON MILTON L",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0812470000019:26105823",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26105823): 1127 SHIRKMERE RD",
+      "summary": "1127 SHIRKMERE RD (Built 1955): DEMO RES/SEWER DISC issued 2026-12-07 to MONREAL CELESTINO.",
+      "address": "1127 SHIRKMERE RD",
+      "hcad": "0812470000019",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0812470000019",
+      "lat": 29.79122,
+      "lng": -95.42565,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1127 SHIRKMERE RD",
+        "address": "1127 SHIRKMERE RD",
+        "hcad_num": "0812470000019",
+        "related_hcads": [
+          "0812470000019"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0812470000019",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79122,
+        "lng": -95.42565,
+        "record": {
+          "project_no": "26105823",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "ALFORD LOUISE",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0802330000033:26106597",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106597): 10318 KNOBOAK DR",
+      "summary": "10318 KNOBOAK DR (Built 1955): DEMO RES/SEWER DISC issued 2026-12-07 to MCPHERSON JOHN.",
+      "address": "10318 KNOBOAK DR",
+      "hcad": "0802330000033",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0802330000033",
+      "lat": 29.80806,
+      "lng": -95.54918,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "10318 KNOBOAK DR",
+        "address": "10318 KNOBOAK DR",
+        "hcad_num": "0802330000033",
+        "related_hcads": [
+          "0802330000033"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0802330000033",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80806,
+        "lng": -95.54918,
+        "record": {
+          "project_no": "26106597",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*QUINTESSA HOMES OF TEXAS",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0801500000035:26107365",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26107365): 6658 LIMESTONE ST",
+      "summary": "6658 LIMESTONE ST (Built 1950): DEMO RES/ SEWER DISC (NO SEWER DISC RQ) issued 2026-12-07 to GARDUNO MAYRA.",
+      "address": "6658 LIMESTONE ST",
+      "hcad": "0801500000035",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0801500000035",
+      "lat": 29.82623,
+      "lng": -95.49143,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6658 LIMESTONE ST",
+        "address": "6658 LIMESTONE ST",
+        "hcad_num": "0801500000035",
+        "related_hcads": [
+          "0801500000035"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0801500000035",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.82623,
+        "lng": -95.49143,
+        "record": {
+          "project_no": "26107365",
+          "date": "2026-12-07",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC (NO SEWER DISC RQ)",
+          "owner_occupant": "* GARDUNO MAYRA ELENA",
+          "buyer": "GARDUNO MAYRA",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0771820220005:26107269",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107269): 1014 SHELTERWOOD DR",
+      "summary": "1014 SHELTERWOOD DR (Built 1955): DEMO RES/SEWER DISC issued 2026-12-07 to MURILLO MARCELINO.",
+      "address": "1014 SHELTERWOOD DR",
+      "hcad": "0771820220005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0771820220005",
+      "lat": 29.78878,
+      "lng": -95.42075,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1014 SHELTERWOOD DR",
+        "address": "1014 SHELTERWOOD DR",
+        "hcad_num": "0771820220005",
+        "related_hcads": [
+          "0771820220005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0771820220005",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78878,
+        "lng": -95.42075,
+        "record": {
+          "project_no": "26107269",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "POISL STEFANO",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0740720020008:26106586",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106586): 3902 CHILDRESS ST",
+      "summary": "3902 CHILDRESS ST (Built 1953): DEMO RES/SEWER DISC issued 2026-12-07 to MCPHERSON JOHN.",
+      "address": "3902 CHILDRESS ST",
+      "hcad": "0740720020008",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0740720020008",
+      "lat": 29.72734,
+      "lng": -95.43983,
+      "yearBuilt": 1953,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3902 CHILDRESS ST",
+        "address": "3902 CHILDRESS ST",
+        "hcad_num": "0740720020008",
+        "related_hcads": [
+          "0740720020008"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0740720020008",
+        "year_built": 1953,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72734,
+        "lng": -95.43983,
+        "record": {
+          "project_no": "26106586",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "DRAPER PETER E",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0731010080013:26106006",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106006): 2003 HEWITT DR",
+      "summary": "2003 HEWITT DR (Built 1955): RES DEMO/SEWER DISC issued 2026-12-07 to MONREAL JAMES.",
+      "address": "2003 HEWITT DR",
+      "hcad": "0731010080013",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731010080013",
+      "lat": 29.82972,
+      "lng": -95.44793,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2003 HEWITT DR",
+        "address": "2003 HEWITT DR",
+        "hcad_num": "0731010080013",
+        "related_hcads": [
+          "0731010080013"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731010080013",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.82972,
+        "lng": -95.44793,
+        "record": {
+          "project_no": "26106006",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "JORDAN W C",
+          "buyer": "MONREAL JAMES",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0731000550011:26107587",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107587): 1527 MARTIN ST",
+      "summary": "1527 MARTIN ST (Built 1952): DEMO RES/SEWER DISC issued 2026-12-07 to *RODRIGUEZ FELIX.",
+      "address": "1527 MARTIN ST",
+      "hcad": "0731000550011",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731000550011",
+      "lat": 29.83273,
+      "lng": -95.43957,
+      "yearBuilt": 1952,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1527 MARTIN ST",
+        "address": "1527 MARTIN ST",
+        "hcad_num": "0731000550011",
+        "related_hcads": [
+          "0731000550011"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731000550011",
+        "year_built": 1952,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83273,
+        "lng": -95.43957,
+        "record": {
+          "project_no": "26107587",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "JENKINS JOHN H",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0731000100023:26107316",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107316): 1215 CURTIN ST",
+      "summary": "1215 CURTIN ST (Built 1950): DEMO RES/ SEWER DISC issued 2026-12-07 to VILLARREAL JUAN.",
+      "address": "1215 CURTIN ST",
+      "hcad": "0731000100023",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731000100023",
+      "lat": 29.83122,
+      "lng": -95.43048,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1215 CURTIN ST",
+        "address": "1215 CURTIN ST",
+        "hcad_num": "0731000100023",
+        "related_hcads": [
+          "0731000100023"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731000100023",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83122,
+        "lng": -95.43048,
+        "record": {
+          "project_no": "26107316",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "MARTIN H WAYNE",
+          "buyer": "VILLARREAL JUAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0731000010019:26107320",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107320): 1414 DU BARRY LN",
+      "summary": "1414 DU BARRY LN (Built 1948): DEMO RES/ SEWER DISC issued 2026-12-07 to VILLARREAL JUAN.",
+      "address": "1414 DU BARRY LN",
+      "hcad": "0731000010019",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731000010019",
+      "lat": 29.82185,
+      "lng": -95.43703,
+      "yearBuilt": 1948,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1414 DU BARRY LN",
+        "address": "1414 DU BARRY LN",
+        "hcad_num": "0731000010019",
+        "related_hcads": [
+          "0731000010019"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731000010019",
+        "year_built": 1948,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.82185,
+        "lng": -95.43703,
+        "record": {
+          "project_no": "26107320",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "REMAX",
+          "buyer": "VILLARREAL JUAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0542990000004:26106588",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106588): 1711 BLOUNT ST",
+      "summary": "1711 BLOUNT ST (Built 1920): DEMO RES/SEWER DISC issued 2026-12-07 to MCPHERSON JOHN.",
+      "address": "1711 BLOUNT ST",
+      "hcad": "0542990000004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0542990000004",
+      "lat": 29.80144,
+      "lng": -95.3914,
+      "yearBuilt": 1920,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1711 BLOUNT ST",
+        "address": "1711 BLOUNT ST",
+        "hcad_num": "0542990000004",
+        "related_hcads": [
+          "0542990000004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0542990000004",
+        "year_built": 1920,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80144,
+        "lng": -95.3914,
+        "record": {
+          "project_no": "26106588",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "CEGIELSKI ELNORA",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0400530000001:26106590",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106590): 2621 BEAUCHAMP ST",
+      "summary": "2621 BEAUCHAMP ST (Built 1920): DEMO RES/SEWER DISC issued 2026-12-07 to MCPHERSON JOHN.",
+      "address": "2621 BEAUCHAMP ST",
+      "hcad": "0400530000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0400530000001",
+      "lat": 29.78261,
+      "lng": -95.37453,
+      "yearBuilt": 1920,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2621 BEAUCHAMP ST",
+        "address": "2621 BEAUCHAMP ST",
+        "hcad_num": "0400530000001",
+        "related_hcads": [
+          "0400530000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0400530000001",
+        "year_built": 1920,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78261,
+        "lng": -95.37453,
+        "record": {
+          "project_no": "26106590",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "JOHNSTON MARGARE",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0211380800026:26106007",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-07",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26106007): 201 E  30TH ST",
+      "summary": "201 E  30TH ST (Built 1935): RES DEMO/SEWER DISC issued 2026-12-07 to *JC PLUMBING.",
+      "address": "201 E  30TH ST",
+      "hcad": "0211380800026",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0211380800026",
+      "lat": 29.814076,
+      "lng": -95.397552,
+      "yearBuilt": 1935,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "201 E  30TH ST",
+        "address": "201 E  30TH ST",
+        "hcad_num": "0211380800026",
+        "related_hcads": [
+          "0211380800026"
+        ],
+        "watchlist_id": "",
+        "building_id": "0211380800026",
+        "year_built": 1935,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.814076,
+        "lng": -95.397552,
+        "record": {
+          "project_no": "26106007",
+          "date": "2026-12-07",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "JAMES HERMAN",
+          "buyer": "*JC PLUMBING",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1977:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-17): Wheeler Residences (2026-1977)",
+      "summary": "Class 3 Final Plat (C3F) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1940.",
+      "address": "2802 WHEELER ST",
+      "hcad": "0611650000001",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1977",
+      "occKey": "2026-12-17::2026-1977",
+      "buildingId": "",
+      "lat": 29.72457,
+      "lng": -95.36754,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93926/OriginalFiles/WHEELER_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-05T13%3A50%3A20Z&sr=b&sp=r&sig=71NGHjmZdmWelOqwT2RmaJJsTKQDeh3Z%2FgJF3AaZwLM%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1641_Wheeler-Residences_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1716:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-17): Thompson Heights (2026-1716)",
+      "summary": "Class 2 Replat (C2R) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1941 | The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road..",
+      "address": "1816 THOMPSON ST",
+      "hcad": "0342120000004",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1716",
+      "occKey": "2026-12-17::2026-1716",
+      "buildingId": "",
+      "lat": 29.77636,
+      "lng": -95.40413,
+      "yearBuilt": 1941,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1996:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-17): Haddick Place (2026-1996)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet).",
+      "address": "10109 HADDICK ST",
+      "hcad": "1478900010002, 1478900010001",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1996",
+      "occKey": "2026-12-17::2026-1996",
+      "buildingId": "",
+      "lat": 29.858882,
+      "lng": -95.271515,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93901/OriginalFiles/HADDICK_PLACE_PLAT_01.10.26-Model.pdf?sv=2021-08-06&se=2051-10-02T22%3A35%3A33Z&sr=b&sp=r&sig=6OoXrqP%2FI9AFOp2%2FtUdOTAGaIS%2B1bve3KSVygN795Lw%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1621_Haddick-Place_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1966:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-17): Gallahad Street Homes (2026-1966)",
+      "summary": "Class 3 Final Plat (C3F) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet).",
+      "address": "8133 GALLAHAD",
+      "hcad": "0771530120188",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1966",
+      "occKey": "2026-12-17::2026-1966",
+      "buildingId": "",
+      "lat": 29.851953,
+      "lng": -95.276334,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93922/OriginalFiles/Gallahad_Street_Homes.pdf?sv=2021-08-06&se=2051-10-05T10%3A57%3A56Z&sr=b&sp=r&sig=TAmtR0O1mM7yL7Cq5RRBeh4A2Td3OOCiMaVYxZrmh9s%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1632_Gallahad-Street-Homes_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1739:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T01:36:53Z",
+      "discoveredAt": "2026-12-09T01:36:53Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-17): Aeric Oaks (2026-1739)",
+      "summary": "Class 2 Replat (C2R) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1978 | The applicant is requesting a variance to allow for 5' of right-of-way dedication for widening for Emmett Road, in lieu of the required 15'..",
+      "address": "50 BRIAR HOLLOW LN",
+      "hcad": "0451400020105",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1739",
+      "occKey": "2026-12-17::2026-1739",
+      "buildingId": "",
+      "lat": 29.75463,
+      "lng": -95.45142,
+      "yearBuilt": 1978,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1739/OriginalFiles/26059_-_Plat_rev.pdf?sv=2021-08-06&se=2051-11-12T16%3A08%3A47Z&sr=b&sp=r&sig=4BZRvKgsXt1aJh7264tUvVONZp0dtbXHkoRvse%2B5wXI%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1739-Aeric-Oaks-notification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wl:sweep:2026-12-08:degraded:chk-10",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-08",
+      "localDate": "2026-12-08",
+      "timestamp": "2026-12-09T00:50:03Z",
+      "discoveredAt": "2026-12-09T00:50:03Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TDLR Architectural Barriers (TABS) (TDLR TABS (407 ELEANOR): HTTP request failed or timed out; TDLR TABS (2101 TRAVIS): HTTP request failed or timed out; TDLR TABS (3827 BROADWAY): HTTP request failed or timed out). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:0731000350014:26106951",
       "stream": "permits",
@@ -52590,244 +54061,6 @@
         {
           "label": "HAHC Agenda / Action Minutes PDF",
           "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "permit:dshs:osm-city-260359937:2026005222",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-08",
-      "localDate": "2026-09-08",
-      "timestamp": "2026-09-08T12:00:00Z",
-      "discoveredAt": "2026-09-08T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Asbestos/Demolition Filing (#2026005222): 5555 SAN FELIPE STREET",
-      "summary": "5555 SAN FELIPE STREET (Built 1983): DSHS Notification #2026005222 filed 2026-09-08 (scheduled 2026-09-22 to 2026-12-31) by SITEK OMNI SERVICES LLC.",
-      "address": "5555 SAN FELIPE STREET",
-      "hcad": "osm_city_260359937",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "osm_city_260359937#bldg_marathon_oil_tower",
-      "lat": 29.749667,
-      "lng": -95.472006,
-      "yearBuilt": 1983,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005222",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2440817"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233584"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "5555 SAN FELIPE STREET",
-        "address": "5555 SAN FELIPE STREET",
-        "hcad_num": "osm-city-260359937",
-        "related_hcads": [
-          "osm_city_260359937"
-        ],
-        "watchlist_id": "",
-        "building_id": "osm_city_260359937#bldg_marathon_oil_tower",
-        "year_built": 1983,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.749667,
-        "lng": -95.472006,
-        "record": {
-          "notification_number": "2026005222",
-          "start_date": "2026-09-22",
-          "end_date": "2026-12-31",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2440817",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233584",
-          "filing_date": "2026-09-08",
-          "abatement_contractor": "SITEK OMNI SERVICES LLC"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:1174450010001:2026005224",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-08",
-      "localDate": "2026-09-08",
-      "timestamp": "2026-09-08T12:00:00Z",
-      "discoveredAt": "2026-09-08T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Demolition Filing (#2026005224): 8762 CLAY RD",
-      "summary": "8762 CLAY RD (Built 1975): DSHS Notification #2026005224 filed 2026-09-08 (scheduled 2026-10-19 to 2026-11-30).",
-      "address": "8762 CLAY RD",
-      "hcad": "1174450010001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_1174450010001",
-      "lat": 29.83692,
-      "lng": -95.51259,
-      "yearBuilt": 1975,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005224",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2440836"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233587"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "8762 CLAY RD",
-        "address": "8762 CLAY RD",
-        "hcad_num": "1174450010001",
-        "related_hcads": [
-          "1174450010001"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_1174450010001",
-        "year_built": 1975,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.83692,
-        "lng": -95.51259,
-        "record": {
-          "notification_number": "2026005224",
-          "start_date": "2026-10-19",
-          "end_date": "2026-11-30",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2440836",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233587",
-          "filing_date": "2026-09-08",
-          "work_type": "Demolition",
-          "facility_owner": "SL7 CLAY RD LP"
-        }
-      }
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1502:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-08",
-      "localDate": "2026-09-08",
-      "timestamp": "2026-09-08T12:00:00Z",
-      "discoveredAt": "2026-09-08T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Sevilla Commercial (2026-1502)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1950 | Hearing 2026-10-29.",
-      "address": "8017 HOMESTEAD RD",
-      "hcad": "0731100150467, 0731100150468",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1502",
-      "occKey": "2026-10-29::2026-1502",
-      "buildingId": "",
-      "lat": 29.8356,
-      "lng": -95.30232,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93743/OriginalFiles/26-0052-Plat-Sevilla_Commercial.pdf?sv=2021-08-06&se=2051-09-08T14%3A17%3A40Z&sr=b&sp=r&sig=0%2B5DJHS22upvEOnGWHJuEqZnkHTWx4ew%2BEsdx2gYuh0%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1502-Sevilla-Commercial-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1485:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-08",
-      "localDate": "2026-09-08",
-      "timestamp": "2026-09-08T12:00:00Z",
-      "discoveredAt": "2026-09-08T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Mill Ridge Village Sec 1 (2026-1485)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-10-15.",
-      "address": "",
-      "hcad": "0450920000160",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1485",
-      "occKey": "2026-10-29::2026-1485",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1485/OriginalFiles/Mill_Ridge_Village_Sec_1_-_Prelim_Plat-R5.pdf?sv=2021-08-06&se=2051-10-26T15%3A04%3A59Z&sr=b&sp=r&sig=9QUUZvaj3c7uInLvFpOEXgIu5eyo%2BQE7Lrj0UvGUmhw%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1485_Mill-Ridge-Village-Sec-1_PHS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-15:2026-1485:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-08",
-      "localDate": "2026-09-08",
-      "timestamp": "2026-09-08T12:00:00Z",
-      "discoveredAt": "2026-09-08T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-15): Mill Ridge Village Sec 1 (2026-1485)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-10-15.",
-      "address": "",
-      "hcad": "0450920000160",
-      "checkId": "",
-      "cycleKey": "2026-10-15",
-      "appNo": "2026-1485",
-      "occKey": "2026-10-15::2026-1485",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1485/OriginalFiles/Mill_Ridge_Village_Sec_1_NEW.pdf?sv=2021-08-06&se=2051-09-23T15%3A51%3A47Z&sr=b&sp=r&sig=lylUCltzwn14bVqudtYS4uUTziiS3lC1P%2FlDpQ1O6kA%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1485_Mill-Ridge-Village-Sec-1_PHS.pdf"
         }
       ]
     }

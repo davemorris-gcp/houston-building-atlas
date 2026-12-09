@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "description": "Public Approved_Edits historical map overrides backup (private monitoring and Staff-Only snapshots are stored separately in the restricted Google Drive Atlas_Monitoring_Backups vault).",
   "counts": {
-    "approvedOverrides": 163
+    "approvedOverrides": 165
   },
   "approvedOverrides": {
     "0011150000020": {
@@ -117,6 +117,22 @@
       "architect": "",
       "geometry_geojson": ""
     },
+    "0162630000179": {
+      "hcad_num": "0162630000179",
+      "address": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": ""
+    },
     "0190570000006": {
       "hcad_num": "0190570000006",
       "address": "2702 EMANCIPATION AVE",
@@ -178,6 +194,22 @@
       "building_name": "Houston Public Library  -  Heights Branch",
       "alt_names": "",
       "bld_style": "Italian Renaissance Revival",
+      "architect": "",
+      "geometry_geojson": ""
+    },
+    "0211110000005": {
+      "hcad_num": "0211110000005",
+      "address": "506 E 31ST ST",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
       "architect": "",
       "geometry_geojson": ""
     },
