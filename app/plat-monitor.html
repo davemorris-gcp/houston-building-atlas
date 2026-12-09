@@ -6406,23 +6406,31 @@ function renderWatchlistDetail(precomputedActCtx = null){
   const wlPrimaryHcad = String(p.hcadAccount || "").split(/[,;\s]+/)[0]?.replace(/\D/g, "") || "";
   const wlPaddedHcad = wlPrimaryHcad ? wlPrimaryHcad.padStart(13, "0") : "";
   let wlPolyRings = [];
+  let matchedPlat = null;
   if (S) {
     const allCycleItems = Object.values(S.cycles || {}).flatMap(c => c?.items || []);
-    const matchedPlat = (p.appNo && allCycleItems.find(it => String(it.app || "") === String(p.appNo) && it?.platTracker?.polygon?.length))
-      || (wlPaddedHcad && allCycleItems.find(it => String(it.hcad || "").includes(wlPaddedHcad) && it?.platTracker?.polygon?.length));
-    if (matchedPlat?.platTracker?.polygon) {
+    matchedPlat =
+      (p.appNo && allCycleItems.find(it => String(it.app || "") === String(p.appNo) && it?.platTracker?.polygon?.length)) ||
+      (wlPaddedHcad && allCycleItems.find(it => String(it.hcad || "").includes(wlPaddedHcad) && it?.platTracker?.polygon?.length)) ||
+      (p.appNo && allCycleItems.find(it => String(it.app || "") === String(p.appNo))) ||
+      (wlPaddedHcad && allCycleItems.find(it => String(it.hcad || "").includes(wlPaddedHcad))) ||
+      null;
+    if (matchedPlat?.platTracker?.polygon?.length) {
       wlPolyRings = matchedPlat.platTracker.polygon;
     }
   }
   const alertsPayload = getPermitAlertsPayloadCache();
-  if (!wlPolyRings.length && wlPaddedHcad && Array.isArray(alertsPayload?.alerts)) {
-    const matchedAl = alertsPayload.alerts.find(
+  let matchedAl = null;
+  if (wlPaddedHcad && Array.isArray(alertsPayload?.alerts)) {
+    matchedAl = alertsPayload.alerts.find(
       a => (
         String(a.hcad_num || "").trim().padStart(13, "0") === wlPaddedHcad ||
         (Array.isArray(a.related_hcads) && a.related_hcads.some(rh => String(rh || "").trim().padStart(13, "0") === wlPaddedHcad))
-      ) && Array.isArray(a.footprint_ring) && a.footprint_ring.length >= 3
-    );
-    if (matchedAl) wlPolyRings = [matchedAl.footprint_ring];
+      )
+    ) || null;
+    if (!wlPolyRings.length && Array.isArray(matchedAl?.footprint_ring) && matchedAl.footprint_ring.length >= 3) {
+      wlPolyRings = [matchedAl.footprint_ring];
+    }
   }
   const wlLocCoords = resolveLocalAtlasCoordsByHcads(p.hcadAccount || wlPaddedHcad || "");
   if (!wlPolyRings.length && (wlPaddedHcad || wlLocCoords)) {
@@ -6434,7 +6442,11 @@ function renderWatchlistDetail(precomputedActCtx = null){
       null;
     if (fallbackGeom) wlPolyRings = fallbackGeom;
   }
-  const wlThumbCoord = pickFirstValidCoordPair(p, wlLocCoords);
+  const matchedPlatSpatial = matchedPlat ? resolvePlatSpatialContext(matchedPlat) : null;
+  const matchedAlCoord = matchedAl
+    ? { lat: matchedAl.lat, lng: matchedAl.lng ?? matchedAl.lon }
+    : null;
+  const wlThumbCoord = pickFirstValidCoordPair(p, matchedPlatSpatial, matchedAlCoord, wlLocCoords);
   const wlDtCtx = wlThumbCoord
     ? computeHoustonDowntownContext(wlThumbCoord.lat, wlThumbCoord.lng)
     : null;
