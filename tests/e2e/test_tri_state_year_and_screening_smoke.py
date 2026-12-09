@@ -19,10 +19,13 @@ from _monitoring_e2e_fixtures import (  # noqa: E402
     DETAIL_FORM_SNAPSHOT_JS,
     assert_snapshot_matches,
     clear_and_confirm_agenda_item,
+    expand_folded_decision_if_needed,
     open_source_conflict_details,
+    open_staff_notes_details,
     pmm,
     reload_clearing_non_auth_storage,
     reload_waiting_for_cloud_pull,
+    select_agenda_unified_decision,
     setup_smoke_monitoring_page,
     wait_for_parcel_year_patch,
     wait_until,
@@ -65,10 +68,12 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
     page.locator('#tabs [data-g="check"]').click()
     page.wait_for_selector(f"#list .row[data-occ='{first_occ}']", timeout=10000)
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == first_orig_year
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == first_orig_year
 
-    page.fill("#r-year", "")
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
     page.locator("[data-parcel-conf-sig='not_significant']").click()
     wait_for_parcel_year_patch(
         page,
@@ -76,13 +81,14 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
         0,
         first_parcel_id,
         0,
-        "applyParcelAssessmentPatch must sync strict year_built=0 after clearing #r-year",
+        "applyParcelAssessmentPatch must sync strict year_built=0 after clearing #wb-year",
     )
-    assert page.locator("#r-year").input_value() == ""
+    assert page.locator("#wb-year").input_value() == ""
     assert page.locator(f"#list .row[data-occ='{first_occ}']").count() == 1
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1925")
+    page.fill("#wb-year", "1925")
+    page.click("#saveParcelCorrectionsBtn")
     page.locator("[data-parcel-conf-sig='moderate']").click()
     wait_for_parcel_year_patch(
         page,
@@ -92,19 +98,20 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
         1925,
         "Human-restored standing year 1925 must sync without clobbering back to 0",
     )
-    assert page.locator("#r-year").input_value() == "1925"
+    assert page.locator("#wb-year").input_value() == "1925"
 
-    # Step 2: Re-clear Year Built, Confirm Tier 3, wipe non-auth localStorage, reload -> proves
+    # Step 2: Re-clear Year Built, Confirm Record (Tier 3), wipe non-auth localStorage, reload -> proves
     # fresh-browser cloud year_built=0 hydration without snapping back to HCAD.
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "")
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
     page.locator("[data-parcel-conf-sig='not_significant']").click()
-    page.locator("input[name='tier'][value='3']").click()
+    select_agenda_unified_decision(page, "record")
     assert page.locator(f"#list .row[data-occ='{first_occ}']").count() == 1
-    assert page.locator("#confirmTier3Btn").is_visible()
+    assert page.locator("#confirmUnifiedDecisionBtn").is_visible()
 
-    page.fill("#r-why", "Confirmed cleared lot during smoke cycle")
-    page.click("#confirmTier3Btn")
+    page.fill("#parcelScreeningNotesInput", "Confirmed cleared lot during smoke cycle")
+    page.click("#confirmUnifiedDecisionBtn")
     assert page.locator(f"#list .row[data-occ='{first_occ}']").count() == 0
     wait_for_parcel_year_patch(
         page,
@@ -112,7 +119,7 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
         patch_idx,
         first_parcel_id,
         0,
-        "strict year_built=0 synced to cloud parcel decision on Confirm Tier 3",
+        "strict year_built=0 synced to cloud parcel decision on Confirm Record (Tier 3)",
         note_substring="Confirmed cleared lot during smoke cycle",
     )
     assert parcels_by_id[first_parcel_id]["year_built"] == 0
@@ -126,20 +133,24 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
     page.wait_for_selector(f"#list .row[data-occ='{first_occ}']", timeout=10000)
     assert f"Built {first_orig_year}" not in page.locator(f"#list .row[data-occ='{first_occ}']").inner_text()
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    assert page.locator("#r-year").input_value() == ""
-    assert "Confirmed cleared lot during smoke cycle" in page.locator("#r-why").input_value()
+    expand_folded_decision_if_needed(page)
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == ""
+    assert "Confirmed cleared lot during smoke cycle" in page.locator("#parcelScreeningNotesInput").input_value()
 
     # Step 3: Clear Year Built on a second item, promote to Watchlist, and verify 3-card dirty-draft isolation.
     page.locator('#tabs [data-g="check"]').click()
     page.wait_for_selector(f"#list .row[data-occ='{second_occ}']", timeout=10000)
     wl_count_before = int(page.locator("#modeWatchlistCount").inner_text().strip())
     page.locator(f"#list .row[data-occ='{second_occ}']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == second_orig_year
-    page.fill("#r-year", "")
-    page.locator("input[name='tier'][value='2']").click()
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == second_orig_year
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
+    select_agenda_unified_decision(page, "watch")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == wl_count_before
-    page.click("#confirmTierWatchBtn")
+    page.click("#confirmAddWatchlistBtn")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == wl_count_before + 1
     assert page.locator(f"#list .row[data-occ='{second_occ}']").count() == 0
     wait_until(page, lambda: len(saved_watch_dossiers) >= 1, "promoted Watchlist dossier synced")
@@ -167,6 +178,7 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
     promoted_parcel_id = page.locator("#staffOnlyStrategyCard").get_attribute("data-parcel-id") or ""
     assert promoted_parcel_id and promoted_parcel_id not in ("0444444000004", "0555555000005")
     open_source_conflict_details(page)
+    open_staff_notes_details(page)
     page.fill("#so-strategy-notes", "SMOKE-UNSAVED-STRATEGY")
     page.fill("#so-contacts", "smoke-contact@example.org")
     page.fill("#wb-cite", "SMOKE-UNSAVED-CITE")
@@ -190,7 +202,8 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
     page.locator('#tabs [data-g="all"]').click()
     page.wait_for_selector("#list .row[data-occ]", timeout=10000)
     page.locator("#list .row[data-occ]").first.click()
-    page.wait_for_selector("#so-strategy-notes", timeout=10000)
+    page.wait_for_selector("#staffOnlyStrategyCard", timeout=10000)
+    open_staff_notes_details(page)
     page.fill("#so-strategy-notes", "SMOKE-AGENDA-ONLY-NOTE")
     page.click("#modeWatchlistBtn")
     page.wait_for_selector("#staffOnlyStrategyCard", timeout=10000)
@@ -200,6 +213,7 @@ def test_full_real_screening_cycle_smoke_agenda_to_watchlist_and_reload(
     # confirm saved fields stick on the promoted card while untouched cards remain clean.
     page.locator(f"#list .row[data-watch-id='{promoted_watch_id}']").click()
     page.wait_for_selector(f"#staffOnlyStrategyCard[data-parcel-id='{promoted_parcel_id}']", timeout=10000)
+    open_staff_notes_details(page)
     assert page.locator("#so-strategy-notes").input_value() == "SMOKE-UNSAVED-STRATEGY"
     assert page.locator("#wb-cite").input_value() == "SMOKE-UNSAVED-CITE"
 
@@ -274,14 +288,15 @@ def test_cleared_year_agenda_exports_and_hcad_lookup_guard(
         parcels_by_id=parcels_by_id,
         tier="3",
         why="Demolished site cleared for export verification",
-        confirm_selector="#confirmTier3Btn",
     )
 
     page.locator(f"#list .row[data-occ='{second_occ}']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    page.fill("#r-year", "")
-    page.locator("input[name='tier'][value='2']").click()
-    page.click("#confirmTierWatchBtn")
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
+    select_agenda_unified_decision(page, "watch")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(page, lambda: len(saved_watch_dossiers) >= 1, f"{second_app} promoted to Watchlist")
 
     reload_clearing_non_auth_storage(page)
@@ -289,7 +304,8 @@ def test_cleared_year_agenda_exports_and_hcad_lookup_guard(
     page.locator('#tabs [data-g="t3"]').click()
     page.wait_for_selector(f"#list .row[data-occ='{first_occ}']", timeout=10000)
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == ""
     assert f"Oldest standing parcel structure built in {first_orig_year}" not in page.locator("#detail").inner_text()
 
     # CSV export
@@ -344,6 +360,7 @@ def test_cleared_year_agenda_exports_and_hcad_lookup_guard(
     page.wait_for_selector(".modal-back", state="detached", timeout=5000)
 
     # Unconditional Lookup Ages click on cloudYearCleared parcel must NOT re-inject stale HCAD 1949
+    open_source_conflict_details(page)
     assert page.locator("[data-lookup-multi-hcad]").count() >= 1, "Expected Lookup Ages button in #detail"
     patch_idx = len(saved_parcel_patches)
     page.locator("[data-lookup-multi-hcad]").first.click()
@@ -352,7 +369,8 @@ def test_cleared_year_agenda_exports_and_hcad_lookup_guard(
         lambda: len(saved_parcel_patches) > patch_idx,
         "multi-HCAD lookup completed and synced",
     )
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == ""
     assert parcels_by_id[first_parcel_id]["year_built"] == 0
 
 
@@ -398,6 +416,7 @@ def test_cleared_year_cloud_reset_and_circa_restoration(
     page.select_option("#cycleSelect", target_cycle)
     page.locator('#tabs [data-g="t3"]').click()
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
+    expand_folded_decision_if_needed(page)
     patch_idx = len(saved_parcel_patches)
     page.locator("[data-parcel-conf-sig='not_significant']").click()
     wait_until(
@@ -427,6 +446,7 @@ def test_cleared_year_cloud_reset_and_circa_restoration(
     page.select_option("#cycleSelect", target_cycle)
     page.locator('#tabs [data-g="t3"]').click()
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
+    open_source_conflict_details(page)
     patch_idx = len(saved_parcel_patches)
     page.locator("[data-lookup-multi-hcad]").first.click()
     wait_until(
@@ -434,7 +454,8 @@ def test_cleared_year_cloud_reset_and_circa_restoration(
         lambda: len(saved_parcel_patches) > patch_idx,
         "HCAD lookup after cloud 0 -> '' reset completed",
     )
-    assert page.locator("#r-year").input_value() == first_orig_year
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == first_orig_year
 
     # Cloud restoration (0 -> 1928) overrides unedited static yearBuilt on a fresh browser
     parcels_by_id[first_parcel_id] = pmm.normalize_parcel_record(
@@ -448,12 +469,13 @@ def test_cleared_year_cloud_reset_and_circa_restoration(
     page.select_option("#cycleSelect", target_cycle)
     page.locator('#tabs [data-g="t3"]').click()
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    assert page.locator("#r-year").input_value() == "1928"
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == "1928"
 
     # Editing 'c. 1925' on Cycle 2 syncs 1925 to cloud AND preserves 'c. 1925' on Cycle 1
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "c. 1925")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "c. 1925")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -465,7 +487,8 @@ def test_cleared_year_cloud_reset_and_circa_restoration(
     page.select_option("#cycleSelect", prior_cycle)
     page.locator('#tabs [data-g="t3"]').click()
     page.locator(f"#list .row[data-occ='{prior_occ}']").click()
-    assert page.locator("#r-year").input_value() == "c. 1925"
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == "c. 1925"
 
 
 def test_alternating_multicycle_year_edit_supersedes_peer_lock(
@@ -497,11 +520,12 @@ def test_alternating_multicycle_year_edit_supersedes_peer_lock(
     page.select_option("#cycleSelect", prior_cycle)
     page.locator('#tabs [data-g="t3"]').click()
     page.locator(f"#list .row[data-occ='{prior_occ}']").click()
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == ""
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "c. 1925")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "c. 1925")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -514,7 +538,9 @@ def test_alternating_multicycle_year_edit_supersedes_peer_lock(
     page.select_option("#cycleSelect", target_cycle)
     page.locator('#tabs [data-g="t3"]').click()
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    assert page.locator("#r-year").input_value() == "c. 1925"
+    open_source_conflict_details(page)
+    expand_folded_decision_if_needed(page)
+    assert page.locator("#wb-year").input_value() == "c. 1925"
     patch_idx = len(saved_parcel_patches)
     page.locator("[data-parcel-conf-sig='high']").click()
     wait_for_parcel_year_patch(
@@ -608,7 +634,7 @@ def test_pre_hydration_vacant_override_publish_clears_parcel_without_resurrectin
             "Pre-hydration Vacant publish must sync year_built=0 instead of resurrecting 1949",
         )
         assert parcels_by_id["0999999000001"]["year_built"] == 0
-        assert page.locator("#r-year").input_value() == ""
+        assert page.locator("#wb-year").input_value() == ""
 
         # Now let lazy curated_overrides.json hydration complete with {"overrides":{}} and wait
         # deterministically for the HTTP response and post-hydration render pass:
@@ -626,16 +652,18 @@ def test_pre_hydration_vacant_override_publish_clears_parcel_without_resurrectin
         assert "Vacant / Demolished" in (
             page.locator(f"#list .row[data-occ='{first_occ}']").inner_text() or ""
         )
-        assert page.locator("#r-year").input_value() == ""
+        assert page.locator("#wb-year").input_value() == ""
         post_hyd_idx = len(saved_parcel_patches)
         page.locator("[data-parcel-conf-sig='not_significant']").click()
+        page.locator("[data-unified-decision='closed_not_relevant']").click()
+        page.click("#confirmUnifiedDecisionBtn")
         wait_for_parcel_year_patch(
             page,
             saved_parcel_patches,
             post_hyd_idx,
             "0999999000001",
             0,
-            "Post-hydration Significance click must still see session-published vacant override and keep year_built=0",
+            "Post-hydration Confirm must still see session-published vacant override and keep year_built=0",
         )
     finally:
         _release_held_overrides()
@@ -708,12 +736,12 @@ def test_confirm_stale_confirmed_vacant_plat_preserves_linked_watchlist_standing
     # Case 1: Linked Watchlist circa year "c. 1926" preserved verbatim and synced as 1926
     assert "Built c. 1926" in (page.locator(f"#list .row[data-occ='{first_occ}']").inner_text() or "")
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=10000)
+    page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
 
     wl_idx = len(saved_watch_dossiers)
     patch_idx = len(saved_parcel_patches)
-    page.locator("input[name='tier'][value='2']").click()
-    page.click("#confirmTierWatchBtn")
+    select_agenda_unified_decision(page, "watch")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(d.get("id") == "smoke-wl-linked-circa" for d in saved_watch_dossiers[wl_idx:]),
@@ -737,12 +765,12 @@ def test_confirm_stale_confirmed_vacant_plat_preserves_linked_watchlist_standing
     # Case 2: Linked Watchlist non-numeric decade year "1920s" preserved without wiping to 0
     assert "Built 1920s" in (page.locator(f"#list .row[data-occ='{second_occ}']").inner_text() or "")
     page.locator(f"#list .row[data-occ='{second_occ}']").click()
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=10000)
+    page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
 
     wl_idx_2 = len(saved_watch_dossiers)
     patch_idx_2 = len(saved_parcel_patches)
-    page.locator("input[name='tier'][value='2']").click()
-    page.click("#confirmTierWatchBtn")
+    select_agenda_unified_decision(page, "watch")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(
@@ -806,11 +834,14 @@ def test_unreviewed_confirmed_vacant_with_stale_hcad_year_stays_suppressed(
     assert "Built 1949" not in row_text
 
     page.locator(f"#list .row[data-occ='{first_occ}']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == ""
 
     patch_idx = len(saved_parcel_patches)
     page.locator("[data-parcel-conf-sig='not_significant']").click()
+    page.locator("[data-unified-decision='closed_not_relevant']").click()
+    page.click("#confirmUnifiedDecisionBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -901,7 +932,7 @@ def test_partial_demolition_publish_with_unknown_remaining_year_unsets_demolishe
         "Linked Watchlist dossier updated on partial-demolition publish",
     )
     assert parcels_by_id["0999999000001"]["year_built"] == ""
-    assert page.locator("#r-year").input_value() == ""
+    assert page.locator("#wb-year").input_value() == ""
     updated_wp = saved_watch_dossiers[-1]
     assert str(updated_wp.get("yearBuilt") or "") == ""
     assert updated_wp.get("yearClearedByHuman") is False
@@ -910,7 +941,8 @@ def test_partial_demolition_publish_with_unknown_remaining_year_unsets_demolishe
     page.select_option("#cycleSelect", prior_cycle)
     page.locator('#tabs [data-g="all"]').click()
     page.locator(f"#list .row[data-occ='{prior_occ}']").click()
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == ""
 
 
 def _setup_distinct_peer_parcel_assemblage(page: Any, atlas_base_url: str) -> dict[str, Any]:
@@ -964,7 +996,8 @@ def _setup_distinct_peer_parcel_assemblage(page: Any, atlas_base_url: str) -> di
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
     return env
 
 
@@ -972,7 +1005,7 @@ def test_multicycle_distinct_peer_parcel_year_edit_sync(
     guarded_page: Any,
     atlas_base_url: str,
 ) -> None:
-    """Editing #r-year on a Cycle 2 assemblage whose older Cycle 1 filing has a distinct
+    """Editing #wb-year on a Cycle 2 assemblage whose older Cycle 1 filing has a distinct
     canonical parcelId must update BOTH parcel rows without snapping Cycle 1 back to its stale
     cloud year_built."""
     page = guarded_page
@@ -981,8 +1014,8 @@ def test_multicycle_distinct_peer_parcel_year_edit_sync(
     saved_parcel_patches = env["saved_parcel_patches"]
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1923")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1923")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,

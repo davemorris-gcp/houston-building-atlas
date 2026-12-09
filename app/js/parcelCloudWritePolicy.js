@@ -24,11 +24,11 @@ import {
   PROTECTION_LEVEL_RANKS,
   resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261208a";
+} from "./parcelMonitoringModel.js?v=20261208b";
 import {
   isUncheckedDesignation,
   resolveParcelDesignationState,
-} from "./parcelDesignationPolicy.js?v=20261208a";
+} from "./parcelDesignationPolicy.js?v=20261208b";
 import {
   extractStandingYear,
   extractStandingYearOrDecade,
@@ -36,7 +36,7 @@ import {
   isReviewYearCleared,
   isWatchPropertyYearCleared,
   normalizeNonZeroYearText,
-} from "./yearBuiltStateHelpers.js?v=20261208a";
+} from "./yearBuiltStateHelpers.js?v=20261208b";
 import {
   asPlainObject,
   canReuseWatchlistMetadataForAgenda,
@@ -52,7 +52,7 @@ import {
   resolveWatchPropParcelId,
   resolveWatchlistMemberHcads,
   resolveWatchlistSpatialAreaInputs,
-} from "./parcelIdentityPolicy.js?v=20261208a";
+} from "./parcelIdentityPolicy.js?v=20261208b";
 
 /**
  * Resolve orthogonal cloud/campus member HCADs and standing construction-year primitives for
@@ -551,6 +551,7 @@ export function resolveSafeParcelCloudWriteFields({
   areasById = null,
   campusIndex = null,
   includeBuildingName = true,
+  actorRole = "staff",
   extraPatch = null,
 } = {}) {
   assertValidCloudYearPolicy(yearPolicy);
@@ -607,12 +608,15 @@ export function resolveSafeParcelCloudWriteFields({
   // Omit fallback threat_stage when !rawCloud so unhydrated decision edits cannot downgrade a live
   // higher server threat_stage (e.g. Stage 5 demolition); server merges initialize brand-new Agenda
   // rows to Stage 3 when latest_app_no is present while preserving live rows intact.
-  const safeThreatStage = rawCloud ? threatStage : undefined;
-  const candidateDesigFields = isShared
-    ? {}
-    : formatNormalizedCloudDesignationFields(assessment?.parcel);
+  // Never auto-inject Staff-only parcel metaCols (threat_stage, designation_summary,
+  // protection_level) when actorRole === "screener", matching Code.cjs Version 13 allowlists.
+  const isScreenerRole = sanitizeMonitoringText(actorRole).toLowerCase() === "screener";
+  const safeThreatStage = !isScreenerRole && rawCloud ? threatStage : undefined;
+  const candidateDesigFields =
+    isShared || isScreenerRole ? {} : formatNormalizedCloudDesignationFields(assessment?.parcel);
   const safeDesigFields =
-    !isShared && !rawCloud && !designationEdited && !candidateDesigFields.designation_summary
+    isScreenerRole ||
+    (!isShared && !rawCloud && !designationEdited && !candidateDesigFields.designation_summary)
       ? {}
       : candidateDesigFields;
   let safeAreaFields = {};
@@ -788,12 +792,19 @@ export function planParcelAssessmentCommit({
   const nextDerivedTier = mergedParcel ? deriveLegacyTierFromParcel(mergedParcel) : "";
   const prevTier = review?.tier || "";
   const wasConfirmed = review?.tierConfirmed === true;
+  const isExplicitResetToUnreviewed = Boolean(
+    touchesTierFields &&
+      !nextDerivedTier &&
+      mergedParcel?.review_status === "not_reviewed" &&
+      !mergedParcel?.significance_level &&
+      !mergedParcel?.outcome
+  );
   const shouldUpdateAgendaTier = Boolean(
     platItem &&
       review &&
       !isSharedUnhydrated &&
-      nextDerivedTier &&
-      (touchesTierFields || !prevTier || review.derivedFromParcel)
+      (isExplicitResetToUnreviewed ||
+        (nextDerivedTier && (touchesTierFields || !prevTier || review.derivedFromParcel)))
   );
   const isStaff = actorRole === "staff";
   const outcome = mergedParcel?.outcome || "";
@@ -803,7 +814,7 @@ export function planParcelAssessmentCommit({
 
   return {
     shouldBackfillThreatStage: Boolean(
-      !isSharedUnhydrated && isParcelHydrated && !callerProvidedThreatStage
+      isStaff && !isSharedUnhydrated && isParcelHydrated && !callerProvidedThreatStage
     ),
     shouldRecordPendingThreatStage: Boolean(
       !isSharedUnhydrated && !isParcelHydrated && callerProvidedThreatStage

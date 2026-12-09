@@ -2848,9 +2848,10 @@ def test_post_review_cross_language_parity_and_activity_sanitization(tmp_path: P
 
     # 1. Constant cardinality & membership parity across schema.py and fetch_plat_and_watchlist.py
     assert tuple(schema.PLAT_CARRY_FORWARD_REVIEW_FIELDS) == fpw.CARRY_FORWARD_REVIEW_FIELDS
-    assert len(schema.PLAT_CARRY_FORWARD_REVIEW_FIELDS) == 9
+    assert len(schema.PLAT_CARRY_FORWARD_REVIEW_FIELDS) == 10
     assert "sources" in schema.PLAT_CARRY_FORWARD_REVIEW_FIELDS
     assert "followup" in schema.PLAT_CARRY_FORWARD_REVIEW_FIELDS
+    assert "waitingState" in schema.PLAT_CARRY_FORWARD_REVIEW_FIELDS
     assert set(schema.WATCHLIST_TRACKER_STATUSES) == fpw.WATCHLIST_TRACKER_STATUSES
     assert len(fpw.WATCHLIST_TRACKER_STATUSES) == 8
     assert fpw.WATCHLIST_ALL_VALID_STATUSES == (
@@ -4665,3 +4666,43 @@ def test_demolished_backup_override_merge_dshs_backoff_and_tdlr_timeouts(
     detail_tos = [to for u, to in seen_timeouts if "/TABS/Search/Project/" in u]
     assert search_tos and min(search_tos) >= 25
     assert detail_tos and min(detail_tos) >= 20
+
+
+def test_phase0_binding_hd_factual_vacancy_preservation_and_carry_forward_waiting_state() -> None:
+    """IT-4 & UT-1: Binding Historic District vacant lot (1807 Crockett St) preserves confirmedVacant=True
+    and emits neutral vacant_binding_hd suggestion without auto-closing, matching JS 1:1."""
+    assert "waitingState" in fpw.CARRY_FORWARD_REVIEW_FIELDS
+
+    crockett_res = fpw.resolve_multi_parcel_building_tier(
+        [
+            {
+                "hcad": "0180700000001",
+                "year_built": 0,
+                "all_years": [],
+                "confirmedVacant": True,
+                "designations": ["City historic district (High First Ward Historic District)"],
+            }
+        ],
+        flags=["replat"],
+        super_n="WASHINGTON AVENUE COALITION / MEMORIAL PARK",
+    )
+    assert crockett_res["confirmedVacant"] is True
+    assert crockett_res["unscreenedSuggestion"]["suggestionKind"] == "vacant_binding_hd"
+    assert crockett_res["suggestedTier"] != "4"
+
+    winton_res = fpw.resolve_multi_parcel_building_tier(
+        [
+            {
+                "hcad": "0665300000001",
+                "year_built": 0,
+                "all_years": [],
+                "confirmedVacant": True,
+                "designations": [],
+            }
+        ],
+        flags=["replat"],
+        super_n="SUNNYSIDE",
+    )
+    assert winton_res["confirmedVacant"] is True
+    assert winton_res["unscreenedSuggestion"]["suggestionKind"] == "closed_vacant"
+

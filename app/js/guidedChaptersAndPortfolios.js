@@ -8,16 +8,16 @@ import {
   VALID_PORTFOLIO_KINDS,
   normalizePortfolioKind,
   normalizePortfolioQuery,
-} from "./filterStore.js?v=20261208a";
+} from "./filterStore.js?v=20261208b";
 import {
   OWNERSHIP_TIER_ITEMS,
   resolveEffectiveOwnershipTier,
   resolveOwnershipTierColor,
-} from "./palettes.js?v=20261208a";
+} from "./palettes.js?v=20261208b";
 import {
   buildTxComptrollerSearchUrl,
   buildHarrisCountyClerkRpUrl,
-} from "./urlValidators.js?v=20261208a";
+} from "./urlValidators.js?v=20261208b";
 import {
   decodeCompactMechanicsLiens,
   decodeCompactOwnerHistory,
@@ -27,7 +27,7 @@ import {
   isEntityOrTrustOwnerName,
   isPlaceholderOwnerName,
   parseCompactDeedWireEntries,
-} from "./clerkSearchHelpers.js?v=20261208a";
+} from "./clerkSearchHelpers.js?v=20261208b";
 
 export { VALID_PORTFOLIO_KINDS, normalizePortfolioKind, normalizePortfolioQuery };
 

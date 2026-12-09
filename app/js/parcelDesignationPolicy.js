@@ -13,13 +13,15 @@
 
 import {
   DESIGNATION_PATTERNS,
+  PLACEHOLDER_DESIGNATION_RE,
   PROTECTION_LEVEL_RANKS,
   classifyProtectionLevel,
   isBindingHistoricDistrictText,
   parseDelimitedList,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261208a";
+} from "./parcelMonitoringModel.js?v=20261208b";
 
+export { PLACEHOLDER_DESIGNATION_RE };
 export const UNCHECKED_DESIGNATION = "Not checked yet";
 export const EXPLICIT_NONE_DESIGNATION = "None found";
 
@@ -108,12 +110,7 @@ export function normalizeHumanWatchlistDesignationInput(rawVal = "") {
  */
 export function isPlaceholderDesignation(rawVal = "") {
   const clean = sanitizeMonitoringText(rawVal);
-  return Boolean(
-    clean &&
-      (UNCHECKED_DESIGNATION_RE.test(clean) ||
-        EXPLICIT_NONE_DESIGNATION_RE.test(clean) ||
-        LEGACY_BARE_NONE_RE.test(clean))
-  );
+  return Boolean(clean && PLACEHOLDER_DESIGNATION_RE.test(clean));
 }
 
 export function hasBindingDistrictDesignation(designation = "", historicDistrict = "") {

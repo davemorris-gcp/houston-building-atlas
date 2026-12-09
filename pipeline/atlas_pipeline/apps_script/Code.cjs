@@ -1,5 +1,9 @@
 var DQUOTE_ = String.fromCharCode(34);
 var SQUOTE_ = String.fromCharCode(39);
+// Apps Script Version 13: Phase 0 unified screening, explicit Screener RBAC allowlists, and Watchlist rollback.
+var APPS_SCRIPT_VERSION_ = '13';
+var SAFE_SHEET_CELL_CHAR_LIMIT_ = 48000;
+var MAX_SHEET_CELL_CHAR_LIMIT_ = 48500;
 
 var TABLE_REGISTRY_ = {
   Areas: {
@@ -24,7 +28,9 @@ var TABLE_REGISTRY_ = {
       'significance_basis', 'contributing_status', 'contributing_override',
       'integrity', 'protection_level', 'designation_summary', 'threat_stage',
       'signal_flags', 'advocacy_status', 'outcome', 'attention_level',
-      'attention_override', 'watch_property_id', 'added_at', 'updated_by', 'updated_at'
+      'attention_override', 'watch_property_id', 'added_at', 'updated_by', 'updated_at',
+      'recommended_outcome', 'threat_categories', 'no_historic_impact',
+      'building_summary', 'designation_note', 'waiting_state_json'
     ]
   },
   Decisions: {
@@ -36,7 +42,9 @@ var TABLE_REGISTRY_ = {
       'actor_role', 'review_status', 'recommended_significance', 'significance_level',
       'significance_basis', 'contributing_override', 'integrity', 'standing_status',
       'advocacy_status', 'outcome', 'attention_override', 'screening_notes',
-      'story_check_json', 'atlas_writeback_summary', 'decided_by', 'decided_at', 'history_json'
+      'story_check_json', 'atlas_writeback_summary', 'decided_by', 'decided_at', 'history_json',
+      'recommended_outcome', 'threat_categories', 'no_historic_impact',
+      'building_summary', 'designation_note', 'waiting_state_json'
     ]
   },
   Events: {
@@ -91,21 +99,87 @@ var PIPELINE_MACHINE_PARCEL_COLS_ = {
   signal_flags: true, contributing_status: true, attention_level: true, updated_at: true
 };
 
-var STAFF_ONLY_DECISION_COLS_ = {
-  significance_level: true, contributing_override: true, advocacy_status: true,
-  outcome: true, attention_override: true, atlas_writeback_summary: true
+var SCREENER_WRITABLE_DECISION_COLS_ = {
+  review_status: true, recommended_significance: true, recommended_outcome: true,
+  significance_basis: true, integrity: true, standing_status: true,
+  threat_categories: true, no_historic_impact: true, building_summary: true,
+  screening_notes: true, story_check_json: true, waiting_state_json: true,
+  latest_app_no: true, latest_cycle_key: true
 };
 
-var STAFF_ONLY_WATCHLIST_DOSSIER_KEYS_ = [
-  'significanceLevel', 'significance_level', 'advocacyStatus', 'advocacy_status',
-  'outcome', 'attentionOverride', 'attention_override', 'attentionLevel', 'attention_level',
-  'contributingOverride', 'contributing_override', 'graduateToLost',
-  'tier', 'trackerStatus', 'removedFromWatchlist', 'removalReason'
+var STAFF_ONLY_DECISION_COLS_ = {
+  significance_level: true, contributing_override: true, advocacy_status: true,
+  outcome: true, attention_override: true, atlas_writeback_summary: true,
+  designation_note: true
+};
+
+var SCREENER_WRITABLE_PARCEL_META_COLS_ = {
+  hcad_num: true, related_hcads: true, primary_address: true,
+  building_name: true, year_built: true, hcad_year_built: true, subdivision_name: true
+};
+
+var BUILDING_SUMMARY_MAX_CHARS_ = 4000;
+var DESIGNATION_NOTE_MAX_CHARS_ = 2000;
+
+var STAFF_ONLY_PARCEL_META_COLS_ = {
+  campus_group_id: true, perimeter_addresses: true, owner_of_record: true,
+  land_use_class: true, protection_level: true, designation_summary: true,
+  threat_stage: true, signal_flags: true, watch_property_id: true
+};
+
+var SCREENER_ALLOWED_ROUTING_PATCH_KEYS_ = {
+  parcel_id: true, replace_parcel_id: true, area_ids: true, replace_area_ids: true,
+  super_neighborhood: true, neighborhood: true, next_hearing_date_cst: true
+};
+
+var RECOMMENDED_OUTCOMES_ = {
+  '': true, act: true, watch: true, record: true,
+  closed_not_relevant: true, closed_lost: true
+};
+
+var VALID_THREAT_CATEGORY_KEYS_ = {
+  building_threatened: true, lot_split: true, context_impact: true, variance_dpv: true
+};
+
+var THREAT_CATEGORY_LEGACY_ALIASES_ = {
+  'significant building threatened': 'building_threatened',
+  'building threatened': 'building_threatened',
+  'lot split / subdividing historic lot': 'lot_split',
+  'lot split': 'lot_split',
+  'neighborhood / district context impact': 'context_impact',
+  'context impact': 'context_impact',
+  'institutional / cultural site': 'context_impact',
+  'setback / walkable realm variance': 'variance_dpv',
+  'variance / dpv': 'variance_dpv'
+};
+
+var STAFF_ONLY_WATCHLIST_FIELD_SPECS_ = [
+  { keys: ['parcelId', 'parcel_id'], rowCol: 'parcel_id', type: 'string' },
+  { keys: ['campusGroupId', 'campus_group_id'], rowCol: '', type: 'string' },
+  { keys: ['significanceLevel', 'significance_level'], rowCol: '', type: 'string' },
+  { keys: ['advocacyStatus', 'advocacy_status'], rowCol: 'advocacy_status', type: 'string' },
+  { keys: ['outcome'], rowCol: 'outcome', type: 'string' },
+  { keys: ['attentionOverride', 'attention_override'], rowCol: '', type: 'string' },
+  { keys: ['attentionLevel', 'attention_level'], rowCol: 'attention_level', type: 'string' },
+  { keys: ['contributingOverride', 'contributing_override'], rowCol: '', type: 'string' },
+  { keys: ['graduateToLost'], rowCol: '', type: 'boolean' },
+  { keys: ['tier'], rowCol: '', type: 'string' },
+  { keys: ['tierConfirmed'], rowCol: '', type: 'boolean' },
+  { keys: ['trackerStatus'], rowCol: '', type: 'string' },
+  { keys: ['archivedAt'], rowCol: '', type: 'string' },
+  { keys: ['removedFromWatchlist'], rowCol: '', type: 'boolean' },
+  { keys: ['removalReason'], rowCol: '', type: 'string' }
 ];
 
 var TERMINAL_OUTCOMES_ = {
   lost: true, lost_before_review: true, not_relevant: true,
   saved: true, moved: true, no_longer_threatened: true
+};
+
+var WATCHLIST_TOMBSTONE_STATUSES_ = {
+  'Removed from Watchlist': true,
+  'Removed (Tier 3)': true,
+  'Removed (Tier 4)': true
 };
 
 var PRIORITY_AREA_SEEDS_ = [
@@ -118,7 +192,8 @@ var PRIORITY_AREA_SEEDS_ = [
 
 var ALLOWED_PREF_KEYS_ = {
   actStream: true, actGroupBy: true, lastMode: true, cycleViewMode: true,
-  reviewerName: true, inspectorWide: true, ecosystemTheme: true, actRange: true
+  reviewerName: true, inspectorWide: true, ecosystemTheme: true, actRange: true,
+  hideStaffNotes: true
 };
 
 function sanitizeDashesServer_(val) {
@@ -129,10 +204,22 @@ function sanitizeDashesServer_(val) {
     .replace(/\u2013/g, '-');
 }
 
-function sanitizeSheetFormulaPrefix_(val) {
+function parseMonitoringBoolServer_(val) {
+  return val === true || String(val === null || val === undefined ? '' : val).trim().toLowerCase() === 'true';
+}
+
+function hasExplicitMonitoringBoolServer_(val) {
+  if (val === true || val === false) return true;
+  var low = String(val === null || val === undefined ? '' : val).trim().toLowerCase();
+  return low === 'true' || low === 'false';
+}
+
+function sanitizeSheetFormulaPrefix_(val, preserveNewlines) {
   var s = sanitizeDashesServer_(val)
-    .replace(/[\r\n\t]+/g, ' ')
-    .trim();
+    .replace(/\r\n?/g, '\n');
+  s = preserveNewlines
+    ? s.replace(/\t+/g, ' ').trim()
+    : s.replace(/[\n\t]+/g, ' ').trim();
   if (s && /^[=+\-@']/.test(s)) return SQUOTE_ + s.replace(/^'+/, '');
   return s;
 }
@@ -423,9 +510,11 @@ function formatCellForHeader_(colName, rawVal) {
     var padded = normalizeHcadKeyServer_(s);
     return /^\d{13}$/.test(padded) ? (SQUOTE_ + padded) : sanitizeSheetFormulaPrefix_(padded);
   }
-  var clean = sanitizeSheetFormulaPrefix_(s);
-  if (clean.length > 48500) {
-    clean = clean.slice(0, 48500);
+  var multilineCol = colName === 'screening_notes' || colName === 'building_summary' ||
+    colName === 'strategy_notes' || colName === 'owner_relationship_notes' || colName === 'notes';
+  var clean = sanitizeSheetFormulaPrefix_(s, multilineCol);
+  if (clean.length > MAX_SHEET_CELL_CHAR_LIMIT_) {
+    clean = clean.slice(0, MAX_SHEET_CELL_CHAR_LIMIT_);
   }
   return clean;
 }
@@ -847,6 +936,78 @@ function resolveUserRoleEntry_(ss, email) {
   return null;
 }
 
+function normalizeThreatCategoryKeysServer_(rawVal) {
+  var list = Array.isArray(rawVal) ? rawVal : parseDelimitedListServer_(rawVal);
+  var out = [];
+  for (var i = 0; i < list.length; i++) {
+    var parts = parseDelimitedListServer_(list[i]);
+    for (var j = 0; j < parts.length; j++) {
+      var low = String(parts[j] || '').trim().toLowerCase();
+      var mapped = VALID_THREAT_CATEGORY_KEYS_[low]
+        ? low
+        : (Object.prototype.hasOwnProperty.call(THREAT_CATEGORY_LEGACY_ALIASES_, low)
+          ? THREAT_CATEGORY_LEGACY_ALIASES_[low]
+          : '');
+      if (mapped && out.indexOf(mapped) === -1) out.push(mapped);
+    }
+  }
+  return out;
+}
+
+function normalizeWaitingStateJsonServer_(rawVal) {
+  if (!rawVal) return '';
+  var obj = rawVal;
+  if (typeof rawVal === 'string') {
+    var trimmed = sanitizeDashesServer_(rawVal).trim();
+    if (!trimmed) return '';
+    try { obj = JSON.parse(trimmed); } catch (_we) { return ''; }
+  }
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return '';
+  if (!obj.waitingForDocs) return '';
+  var snap = (obj.waitingDocSnapshot && typeof obj.waitingDocSnapshot === 'object') ? obj.waitingDocSnapshot : {};
+  var outObj = {
+    waitingForDocs: true,
+    waitingSinceIso: sanitizeDashesServer_(obj.waitingSinceIso || '').trim(),
+    waitingDocSnapshot: {
+      hasPlatPdf: Boolean(snap.hasPlatPdf),
+      hasNoticePdf: Boolean(snap.hasNoticePdf)
+    }
+  };
+  var heldCycle = sanitizeDashesServer_(obj.heldCycleKey || '').trim();
+  var heldApp = sanitizeDashesServer_(obj.heldAppNo || '').trim();
+  if (heldCycle) outObj.heldCycleKey = heldCycle;
+  if (heldApp) outObj.heldAppNo = heldApp;
+  return JSON.stringify(outObj);
+}
+
+function deleteTableRowByPrimaryKey_(ss, spec, targetPk) {
+  if (!ss || !spec || !targetPk) return { deleted: false };
+  var sheet = ss.getSheetByName(spec.sheetName);
+  if (!sheet || typeof sheet.getDataRange !== 'function') return { deleted: false };
+  var vals = sheet.getDataRange().getValues();
+  if (!vals || vals.length < 2) return { deleted: false };
+  var hdr = vals[0].map(function(h) { return String(h || '').trim(); });
+  var pkIdx = hdr.indexOf(spec.primaryKey);
+  if (pkIdx === -1) return { deleted: false };
+  var cleanTarget = String(targetPk).trim();
+  for (var r = vals.length - 1; r >= 1; r--) {
+    var rowPk = stripLeadingSheetTick_(vals[r][pkIdx]).trim();
+    if (rowPk === cleanTarget) {
+      if (typeof sheet.deleteRow === 'function') {
+        sheet.deleteRow(r + 1);
+      } else {
+        var remaining = vals.slice(0, r).concat(vals.slice(r + 1));
+        sheet.clearContents();
+        if (remaining.length) {
+          sheet.getRange(1, 1, remaining.length, hdr.length).setValues(remaining);
+        }
+      }
+      return { deleted: true };
+    }
+  }
+  return { deleted: false };
+}
+
 function buildAllowedActionsForActor_(actorType) {
   if (actorType === 'pipeline') {
     return {
@@ -873,6 +1034,7 @@ function buildAllowedActionsForActor_(actorType) {
       pull_monitoring_state: true,
       upsert_parcel_decision: true,
       upsert_watchlist_dossier: true,
+      rollback_watchlist_dossier: true,
       upsert_staff_only: true,
       list_pending_submissions: true,
       list_pending_moderation: true,
@@ -2070,15 +2232,10 @@ function handlePullMonitoringStateAction_(ctx) {
   return createJsonResponse_(env, respBody);
 }
 
-function handleUpsertParcelDecisionAction_(ctx) {
-  var env = ctx.env;
-  var ss = ctx.ss;
-  var payload = ctx.payload;
-  var decAuth = ctx.auth;
-  var patch = payload.patch || payload.decision || {};
+function validateParcelDecisionRbac_(env, isStaffActor, payload, patch) {
   for (var sc in STAFF_ONLY_DECISION_COLS_) {
     if (Object.prototype.hasOwnProperty.call(STAFF_ONLY_DECISION_COLS_, sc) &&
-        patch[sc] !== undefined && decAuth.actorType !== 'staff') {
+        patch[sc] !== undefined && !isStaffActor) {
       return createJsonResponse_(env, {
         ok: false,
         authorized: false,
@@ -2087,6 +2244,151 @@ function handleUpsertParcelDecisionAction_(ctx) {
       });
     }
   }
+  if (!isStaffActor) {
+    if (payload.campus_group_id !== undefined && String(payload.campus_group_id).trim() !== '') {
+      return createJsonResponse_(env, {
+        ok: false,
+        authorized: false,
+        forbiddenField: 'campus_group_id',
+        error: 'Screener role cannot modify staff-only parcel field: campus_group_id'
+      });
+    }
+    for (var smc in STAFF_ONLY_PARCEL_META_COLS_) {
+      if (Object.prototype.hasOwnProperty.call(STAFF_ONLY_PARCEL_META_COLS_, smc) &&
+          patch[smc] !== undefined) {
+        return createJsonResponse_(env, {
+          ok: false,
+          authorized: false,
+          forbiddenField: smc,
+          error: 'Screener role cannot modify staff-only parcel field: ' + smc
+        });
+      }
+    }
+    for (var pk in patch) {
+      if (!Object.prototype.hasOwnProperty.call(patch, pk) || patch[pk] === undefined) continue;
+      if (!SCREENER_WRITABLE_DECISION_COLS_[pk] &&
+          !SCREENER_WRITABLE_PARCEL_META_COLS_[pk] &&
+          !SCREENER_ALLOWED_ROUTING_PATCH_KEYS_[pk]) {
+        return createJsonResponse_(env, {
+          ok: false,
+          authorized: false,
+          forbiddenField: pk,
+          error: 'Screener role is not allowed to write field: ' + pk
+        });
+      }
+    }
+  }
+  if (patch.recommended_outcome !== undefined) {
+    var recOutCheck = sanitizeDashesServer_(patch.recommended_outcome).trim().toLowerCase();
+    if (!RECOMMENDED_OUTCOMES_[recOutCheck]) {
+      return createJsonResponse_(env, {
+        ok: false,
+        error: 'Invalid recommended_outcome value: ' + String(patch.recommended_outcome)
+      });
+    }
+  }
+  return null;
+}
+
+function findExistingParcelAndDecision_(ss, parcelId, rawLookupPid) {
+  var existingParcels = readTableObjects_(ss, TABLE_REGISTRY_.Parcels);
+  var existingDecisions = readTableObjects_(ss, TABLE_REGISTRY_.Decisions);
+  var curParcel = null;
+  var fallbackParcel = null;
+  for (var pi = 0; pi < existingParcels.length; pi++) {
+    var exPid = normalizeParcelIdServer_(existingParcels[pi].parcel_id, existingParcels[pi].campus_group_id);
+    var exRawPid = normalizeParcelIdServer_(existingParcels[pi].parcel_id, '');
+    if (exPid === parcelId) {
+      curParcel = existingParcels[pi];
+      break;
+    }
+    if (!fallbackParcel && rawLookupPid && (exPid === rawLookupPid || exRawPid === rawLookupPid)) {
+      fallbackParcel = existingParcels[pi];
+    }
+  }
+  if (!curParcel) curParcel = fallbackParcel;
+
+  var decId = 'DEC:' + parcelId;
+  var curDec = null;
+  var fallbackDec = null;
+  for (var dci = 0; dci < existingDecisions.length; dci++) {
+    var exDecRow = existingDecisions[dci];
+    var exDecPid = normalizeParcelIdServer_(exDecRow.parcel_id, '');
+    if (exDecRow.decision_id === decId || exDecPid === parcelId) {
+      curDec = exDecRow;
+      break;
+    }
+    if (!fallbackDec && rawLookupPid && (exDecRow.decision_id === ('DEC:' + rawLookupPid) || exDecPid === rawLookupPid)) {
+      fallbackDec = exDecRow;
+    }
+  }
+  if (!curDec) curDec = fallbackDec;
+  return { decId: decId, curParcel: curParcel, curDec: curDec };
+}
+
+function validateScreenerCampusGuard_(env, isStaffActor, parcelId, explicitReplacePid, curParcel, curDec) {
+  if (isStaffActor) return null;
+  var curCanonicalPid = curParcel
+    ? normalizeParcelIdServer_(curParcel.parcel_id, curParcel.campus_group_id)
+    : '';
+  var curDecPid = curDec ? normalizeParcelIdServer_(curDec.parcel_id, '') : '';
+  var touchesCampus =
+    parcelId.indexOf('CAMPUS:') === 0 ||
+    explicitReplacePid.indexOf('CAMPUS:') === 0 ||
+    curCanonicalPid.indexOf('CAMPUS:') === 0 ||
+    curDecPid.indexOf('CAMPUS:') === 0;
+  if (touchesCampus && (
+      !curParcel ||
+      curCanonicalPid !== parcelId ||
+      (explicitReplacePid && explicitReplacePid !== parcelId) ||
+      (curDecPid && curDecPid !== parcelId))) {
+    return createJsonResponse_(env, {
+      ok: false,
+      authorized: false,
+      forbiddenField: 'campus_group_id',
+      error: 'Screener role cannot create, dismantle, or re-key CAMPUS parcel assemblages.'
+    });
+  }
+  return null;
+}
+
+function pickMergedDecisionField_(patchObj, baseD, baseP, key, fallback) {
+  if (patchObj && patchObj[key] !== undefined && patchObj[key] !== null) {
+    return patchObj[key];
+  }
+  if (baseD && baseD[key] !== undefined && baseD[key] !== null && String(baseD[key]).trim() !== '') {
+    return baseD[key];
+  }
+  if (baseP && baseP[key] !== undefined && baseP[key] !== null && String(baseP[key]).trim() !== '') {
+    return baseP[key];
+  }
+  return fallback !== undefined ? fallback : '';
+}
+
+function pickMergedBoolField_(patchObj, baseD, baseP, key) {
+  if (patchObj && patchObj[key] !== undefined && patchObj[key] !== null) {
+    return parseMonitoringBoolServer_(patchObj[key]);
+  }
+  if (baseD && hasExplicitMonitoringBoolServer_(baseD[key])) {
+    return parseMonitoringBoolServer_(baseD[key]);
+  }
+  return parseMonitoringBoolServer_(baseP && baseP[key]);
+}
+
+function handleUpsertParcelDecisionAction_(ctx) {
+  var env = ctx.env;
+  var ss = ctx.ss;
+  var payload = ctx.payload;
+  var decAuth = ctx.auth;
+  var patch = payload.patch || payload.decision || {};
+  var isStaffActor = decAuth.actorType === 'staff';
+  var rbacErr = validateParcelDecisionRbac_(env, isStaffActor, payload, patch);
+  if (rbacErr) return rbacErr;
+
+  var explicitReplacePid = normalizeParcelIdServer_(
+    patch.replace_parcel_id || payload.replace_parcel_id || '',
+    ''
+  );
   var rawLookupPid = normalizeParcelIdServer_(
     patch.replace_parcel_id || payload.replace_parcel_id || patch.parcel_id || payload.parcel_id || '',
     ''
@@ -2102,27 +2404,13 @@ function handleUpsertParcelDecisionAction_(ctx) {
   var areasMap = Object.create(null);
   for (var ai = 0; ai < areasList.length; ai++) areasMap[areasList[ai].area_id] = areasList[ai];
 
-  var existingParcels = readTableObjects_(ss, TABLE_REGISTRY_.Parcels);
-  var existingDecisions = readTableObjects_(ss, TABLE_REGISTRY_.Decisions);
-  var curParcel = null;
-  var curDec = null;
-  for (var pi = 0; pi < existingParcels.length; pi++) {
-    var exPid = normalizeParcelIdServer_(existingParcels[pi].parcel_id, existingParcels[pi].campus_group_id);
-    var exRawPid = normalizeParcelIdServer_(existingParcels[pi].parcel_id, '');
-    if (exPid === parcelId || (rawLookupPid && (exPid === rawLookupPid || exRawPid === rawLookupPid))) {
-      curParcel = existingParcels[pi];
-      break;
-    }
-  }
-  var decId = 'DEC:' + parcelId;
-  for (var dci = 0; dci < existingDecisions.length; dci++) {
-    var exDecRow = existingDecisions[dci];
-    var exDecPid = normalizeParcelIdServer_(exDecRow.parcel_id, '');
-    if (exDecRow.decision_id === decId || exDecPid === parcelId || (rawLookupPid && (exDecRow.decision_id === ('DEC:' + rawLookupPid) || exDecPid === rawLookupPid))) {
-      curDec = exDecRow;
-      break;
-    }
-  }
+  var foundRows = findExistingParcelAndDecision_(ss, parcelId, rawLookupPid);
+  var decId = foundRows.decId;
+  var curParcel = foundRows.curParcel;
+  var curDec = foundRows.curDec;
+
+  var campusErr = validateScreenerCampusGuard_(env, isStaffActor, parcelId, explicitReplacePid, curParcel, curDec);
+  if (campusErr) return campusErr;
 
   var expUpd = String(payload.expected_updated_at || '').trim();
   if (expUpd && curDec && curDec.decided_at && expUpd !== String(curDec.decided_at).trim()) {
@@ -2138,34 +2426,62 @@ function handleUpsertParcelDecisionAction_(ctx) {
   var nowIso = nextMonotonicIsoServer_(env, curDec && curDec.decided_at);
   var baseP = curParcel || { parcel_id: parcelId, added_at: nowIso };
   var baseD = curDec || { decision_id: decId, parcel_id: parcelId };
-  var actorLabel = decAuth.displayLabel || (decAuth.actorType === 'staff' ? 'Preservation Staff' : 'Screener');
+  var staffPatch = isStaffActor ? patch : null;
+  var actorLabel = decAuth.displayLabel || (isStaffActor ? 'Preservation Staff' : 'Screener');
   var normBasis = Array.isArray(patch.significance_basis)
     ? patch.significance_basis.join('; ')
-    : (patch.significance_basis !== undefined ? patch.significance_basis : (baseD.significance_basis || baseP.significance_basis || ''));
+    : pickMergedDecisionField_(patch, baseD, baseP, 'significance_basis', '');
+  var nextNoHistoricImpact = pickMergedBoolField_(patch, baseD, baseP, 'no_historic_impact');
+  var nextThreatCategories = nextNoHistoricImpact
+    ? ''
+    : normalizeThreatCategoryKeysServer_(
+        pickMergedDecisionField_(patch, baseD, baseP, 'threat_categories', '')
+      ).join('; ');
+  var nextBuildingSummary = sanitizeDashesServer_(
+    pickMergedDecisionField_(patch, baseD, baseP, 'building_summary', '')
+  ).trim().slice(0, BUILDING_SUMMARY_MAX_CHARS_);
+  var nextDesignationNote = sanitizeDashesServer_(
+    pickMergedDecisionField_(staffPatch, baseD, baseP, 'designation_note', '')
+  ).trim().slice(0, DESIGNATION_NOTE_MAX_CHARS_);
+  var nextWaitingStateJson = normalizeWaitingStateJsonServer_(
+    pickMergedDecisionField_(patch, baseD, baseP, 'waiting_state_json', '')
+  );
+  var rawNextRecOut = sanitizeDashesServer_(
+    pickMergedDecisionField_(patch, baseD, baseP, 'recommended_outcome', '')
+  ).trim().toLowerCase();
+  var nextRecOutcome = RECOMMENDED_OUTCOMES_[rawNextRecOut] ? rawNextRecOut : '';
 
   var nextDec = {
     decision_id: decId,
     parcel_id: parcelId,
-    hcad_num: patch.hcad_num !== undefined ? patch.hcad_num : (baseD.hcad_num || baseP.hcad_num || ''),
-    latest_app_no: patch.latest_app_no !== undefined ? patch.latest_app_no : (baseD.latest_app_no || ''),
-    latest_cycle_key: patch.latest_cycle_key !== undefined ? patch.latest_cycle_key : (baseD.latest_cycle_key || ''),
+    hcad_num: normalizeHcadKeyServer_(pickMergedDecisionField_(patch, baseD, baseP, 'hcad_num', '')),
+    latest_app_no: pickMergedDecisionField_(patch, baseD, null, 'latest_app_no', ''),
+    latest_cycle_key: pickMergedDecisionField_(patch, baseD, null, 'latest_cycle_key', ''),
     actor_role: decAuth.actorType,
-    review_status: patch.review_status !== undefined ? patch.review_status : (baseD.review_status || baseP.review_status || 'not_reviewed'),
-    recommended_significance: patch.recommended_significance !== undefined ? patch.recommended_significance : (baseD.recommended_significance || baseP.recommended_significance || ''),
-    significance_level: (decAuth.actorType === 'staff' && patch.significance_level !== undefined) ? patch.significance_level : (baseD.significance_level || baseP.significance_level || ''),
+    review_status: pickMergedDecisionField_(patch, baseD, baseP, 'review_status', 'not_reviewed'),
+    recommended_significance: pickMergedDecisionField_(patch, baseD, baseP, 'recommended_significance', ''),
+    significance_level: pickMergedDecisionField_(staffPatch, baseD, baseP, 'significance_level', ''),
     significance_basis: normBasis,
-    contributing_override: (decAuth.actorType === 'staff' && patch.contributing_override !== undefined) ? patch.contributing_override : (baseD.contributing_override || baseP.contributing_override || ''),
-    integrity: patch.integrity !== undefined ? patch.integrity : (baseD.integrity || baseP.integrity || ''),
-    standing_status: patch.standing_status !== undefined ? patch.standing_status : (baseD.standing_status || ''),
-    advocacy_status: (decAuth.actorType === 'staff' && patch.advocacy_status !== undefined) ? patch.advocacy_status : (baseD.advocacy_status || baseP.advocacy_status || 'monitoring'),
-    outcome: (decAuth.actorType === 'staff' && patch.outcome !== undefined) ? patch.outcome : (baseD.outcome || baseP.outcome || ''),
-    attention_override: (decAuth.actorType === 'staff' && patch.attention_override !== undefined) ? patch.attention_override : (baseD.attention_override || baseP.attention_override || ''),
-    screening_notes: patch.screening_notes !== undefined ? patch.screening_notes : (baseD.screening_notes || ''),
-    story_check_json: typeof patch.story_check_json === 'object' && patch.story_check_json !== null ? JSON.stringify(patch.story_check_json) : (patch.story_check_json !== undefined ? patch.story_check_json : (baseD.story_check_json || '')),
-    atlas_writeback_summary: (decAuth.actorType === 'staff' && patch.atlas_writeback_summary !== undefined) ? patch.atlas_writeback_summary : (baseD.atlas_writeback_summary || ''),
+    contributing_override: pickMergedDecisionField_(staffPatch, baseD, baseP, 'contributing_override', ''),
+    integrity: pickMergedDecisionField_(patch, baseD, baseP, 'integrity', ''),
+    standing_status: pickMergedDecisionField_(patch, baseD, null, 'standing_status', ''),
+    advocacy_status: pickMergedDecisionField_(staffPatch, baseD, baseP, 'advocacy_status', 'monitoring'),
+    outcome: pickMergedDecisionField_(staffPatch, baseD, baseP, 'outcome', ''),
+    attention_override: pickMergedDecisionField_(staffPatch, baseD, baseP, 'attention_override', ''),
+    screening_notes: pickMergedDecisionField_(patch, baseD, null, 'screening_notes', ''),
+    story_check_json: typeof patch.story_check_json === 'object' && patch.story_check_json !== null
+      ? sanitizeDashesServer_(JSON.stringify(patch.story_check_json))
+      : pickMergedDecisionField_(patch, baseD, null, 'story_check_json', ''),
+    atlas_writeback_summary: pickMergedDecisionField_(staffPatch, baseD, null, 'atlas_writeback_summary', ''),
     decided_by: actorLabel,
     decided_at: nowIso,
-    history_json: ''
+    history_json: '',
+    recommended_outcome: nextRecOutcome,
+    threat_categories: nextThreatCategories,
+    no_historic_impact: nextNoHistoricImpact,
+    building_summary: nextBuildingSummary,
+    designation_note: nextDesignationNote,
+    waiting_state_json: nextWaitingStateJson
   };
 
   var histList = [];
@@ -2182,28 +2498,29 @@ function handleUpsertParcelDecisionAction_(ctx) {
     by: actorLabel,
     review_status: nextDec.review_status,
     recommended_significance: nextDec.recommended_significance,
+    recommended_outcome: nextDec.recommended_outcome,
     significance_level: nextDec.significance_level,
     advocacy_status: nextDec.advocacy_status,
     outcome: nextDec.outcome,
     note: String(nextDec.screening_notes || '').slice(0, 280)
   });
-  nextDec.history_json = compactHistoryJsonServer_(histList, 48000);
+  nextDec.history_json = compactHistoryJsonServer_(histList, SAFE_SHEET_CELL_CHAR_LIMIT_);
 
   var nextParcel = {};
   for (var bk in baseP) { if (Object.prototype.hasOwnProperty.call(baseP, bk)) nextParcel[bk] = baseP[bk]; }
-  var metaCols = [
-    'hcad_num', 'campus_group_id', 'related_hcads', 'primary_address', 'perimeter_addresses',
-    'building_name', 'year_built', 'hcad_year_built', 'subdivision_name',
-    'owner_of_record', 'land_use_class', 'protection_level', 'designation_summary',
-    'threat_stage', 'signal_flags', 'watch_property_id'
-  ];
-  for (var mi = 0; mi < metaCols.length; mi++) {
-    var mc = metaCols[mi];
+  var screenerMetaCols = Object.keys(SCREENER_WRITABLE_PARCEL_META_COLS_);
+  var staffMetaCols = Object.keys(STAFF_ONLY_PARCEL_META_COLS_);
+  var allowedMetaCols = isStaffActor ? screenerMetaCols.concat(staffMetaCols) : screenerMetaCols;
+  for (var mi = 0; mi < allowedMetaCols.length; mi++) {
+    var mc = allowedMetaCols[mi];
     if (patch[mc] !== undefined) {
       nextParcel[mc] = patch[mc];
     }
   }
   nextParcel.parcel_id = parcelId;
+  if (nextParcel.hcad_num) {
+    nextParcel.hcad_num = normalizeHcadKeyServer_(nextParcel.hcad_num);
+  }
   if (parcelId.indexOf('CAMPUS:') === 0) {
     nextParcel.campus_group_id = parcelId;
   }
@@ -2217,6 +2534,7 @@ function handleUpsertParcelDecisionAction_(ctx) {
   }
   nextParcel.review_status = nextDec.review_status;
   nextParcel.recommended_significance = nextDec.recommended_significance;
+  nextParcel.recommended_outcome = nextDec.recommended_outcome;
   nextParcel.significance_level = nextDec.significance_level;
   nextParcel.significance_basis = nextDec.significance_basis;
   nextParcel.contributing_override = nextDec.contributing_override;
@@ -2224,6 +2542,11 @@ function handleUpsertParcelDecisionAction_(ctx) {
   nextParcel.advocacy_status = nextDec.advocacy_status;
   nextParcel.outcome = nextDec.outcome;
   nextParcel.attention_override = nextDec.attention_override;
+  nextParcel.threat_categories = nextDec.threat_categories;
+  nextParcel.no_historic_impact = nextDec.no_historic_impact;
+  nextParcel.building_summary = nextDec.building_summary;
+  nextParcel.designation_note = nextDec.designation_note;
+  nextParcel.waiting_state_json = nextDec.waiting_state_json;
   var rawProt = String(nextParcel.protection_level || '').trim().toLowerCase();
   nextParcel.protection_level = (rawProt === 'binding' || rawProt === 'limited' || rawProt === 'none')
     ? rawProt
@@ -2334,6 +2657,142 @@ function handleBootstrapPhase1VaultsAction_(ctx) {
   });
 }
 
+function normalizeNonNullWatchlistStringServer_(val) {
+  if (val === undefined || val === null) return '';
+  return String(val).trim();
+}
+
+function resolveStaffOnlyWatchlistBaseline_(spec, fk, prevDoc, exWlRow) {
+  var directPrev = normalizeNonNullWatchlistStringServer_(prevDoc[fk]);
+  if (directPrev !== '') {
+    return directPrev;
+  }
+  for (var i = 0; i < spec.keys.length; i++) {
+    var alias = spec.keys[i];
+    var aliasPrev = normalizeNonNullWatchlistStringServer_(prevDoc[alias]);
+    if (aliasPrev !== '') {
+      return aliasPrev;
+    }
+  }
+  if (spec.rowCol && exWlRow && exWlRow[spec.rowCol] !== undefined && exWlRow[spec.rowCol] !== null) {
+    return String(exWlRow[spec.rowCol]).trim();
+  }
+  return '';
+}
+
+function resolveStaffOnlyWatchlistBoolBaseline_(fk, prevDoc, exWlRow) {
+  var prevStatus = String(prevDoc.trackerStatus || '').trim();
+  var isTombstone =
+    parseMonitoringBoolServer_(prevDoc.removedFromWatchlist) ||
+    Object.prototype.hasOwnProperty.call(WATCHLIST_TOMBSTONE_STATUSES_, prevStatus);
+  // Mirror client normalizeWatchProperty (app/js/watchlistSyncHelpers.js): tombstones always
+  // normalize `tierConfirmed` to `false` and `removedFromWatchlist` to `prevStatus === 'Removed from Watchlist'`
+  // even when legacy stored JSON carries conflicting boolean values.
+  if (fk === 'removedFromWatchlist' && isTombstone) {
+    return prevStatus === 'Removed from Watchlist';
+  }
+  if (fk === 'tierConfirmed' && isTombstone) {
+    return false;
+  }
+  if (Object.prototype.hasOwnProperty.call(prevDoc, fk) && hasExplicitMonitoringBoolServer_(prevDoc[fk])) {
+    return parseMonitoringBoolServer_(prevDoc[fk]);
+  }
+  if (fk === 'tierConfirmed') {
+    var prevId = String(prevDoc.id || (exWlRow && exWlRow.watch_property_id) || '').trim();
+    var hasSourcePlatApp = Boolean(String(prevDoc.appNo || prevDoc.sourcePlatApp || '').trim());
+    var isPlatOriginated = prevId.indexOf('plat-') === 0 || hasSourcePlatApp;
+    return !isPlatOriginated;
+  }
+  return false;
+}
+
+function validateScreenerWatchlistDossierRbac_(env, payload, dObj, exWlRow, prevDoc) {
+  if (!exWlRow) {
+    return createJsonResponse_(env, { ok: false, authorized: false, error: 'Only Staff can create or promote new Watchlist dossiers.' });
+  }
+  for (var si = 0; si < STAFF_ONLY_WATCHLIST_FIELD_SPECS_.length; si++) {
+    var spec = STAFF_ONLY_WATCHLIST_FIELD_SPECS_[si];
+    for (var ki = 0; ki < spec.keys.length; ki++) {
+      var fk = spec.keys[ki];
+      if (dObj[fk] === undefined) continue;
+      if (spec.type === 'boolean') {
+        var incomingBool = parseMonitoringBoolServer_(dObj[fk]);
+        var prevBool = resolveStaffOnlyWatchlistBoolBaseline_(fk, prevDoc, exWlRow);
+        if (incomingBool !== prevBool) {
+          return createJsonResponse_(env, {
+            ok: false,
+            authorized: false,
+            forbiddenField: fk,
+            error: 'Screener role cannot modify staff-only Watchlist field: ' + fk
+          });
+        }
+        continue;
+      }
+      var incomingVal = normalizeNonNullWatchlistStringServer_(dObj[fk]);
+      var exactPrevEmptyOrNull =
+        Object.prototype.hasOwnProperty.call(prevDoc, fk) &&
+        normalizeNonNullWatchlistStringServer_(prevDoc[fk]) === '';
+      if (incomingVal === '' && exactPrevEmptyOrNull) {
+        continue;
+      }
+      var prevBaseline = resolveStaffOnlyWatchlistBaseline_(spec, fk, prevDoc, exWlRow);
+      if (incomingVal !== prevBaseline) {
+        return createJsonResponse_(env, {
+          ok: false,
+          authorized: false,
+          forbiddenField: fk,
+          error: 'Screener role cannot modify staff-only Watchlist field: ' + fk
+        });
+      }
+    }
+  }
+  var rawScreenerHcad = String(dObj.hcadAccount || dObj.hcad_num || '').trim().toUpperCase();
+  if (rawScreenerHcad.indexOf('CAMPUS:') !== -1) {
+    return createJsonResponse_(env, {
+      ok: false,
+      authorized: false,
+      forbiddenField: 'campusGroupId',
+      error: 'Screener role cannot inject CAMPUS parcel keys via hcadAccount.'
+    });
+  }
+  var rawTopCampus = String(payload.campus_group_id || '').trim();
+  if (rawTopCampus) {
+    return createJsonResponse_(env, {
+      ok: false,
+      authorized: false,
+      forbiddenField: 'campusGroupId',
+      error: 'Screener role cannot set campus_group_id on Watchlist dossiers.'
+    });
+  }
+  var rawTopPid = String(payload.parcel_id || '').trim();
+  var exStoredPid = String(exWlRow.parcel_id || '').trim();
+  if (rawTopPid) {
+    var normTopPid = normalizeParcelIdServer_(rawTopPid, '');
+    var normExStoredPid = exStoredPid ? normalizeParcelIdServer_(exStoredPid, '') : '';
+    var introducesCampus = !normExStoredPid && rawTopPid.toUpperCase().indexOf('CAMPUS:') !== -1;
+    if (introducesCampus || normTopPid !== normExStoredPid) {
+      return createJsonResponse_(env, {
+        ok: false,
+        authorized: false,
+        forbiddenField: 'parcelId',
+        error: 'Screener role cannot modify Watchlist parcel_id.'
+      });
+    }
+  }
+  return null;
+}
+
+function preserveStaffOnlyWatchlistFieldsServer_(dObj, prevDoc) {
+  for (var si = 0; si < STAFF_ONLY_WATCHLIST_FIELD_SPECS_.length; si++) {
+    var keys = STAFF_ONLY_WATCHLIST_FIELD_SPECS_[si].keys;
+    for (var ki = 0; ki < keys.length; ki++) {
+      var fk = keys[ki];
+      if (prevDoc[fk] !== undefined) dObj[fk] = prevDoc[fk];
+      else delete dObj[fk];
+    }
+  }
+}
+
 function handleUpsertWatchlistDossierAction_(ctx) {
   var env = ctx.env;
   var ss = ctx.ss;
@@ -2363,60 +2822,28 @@ function handleUpsertWatchlistDossierAction_(ctx) {
     });
   }
   if (wlAuth.actorType === 'screener') {
-    if (!exWlRow) {
-      return createJsonResponse_(env, { ok: false, authorized: false, error: 'Only Staff can create or promote new Watchlist dossiers.' });
-    }
     var prevDoc = {};
-    try { prevDoc = JSON.parse(exWlRow.dossier_json || '{}'); } catch (_pe) { prevDoc = {}; }
-    for (var lk = 0; lk < STAFF_ONLY_WATCHLIST_DOSSIER_KEYS_.length; lk++) {
-      var fk = STAFF_ONLY_WATCHLIST_DOSSIER_KEYS_[lk];
-      if (fk === 'removedFromWatchlist' || fk === 'graduateToLost') {
-        if (dObj[fk] !== undefined && Boolean(dObj[fk]) !== Boolean(prevDoc[fk])) {
-          return createJsonResponse_(env, {
-            ok: false,
-            authorized: false,
-            forbiddenField: fk,
-            error: 'Screener role cannot modify staff-only Watchlist field: ' + fk
-          });
-        }
-        if (prevDoc[fk] !== undefined) dObj[fk] = prevDoc[fk];
-        else delete dObj[fk];
-        continue;
-      }
-      var prevBaseline = '';
-      if (fk === 'advocacyStatus' || fk === 'advocacy_status') {
-        prevBaseline = String(prevDoc[fk] !== undefined ? prevDoc[fk] : (prevDoc.advocacyStatus || prevDoc.advocacy_status || exWlRow.advocacy_status || '')).trim();
-      } else if (fk === 'outcome') {
-        prevBaseline = String(prevDoc.outcome !== undefined ? prevDoc.outcome : (exWlRow.outcome || '')).trim();
-      } else if (fk === 'attentionLevel' || fk === 'attention_level') {
-        prevBaseline = String(prevDoc[fk] !== undefined ? prevDoc[fk] : (prevDoc.attentionLevel || prevDoc.attention_level || exWlRow.attention_level || '')).trim();
-      } else {
-        prevBaseline = String(prevDoc[fk] !== undefined ? prevDoc[fk] : '').trim();
-      }
-      if (dObj[fk] !== undefined && String(dObj[fk]).trim() !== prevBaseline) {
-        return createJsonResponse_(env, {
-          ok: false,
-          authorized: false,
-          forbiddenField: fk,
-          error: 'Screener role cannot modify staff-only Watchlist field: ' + fk
-        });
-      }
-      if (prevDoc[fk] !== undefined) dObj[fk] = prevDoc[fk];
-      else delete dObj[fk];
+    if (exWlRow) {
+      try { prevDoc = JSON.parse(exWlRow.dossier_json || '{}'); } catch (_pe) { prevDoc = {}; }
     }
+    var wlRbacErr = validateScreenerWatchlistDossierRbac_(env, payload, dObj, exWlRow, prevDoc);
+    if (wlRbacErr) return wlRbacErr;
+    preserveStaffOnlyWatchlistFieldsServer_(dObj, prevDoc);
   }
   var nowWlIso = nextMonotonicIsoServer_(env, exWlRow && exWlRow.updated_at);
   dObj.updatedAt = nowWlIso;
-  var dJson = compactWatchlistDossierServer_(dObj, 48000);
-  if (dJson.length > 48000) {
+  var dJson = compactWatchlistDossierServer_(dObj, SAFE_SHEET_CELL_CHAR_LIMIT_);
+  if (dJson.length > SAFE_SHEET_CELL_CHAR_LIMIT_) {
     return createJsonResponse_(env, { ok: false, error: 'Watchlist dossier exceeds 48,000-character cell safety limit.' });
   }
   var wlRow = {
     watch_property_id: wid,
-    parcel_id: normalizeParcelIdServer_(
-      String(dObj.parcelId || dObj.parcel_id || dObj.hcadAccount || wid).split(/[;|,]/)[0],
-      dObj.campusGroupId || dObj.campus_group_id || ''
-    ),
+    parcel_id: wlAuth.actorType === 'screener'
+      ? String((exWlRow && exWlRow.parcel_id) || '').trim()
+      : normalizeParcelIdServer_(
+          String(dObj.parcelId || dObj.parcel_id || payload.parcel_id || dObj.hcadAccount || wid).split(/[;|,]/)[0],
+          dObj.campusGroupId || dObj.campus_group_id || ''
+        ),
     hcad_num: normalizeHcadKeyServer_(String(dObj.hcadAccount || dObj.hcad_num || '').split(/[;|,]/)[0]),
     primary_address: String(dObj.address || ''),
     property_name: String(dObj.propertyName || dObj.address || wid),
@@ -2429,6 +2856,37 @@ function handleUpsertWatchlistDossierAction_(ctx) {
   };
   upsertTableObjectsBatch_(ss, TABLE_REGISTRY_.Watchlist_Dossiers, [wlRow]);
   return createJsonResponse_(env, { ok: true, authorized: true, watch_property_id: wid, updated_at: wlRow.updated_at });
+}
+
+function handleRollbackWatchlistDossierAction_(ctx) {
+  var env = ctx.env;
+  var ss = ctx.ss;
+  var payload = ctx.payload;
+  var wid = String(payload.watch_property_id || payload.watch_id || '').trim();
+  if (!wid) {
+    return createJsonResponse_(env, { ok: false, error: 'Missing watch_property_id for Watchlist rollback.' });
+  }
+  var exDossiers = readTableObjects_(ss, TABLE_REGISTRY_.Watchlist_Dossiers);
+  var exWlRow = null;
+  for (var wi = 0; wi < exDossiers.length; wi++) {
+    if (exDossiers[wi].watch_property_id === wid) { exWlRow = exDossiers[wi]; break; }
+  }
+  var expWlUpd = String(payload.expected_updated_at || '').trim();
+  if (expWlUpd && exWlRow && exWlRow.updated_at && expWlUpd !== String(exWlRow.updated_at).trim()) {
+    return createJsonResponse_(env, {
+      ok: false,
+      conflict: true,
+      error: 'Watchlist dossier changed after creation; reload before rolling back.',
+      currentUpdatedAt: exWlRow.updated_at
+    });
+  }
+  var delRes = deleteTableRowByPrimaryKey_(ss, TABLE_REGISTRY_.Watchlist_Dossiers, wid);
+  return createJsonResponse_(env, {
+    ok: true,
+    authorized: true,
+    watch_property_id: wid,
+    deleted: Boolean(delRes.deleted)
+  });
 }
 
 function handleUpsertStaffOnlyAction_(ctx) {
@@ -2874,6 +3332,12 @@ var POST_ACTION_HANDLERS_ = {
     run: handleBootstrapPhase1VaultsAction_
   },
   upsert_watchlist_dossier: { cap: 'upsert_watchlist_dossier', run: handleUpsertWatchlistDossierAction_ },
+  rollback_watchlist_dossier: {
+    cap: 'rollback_watchlist_dossier',
+    staffOnly: true,
+    denyMsg: 'Rolling back a Watchlist dossier requires verified Staff authorization.',
+    run: handleRollbackWatchlistDossierAction_
+  },
   upsert_staff_only: {
     cap: 'upsert_staff_only',
     staffOnly: true,
@@ -2990,10 +3454,24 @@ function doPost(e) {
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
+    APPS_SCRIPT_VERSION: APPS_SCRIPT_VERSION_,
     TABLE_REGISTRY: TABLE_REGISTRY_,
     PIPELINE_MACHINE_PARCEL_COLS: PIPELINE_MACHINE_PARCEL_COLS_,
+    SCREENER_WRITABLE_DECISION_COLS: SCREENER_WRITABLE_DECISION_COLS_,
     STAFF_ONLY_DECISION_COLS: STAFF_ONLY_DECISION_COLS_,
-    STAFF_ONLY_WATCHLIST_DOSSIER_KEYS: STAFF_ONLY_WATCHLIST_DOSSIER_KEYS_,
+    SCREENER_WRITABLE_PARCEL_META_COLS: SCREENER_WRITABLE_PARCEL_META_COLS_,
+    STAFF_ONLY_PARCEL_META_COLS: STAFF_ONLY_PARCEL_META_COLS_,
+    SCREENER_ALLOWED_ROUTING_PATCH_KEYS: SCREENER_ALLOWED_ROUTING_PATCH_KEYS_,
+    BUILDING_SUMMARY_MAX_CHARS: BUILDING_SUMMARY_MAX_CHARS_,
+    DESIGNATION_NOTE_MAX_CHARS: DESIGNATION_NOTE_MAX_CHARS_,
+    RECOMMENDED_OUTCOMES: RECOMMENDED_OUTCOMES_,
+    VALID_THREAT_CATEGORY_KEYS: VALID_THREAT_CATEGORY_KEYS_,
+    THREAT_CATEGORY_LEGACY_ALIASES: THREAT_CATEGORY_LEGACY_ALIASES_,
+    ALLOWED_PREF_KEYS: ALLOWED_PREF_KEYS_,
+    STAFF_ONLY_WATCHLIST_FIELD_SPECS: STAFF_ONLY_WATCHLIST_FIELD_SPECS_,
+    STAFF_ONLY_WATCHLIST_DOSSIER_KEYS: STAFF_ONLY_WATCHLIST_FIELD_SPECS_.reduce(function(acc, s) {
+      return acc.concat(s.keys);
+    }, []),
     TERMINAL_OUTCOMES: TERMINAL_OUTCOMES_,
     PRIORITY_AREA_SEEDS: PRIORITY_AREA_SEEDS_,
     CLEARED_AREA_IDS_SENTINEL: CLEARED_AREA_IDS_SENTINEL_,

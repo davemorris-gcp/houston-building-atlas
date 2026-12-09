@@ -33,3 +33,5 @@ import "./shared_parcel_cloud_write_guards.test.mjs";
 import "./cross_cycle_and_watchlist_designation_sync.test.mjs";
 import "./cross_cycle_and_watchlist_sync.test.mjs";
 import "./hahc_badges.test.mjs";
+import "./plat_card_flow_helpers.test.mjs";
+import "./phase0_apps_script_v13_and_rbac.test.mjs";

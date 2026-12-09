@@ -28,12 +28,12 @@
 import {
   canonicalPropertyAddressKey,
   parseHcadAccountList,
-} from "./platMonitorHelpers.js?v=20261208a";
+} from "./platMonitorHelpers.js?v=20261208b";
 import {
   explainCohWatchPermit,
   explainDshsNotification,
   explainWatchlistCheckText,
-} from "./permitPlainEnglish.js?v=20261208a";
+} from "./permitPlainEnglish.js?v=20261208b";
 import {
   HISTORICAL_AUTO_SWEEP_MAX_AGE_DAYS,
   REMOVED_TIER4_TOMBSTONE,
@@ -48,7 +48,7 @@ import {
   normalizeWatchProperty,
   sanitizeExternalLinksList,
   simplifySearchAddress,
-} from "./watchlistSyncHelpers.js?v=20261208a";
+} from "./watchlistSyncHelpers.js?v=20261208b";
 
 export {
   HISTORICAL_AUTO_SWEEP_MAX_AGE_DAYS,

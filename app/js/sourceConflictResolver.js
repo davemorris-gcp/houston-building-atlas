@@ -10,10 +10,11 @@
 import {
   MONITORING_SCHEMA_CONTRACT,
   isExplicitClearedYearBuilt,
+  isPlaceholderOrEmptyDesignation,
   normalizeHcad13,
   sanitizeMonitoringText,
   stripEmbeddedGeometryTag,
-} from "./parcelMonitoringModel.js?v=20261208a";
+} from "./parcelMonitoringModel.js?v=20261208b";
 import {
   extractStandingYear,
   extractStandingYearOrDecade,
@@ -21,7 +22,7 @@ import {
   isDemolishedOrVacantOverride,
   isReviewYearCleared,
   normalizeNonZeroYearText,
-} from "./yearBuiltStateHelpers.js?v=20261208a";
+} from "./yearBuiltStateHelpers.js?v=20261208b";
 
 function validHistoricYearOrZero(val) {
   if (val === null || val === undefined || typeof val === "boolean") return null;
@@ -237,7 +238,7 @@ export function detectParcelSourceConflicts({
   const areaCandidates = [];
   const pushArea = (source, rawVal) => {
     const s = sanitizeMonitoringText(rawVal);
-    if (s && s.toLowerCase() !== "none" && s.toLowerCase() !== "not checked yet") {
+    if (!isPlaceholderOrEmptyDesignation(s)) {
       areaCandidates.push({ source, value: s });
     }
   };
@@ -249,9 +250,18 @@ export function detectParcelSourceConflicts({
     areaCandidates.map((c) => c.value.toUpperCase().replace(/\s+/g, " "))
   );
 
-  // Standing vs. Demolished / Vacant conflict
+  // Standing vs. Demolished / Vacant conflict: gate `unrecordedDemolition` on the actual presence
+  // of an unsuppressed Public Atlas standing footprint or standing curated override so naturally
+  // vacant lots (`confirmedVacant: true` with no standing Atlas building) never emit false alerts.
   const outcome = String(parcelRecord?.outcome || "").trim().toLowerCase();
   const overrideStillStanding = ovStandingYr !== null;
+  const atlasFootprintYr =
+    validHistoricYearOrZero(atlasParcelMeta?.oldestYearBuilt) ||
+    validHistoricYearOrZero(platItem?.atlas?.earliestYearBuilt) ||
+    0;
+  const hasUnsuppressedAtlasStanding = Boolean(
+    overrideStillStanding || (atlasFootprintYr > 0 && !overrideIsDemolished)
+  );
   const reviewYr = validHistoricYearOrZero(review?.yearBuilt);
   const parcelYr = validHistoricYearOrZero(parcelRecord?.year_built);
   const reviewClearedOrDemolished = isReviewYearCleared(review) || reviewYr === 0;
@@ -267,16 +277,19 @@ export function detectParcelSourceConflicts({
     outcome === "lost_before_review" ||
     (Boolean(platItem?.atlas?.confirmedVacant) && !hasVerifiedStandingYear);
   const unrecordedDemolition =
-    parcelMarkedDemolished && (!curatedOverride || !overrideIsDemolished);
+    parcelMarkedDemolished &&
+    hasUnsuppressedAtlasStanding &&
+    (!curatedOverride || !overrideIsDemolished);
 
-  const fields = [];
+  const actionableFields = [];
+  const passiveFacts = [];
   if (distinctYearGroups.length > 1) {
     const preferredYr = overrideIsDemolished
       ? yearCandidates.find((c) => c.numericYear === 0) || yearCandidates[0]
       : yearCandidates.find((c) => c.source === "Plat Review") ||
         yearCandidates.find((c) => c.source === "Monitoring Parcel") ||
         yearCandidates[0];
-    fields.push({
+    actionableFields.push({
       fieldKey: "year_built",
       label: "Year Built",
       valuesBySource: yearCandidates,
@@ -285,10 +298,12 @@ export function detectParcelSourceConflicts({
     });
   }
 
+  // Subdivision-name differences (e.g. Foster Place vs. EASTWOOD on 7108 Eastwood) are passive
+  // context shown in Evidence and NEVER trigger actionable conflict alerts or drawer auto-open.
   if (distinctAreaNorms.size > 1) {
-    fields.push({
+    passiveFacts.push({
       fieldKey: "neighborhood_or_subdivision",
-      label: "Subdivision / District",
+      label: "Subdivision / District Naming Note",
       valuesBySource: areaCandidates,
       distinctValues: groupConflictValuesByDistinct(areaCandidates),
       recommendedValue: areaCandidates[0]?.value || "",
@@ -310,12 +325,39 @@ export function detectParcelSourceConflicts({
           : "Unsuppressed Footprint on Map",
       },
     ];
-    fields.push({
+    actionableFields.push({
       fieldKey: "standing_status",
       label: "Standing vs. Demolished Status",
       valuesBySource: standingVals,
       distinctValues: groupConflictValuesByDistinct(standingVals),
       recommendedValue: "Suppress Demolished / Vacant Lot on Public Atlas",
+    });
+  }
+
+  // Actionable Staff Designation Note vs. auto-detected Designation Summary discrepancy
+  const normDesigToken = (s) =>
+    sanitizeMonitoringText(s)
+      .toLowerCase()
+      .replace(/^city historic district\s*\((.*)\)$/i, "$1")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  const desigSummaryClean = sanitizeMonitoringText(parcelRecord?.designation_summary || "");
+  const desigNoteClean = sanitizeMonitoringText(parcelRecord?.designation_note || "");
+  if (
+    !isPlaceholderOrEmptyDesignation(desigSummaryClean) &&
+    !isPlaceholderOrEmptyDesignation(desigNoteClean) &&
+    normDesigToken(desigSummaryClean) !== normDesigToken(desigNoteClean)
+  ) {
+    const desigVals = [
+      { source: "Auto-Detected Designation", value: desigSummaryClean },
+      { source: "Staff Designation Note", value: desigNoteClean },
+    ];
+    actionableFields.push({
+      fieldKey: "designation_note",
+      label: "Historic Designation Note",
+      valuesBySource: desigVals,
+      distinctValues: groupConflictValuesByDistinct(desigVals),
+      recommendedValue: desigNoteClean,
     });
   }
 
@@ -332,13 +374,23 @@ export function detectParcelSourceConflicts({
       ovStandingYr !== resolvedYr
   );
 
+  const fieldsByKey = {};
+  for (const af of actionableFields) {
+    fieldsByKey[af.fieldKey] = af;
+  }
+  const hasActionableConflicts = actionableFields.length > 0;
+
   return {
     hcadNum: cleanHcad,
     canWritebackToAtlas: Boolean(cleanHcad),
-    hasConflicts: fields.length > 0,
-    needsAtlasSync: fields.length > 0 || needsYearSync || unrecordedDemolition,
+    hasActionableConflicts,
+    hasConflicts: hasActionableConflicts,
+    needsAtlasSync: hasActionableConflicts || needsYearSync || unrecordedDemolition,
     isDemolishedWriteback: parcelMarkedDemolished || overrideIsDemolished,
-    fields,
+    fields: actionableFields,
+    actionableFields,
+    passiveFacts,
+    fieldsByKey,
   };
 }
 

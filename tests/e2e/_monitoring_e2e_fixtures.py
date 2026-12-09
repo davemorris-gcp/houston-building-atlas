@@ -76,7 +76,30 @@ SYNTHETIC_HCAD_RECORDS: dict[str, dict[str, Any]] = {
     },
 }
 
-_HANDLED_NOOP_RPC_ACTIONS = frozenset({"get_user_state", "put_user_state", "list_pending_moderation"})
+_HANDLED_NOOP_RPC_ACTIONS = frozenset({"list_pending_moderation"})
+
+
+def seed_screener_auth_in_browser_storage(page: Any, email: str = "screener@preservation.example.org") -> None:
+    session_json = json.dumps(
+        {
+            "authorized": True,
+            "verifiedByWebhook": True,
+            "email": email,
+            "role": "screener",
+            "displayLabel": "Screener",
+            "adminPasskey": "screener-passkey-2026",
+            "supportsRoamingSync": True,
+            "supportsPhase1Monitoring": True,
+        }
+    )
+    page.context.add_init_script(
+        f"""
+        if (!sessionStorage.getItem('ph_atlas_admin_session')) {{
+            sessionStorage.setItem('ph_atlas_admin_session', {json.dumps(session_json)});
+            localStorage.setItem('ph_atlas_admin_session', {json.dumps(session_json)});
+        }}
+        """
+    )
 
 
 def assert_snapshot_matches(actual: dict[str, Any], expected: dict[str, Any], label: str) -> None:
@@ -158,11 +181,23 @@ def make_smoke_monitoring_webhook(
     saved_watch_dossiers: list[dict[str, Any]],
     saved_staff_records: list[dict[str, Any]],
     next_server_iso: Any = None,
+    rolled_back_watch_ids: list[str] | None = None,
+    user_state_by_email: dict[str, dict[str, Any]] | None = None,
+    on_before_decision_reply: Callable[[dict[str, Any]], None] | None = None,
 ) -> Any:
     """Stateful Code.cjs-parity Apps Script webhook mock that validates canonical year_built,
-    enforces optimistic concurrency via merge_parcel_and_decision_concurrent, and fails fast
+    enforces optimistic concurrency and Screener/Staff RBAC via merge_parcel_and_decision_concurrent,
+    supports rollback_watchlist_dossier and roaming user_state persistence, and fails fast
     on unexpected RPC actions."""
     clock = next_server_iso or make_monotonic_utc_clock()
+    user_states = user_state_by_email if user_state_by_email is not None else {}
+
+    def _resolve_actor(payload: dict[str, Any]) -> tuple[str, str, str]:
+        email = str(payload.get("admin_email") or payload.get("email") or "staff@preservation.example.org").strip().lower()
+        passkey = str(payload.get("admin_passkey") or "").strip().lower()
+        if "screener" in email or "screener" in passkey:
+            return "screener", email or "screener@preservation.example.org", "Screener"
+        return "staff", email or "staff@preservation.example.org", "Preservation Staff"
 
     def _handler(route: Any) -> None:
         if route.request.method.upper() != "POST":
@@ -175,13 +210,14 @@ def make_smoke_monitoring_webhook(
             return
         payload = json.loads(route.request.post_data or "{}")
         act = payload.get("action") or ""
+        actor_role, actor_email, actor_label = _resolve_actor(payload)
         if act == "verify_admin":
             resp = {
                 "ok": True,
                 "authorized": True,
-                "role": "staff",
-                "email": str(payload.get("email") or "staff@preservation.example.org"),
-                "displayLabel": "Preservation Staff",
+                "role": actor_role,
+                "email": actor_email,
+                "displayLabel": actor_label,
                 "supportsRoamingSync": True,
                 "supportsPhase1Monitoring": True,
             }
@@ -189,8 +225,8 @@ def make_smoke_monitoring_webhook(
             resp: dict[str, Any] = {
                 "ok": True,
                 "authorized": True,
-                "role": "staff",
-                "email": "staff@preservation.example.org",
+                "role": actor_role,
+                "email": actor_email,
                 "areas": [],
                 "parcels": list(parcels_by_id.values()),
                 "decisions": list(decisions_by_id.values()),
@@ -199,13 +235,16 @@ def make_smoke_monitoring_webhook(
                     {"watch_property_id": wid, "dossier_json": json.dumps(doc)}
                     for wid, doc in watchlist_by_id.items()
                 ],
-                "staffOnly": {
-                    "parcelStrategy": list(staff_strategy_by_id.values()),
-                    "watchedEntities": [],
-                },
                 "pendingModerationCount": 0,
             }
+            if actor_role == "staff":
+                resp["staffOnly"] = {
+                    "parcelStrategy": list(staff_strategy_by_id.values()),
+                    "watchedEntities": [],
+                }
         elif act == "upsert_parcel_decision":
+            if callable(on_before_decision_reply):
+                on_before_decision_reply(payload)
             patch = payload.get("patch") or payload.get("decision") or {}
             if "year_built" in patch:
                 yb = patch["year_built"]
@@ -229,8 +268,8 @@ def make_smoke_monitoring_webhook(
                     existing_parcel=existing_parcel,
                     existing_decision=existing_decision,
                     patch={**patch, "parcel_id": pid},
-                    actor_role="staff",
-                    actor_label="Preservation Staff",
+                    actor_role=actor_role,
+                    actor_label=actor_label,
                     expected_updated_at=str(payload.get("expected_updated_at") or ""),
                     now_iso=ts,
                 )
@@ -242,6 +281,13 @@ def make_smoke_monitoring_webhook(
                         "error": merged_res.get("error") or "Conflict",
                         "currentParcel": merged_res.get("currentParcel") or {},
                         "currentDecision": merged_res.get("currentDecision") or {},
+                    }
+                elif not merged_res.get("ok") and merged_res.get("forbiddenField"):
+                    conflict_resp = {
+                        "ok": False,
+                        "authorized": False,
+                        "forbiddenField": merged_res["forbiddenField"],
+                        "error": merged_res.get("error") or "Forbidden",
                     }
                 else:
                     assert merged_res.get("ok"), f"Smoke webhook parcel merge failed: {merged_res}"
@@ -256,7 +302,7 @@ def make_smoke_monitoring_webhook(
             resp = conflict_resp or {
                 "ok": True,
                 "authorized": True,
-                "role": "staff",
+                "role": actor_role,
                 "parcel": parcels_by_id.get(pid, {}),
                 "decision": decisions_by_id.get(pid, {}),
                 "updated_at": ts,
@@ -265,23 +311,66 @@ def make_smoke_monitoring_webhook(
             dossier = payload.get("dossier")
             wl_ts = clock()
             if isinstance(dossier, dict) and dossier.get("id"):
-                watchlist_by_id[str(dossier["id"])] = dict(dossier)
-                saved_watch_dossiers.append(dict(dossier))
+                doc_copy = dict(dossier)
+                doc_copy["updatedAt"] = wl_ts
+                watchlist_by_id[str(dossier["id"])] = doc_copy
+                saved_watch_dossiers.append(doc_copy)
             resp = {"ok": True, "authorized": True, "updated_at": wl_ts}
+        elif act == "rollback_watchlist_dossier":
+            if actor_role != "staff":
+                resp = {"ok": False, "authorized": False, "error": "Staff role required for Watchlist rollback."}
+            else:
+                wid = str(payload.get("watch_property_id") or payload.get("watch_id") or "").strip()
+                deleted = wid in watchlist_by_id
+                watchlist_by_id.pop(wid, None)
+                if rolled_back_watch_ids is not None and wid:
+                    rolled_back_watch_ids.append(wid)
+                resp = {"ok": True, "authorized": True, "watch_property_id": wid, "deleted": deleted}
         elif act == "upsert_staff_only":
-            if payload.get("target") == "parcel_strategy":
-                rec = payload.get("record") or {}
-                pid = str(rec.get("parcel_id") or "").strip()
-                if pid:
-                    staff_strategy_by_id[pid] = dict(rec)
-                    saved_staff_records.append(dict(rec))
-            resp = {"ok": True, "authorized": True}
+            if actor_role != "staff":
+                resp = {"ok": False, "authorized": False, "error": "Staff role required."}
+            else:
+                if payload.get("target") == "parcel_strategy":
+                    rec = payload.get("record") or {}
+                    pid = str(rec.get("parcel_id") or "").strip()
+                    if pid:
+                        staff_strategy_by_id[pid] = dict(rec)
+                        saved_staff_records.append(dict(rec))
+                resp = {"ok": True, "authorized": True}
         elif act == "admin_approve":
-            override_key = str(payload.get("hcad_num") or "").strip()
+            if actor_role != "staff":
+                resp = {"ok": False, "authorized": False, "error": "Staff role required."}
+            else:
+                override_key = str(payload.get("hcad_num") or "").strip()
+                resp = {
+                    "ok": True,
+                    "authorized": True,
+                    "overrideKey": override_key,
+                }
+        elif act == "get_user_state":
             resp = {
                 "ok": True,
                 "authorized": True,
-                "overrideKey": override_key,
+                "role": actor_role,
+                "supportsRoamingSync": True,
+                "email": actor_email,
+                "userState": user_states.get(actor_email) or {"v": 1, "prefs": {}, "read": {}},
+            }
+        elif act == "put_user_state":
+            incoming = payload.get("user_state") or {}
+            prev_st = user_states.get(actor_email) or {"v": 1, "prefs": {}, "read": {}}
+            merged_prefs = dict(prev_st.get("prefs") or {})
+            for pk, pv in (incoming.get("prefs") or {}).items():
+                merged_prefs[pk] = pv
+            next_st = {**prev_st, **incoming, "prefs": merged_prefs}
+            user_states[actor_email] = next_st
+            resp = {
+                "ok": True,
+                "authorized": True,
+                "role": actor_role,
+                "supportsRoamingSync": True,
+                "email": actor_email,
+                "userState": next_st,
             }
         elif act in _HANDLED_NOOP_RPC_ACTIONS:
             resp = {"ok": True, "authorized": True}
@@ -441,12 +530,61 @@ def reload_waiting_for_cloud_pull(page: Any) -> None:
         )
 
 
+def open_drawer(page: Any, drawer_key: str, *, container_selector: str = "", timeout_ms: int = 10000) -> None:
+    """Open a `<details data-drawer-key="...">` drawer by clicking its real `<summary>` if closed."""
+    if container_selector:
+        page.wait_for_selector(container_selector, timeout=timeout_ms)
+        details_sel = f'{container_selector} details[data-drawer-key="{drawer_key}"]'
+    else:
+        details_sel = f'details[data-drawer-key="{drawer_key}"]'
+    details_loc = page.locator(details_sel).first
+    details_loc.wait_for(state="attached", timeout=timeout_ms)
+    if not details_loc.evaluate("el => Boolean(el.open)"):
+        details_loc.locator(":scope > summary").first.click()
+        wait_until(
+            page,
+            lambda: bool(details_loc.evaluate("el => Boolean(el.open)")),
+            f"Drawer {drawer_key} failed to open after clicking <summary>",
+            timeout_ms=timeout_ms,
+        )
+
+
 def open_source_conflict_details(page: Any, timeout_ms: int = 10000) -> None:
-    """Wait for the Source Conflict / Approved_Edits writeback card and expand its details drawers."""
-    page.wait_for_selector("#sourceConflictWritebackCard", timeout=timeout_ms)
-    page.evaluate(
-        "() => document.querySelectorAll('#sourceConflictWritebackCard details').forEach(d => { d.open = true; })"
-    )
+    """Wait for the permanent Corrections card and expand its details drawer via real <summary> click."""
+    open_drawer(page, "corrections", container_selector="#sourceConflictWritebackCard", timeout_ms=timeout_ms)
+
+
+def open_staff_notes_details(page: Any, timeout_ms: int = 10000) -> None:
+    """Wait for the Staff-Only Notes card and expand its details drawer via real <summary> click."""
+    open_drawer(page, "staff-notes", container_selector="#staffOnlyStrategyCard", timeout_ms=timeout_ms)
+
+
+def open_evidence_details(page: Any, timeout_ms: int = 10000) -> None:
+    """Wait for the Evidence section and expand its details drawer via real <summary> click."""
+    open_drawer(page, "evidence", container_selector="#evidenceSection", timeout_ms=timeout_ms)
+
+
+def expand_folded_decision_if_needed(page: Any) -> None:
+    """If the active confirmed Record/Closed card is folded, click Expand full card."""
+    btn = page.locator("#expandFoldedCardBtn")
+    if btn.count() > 0 and btn.first.is_visible():
+        btn.first.click()
+        page.wait_for_selector(".p0-decision-btns", timeout=10000)
+
+
+TIER_TO_UNIFIED_DECISION = {
+    "1": "act",
+    "2": "watch",
+    "3": "record",
+    "4": "closed_not_relevant",
+}
+
+
+def select_agenda_unified_decision(page: Any, decision_or_tier: str) -> None:
+    """Click a Phase 0 Unified Decision button (accepts '1'..'4' or 'act'..'closed_lost')."""
+    expand_folded_decision_if_needed(page)
+    dec = TIER_TO_UNIFIED_DECISION.get(str(decision_or_tier), str(decision_or_tier))
+    page.locator(f'[data-unified-decision="{dec}"]').click()
 
 
 def reload_clearing_non_auth_storage(page: Any) -> None:
@@ -498,21 +636,28 @@ def clear_and_confirm_agenda_item(
     parcels_by_id: dict[str, dict[str, Any]],
     tier: str = "3",
     why: str = "",
-    confirm_selector: str = "#confirmTier3Btn",
+    confirm_selector: str = "#confirmUnifiedDecisionBtn",
     tab: str = "check",
 ) -> None:
-    """Open an Agenda item, clear #r-year, confirm its tier, and wait for cloud year_built=0."""
+    """Open an Agenda item, clear #wb-year in Corrections, confirm its decision, and wait for cloud year_built=0."""
     occ = f"{cycle}::{app_no}"
     page.select_option("#cycleSelect", cycle)
     page.locator(f'#tabs [data-g="{tab}"]').click()
     page.wait_for_selector(f"#list .row[data-occ='{occ}']", timeout=10000)
     page.locator(f"#list .row[data-occ='{occ}']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    page.fill("#r-year", "")
-    page.locator(f"input[name='tier'][value='{tier}']").click()
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
+    select_agenda_unified_decision(page, tier)
     if why:
-        page.fill("#r-why", why)
-    page.click(confirm_selector)
+        page.fill("#parcelScreeningNotesInput", why)
+    btn_sel = (
+        "#confirmAddWatchlistBtn"
+        if confirm_selector in ("#confirmTierWatchBtn", "#confirmTier3WatchBtn", "#confirmAddWatchlistBtn")
+        else "#confirmUnifiedDecisionBtn"
+    )
+    page.click(btn_sel)
     wait_until(
         page,
         lambda: parcels_by_id.get(parcel_id, {}).get("year_built") == 0,
@@ -544,14 +689,20 @@ def setup_smoke_monitoring_page(
     agenda_mutator: Any = None,
     extra_seed_props: list[dict[str, Any]] | None = None,
     extra_parcels_by_id: dict[str, dict[str, Any]] | None = None,
+    extra_decisions_by_id: dict[str, dict[str, Any]] | None = None,
     delay_curated_overrides: bool = False,
     curated_overrides: dict[str, Any] | None = None,
     seed_auth: bool = True,
+    auth_role: str = "staff",
+    on_before_decision_reply: Callable[[dict[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
-    """Seed optional storage-only staff auth, synthetic 2-cycle Agenda fixture, empty static
+    """Seed optional storage-only staff/screener auth, synthetic 2-cycle Agenda fixture, empty static
     public/data stubs, stateful Code.cjs-parity webhook, and per-HCAD synthetic ArcGIS mock."""
     if seed_auth:
-        seed_staff_auth_in_browser_storage(page)
+        if auth_role == "screener":
+            seed_screener_auth_in_browser_storage(page)
+        else:
+            seed_staff_auth_in_browser_storage(page)
     seed_props = [
         {
             "id": "smoke-wl-2",
@@ -635,10 +786,15 @@ def setup_smoke_monitoring_page(
     if extra_parcels_by_id:
         for ep_id, ep_raw in extra_parcels_by_id.items():
             parcels_by_id[ep_id] = pmm.normalize_parcel_record(ep_raw)
+    if extra_decisions_by_id:
+        for ed_id, ed_raw in extra_decisions_by_id.items():
+            decisions_by_id[ed_id] = dict(ed_raw)
 
     saved_parcel_patches: list[dict[str, Any]] = []
     saved_watch_dossiers: list[dict[str, Any]] = []
     saved_staff_records: list[dict[str, Any]] = []
+    rolled_back_watch_ids: list[str] = []
+    user_state_by_email: dict[str, dict[str, Any]] = {}
     next_server_iso = make_monotonic_utc_clock()
 
     page.route(
@@ -652,6 +808,9 @@ def setup_smoke_monitoring_page(
             saved_watch_dossiers=saved_watch_dossiers,
             saved_staff_records=saved_staff_records,
             next_server_iso=next_server_iso,
+            rolled_back_watch_ids=rolled_back_watch_ids,
+            user_state_by_email=user_state_by_email,
+            on_before_decision_reply=on_before_decision_reply,
         ),
     )
     page.route("**/arcweb.hcad.org/**", _dispatch_synthetic_arcgis_route)
@@ -726,6 +885,8 @@ def setup_smoke_monitoring_page(
         "saved_parcel_patches": saved_parcel_patches,
         "saved_watch_dossiers": saved_watch_dossiers,
         "saved_staff_records": saved_staff_records,
+        "rolled_back_watch_ids": rolled_back_watch_ids,
+        "user_state_by_email": user_state_by_email,
         "held_override_routes": held_override_routes,
         "next_server_iso": next_server_iso,
     }

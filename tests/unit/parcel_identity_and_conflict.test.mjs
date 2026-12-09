@@ -49,6 +49,7 @@ import {
 } from "../../app/js/sourceConflictResolver.js";
 import {
   formatWatchlistHcadFetchToast,
+  renderSourceConflictWritebackCardHtml,
   resolveEffectiveParcelAssessment,
 } from "../../app/js/monitoringWorkbenchUi.js";
 
@@ -1132,3 +1133,120 @@ test("classifyWatchlistAgendaParcelRelation handles same-parent non-campus HCAD 
     "same_parcel"
   );
 });
+
+test("Phase 0 UT-4 & UT-5: actionable-only conflict filtering (7108 Eastwood, vacant lot guard, designation_note) and permanent Corrections card role/zero-HCAD rendering", () => {
+  // 7108 Eastwood archetype: subdivision mismatch (Foster Place vs. EASTWOOD) is strictly passive, zero false alert
+  const eastwood = detectParcelSourceConflicts({
+    hcadNum: "0710800000001",
+    platItem: {
+      prevSub: "Foster Place",
+      atlas: { earliestYearBuilt: 1949, subdivisionMatch: "EASTWOOD" },
+    },
+    parcelRecord: {
+      hcad_num: "0710800000001",
+      year_built: 1949,
+      hcad_year_built: 1949,
+      subdivision_name: "EASTWOOD",
+    },
+  });
+  assert.equal(eastwood.hasConflicts, false);
+  assert.equal(eastwood.hasActionableConflicts, false);
+  assert.deepEqual(eastwood.fields, []);
+  assert.equal(eastwood.passiveFacts.length, 1);
+  assert.equal(eastwood.passiveFacts[0].fieldKey, "neighborhood_or_subdivision");
+  const eastwoodSynced = detectParcelSourceConflicts({
+    hcadNum: "0710800000001",
+    platItem: {
+      prevSub: "Foster Place",
+      atlas: { earliestYearBuilt: 1949, subdivisionMatch: "EASTWOOD" },
+    },
+    parcelRecord: {
+      hcad_num: "0710800000001",
+      year_built: 1949,
+      hcad_year_built: 1949,
+      subdivision_name: "EASTWOOD",
+    },
+    curatedOverride: { hcad_num: "0710800000001", year_built: 1949 },
+  });
+  assert.equal(eastwoodSynced.hasConflicts, false);
+  assert.equal(eastwoodSynced.needsAtlasSync, false);
+
+  // Naturally vacant lot with confirmedVacant=true and zero Atlas standing footprint must NOT emit false standing_status conflict
+  const vacantNatural = detectParcelSourceConflicts({
+    hcadNum: "0180700000001",
+    platItem: { atlas: { confirmedVacant: true, earliestYearBuilt: 0 } },
+    parcelRecord: { hcad_num: "0180700000001", year_built: 0 },
+  });
+  assert.equal(vacantNatural.hasConflicts, false);
+  assert.equal(vacantNatural.fieldsByKey.standing_status, undefined);
+
+  // Standing Atlas footprint + demolished parcel DOES emit actionable standing_status conflict
+  const unrecordedDemo = detectParcelSourceConflicts({
+    hcadNum: "0180700000002",
+    platItem: { atlas: { confirmedVacant: false, earliestYearBuilt: 1924 } },
+    parcelRecord: { hcad_num: "0180700000002", outcome: "lost" },
+  });
+  assert.equal(unrecordedDemo.hasConflicts, true);
+  assert.ok(unrecordedDemo.fieldsByKey.standing_status);
+
+  // Equivalent designation phrasing ("City historic district (Old Sixth Ward)" vs "Old Sixth Ward") emits zero conflict
+  const equivDesig = detectParcelSourceConflicts({
+    hcadNum: "0180700000003",
+    parcelRecord: {
+      hcad_num: "0180700000003",
+      designation_summary: "City historic district (Old Sixth Ward)",
+      designation_note: "Old Sixth Ward",
+    },
+  });
+  assert.equal(equivDesig.fieldsByKey.designation_note, undefined);
+
+  // True designation_note discrepancy emits actionable designation_note conflict
+  const mismatchDesig = detectParcelSourceConflicts({
+    hcadNum: "0180700000003",
+    parcelRecord: {
+      hcad_num: "0180700000003",
+      designation_summary: "City historic district (Old Sixth Ward)",
+      designation_note: "Protected Landmark pending HAHC vote",
+    },
+  });
+  assert.equal(mismatchDesig.hasActionableConflicts, true);
+  assert.ok(mismatchDesig.fieldsByKey.designation_note);
+
+  // Permanent Corrections card renders for zero-HCAD filings & Screeners while gating Publish, Publish-only inputs, and designation_note to Staff
+  const zeroHcadReport = detectParcelSourceConflicts({ hcadNum: "" });
+  assert.equal(zeroHcadReport.canWritebackToAtlas, false);
+  const screenerZeroHcadHtml = renderSourceConflictWritebackCardHtml({
+    conflictReport: zeroHcadReport,
+    role: "screener",
+    contextMode: "agenda",
+    defaults: {
+      address: "506 E 31ST ST",
+      yearBuilt: "1920s",
+    },
+  });
+  assert.match(screenerZeroHcadHtml, /Suggested Corrections/);
+  assert.match(screenerZeroHcadHtml, /\bid="wb-hcad-input"/);
+  assert.match(screenerZeroHcadHtml, /\bdata-lookup-multi-hcad="1"/);
+  assert.match(screenerZeroHcadHtml, /\bid="wb-year"[^>]*\bvalue="1920s"/, "Agenda Corrections must preserve decade labels");
+  assert.match(screenerZeroHcadHtml, /\bid="wb-name"/);
+  assert.doesNotMatch(screenerZeroHcadHtml, /\bid="wb-arch"/, "Screener drawer must omit Staff Publish-only Architect input");
+  assert.doesNotMatch(screenerZeroHcadHtml, /\bid="wb-cite"/, "Screener drawer must omit Staff Publish-only Citation input");
+  assert.doesNotMatch(screenerZeroHcadHtml, /\bid="publishApprovedOverrideBtn"/);
+  assert.doesNotMatch(screenerZeroHcadHtml, /\bid="wb-designation-note"/);
+  assert.doesNotMatch(screenerZeroHcadHtml, /<details[^>]*\bdata-drawer-key="corrections"[^>]*\bopen\b/);
+
+  // Actionable conflict auto-opens drawer with inline amber highlight + 1-click pick buttons for Staff
+  const staffConflictHtml = renderSourceConflictWritebackCardHtml({
+    conflictReport: mismatchDesig,
+    role: "staff",
+    contextMode: "agenda",
+    defaults: {
+      designationNote: "Protected Landmark pending HAHC vote",
+    },
+  });
+  assert.match(staffConflictHtml, /<details[^>]*\bdata-drawer-key="corrections"[^>]*\bopen\b/);
+  assert.match(staffConflictHtml, /\bid="wb-designation-note"/);
+  assert.match(staffConflictHtml, /\bdata-pick-conflict-field="designation_note"/);
+  assert.match(staffConflictHtml, /\bid="publishApprovedOverrideBtn"/);
+});
+

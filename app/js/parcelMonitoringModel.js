@@ -12,7 +12,7 @@
  *   recalculate automatically as filings arrive.
  */
 
-import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261208a";
+import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261208b";
 
 export { MONITORING_SCHEMA_CONTRACT };
 
@@ -26,6 +26,17 @@ const VALID_INTEGRITY_SET = new Set(MONITORING_SCHEMA_CONTRACT.enums.integrityGr
 const VALID_PROTECTION_SET = new Set(MONITORING_SCHEMA_CONTRACT.enums.protectionLevels);
 const VALID_ADVOCACY_SET = new Set(MONITORING_SCHEMA_CONTRACT.enums.advocacyStatuses);
 const VALID_OUTCOME_SET = new Set(MONITORING_SCHEMA_CONTRACT.enums.outcomes);
+export const TIER3_CLOSED_OUTCOMES_SET = new Set(
+  MONITORING_SCHEMA_CONTRACT.enums.tier3ClosedOutcomes || []
+);
+const VALID_RECOMMENDED_OUTCOME_SET = new Set(
+  MONITORING_SCHEMA_CONTRACT.enums.recommendedOutcomes || []
+);
+const VALID_THREAT_CATEGORY_SET = new Set(
+  MONITORING_SCHEMA_CONTRACT.enums.threatCategoryKeys || []
+);
+const THREAT_CATEGORY_LEGACY_ALIASES =
+  MONITORING_SCHEMA_CONTRACT.enums.threatCategoryLegacyAliases || {};
 
 const PIPELINE_MACHINE_PARCEL_COLS = new Set(
   MONITORING_SCHEMA_CONTRACT.columnOwnership.pipelineMachineOwnedParcelCols
@@ -36,6 +47,17 @@ const SCREENER_DECISION_COLS = new Set(
 const STAFF_ONLY_DECISION_COLS = new Set(
   MONITORING_SCHEMA_CONTRACT.columnOwnership.staffOnlyDecisionCols
 );
+const SCREENER_WRITABLE_PARCEL_META_COLS = new Set(
+  MONITORING_SCHEMA_CONTRACT.columnOwnership.screenerWritableParcelMetaCols || []
+);
+const STAFF_ONLY_PARCEL_META_COLS = new Set(
+  MONITORING_SCHEMA_CONTRACT.columnOwnership.staffOnlyParcelMetaCols || []
+);
+const SCREENER_ALLOWED_ROUTING_PATCH_KEYS = new Set(
+  MONITORING_SCHEMA_CONTRACT.columnOwnership.screenerAllowedRoutingPatchKeys || []
+);
+const BUILDING_SUMMARY_MAX_CHARS = Number(MONITORING_SCHEMA_CONTRACT.buildingSummaryMaxChars) || 4000;
+const DESIGNATION_NOTE_MAX_CHARS = Number(MONITORING_SCHEMA_CONTRACT.designationNoteMaxChars) || 2000;
 const OLDER_RING_SUPER_NEIGHBORHOODS_SET = new Set(
   MONITORING_SCHEMA_CONTRACT.olderRingSuperNeighborhoods
 );
@@ -77,6 +99,111 @@ export function sanitizeMonitoringText(rawVal) {
     .replace(/ \u2013 /g, " - ")
     .replace(/\u2013/g, "-")
     .trim();
+}
+
+export function parseMonitoringBool(rawVal) {
+  return rawVal === true || sanitizeMonitoringText(rawVal).toLowerCase() === "true";
+}
+
+export function hasExplicitMonitoringBool(rawVal) {
+  return (
+    rawVal === true ||
+    rawVal === false ||
+    /^(?:true|false)$/i.test(sanitizeMonitoringText(rawVal))
+  );
+}
+
+const LEGACY_TIER_TO_UNIFIED_DECISION = Object.freeze({
+  "1": "act",
+  "2": "watch",
+  "3": "record",
+  "4": "closed_not_relevant",
+});
+
+export const PLACEHOLDER_DESIGNATION_RE = /^(?:none|none\s+found|not\s+checked\s+yet)$/i;
+
+export function isPlaceholderOrEmptyDesignation(rawVal = "") {
+  const s = sanitizeMonitoringText(rawVal);
+  return !s || PLACEHOLDER_DESIGNATION_RE.test(s);
+}
+
+export function isClosedOutcomeCompatibleWithDecision(decision = "", outcome = "") {
+  const dec = sanitizeMonitoringText(decision).toLowerCase();
+  const out = sanitizeMonitoringText(outcome).toLowerCase();
+  if (!out) return false;
+  if (dec === "closed_lost") {
+    return out === "lost" || out === "lost_before_review";
+  }
+  if (dec === "closed_not_relevant") {
+    return out === "not_relevant" || TIER3_CLOSED_OUTCOMES_SET.has(out);
+  }
+  return false;
+}
+
+export function resolveDefaultClosedOutcome({
+  decision = "",
+  existingOutcome = "",
+  isWatchlist = false,
+} = {}) {
+  const dec = sanitizeMonitoringText(decision).toLowerCase();
+  const existing = sanitizeMonitoringText(existingOutcome).toLowerCase();
+  if (dec === "closed_lost") {
+    if (isClosedOutcomeCompatibleWithDecision("closed_lost", existing)) {
+      return existing;
+    }
+    return isWatchlist ? "lost" : "lost_before_review";
+  }
+  if (dec === "closed_not_relevant") {
+    if (isClosedOutcomeCompatibleWithDecision("closed_not_relevant", existing)) {
+      return existing;
+    }
+    return "not_relevant";
+  }
+  if (dec === "closed") {
+    if (existing && VALID_OUTCOME_SET.has(existing)) return existing;
+    return "not_relevant";
+  }
+  return "";
+}
+
+export function legacyTierToUnifiedDecision(rawTier = "") {
+  return LEGACY_TIER_TO_UNIFIED_DECISION[sanitizeMonitoringText(rawTier)] || "";
+}
+
+export function pickMergedDecisionValue(patchObj, baseDecision, baseParcel, key, fallback = "") {
+  if (patchObj && patchObj[key] !== undefined && patchObj[key] !== null) {
+    return patchObj[key];
+  }
+  if (
+    baseDecision &&
+    baseDecision[key] !== undefined &&
+    baseDecision[key] !== null &&
+    String(baseDecision[key]).trim() !== ""
+  ) {
+    return baseDecision[key];
+  }
+  if (
+    baseParcel &&
+    baseParcel[key] !== undefined &&
+    baseParcel[key] !== null &&
+    String(baseParcel[key]).trim() !== ""
+  ) {
+    return baseParcel[key];
+  }
+  return fallback;
+}
+
+export function pickMergedBoolValue(patchObj, baseDecision, baseParcel, key, fallback = false) {
+  if (patchObj && patchObj[key] !== undefined && patchObj[key] !== null) {
+    return parseMonitoringBool(patchObj[key]);
+  }
+  if (baseDecision && hasExplicitMonitoringBool(baseDecision[key])) {
+    return parseMonitoringBool(baseDecision[key]);
+  }
+  if (baseParcel && hasExplicitMonitoringBool(baseParcel[key])) {
+    return parseMonitoringBool(baseParcel[key]);
+  }
+  return Boolean(fallback);
 }
 
 /**
@@ -219,6 +346,317 @@ export function computePublicPlatSuggestedTier({
   }
   if (yr >= minYr && yr <= defaultCutoff) return "2";
   return "";
+}
+
+/**
+ * Phase 0 unscreened plat suggestion classifier (kept 1:1 with `classify_unscreened_plat_suggestion`
+ * in Python). Never auto-selects Tier 1, 2, or 3 on unscreened filings.
+ *
+ * - Confirmed vacant parcel OUTSIDE binding local Historic Districts / Protected Landmarks ->
+ *   `suggestionKind: "closed_vacant"` (strictly unconfirmed until a human clicks Confirm).
+ * - Confirmed vacant parcel INSIDE a binding City Historic District or Protected Landmark
+ *   (e.g. 1807 Crockett St infill/lot-split archetype) -> `suggestionKind: "vacant_binding_hd"`.
+ * - Non-binding NRHP / Potential districts are distinguished from binding City Historic Districts.
+ */
+export function classifyUnscreenedPlatSuggestion({
+  oldestYr = 0,
+  designations = [],
+  historicDistrict = "",
+  protectionLevel = "",
+  isConfirmedVacant = false,
+} = {}) {
+  const yr = Number(oldestYr) || 0;
+  if (!isConfirmedVacant || yr > 0) {
+    return { suggestedTier: "", suggestionKind: "none", reason: "" };
+  }
+  const desigList = Array.isArray(designations)
+    ? designations.map((d) => sanitizeMonitoringText(d)).filter(Boolean)
+    : parseDelimitedList(designations);
+  const cleanHd = sanitizeMonitoringText(historicDistrict);
+  const cleanHdLow = cleanHd.toLowerCase();
+  const isBareCoHHistoricDistrict = Boolean(
+    !isPlaceholderOrEmptyDesignation(cleanHd) &&
+      !DESIGNATION_PATTERNS.potentialDistrict.test(cleanHdLow) &&
+      !DESIGNATION_PATTERNS.nrhpGeneric.test(cleanHdLow)
+  );
+  const combined = [...desigList, ...(cleanHd ? [cleanHd] : [])].join("; ");
+  const hasBindingHd = Boolean(
+    isBareCoHHistoricDistrict ||
+      isBindingHistoricDistrictText(cleanHd) ||
+      isBindingHistoricDistrictText(combined)
+  );
+  const explicitProt = sanitizeMonitoringText(protectionLevel).toLowerCase();
+  const prot =
+    explicitProt === "binding"
+      ? "binding"
+      : classifyProtectionLevel(combined, { inHistoricDistrict: hasBindingHd });
+  if (prot === "binding") {
+    return {
+      suggestedTier: "",
+      suggestionKind: "vacant_binding_hd",
+      reason:
+        "Vacant lot in binding Historic District or Protected Landmark (infill / lot-split review).",
+    };
+  }
+  return {
+    suggestedTier: "",
+    suggestionKind: "closed_vacant",
+    reason: "Confirmed vacant lot outside binding Historic Districts (suggested Closed / Not Relevant).",
+  };
+}
+
+/**
+ * Normalize multi-select threat category keys (migrating legacy single-select display labels cleanly).
+ */
+export function normalizeThreatCategoryKeys(rawVal) {
+  const out = [];
+  for (const tok of parseDelimitedList(rawVal, { splitArrayElements: true })) {
+    const low = tok.toLowerCase();
+    const mapped = VALID_THREAT_CATEGORY_SET.has(low)
+      ? low
+      : Object.prototype.hasOwnProperty.call(THREAT_CATEGORY_LEGACY_ALIASES, low)
+      ? THREAT_CATEGORY_LEGACY_ALIASES[low]
+      : "";
+    if (mapped && !out.includes(mapped)) {
+      out.push(mapped);
+    }
+  }
+  return out;
+}
+
+export function normalizeWaitingStateJson(rawVal) {
+  if (!rawVal) return "";
+  let obj = rawVal;
+  if (typeof rawVal === "string") {
+    const trimmed = sanitizeMonitoringText(rawVal);
+    if (!trimmed) return "";
+    try {
+      obj = JSON.parse(trimmed);
+    } catch (_e) {
+      return "";
+    }
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return "";
+  const waitingForDocs = Boolean(obj.waitingForDocs);
+  if (!waitingForDocs) return "";
+  const snap =
+    obj.waitingDocSnapshot && typeof obj.waitingDocSnapshot === "object"
+      ? obj.waitingDocSnapshot
+      : {};
+  const outObj = {
+    waitingForDocs: true,
+    waitingSinceIso: sanitizeMonitoringText(obj.waitingSinceIso || ""),
+    waitingDocSnapshot: {
+      hasPlatPdf: Boolean(snap.hasPlatPdf),
+      hasNoticePdf: Boolean(snap.hasNoticePdf),
+    },
+  };
+  const heldCycleKey = sanitizeMonitoringText(obj.heldCycleKey || "");
+  const heldAppNo = sanitizeMonitoringText(obj.heldAppNo || "");
+  if (heldCycleKey) outObj.heldCycleKey = heldCycleKey;
+  if (heldAppNo) outObj.heldAppNo = heldAppNo;
+  return JSON.stringify(outObj);
+}
+
+/**
+ * Derive Staff-confirmed unified disposition (`"" | "act" | "watch" | "record" | "closed_not_relevant" | "closed_lost"`)
+ * strictly from Staff-confirmed fields (never from unconfirmed Screener `recommended_*` fields).
+ */
+export function resolveConfirmedUnifiedOutcome(parcel = {}) {
+  if (!parcel || typeof parcel !== "object") return "";
+  const outcome = sanitizeMonitoringText(parcel.outcome).toLowerCase();
+  const adv = sanitizeMonitoringText(parcel.advocacy_status).toLowerCase();
+  const sig = sanitizeMonitoringText(parcel.significance_level).toLowerCase();
+  const attOv = sanitizeMonitoringText(parcel.attention_override).toLowerCase();
+  const hasStaffConfirmation = Boolean(
+    sig || outcome || attOv || adv === "active_advocacy" || adv === "recording_only" || adv === "closed"
+  );
+  if (!hasStaffConfirmation) return "";
+  if (outcome === "lost" || outcome === "lost_before_review") return "closed_lost";
+  if (outcome === "not_relevant" || adv === "closed") return "closed_not_relevant";
+  if (adv === "recording_only") return "record";
+  if (attOv === "act" || adv === "active_advocacy") return "act";
+  if (attOv === "watch") return "watch";
+  if (attOv === "record") return "record";
+  const att = computeAttentionLevel({
+    ...parcel,
+    recommended_significance: "",
+  });
+  if (att === "act") {
+    return sig === "moderate" && adv !== "active_advocacy" ? "watch" : "act";
+  }
+  if (att === "watch") return "watch";
+  return "record";
+}
+
+/**
+ * Return `true` when a Screener has submitted a significance or outcome recommendation that
+ * has not yet been confirmed or superseded by Preservation Staff.
+ */
+export function hasPendingScreenerRecommendation(parcel = {}) {
+  if (!parcel || typeof parcel !== "object") return false;
+  const recSig = sanitizeMonitoringText(parcel.recommended_significance).toLowerCase();
+  const confSig = sanitizeMonitoringText(parcel.significance_level).toLowerCase();
+  const recOut = sanitizeMonitoringText(parcel.recommended_outcome).toLowerCase();
+  const confOut = resolveConfirmedUnifiedOutcome(parcel);
+  if (recSig && recSig !== confSig) return true;
+  if (recOut && recOut !== confOut) return true;
+  return false;
+}
+
+/**
+ * Resolve the canonical upcoming hearing date (YYYY-MM-DD in America/Chicago CST) across Agenda
+ * plat items and Watchlist dossiers using one shared precedence rule.
+ */
+export function resolveNextHearingDateCst({ platItem = null, watchProp = null } = {}) {
+  const candidates = [
+    platItem?.hearingDateIso,
+    platItem?.pcDateIso,
+    watchProp?.hearingDateIso,
+    watchProp?.pcMeetingDate,
+  ];
+  for (const raw of candidates) {
+    const ymd = toChicagoCalendarDate(raw);
+    if (ymd) return ymd;
+  }
+  return "";
+}
+
+/**
+ * Map a unified Phase 0 Decision (`act`, `watch`, `record`, `closed_not_relevant`, `closed_lost`,
+ * or `closed`) onto canonical `Parcels`/`Decisions` fields and backward-compatible Sheet Tier 1-4.
+ * Explicitly clears `attention_override` on `Record` and `Closed` transitions and reconciles
+ * explicit Staff `Act` / `Watch` overrides by delegating to `computeAttentionLevel`.
+ */
+export function mapUnifiedDecisionToParcelFields({
+  decision = "",
+  closedOutcome = "",
+  significance = "",
+  isWatchlist = false,
+  protectionLevel = "none",
+  threatStage = 3,
+  nextHearingDateCst = "",
+  asOfDateCst = "",
+} = {}) {
+  const dec = sanitizeMonitoringText(decision).toLowerCase();
+  const rawClosedOut = sanitizeMonitoringText(closedOutcome).toLowerCase();
+  const sig = VALID_SIGNIFICANCE_SET.has(sanitizeMonitoringText(significance).toLowerCase())
+    ? sanitizeMonitoringText(significance).toLowerCase()
+    : "";
+  const prot = sanitizeMonitoringText(protectionLevel).toLowerCase() || "none";
+  const stage = Math.max(0, Math.min(6, Math.trunc(Number(threatStage) || 0)));
+  const cleanNextHearing = sanitizeMonitoringText(nextHearingDateCst);
+  const effectiveAsOf =
+    sanitizeMonitoringText(asOfDateCst) ||
+    (cleanNextHearing ? toChicagoCalendarDate(new Date().toISOString()) : "");
+  const watchAttOpts = cleanNextHearing
+    ? { asOfDateCst: effectiveAsOf, nextHearingDateCst: cleanNextHearing }
+    : {};
+
+  if (dec === "act") {
+    const effSig = sig && sig !== "not_significant" ? sig : "high";
+    // Intentionally omit temporary urgent-hearing options on `act` so an explicit Staff `Act`
+    // confirmation on a `threat_stage === 0` parcel persists `attention_override: "act"` durably
+    // rather than silently downgrading to `"watch"` once the upcoming hearing date passes.
+    const naturalAtt = computeAttentionLevel({
+      review_status: "assessed",
+      significance_level: effSig,
+      protection_level: prot,
+      threat_stage: stage,
+      advocacy_status: "active_advocacy",
+      outcome: "",
+      attention_override: "",
+    });
+    return {
+      review_status: "assessed",
+      significance_level: effSig,
+      advocacy_status: "active_advocacy",
+      outcome: "",
+      attention_override: naturalAtt === "act" ? "" : "act",
+      recommended_outcome: "",
+      legacyTier: "1",
+    };
+  }
+  if (dec === "watch") {
+    const effSig = sig && sig !== "not_significant" ? sig : "moderate";
+    // Include urgent-hearing context on `watch` so Staff's explicit `Watch` decision persists
+    // `attention_override: "watch"` when an upcoming hearing within `hearingUrgentWindowDays`
+    // (14 days) would otherwise elevate a `threat_stage === 0` parcel back to `"act"`.
+    const naturalAtt = computeAttentionLevel(
+      {
+        review_status: "assessed",
+        significance_level: effSig,
+        protection_level: prot,
+        threat_stage: stage,
+        advocacy_status: "monitoring",
+        outcome: "",
+        attention_override: "",
+      },
+      watchAttOpts
+    );
+    return {
+      review_status: "assessed",
+      significance_level: effSig,
+      advocacy_status: "monitoring",
+      outcome: "",
+      attention_override: naturalAtt === "watch" ? "" : "watch",
+      recommended_outcome: "",
+      legacyTier: "2",
+    };
+  }
+  if (dec === "record") {
+    return {
+      review_status: "assessed",
+      significance_level: sig || "not_significant",
+      advocacy_status: "recording_only",
+      outcome: "",
+      attention_override: "",
+      recommended_outcome: "",
+      legacyTier: "3",
+    };
+  }
+  if (dec === "closed_lost" || (dec === "closed" && isClosedOutcomeCompatibleWithDecision("closed_lost", rawClosedOut))) {
+    const effLostOutcome = resolveDefaultClosedOutcome({
+      decision: "closed_lost",
+      existingOutcome: rawClosedOut,
+      isWatchlist,
+    });
+    return {
+      review_status: "assessed",
+      significance_level: sig || "",
+      advocacy_status: "closed",
+      outcome: effLostOutcome,
+      attention_override: "",
+      recommended_outcome: "",
+      legacyTier: "4",
+    };
+  }
+  if (dec === "closed_not_relevant" || dec === "closed") {
+    const effOut = resolveDefaultClosedOutcome({
+      decision: dec,
+      existingOutcome: rawClosedOut,
+      isWatchlist,
+    });
+    const legacyTier = TIER3_CLOSED_OUTCOMES_SET.has(effOut) ? "3" : "4";
+    return {
+      review_status: "assessed",
+      significance_level: sig || (effOut === "not_relevant" ? "not_significant" : ""),
+      advocacy_status: "closed",
+      outcome: effOut,
+      attention_override: "",
+      recommended_outcome: "",
+      legacyTier,
+    };
+  }
+  return {
+    review_status: "not_reviewed",
+    significance_level: sig,
+    advocacy_status: "monitoring",
+    outcome: "",
+    attention_override: "",
+    recommended_outcome: "",
+    legacyTier: "",
+  };
 }
 
 /**
@@ -1237,9 +1675,11 @@ export function deriveLegacyTierFromParcel(parcel = {}) {
   const outcome = sanitizeMonitoringText(parcel.outcome).toLowerCase();
   const adv = sanitizeMonitoringText(parcel.advocacy_status).toLowerCase();
   const rev = sanitizeMonitoringText(parcel.review_status).toLowerCase();
-  const sig =
-    sanitizeMonitoringText(parcel.significance_level).toLowerCase() ||
-    sanitizeMonitoringText(parcel.recommended_significance).toLowerCase();
+  const confSig = sanitizeMonitoringText(parcel.significance_level).toLowerCase();
+  const recSig = sanitizeMonitoringText(parcel.recommended_significance).toLowerCase();
+  const recOutcome = sanitizeMonitoringText(parcel.recommended_outcome).toLowerCase();
+  const attOv = sanitizeMonitoringText(parcel.attention_override).toLowerCase();
+  const sig = confSig || recSig;
   const att =
     sanitizeMonitoringText(parcel.attention_level).toLowerCase() ||
     computeAttentionLevel(parcel);
@@ -1248,12 +1688,23 @@ export function deriveLegacyTierFromParcel(parcel = {}) {
     outcome === "not_relevant" ||
     outcome === "lost" ||
     outcome === "lost_before_review" ||
-    (adv === "closed" && outcome !== "saved" && outcome !== "no_longer_threatened")
+    (adv === "closed" && !TIER3_CLOSED_OUTCOMES_SET.has(outcome))
   ) {
     return "4";
   }
   if (adv === "recording_only") {
     return "3";
+  }
+  // Never coerce any unconfirmed Screener recommendation (outcome or significance) into confirmed Tier 1-4
+  // when Preservation Staff has not confirmed yet.
+  const isUnconfirmedScreenerOnly =
+    !confSig &&
+    !outcome &&
+    !attOv &&
+    adv !== "active_advocacy" &&
+    Boolean(recOutcome || recSig);
+  if (isUnconfirmedScreenerOnly) {
+    return "";
   }
   if (att === "act") {
     return sig === "moderate" && adv !== "active_advocacy" ? "2" : "1";
@@ -1261,7 +1712,7 @@ export function deriveLegacyTierFromParcel(parcel = {}) {
   if (att === "watch") {
     return "2";
   }
-  if (rev === "assessed" || outcome === "saved" || outcome === "no_longer_threatened") {
+  if (rev === "assessed" || TIER3_CLOSED_OUTCOMES_SET.has(outcome)) {
     return "3";
   }
   return "";
@@ -1443,6 +1894,20 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
   const yrNum = parseStandingYear(raw.year_built);
   const hcadYrNum = parseStandingYear(raw.hcad_year_built);
 
+  const recOutRaw = sanitizeMonitoringText(raw.recommended_outcome).toLowerCase();
+  const recOutcome = VALID_RECOMMENDED_OUTCOME_SET.has(recOutRaw) ? recOutRaw : "";
+  const noHistoricImpact = parseMonitoringBool(raw.no_historic_impact);
+  const threatCats = noHistoricImpact ? [] : normalizeThreatCategoryKeys(raw.threat_categories);
+  const buildingSummary = sanitizeMonitoringText(raw.building_summary || "").slice(
+    0,
+    BUILDING_SUMMARY_MAX_CHARS
+  );
+  const designationNote = sanitizeMonitoringText(raw.designation_note || "").slice(
+    0,
+    DESIGNATION_NOTE_MAX_CHARS
+  );
+  const waitingStateJson = normalizeWaitingStateJson(raw.waiting_state_json);
+
   const normalized = {
     parcel_id: parcelId,
     hcad_num: cleanHcad || relatedHcads[0] || "",
@@ -1478,6 +1943,12 @@ export function normalizeParcelRecord(raw = {}, { asOfDateCst = "", areasById = 
     added_at: sanitizeMonitoringText(raw.added_at || ""),
     updated_by: sanitizeMonitoringText(raw.updated_by || ""),
     updated_at: sanitizeMonitoringText(raw.updated_at || ""),
+    recommended_outcome: recOutcome,
+    threat_categories: threatCats.join("; "),
+    no_historic_impact: noHistoricImpact,
+    building_summary: buildingSummary,
+    designation_note: designationNote,
+    waiting_state_json: waitingStateJson,
   };
 
   normalized.contributing_status = computeContributingStatus(normalized, areaCtx);
@@ -1554,6 +2025,101 @@ export function resolveMergedAreaIds({
  * a Priority Area clears stale tracked areas and recomputes cleanly from the incoming patch alone.
  * Pipeline sweeps always ignore `replace_area_ids`.
  */
+function validateParcelDecisionRbac(role, patch) {
+  for (const staffCol of STAFF_ONLY_DECISION_COLS) {
+    if (patch[staffCol] !== undefined && role !== "staff") {
+      return {
+        ok: false,
+        conflict: false,
+        forbiddenField: staffCol,
+        error: `Role '${role}' cannot modify staff-only field '${staffCol}'.`,
+      };
+    }
+  }
+  if (role === "screener") {
+    for (const metaCol of STAFF_ONLY_PARCEL_META_COLS) {
+      if (patch[metaCol] !== undefined) {
+        return {
+          ok: false,
+          conflict: false,
+          forbiddenField: metaCol,
+          error: `Role '${role}' cannot modify staff-only parcel field '${metaCol}'.`,
+        };
+      }
+    }
+    for (const pk of Object.keys(patch)) {
+      if (patch[pk] === undefined) continue;
+      if (
+        !SCREENER_DECISION_COLS.has(pk) &&
+        !SCREENER_WRITABLE_PARCEL_META_COLS.has(pk) &&
+        !SCREENER_ALLOWED_ROUTING_PATCH_KEYS.has(pk)
+      ) {
+        return {
+          ok: false,
+          conflict: false,
+          forbiddenField: pk,
+          error: `Role '${role}' is not allowed to write field '${pk}'.`,
+        };
+      }
+    }
+  }
+  if (patch.recommended_outcome !== undefined) {
+    const rawRecOut = sanitizeMonitoringText(patch.recommended_outcome).toLowerCase();
+    if (!VALID_RECOMMENDED_OUTCOME_SET.has(rawRecOut)) {
+      return {
+        ok: false,
+        conflict: false,
+        error: `Invalid recommended_outcome: '${patch.recommended_outcome}'.`,
+      };
+    }
+  }
+  return null;
+}
+
+function validateScreenerCampusGuard(role, existingParcel, existingDecision, patch) {
+  if (role !== "screener") return null;
+  const curCanonPid = existingParcel
+    ? resolveCanonicalParcelId({
+        parcelId: existingParcel.parcel_id || "",
+        campusGroupId: existingParcel.campus_group_id || "",
+        hcadIds: [existingParcel.hcad_num || ""],
+      })
+    : "";
+  const curDecPid = existingDecision?.parcel_id
+    ? resolveCanonicalParcelId({ parcelId: existingDecision.parcel_id })
+    : "";
+  const patchSpecifiesId = Boolean(patch.parcel_id || patch.campus_group_id);
+  const targetPid = resolveCanonicalParcelId({
+    parcelId: patch.parcel_id || existingParcel?.parcel_id || "",
+    campusGroupId:
+      patch.campus_group_id || (patchSpecifiesId ? "" : existingParcel?.campus_group_id || ""),
+    hcadIds: [patch.hcad_num || existingParcel?.hcad_num || ""],
+  });
+  const explicitReplacePid = patch.replace_parcel_id
+    ? resolveCanonicalParcelId({ parcelId: patch.replace_parcel_id })
+    : "";
+  const touchesCampus =
+    isCampusParcelId(targetPid) ||
+    isCampusParcelId(explicitReplacePid) ||
+    isCampusParcelId(curCanonPid) ||
+    isCampusParcelId(curDecPid);
+  if (
+    touchesCampus &&
+    (!existingParcel ||
+      curCanonPid !== targetPid ||
+      (explicitReplacePid && explicitReplacePid !== targetPid) ||
+      (curDecPid && curDecPid !== targetPid))
+  ) {
+    return {
+      ok: false,
+      conflict: false,
+      forbiddenField: "campus_group_id",
+      error: "Screener role cannot create, dismantle, or re-key CAMPUS parcel assemblages.",
+    };
+  }
+  return null;
+}
+
 export function mergeParcelAndDecisionConcurrent({
   existingParcel = null,
   existingDecision = null,
@@ -1626,97 +2192,114 @@ export function mergeParcelAndDecisionConcurrent({
   }
 
   // Human ("screener" or "staff") decision merge
-  for (const staffCol of STAFF_ONLY_DECISION_COLS) {
-    if (patch[staffCol] !== undefined && role !== "staff") {
-      return {
-        ok: false,
-        conflict: false,
-        forbiddenField: staffCol,
-        error: `Role '${role}' cannot modify staff-only field '${staffCol}'.`,
-      };
-    }
-  }
+  const rbacErr = validateParcelDecisionRbac(role, patch);
+  if (rbacErr) return rbacErr;
+  const campusErr = validateScreenerCampusGuard(role, existingParcel, existingDecision, patch);
+  if (campusErr) return campusErr;
+
+  const staffPatch = role === "staff" ? patch : null;
+  const patchSpecifiesId = Boolean(patch.parcel_id || patch.campus_group_id);
+  const nextParcelId = resolveCanonicalParcelId({
+    parcelId: patch.parcel_id || baseParcel.parcel_id || baseDecision.parcel_id || "",
+    campusGroupId:
+      patch.campus_group_id || (patchSpecifiesId ? "" : baseParcel.campus_group_id || ""),
+    hcadIds: [patch.hcad_num || baseDecision.hcad_num || baseParcel.hcad_num || ""],
+    appNo: patch.latest_app_no || baseDecision.latest_app_no || "",
+    address: patch.primary_address || baseParcel.primary_address || "",
+  });
+
+  const nextNoHistoricImpact = pickMergedBoolValue(
+    patch,
+    baseDecision,
+    baseParcel,
+    "no_historic_impact",
+    false
+  );
+  const nextThreatCategories = nextNoHistoricImpact
+    ? ""
+    : normalizeThreatCategoryKeys(
+        pickMergedDecisionValue(patch, baseDecision, baseParcel, "threat_categories", "")
+      ).join("; ");
+  const nextBuildingSummary = sanitizeMonitoringText(
+    pickMergedDecisionValue(patch, baseDecision, baseParcel, "building_summary", "")
+  ).slice(0, BUILDING_SUMMARY_MAX_CHARS);
+  const nextDesignationNote = sanitizeMonitoringText(
+    pickMergedDecisionValue(staffPatch, baseDecision, baseParcel, "designation_note", "")
+  ).slice(0, DESIGNATION_NOTE_MAX_CHARS);
+  const nextWaitingStateJson = normalizeWaitingStateJson(
+    pickMergedDecisionValue(patch, baseDecision, baseParcel, "waiting_state_json", "")
+  );
+  const nextRecOutcome = sanitizeMonitoringText(
+    pickMergedDecisionValue(patch, baseDecision, baseParcel, "recommended_outcome", "")
+  ).toLowerCase();
 
   const nextDecision = {
-    decision_id:
-      baseDecision.decision_id ||
-      `DEC:${resolveCanonicalParcelId({
-        parcelId: patch.parcel_id || baseParcel.parcel_id,
-        campusGroupId: patch.campus_group_id || baseParcel.campus_group_id,
-        hcadIds: [patch.hcad_num || baseParcel.hcad_num || ""],
-        appNo: patch.latest_app_no || "",
-        address: patch.primary_address || baseParcel.primary_address || "",
-      })}`,
-    parcel_id: baseDecision.parcel_id || baseParcel.parcel_id || patch.parcel_id || "",
-    hcad_num: normalizeHcad13(patch.hcad_num || baseDecision.hcad_num || baseParcel.hcad_num || ""),
-    latest_app_no: sanitizeMonitoringText(patch.latest_app_no ?? baseDecision.latest_app_no ?? ""),
+    decision_id: nextParcelId ? `DEC:${nextParcelId}` : baseDecision.decision_id || "",
+    parcel_id: nextParcelId,
+    hcad_num: normalizeHcad13(
+      pickMergedDecisionValue(patch, baseDecision, baseParcel, "hcad_num", "")
+    ),
+    latest_app_no: sanitizeMonitoringText(
+      pickMergedDecisionValue(patch, baseDecision, null, "latest_app_no", "")
+    ),
     latest_cycle_key: sanitizeMonitoringText(
-      patch.latest_cycle_key ?? baseDecision.latest_cycle_key ?? ""
+      pickMergedDecisionValue(patch, baseDecision, null, "latest_cycle_key", "")
     ),
     actor_role: role,
     review_status: sanitizeMonitoringText(
-      patch.review_status ?? baseDecision.review_status ?? baseParcel.review_status ?? "not_reviewed"
+      pickMergedDecisionValue(patch, baseDecision, baseParcel, "review_status", "not_reviewed")
     ),
     recommended_significance: sanitizeMonitoringText(
-      patch.recommended_significance ??
-        baseDecision.recommended_significance ??
-        baseParcel.recommended_significance ??
-        ""
+      pickMergedDecisionValue(patch, baseDecision, baseParcel, "recommended_significance", "")
     ),
-    significance_level:
-      role === "staff" && patch.significance_level !== undefined
-        ? sanitizeMonitoringText(patch.significance_level)
-        : sanitizeMonitoringText(
-            baseDecision.significance_level ?? baseParcel.significance_level ?? ""
-          ),
+    significance_level: sanitizeMonitoringText(
+      pickMergedDecisionValue(staffPatch, baseDecision, baseParcel, "significance_level", "")
+    ),
     significance_basis:
-      patch.significance_basis !== undefined
+      patch.significance_basis !== undefined && patch.significance_basis !== null
         ? parseDelimitedList(patch.significance_basis).join("; ")
         : sanitizeMonitoringText(
-            baseDecision.significance_basis ?? baseParcel.significance_basis ?? ""
+            pickMergedDecisionValue(null, baseDecision, baseParcel, "significance_basis", "")
           ),
-    contributing_override:
-      role === "staff" && patch.contributing_override !== undefined
-        ? sanitizeMonitoringText(patch.contributing_override)
-        : sanitizeMonitoringText(
-            baseDecision.contributing_override ?? baseParcel.contributing_override ?? ""
-          ),
+    contributing_override: sanitizeMonitoringText(
+      pickMergedDecisionValue(staffPatch, baseDecision, baseParcel, "contributing_override", "")
+    ),
     integrity: sanitizeMonitoringText(
-      patch.integrity ?? baseDecision.integrity ?? baseParcel.integrity ?? ""
+      pickMergedDecisionValue(patch, baseDecision, baseParcel, "integrity", "")
     ),
     standing_status: sanitizeMonitoringText(
-      patch.standing_status ?? baseDecision.standing_status ?? ""
+      pickMergedDecisionValue(patch, baseDecision, null, "standing_status", "")
     ),
-    advocacy_status:
-      role === "staff" && patch.advocacy_status !== undefined
-        ? sanitizeMonitoringText(patch.advocacy_status)
-        : sanitizeMonitoringText(
-            baseDecision.advocacy_status ?? baseParcel.advocacy_status ?? "monitoring"
-          ),
-    outcome:
-      role === "staff" && patch.outcome !== undefined
-        ? sanitizeMonitoringText(patch.outcome)
-        : sanitizeMonitoringText(baseDecision.outcome ?? baseParcel.outcome ?? ""),
-    attention_override:
-      role === "staff" && patch.attention_override !== undefined
-        ? sanitizeMonitoringText(patch.attention_override)
-        : sanitizeMonitoringText(
-            baseDecision.attention_override ?? baseParcel.attention_override ?? ""
-          ),
+    advocacy_status: sanitizeMonitoringText(
+      pickMergedDecisionValue(staffPatch, baseDecision, baseParcel, "advocacy_status", "monitoring")
+    ),
+    outcome: sanitizeMonitoringText(
+      pickMergedDecisionValue(staffPatch, baseDecision, baseParcel, "outcome", "")
+    ),
+    attention_override: sanitizeMonitoringText(
+      pickMergedDecisionValue(staffPatch, baseDecision, baseParcel, "attention_override", "")
+    ),
     screening_notes: sanitizeMonitoringText(
-      patch.screening_notes ?? baseDecision.screening_notes ?? ""
+      pickMergedDecisionValue(patch, baseDecision, null, "screening_notes", "")
     ),
     story_check_json:
       typeof patch.story_check_json === "object" && patch.story_check_json !== null
         ? JSON.stringify(sanitizePayloadDashes(patch.story_check_json))
-        : sanitizeMonitoringText(patch.story_check_json ?? baseDecision.story_check_json ?? ""),
-    atlas_writeback_summary:
-      role === "staff" && patch.atlas_writeback_summary !== undefined
-        ? sanitizeMonitoringText(patch.atlas_writeback_summary)
-        : sanitizeMonitoringText(baseDecision.atlas_writeback_summary ?? ""),
+        : sanitizeMonitoringText(
+            pickMergedDecisionValue(patch, baseDecision, null, "story_check_json", "")
+          ),
+    atlas_writeback_summary: sanitizeMonitoringText(
+      pickMergedDecisionValue(staffPatch, baseDecision, null, "atlas_writeback_summary", "")
+    ),
     decided_by: sanitizeMonitoringText(actorLabel || "Preservation Staff"),
     decided_at: ts,
     history_json: "",
+    recommended_outcome: VALID_RECOMMENDED_OUTCOME_SET.has(nextRecOutcome) ? nextRecOutcome : "",
+    threat_categories: nextThreatCategories,
+    no_historic_impact: nextNoHistoricImpact,
+    building_summary: nextBuildingSummary,
+    designation_note: nextDesignationNote,
+    waiting_state_json: nextWaitingStateJson,
   };
 
   let priorHistory = [];
@@ -1735,6 +2318,7 @@ export function mergeParcelAndDecisionConcurrent({
     by: nextDecision.decided_by,
     review_status: nextDecision.review_status,
     recommended_significance: nextDecision.recommended_significance,
+    recommended_outcome: nextDecision.recommended_outcome,
     significance_level: nextDecision.significance_level,
     advocacy_status: nextDecision.advocacy_status,
     outcome: nextDecision.outcome,
@@ -1750,6 +2334,9 @@ export function mergeParcelAndDecisionConcurrent({
           v !== undefined &&
           !STAFF_ONLY_DECISION_COLS.has(k) &&
           !SCREENER_DECISION_COLS.has(k) &&
+          (role === "staff" ||
+            SCREENER_WRITABLE_PARCEL_META_COLS.has(k) ||
+            SCREENER_ALLOWED_ROUTING_PATCH_KEYS.has(k)) &&
           k !== "area_ids" &&
           k !== "replace_area_ids"
       )
@@ -1771,6 +2358,7 @@ export function mergeParcelAndDecisionConcurrent({
     }),
     review_status: nextDecision.review_status,
     recommended_significance: nextDecision.recommended_significance,
+    recommended_outcome: nextDecision.recommended_outcome,
     significance_level: nextDecision.significance_level,
     significance_basis: nextDecision.significance_basis,
     contributing_override: nextDecision.contributing_override,
@@ -1778,6 +2366,11 @@ export function mergeParcelAndDecisionConcurrent({
     advocacy_status: nextDecision.advocacy_status,
     outcome: nextDecision.outcome,
     attention_override: nextDecision.attention_override,
+    threat_categories: nextDecision.threat_categories,
+    no_historic_impact: nextDecision.no_historic_impact,
+    building_summary: nextDecision.building_summary,
+    designation_note: nextDecision.designation_note,
+    waiting_state_json: nextDecision.waiting_state_json,
     added_at: baseParcel.added_at || ts,
     updated_by: nextDecision.decided_by,
     updated_at: ts,

@@ -692,8 +692,8 @@ test("UT-4, MOD-3 & MOD-4: compact curated_overrides.json schema, shard-primary 
   const expectedVer = String(manifest.cache_bust || "").trim();
   assert.equal(
     expectedVer,
-    "20261208a",
-    `Expected active pmtiles_manifest.json cache_bust '20261208a', got '${expectedVer}'`
+    "20261208b",
+    `Expected active pmtiles_manifest.json cache_bust '20261208b', got '${expectedVer}'`
   );
   assert.equal(
     ORGANIZER_CACHE_BUST,
@@ -737,6 +737,10 @@ test("UT-4, MOD-3 & MOD-4: compact curated_overrides.json schema, shard-primary 
       .filter((f) => f.endsWith(".js"))
       .map((f) => path.join(APP_DIR, "js", f)),
   ];
+  assert.ok(
+    sourceFiles.some((f) => path.basename(f) === "platCardFlowHelpers.js"),
+    "Expected lockstep cache-bust check to cover app/js/platCardFlowHelpers.js"
+  );
 
   const verMatches = [];
   for (const file of sourceFiles) {

@@ -1010,7 +1010,12 @@ test("IT-6, DF-8 & RP-6: Moderation Queue & 1-Click Approved_Edits Writeback pre
   assert.equal(conflicts.hasConflicts, true);
   assert.equal(conflicts.isDemolishedWriteback, true);
   assert.ok(conflicts.fields.some((f) => f.fieldKey === "year_built"));
-  assert.ok(conflicts.fields.some((f) => f.fieldKey === "neighborhood_or_subdivision"));
+  assert.equal(
+    conflicts.fields.some((f) => f.fieldKey === "neighborhood_or_subdivision"),
+    false,
+    "Phase 0: subdivision naming differences move to passiveFacts and never raise actionable conflicts"
+  );
+  assert.ok(conflicts.passiveFacts.some((f) => f.fieldKey === "neighborhood_or_subdivision"));
   assert.ok(conflicts.fields.some((f) => f.fieldKey === "standing_status"));
 
   // Regression: Super Neighborhood alone must NOT trigger a subdivision conflict, and matching
@@ -1101,7 +1106,7 @@ test("IT-6, DF-8 & RP-6: Moderation Queue & 1-Click Approved_Edits Writeback pre
   const vacantCardHtml = renderSourceConflictWritebackCardHtml({
     conflictReport: vacantConflict,
     role: "staff",
-    defaultYearBuilt: "",
+    defaults: { yearBuilt: "" },
   });
   assert.ok(vacantCardHtml.includes('id="wb-year" type="text" inputmode="numeric" value=""'));
   assert.ok(vacantCardHtml.includes("vs."));

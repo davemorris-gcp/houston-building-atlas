@@ -5,11 +5,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
-  computeSyncedWritebackYear,
-  resolveAgendaDetailYearValues,
-} from "../../app/js/monitoringWorkbenchUi.js";
-
-import {
   CARRY_FORWARD_REVIEW_FIELDS,
   HCAD_PUBLIC_QUERY_OUT_FIELDS,
   HCAD_RESIDENTIAL_GRADE_OUT_FIELDS,
@@ -1521,7 +1516,7 @@ test("Pass #2 F2-01, F2-02, DF-1 & DF-6: unconfirmed seed purge, Watchlist remov
   assert.equal(cycles["2026-10-29"].reviews["PH-131"].tier, "3");
 });
 
-test("Pass #2 F2-08, F2-10, DF-7 & DF-8: full 9-field non-destructive carry-forward, placeholder/recycled app ID guards, and confirmed-only Watched Developer provenance", () => {
+test("Pass #2 F2-08, F2-10, DF-7 & DF-8: full 10-field non-destructive carry-forward (including waitingState), placeholder/recycled app ID guards, and confirmed-only Watched Developer provenance", () => {
   assert.deepEqual(CARRY_FORWARD_REVIEW_FIELDS, [
     "hcad",
     "address",
@@ -1532,6 +1527,7 @@ test("Pass #2 F2-08, F2-10, DF-7 & DF-8: full 9-field non-destructive carry-forw
     "why",
     "sources",
     "followup",
+    "waitingState",
   ]);
 
   // Placeholder agenda slots like PH-131 and DPV-1 must NOT produce generic canonical IDs unless linkedAppNo is authentic
@@ -3294,39 +3290,47 @@ test("applyWatchlistDirectNeighborhoodEdit normalizes neighborhood, latches neig
   assert.equal(prop.superNeighborhoodId, "");
 });
 
-test("Pure writeback year helpers (resolveAgendaDetailYearValues, computeSyncedWritebackYear)", () => {
-  assert.deepEqual(
-    resolveAgendaDetailYearValues({
-      primaryOvIsDemolished: false,
-      siteDemo: { yearSuppressed: false },
-      reviewYearBuilt: "1930",
-      effectivePreScreenYear: "1930",
-    }),
-    { writebackYear: "1930", reviewYear: "1930" }
-  );
-  assert.deepEqual(
-    resolveAgendaDetailYearValues({
-      primaryOvIsDemolished: true,
-      siteDemo: { yearSuppressed: true },
-      reviewYearBuilt: "1930",
-      effectivePreScreenYear: "1930",
-    }),
-    { writebackYear: "", reviewYear: "" }
-  );
+test("syncWatchlistTierToPlatReviews keeps linked Agenda review confirmed on explicit Staff Tier 4 or Archived Tier 3 sync", () => {
+  const cycles = {
+    "2026-10-15": {
+      items: [{ app: "2026-4401", name: "Downtown Warehouse", hcad: "0410000000099" }],
+      reviews: { "2026-4401": { tier: "1", tierConfirmed: true } },
+    },
+  };
+  syncWatchlistTierToPlatReviews({
+    cycles,
+    cycleOrder: ["2026-10-15"],
+    prop: {
+      id: "plat-2026-4401",
+      appNo: "2026-4401",
+      sourceCycleKey: "2026-10-15",
+      hcadAccount: "0410000000099",
+      tier: "4",
+      tierConfirmed: false,
+      trackerStatus: "Archived (Tier 4)",
+    },
+    newTier: "4",
+    respectNewerReviews: false,
+  });
+  assert.equal(cycles["2026-10-15"].reviews["2026-4401"].tier, "4");
+  assert.equal(cycles["2026-10-15"].reviews["2026-4401"].tierConfirmed, true);
+});
 
-  // Pure computeSyncedWritebackYear truth table
-  assert.deepEqual(computeSyncedWritebackYear("1939"), { shouldUpdate: true, value: "1939" });
-  assert.deepEqual(computeSyncedWritebackYear(""), { shouldUpdate: true, value: "" });
-  assert.deepEqual(computeSyncedWritebackYear("c. 1930s", { clearNonNumeric: false }), {
-    shouldUpdate: false,
-    value: "",
+test("normalizeWatchProperty forwards attentionOverride so Staff-overridden Watchlist items with a Screener recommendation retain confirmed tier", () => {
+  const wp = normalizeWatchProperty({
+    id: "wl-att-override-screener",
+    parcelId: "0420010000888",
+    address: "888 OVERRIDE ST",
+    hcadAccount: "0420010000888",
+    tier: "",
+    tierConfirmed: true,
+    significanceLevel: "",
+    attentionOverride: "act",
+    recommendedOutcome: "closed_not_relevant",
+    recommendedSignificance: "not_significant",
+    advocacyStatus: "monitoring",
+    trackerStatus: "Active / High Priority",
   });
-  assert.deepEqual(computeSyncedWritebackYear("c. 1930s", { clearNonNumeric: true }), {
-    shouldUpdate: true,
-    value: "",
-  });
-  assert.deepEqual(computeSyncedWritebackYear("1939", { suppressVacant: true }), {
-    shouldUpdate: false,
-    value: "",
-  });
+  assert.equal(wp.attentionOverride, "act");
+  assert.equal(wp.tier, "1");
 });

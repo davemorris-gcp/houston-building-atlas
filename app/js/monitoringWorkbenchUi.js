@@ -17,17 +17,24 @@ import {
   buildCampusParcelIndex,
   deriveLegacyTierFromParcel,
   explainAttentionLevel,
+  hasPendingScreenerRecommendation,
   isCampusParcelId,
   migrateLegacyTierToParcelFields,
   normalizeParcelRecord,
   parseDelimitedList,
   parseRelatedHcads,
+  pickMergedBoolValue,
+  pickMergedDecisionValue,
   resolveCanonicalParcelId,
+  resolveConfirmedUnifiedOutcome,
+  resolveDefaultClosedOutcome,
   resolveEffectiveAreaContext,
   resolveMergedAreaIds,
+  resolveNextHearingDateCst,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261208a";
-import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261208a";
+  toChicagoCalendarDate,
+} from "./parcelMonitoringModel.js?v=20261208b";
+import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261208b";
 import {
   canReuseWatchlistMetadataForAgenda,
   classifyWatchlistAgendaParcelRelation,
@@ -36,14 +43,25 @@ import {
   resolveAgendaEffectiveHcads,
   resolveWatchlistSpatialAreaInputs,
   selectEffectiveExplicitParcelId,
-} from "./parcelIdentityPolicy.js?v=20261208a";
+} from "./parcelIdentityPolicy.js?v=20261208b";
+import { resolveAssessmentYearBuilt } from "./yearBuiltStateHelpers.js?v=20261208b";
+import { isArchivedWatchlistStatus } from "./watchlistSyncHelpers.js?v=20261208b";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261208b";
+import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261208b";
 import {
-  extractStandingYear,
-  normalizeNonZeroYearText,
-  resolveAssessmentYearBuilt,
-} from "./yearBuiltStateHelpers.js?v=20261208a";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261208a";
-import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261208a";
+  PHASE0_THREAT_CATEGORY_OPTIONS,
+  UNIFIED_DECISION_OPTIONS,
+  formatFoldedDecisionSummaryLine,
+  formatRecommendedOutcomeLabel,
+  isAgendaDecisionConfirmed,
+  isConfirmedRecordOrClosedFoldable,
+  isItemWaitingForDocs,
+  isOccKeyPinned,
+  parseDatedScreeningNotes,
+  resolveActiveDecisionSelection,
+  resolveEffectiveThreatCategories,
+  stripTrailingNoteMetadata,
+} from "./platCardFlowHelpers.js?v=20261208b";
 
 function renderConflictDiffPillsHtml(field) {
   const grouped =
@@ -209,19 +227,13 @@ export function formatWatchlistHcadFetchToast(autofillResult = {}) {
  *   - `compatibleWatchProp`: the supplied `watchProp` when parcel-compatible (or in Watchlist
  *     mode without `platItem`), or `null` when excluded as detached/distinct from `platItem`.
  */
-export function resolveEffectiveParcelAssessment({
+function resolveAssessmentIdentityAndRelation({
   platItem = null,
   review = null,
   watchProp = null,
-  parcelsById = null,
-  decisionsByParcelId = null,
-  pendingThreatStageByParcelId = null,
   campusIndex = null,
-  areasById = null,
-  asOfDateCst = "",
-} = {}) {
+}) {
   const agendaHcads = resolveAgendaEffectiveHcads(platItem, review);
-
   let effectiveWatchProp = watchProp || null;
   let agendaOwnParcelId = "";
   let parcelRelation = null;
@@ -255,7 +267,6 @@ export function resolveEffectiveParcelAssessment({
       }
     }
   }
-
   const rawHcads = platItem
     ? parseRelatedHcads([...agendaHcads, effectiveWatchProp?.hcadAccount || ""])
     : parseRelatedHcads([review?.hcad || "", effectiveWatchProp?.hcadAccount || ""]);
@@ -270,13 +281,11 @@ export function resolveEffectiveParcelAssessment({
   const fallbackName = sanitizeMonitoringText(
     effectiveWatchProp?.propertyName || platItem?.name || primaryAddress
   );
-
   const effectiveExplicitPid = selectEffectiveExplicitParcelId({
     watchPid: effectiveWatchProp?.parcelId || "",
     reviewPid: review?.parcelId || "",
     rawHcads,
   });
-
   const parcelId = resolveCanonicalParcelId(
     {
       parcelId: effectiveExplicitPid,
@@ -288,6 +297,195 @@ export function resolveEffectiveParcelAssessment({
     },
     campusIndex
   );
+  const allowWatchMetadata = Boolean(
+    effectiveWatchProp && (!platItem || canReuseWatchlistMetadataForAgenda(parcelRelation))
+  );
+  return {
+    parcelId,
+    agendaOwnParcelId,
+    parcelRelation,
+    effectiveWatchProp,
+    metadataWatchProp: allowWatchMetadata ? effectiveWatchProp : null,
+    rawHcads,
+    primaryAddress,
+  };
+}
+
+function resolveAssessmentSpatialContext({
+  platItem = null,
+  metadataWatchProp = null,
+  cloudParcel = null,
+  areasById = null,
+}) {
+  const watchSpatialInputs = metadataWatchProp
+    ? resolveWatchlistSpatialAreaInputs(metadataWatchProp)
+    : null;
+  const watchNeighborhoodAuthoritative = Boolean(watchSpatialInputs?.suppressStatic);
+  const resolvedSuperNeighborhood = sanitizeMonitoringText(
+    watchNeighborhoodAuthoritative
+      ? watchSpatialInputs.superNeighborhood
+      : (metadataWatchProp ? metadataWatchProp.neighborhood : "") ||
+          platItem?.superN ||
+          platItem?.atlas?.superNeighborhoodMatch ||
+          watchSpatialInputs?.superNeighborhood ||
+          ""
+  );
+  const inferredSubdivisionForArea = watchNeighborhoodAuthoritative
+    ? ""
+    : platItem?.atlas?.subdivisionMatch ||
+      platItem?.prevSub ||
+      watchSpatialInputs?.subdivisionName ||
+      "";
+  // Read-time precedence: pass cloudParcel.area_ids as patchAreaIds (preserveExistingOverPatch: false)
+  // so cloud-confirmed tracked areas take precedence over Watchlist defaults, while honoring an
+  // unhydrated Watchlist human neighborhood edit (replaceAreaIds when !cloudParcel). Intentionally
+  // omit cloudParcel.subdivision_name from inference so explicitly cleared Priority Areas are never
+  // resurrected from static subdivision metadata.
+  const resolvedAreaIds = resolveMergedAreaIds({
+    existingAreaIds: watchSpatialInputs?.explicitAreaIds || "",
+    patchAreaIds: cloudParcel?.area_ids || "",
+    superNeighborhood: resolvedSuperNeighborhood,
+    patchSubdivisionName: inferredSubdivisionForArea,
+    areasById,
+    preserveExistingOverPatch: false,
+    replaceAreaIds: watchNeighborhoodAuthoritative && !cloudParcel,
+  });
+  return { watchSpatialInputs, resolvedAreaIds, resolvedSuperNeighborhood };
+}
+
+function assembleRawMergedParcel({
+  parcelId,
+  rawHcads,
+  primaryAddress,
+  platItem,
+  review,
+  effectiveWatchProp,
+  metadataWatchProp,
+  cloudParcel,
+  cloudDecision,
+  pendingThreatStage,
+  yrBuilt,
+  desigState,
+  migratedFallback,
+  resolvedAreaIds,
+  watchSpatialInputs,
+  nextHearingDateCst,
+}) {
+  const hasAuthoritativeCloudRow = Boolean(cloudDecision || cloudParcel);
+  const pickDecisionField = (key, fallback = "") =>
+    pickMergedDecisionValue(null, cloudDecision, cloudParcel, key, fallback);
+  const resolvedNoHistoricImpact = pickMergedBoolValue(
+    null,
+    cloudDecision,
+    cloudParcel,
+    "no_historic_impact",
+    Boolean(review?.noHistoricImpact)
+  );
+  return {
+    parcel_id: parcelId,
+    hcad_num: cloudParcel?.hcad_num || rawHcads[0] || "",
+    campus_group_id: cloudParcel?.campus_group_id || (isCampusParcelId(parcelId) ? parcelId : ""),
+    related_hcads: cloudParcel?.related_hcads || rawHcads.join("; "),
+    primary_address: cloudParcel?.primary_address || primaryAddress,
+    building_name:
+      cloudParcel?.building_name || effectiveWatchProp?.propertyName || platItem?.name || "",
+    year_built: yrBuilt,
+    hcad_year_built:
+      Number(cloudParcel?.hcad_year_built || platItem?.atlas?.earliestYearBuilt || 0) || "",
+    subdivision_name:
+      cloudParcel?.subdivision_name ||
+      platItem?.atlas?.subdivisionMatch ||
+      platItem?.prevSub ||
+      watchSpatialInputs?.subdivisionName ||
+      "",
+    area_ids: resolvedAreaIds,
+    owner_of_record:
+      cloudParcel?.owner_of_record ||
+      effectiveWatchProp?.ownerOfRecord ||
+      platItem?.atlas?.owner ||
+      "",
+    land_use_class: cloudParcel?.land_use_class || platItem?.landUse || "",
+    review_status: pickDecisionField(
+      "review_status",
+      effectiveWatchProp?.reviewStatus || migratedFallback.review_status
+    ),
+    recommended_significance: pickDecisionField(
+      "recommended_significance",
+      migratedFallback.recommended_significance
+    ),
+    recommended_outcome: pickDecisionField(
+      "recommended_outcome",
+      review?.recommendedOutcome || ""
+    ),
+    significance_level: hasAuthoritativeCloudRow
+      ? pickDecisionField("significance_level", "")
+      : effectiveWatchProp?.significanceLevel || migratedFallback.significance_level,
+    significance_basis: pickDecisionField(
+      "significance_basis",
+      Array.isArray(effectiveWatchProp?.significanceBasis)
+        ? effectiveWatchProp.significanceBasis.join("; ")
+        : ""
+    ),
+    contributing_override: pickDecisionField(
+      "contributing_override",
+      metadataWatchProp?.contributingOverride || ""
+    ),
+    integrity: pickDecisionField("integrity", ""),
+    protection_level: desigState.protectionLevel,
+    designation_summary: desigState.designationSummary,
+    designation_note: pickDecisionField("designation_note", review?.designationNote || ""),
+    threat_stage:
+      cloudParcel?.threat_stage !== undefined && cloudParcel?.threat_stage !== ""
+        ? Number(cloudParcel.threat_stage)
+        : pendingThreatStage !== null &&
+            pendingThreatStage !== undefined &&
+            pendingThreatStage !== ""
+        ? Number(pendingThreatStage)
+        : effectiveWatchProp?.threatStage !== undefined
+        ? Number(effectiveWatchProp.threatStage)
+        : migratedFallback.threat_stage,
+    threat_categories: pickDecisionField(
+      "threat_categories",
+      review?.threatCategories || review?.threatCategory || effectiveWatchProp?.threatCategory || ""
+    ),
+    no_historic_impact: resolvedNoHistoricImpact,
+    building_summary: pickDecisionField("building_summary", review?.buildingSummary || ""),
+    waiting_state_json: pickDecisionField("waiting_state_json", review?.waitingState || ""),
+    signal_flags: cloudParcel?.signal_flags || "",
+    advocacy_status: pickDecisionField(
+      "advocacy_status",
+      effectiveWatchProp?.advocacyStatus || migratedFallback.advocacy_status
+    ),
+    outcome: pickDecisionField("outcome", effectiveWatchProp?.outcome || migratedFallback.outcome),
+    attention_override: pickDecisionField("attention_override", ""),
+    watch_property_id: cloudParcel?.watch_property_id || effectiveWatchProp?.id || "",
+    next_hearing_date_cst: nextHearingDateCst,
+    added_at: cloudParcel?.added_at || "",
+    updated_by: cloudDecision?.decided_by || cloudParcel?.updated_by || "",
+    updated_at: cloudDecision?.decided_at || cloudParcel?.updated_at || "",
+  };
+}
+
+export function resolveEffectiveParcelAssessment({
+  platItem = null,
+  review = null,
+  watchProp = null,
+  parcelsById = null,
+  decisionsByParcelId = null,
+  pendingThreatStageByParcelId = null,
+  campusIndex = null,
+  areasById = null,
+  asOfDateCst = "",
+} = {}) {
+  const {
+    parcelId,
+    agendaOwnParcelId,
+    parcelRelation,
+    effectiveWatchProp,
+    metadataWatchProp,
+    rawHcads,
+    primaryAddress,
+  } = resolveAssessmentIdentityAndRelation({ platItem, review, watchProp, campusIndex });
 
   const lookupMap = (m, k) => {
     if (!m || !k) return null;
@@ -295,15 +493,9 @@ export function resolveEffectiveParcelAssessment({
     if (typeof m === "object") return m[k] || null;
     return null;
   };
-
   const cloudParcel = lookupMap(parcelsById, parcelId);
   const cloudDecision = lookupMap(decisionsByParcelId, parcelId);
   const pendingThreatStage = lookupMap(pendingThreatStageByParcelId, parcelId);
-
-  const allowWatchMetadata = Boolean(
-    effectiveWatchProp && (!platItem || canReuseWatchlistMetadataForAgenda(parcelRelation))
-  );
-  const metadataWatchProp = allowWatchMetadata ? effectiveWatchProp : null;
 
   const desigState = resolveParcelDesignationState({
     platItem,
@@ -355,136 +547,40 @@ export function resolveEffectiveParcelAssessment({
         designation: desigText,
         yearBuilt: yrBuilt,
       };
-
-  const defaultStage = platItem ? 3 : effectiveWatchProp ? 3 : 0;
   const migratedFallback = migrateLegacyTierToParcelFields(legacySource, {
     isWatchlist: Boolean(effectiveWatchProp),
     atlasKnownHigh,
-    defaultThreatStage: defaultStage,
+    defaultThreatStage: platItem ? 3 : effectiveWatchProp ? 3 : 0,
   });
-  const hasAuthoritativeCloudRow = Boolean(cloudDecision || cloudParcel);
-
-  const nextHearingDateCst = sanitizeMonitoringText(
-    platItem?.hearingDateIso ||
-      platItem?.pcDateIso ||
-      effectiveWatchProp?.hearingDateIso ||
-      effectiveWatchProp?.pcMeetingDate ||
-      ""
-  );
-
-  const watchSpatialInputs = metadataWatchProp
-    ? resolveWatchlistSpatialAreaInputs(metadataWatchProp)
-    : null;
-  const watchNeighborhoodAuthoritative = Boolean(watchSpatialInputs?.suppressStatic);
-  const resolvedSuperNeighborhood = sanitizeMonitoringText(
-    watchNeighborhoodAuthoritative
-      ? watchSpatialInputs.superNeighborhood
-      : (metadataWatchProp ? metadataWatchProp.neighborhood : "") ||
-          platItem?.superN ||
-          platItem?.atlas?.superNeighborhoodMatch ||
-          watchSpatialInputs?.superNeighborhood ||
-          ""
-  );
-  const inferredSubdivisionForArea = watchNeighborhoodAuthoritative
-    ? ""
-    : platItem?.atlas?.subdivisionMatch ||
-      platItem?.prevSub ||
-      watchSpatialInputs?.subdivisionName ||
-      "";
-  // Read-time precedence: pass cloudParcel.area_ids as patchAreaIds (preserveExistingOverPatch: false)
-  // so cloud-confirmed tracked areas take precedence over Watchlist defaults, while honoring an
-  // unhydrated Watchlist human neighborhood edit (replaceAreaIds when !cloudParcel). Intentionally
-  // omit cloudParcel.subdivision_name from inference so explicitly cleared Priority Areas are never
-  // resurrected from static subdivision metadata.
-  const resolvedAreaIds = resolveMergedAreaIds({
-    existingAreaIds: watchSpatialInputs?.explicitAreaIds || "",
-    patchAreaIds: cloudParcel?.area_ids || "",
-    superNeighborhood: resolvedSuperNeighborhood,
-    patchSubdivisionName: inferredSubdivisionForArea,
+  const nextHearingDateCst = resolveNextHearingDateCst({
+    platItem,
+    watchProp: effectiveWatchProp,
+  });
+  const { watchSpatialInputs, resolvedAreaIds, resolvedSuperNeighborhood } =
+    resolveAssessmentSpatialContext({
+    platItem,
+    metadataWatchProp,
+    cloudParcel,
     areasById,
-    preserveExistingOverPatch: false,
-    replaceAreaIds: watchNeighborhoodAuthoritative && !cloudParcel,
   });
-
-  const rawMerged = {
-    parcel_id: parcelId,
-    hcad_num: cloudParcel?.hcad_num || rawHcads[0] || "",
-    campus_group_id: cloudParcel?.campus_group_id || (isCampusParcelId(parcelId) ? parcelId : ""),
-    related_hcads: cloudParcel?.related_hcads || rawHcads.join("; "),
-    primary_address: cloudParcel?.primary_address || primaryAddress,
-    building_name:
-      cloudParcel?.building_name || effectiveWatchProp?.propertyName || platItem?.name || "",
-    year_built: yrBuilt,
-    hcad_year_built:
-      Number(cloudParcel?.hcad_year_built || platItem?.atlas?.earliestYearBuilt || 0) || "",
-    subdivision_name:
-      cloudParcel?.subdivision_name ||
-      platItem?.atlas?.subdivisionMatch ||
-      platItem?.prevSub ||
-      watchSpatialInputs?.subdivisionName ||
-      "",
-    area_ids: resolvedAreaIds,
-    owner_of_record:
-      cloudParcel?.owner_of_record ||
-      effectiveWatchProp?.ownerOfRecord ||
-      platItem?.atlas?.owner ||
-      "",
-    land_use_class: cloudParcel?.land_use_class || platItem?.landUse || "",
-    review_status:
-      cloudDecision?.review_status ||
-      cloudParcel?.review_status ||
-      effectiveWatchProp?.reviewStatus ||
-      migratedFallback.review_status,
-    recommended_significance:
-      cloudDecision?.recommended_significance ??
-      cloudParcel?.recommended_significance ??
-      migratedFallback.recommended_significance,
-    significance_level: hasAuthoritativeCloudRow
-      ? cloudDecision?.significance_level || cloudParcel?.significance_level || ""
-      : effectiveWatchProp?.significanceLevel || migratedFallback.significance_level,
-    significance_basis:
-      cloudDecision?.significance_basis ||
-      cloudParcel?.significance_basis ||
-      (Array.isArray(effectiveWatchProp?.significanceBasis)
-        ? effectiveWatchProp.significanceBasis.join("; ")
-        : ""),
-    contributing_override:
-      cloudDecision?.contributing_override ||
-      cloudParcel?.contributing_override ||
-      metadataWatchProp?.contributingOverride ||
-      "",
-    integrity: cloudDecision?.integrity || cloudParcel?.integrity || "",
-    protection_level: desigState.protectionLevel,
-    designation_summary: desigText,
-    threat_stage:
-      cloudParcel?.threat_stage !== undefined && cloudParcel?.threat_stage !== ""
-        ? Number(cloudParcel.threat_stage)
-        : pendingThreatStage !== null &&
-            pendingThreatStage !== undefined &&
-            pendingThreatStage !== ""
-        ? Number(pendingThreatStage)
-        : effectiveWatchProp?.threatStage !== undefined
-        ? Number(effectiveWatchProp.threatStage)
-        : migratedFallback.threat_stage,
-    signal_flags: cloudParcel?.signal_flags || "",
-    advocacy_status:
-      cloudDecision?.advocacy_status ||
-      cloudParcel?.advocacy_status ||
-      effectiveWatchProp?.advocacyStatus ||
-      migratedFallback.advocacy_status,
-    outcome:
-      cloudDecision?.outcome ??
-      cloudParcel?.outcome ??
-      effectiveWatchProp?.outcome ??
-      migratedFallback.outcome,
-    attention_override:
-      cloudDecision?.attention_override ?? cloudParcel?.attention_override ?? "",
-    watch_property_id: cloudParcel?.watch_property_id || effectiveWatchProp?.id || "",
-    next_hearing_date_cst: nextHearingDateCst,
-    added_at: cloudParcel?.added_at || "",
-    updated_by: cloudDecision?.decided_by || cloudParcel?.updated_by || "",
-    updated_at: cloudDecision?.decided_at || cloudParcel?.updated_at || "",
-  };
+  const rawMerged = assembleRawMergedParcel({
+    parcelId,
+    rawHcads,
+    primaryAddress,
+    platItem,
+    review,
+    effectiveWatchProp,
+    metadataWatchProp,
+    cloudParcel,
+    cloudDecision,
+    pendingThreatStage,
+    yrBuilt,
+    desigState,
+    migratedFallback,
+    resolvedAreaIds,
+    watchSpatialInputs,
+    nextHearingDateCst,
+  });
 
   const parcel = normalizeParcelRecord(rawMerged, { asOfDateCst, areasById });
   const areaContext = resolveEffectiveAreaContext(parcel.area_ids, areasById);
@@ -499,6 +595,8 @@ export function resolveEffectiveParcelAssessment({
   );
   const storyCheck = parseStoryCheckJson(cloudDecision?.story_check_json || "");
   const decidedAt = sanitizeMonitoringText(cloudDecision?.decided_at || "");
+  const pendingScreenerRec = hasPendingScreenerRecommendation(parcel);
+  const confirmedUnifiedOutcome = resolveConfirmedUnifiedOutcome(parcel);
 
   return {
     parcelId,
@@ -518,6 +616,8 @@ export function resolveEffectiveParcelAssessment({
     screeningNotes,
     storyCheck,
     decidedAt,
+    hasPendingScreenerRecommendation: pendingScreenerRec,
+    confirmedUnifiedOutcome,
   };
 }
 
@@ -560,60 +660,137 @@ export function renderProtectionPillHtml(protectionLevel) {
   return `<span class="chip" title="No municipal demolition review protection">Protection: Unprotected</span>`;
 }
 
-export function renderParcelSignificanceCardHtml({
-  assessment,
-  role = "public",
-  materialChanges = [],
-  contextMode = "agenda",
-} = {}) {
-  if (!assessment || !assessment.parcel) return "";
-  const p = assessment.parcel;
-  const isStaff = role === "staff";
-  const isScreener = role === "screener";
-  const isSignedIn = isStaff || isScreener;
+const SIGNIFICANCE_CHOICE_TUPLES = Object.freeze([
+  ["high", "High"],
+  ["moderate", "Moderate"],
+  ["needs_research", "Needs Research"],
+  ["not_significant", "Not Significant"],
+]);
 
-  const basesSelected = new Set(parseDelimitedList(p.significance_basis));
-  const storySteps = STORY_CHECK_STEPS.map((st) => ({
-    ...st,
-    ...(assessment.storyCheck?.[st.key] || { checked: false, note: "" }),
-  }));
-  const storyCompletedCount = storySteps.filter((s) => s.checked || s.note).length;
+function renderSignificanceControlsHtml({
+  p,
+  isStaff,
+  isTrackedArea,
+  contribLabel,
+  activeStaffSigVal,
+  activeScreenerSigVal,
+  basesSelected,
+  sigLabelHtml,
+  gridMarginBottom = "10px",
+}) {
+  return `
+    <div class="field" style="margin-bottom:10px">
+      <label>${sigLabelHtml}</label>
+      <div class="psc-sig-btns" role="group" aria-label="Parcel significance">
+        ${SIGNIFICANCE_CHOICE_TUPLES.map(([val, lbl]) => {
+          const isOn = isStaff ? activeStaffSigVal === val : activeScreenerSigVal === val;
+          const attr = isStaff ? `data-parcel-conf-sig="${val}"` : `data-parcel-rec-sig="${val}"`;
+          return `<button type="button" class="psc-sig-btn ${isOn ? "on" : ""} sig-${val}" ${attr}>${esc(lbl)}</button>`;
+        }).join("")}
+      </div>
+    </div>
 
-  const areaStatus = assessment.areaContext?.priorityStatus || "outside";
-  const areaCutoff = assessment.areaContext?.ageRuleCutoffYear || 1976;
-  const areaPill =
-    areaStatus === "priority"
-      ? `<span class="chip strong">Priority Area (&lt;= ${areaCutoff})</span>`
-      : areaStatus === "candidate"
-      ? `<span class="chip watch">Candidate Area (&lt;= ${areaCutoff})</span>`
-      : "";
-  const contribLabel =
-    p.contributing_status === "contributing"
-      ? "Contributing"
-      : p.contributing_status === "non_contributing"
-      ? "Non-Contributing"
-      : "Outside Tracked Area";
+    <div class="grid3" style="margin-bottom:${gridMarginBottom}">
+      <div class="field" style="margin-bottom:4px">
+        <label>Significance Basis</label>
+        <div class="psc-basis-wrap">
+          ${Object.entries(SIGNIFICANCE_BASIS_LABELS)
+            .map(
+              ([bk, blbl]) =>
+                `<label class="psc-basis-chip ${basesSelected.has(bk) ? "on" : ""}">
+                  <input type="checkbox" data-parcel-basis="${bk}" ${basesSelected.has(bk) ? "checked" : ""}>
+                  <span>${esc(blbl)}</span>
+                </label>`
+            )
+            .join("")}
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:4px">
+        <label for="psc-integrity">Physical Integrity</label>
+        <select id="psc-integrity" data-parcel-field="integrity">
+          <option value="">(Not graded yet)</option>
+          ${Object.entries(INTEGRITY_LABELS)
+            .map(
+              ([ik, ilbl]) =>
+                `<option value="${ik}" ${p.integrity === ik ? "selected" : ""}>${esc(ilbl)}</option>`
+            )
+            .join("")}
+        </select>
+      </div>
+      ${
+        isStaff && isTrackedArea
+          ? `<div class="field" style="margin-bottom:4px">
+              <label for="psc-contrib-ov">Original to priority area block</label>
+              <select id="psc-contrib-ov" data-parcel-field="contributing_override">
+                <option value="" ${!p.contributing_override ? "selected" : ""}>Auto (${esc(contribLabel)})</option>
+                <option value="contributing" ${p.contributing_override === "contributing" ? "selected" : ""}>Original to priority area block</option>
+                <option value="non_contributing" ${p.contributing_override === "non_contributing" ? "selected" : ""}>Not original to block</option>
+                <option value="outside_area" ${p.contributing_override === "outside_area" ? "selected" : ""}>Outside tracked area</option>
+              </select>
+            </div>`
+          : ""
+      }
+    </div>
+  `;
+}
 
-  const hasPendingScreenerRec = Boolean(
-    p.recommended_significance && p.recommended_significance !== p.significance_level
-  );
+function renderStoryCheckDrawerHtml({ storySteps, storyCompletedCount, extraStyle = "" }) {
+  const styleAttr = extraStyle ? ` style="${extraStyle}"` : "";
+  return `
+    <details class="psc-story-drawer" id="storyCheckDrawer" data-drawer-key="story-check"${styleAttr} ${storyCompletedCount > 0 ? "open" : ""}>
+      <summary>
+        <span>⏱ 10-Minute Story Check (${storyCompletedCount}/4 steps checked)</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:400">Sanborn · City Directories · Architect/Permit · Blockface</span>
+      </summary>
+      <div class="psc-story-grid">
+        ${storySteps
+          .map(
+            (st) => `
+            <div class="psc-story-row">
+              <label class="psc-story-chk">
+                <input type="checkbox" data-story-check="${esc(st.key)}" ${st.checked ? "checked" : ""}>
+                <span>${esc(st.label)}</span>
+              </label>
+              <input type="text" data-story-note="${esc(st.key)}" value="${esc(st.note)}" placeholder="${esc(st.placeholder)}">
+            </div>`
+          )
+          .join("")}
+      </div>
+    </details>
+  `;
+}
 
-  const sigChoices = [
-    ["high", "High Significance"],
-    ["moderate", "Moderate Significance"],
-    ["needs_research", "Needs Research"],
-    ["not_significant", "Not Significant"],
-  ];
+function renderFoldedPlatDecisionCardHtml({ assessment, p, review }) {
+  const summaryLine = formatFoldedDecisionSummaryLine({
+    parcel: p,
+    review,
+    decidedAt: assessment.decidedAt,
+  });
+  return `
+    <section class="parcel-sig-card folded-decision-card" id="parcelSignificanceCard" data-parcel-id="${esc(assessment.parcelId)}" data-folded-decision-card="1">
+      <div class="psc-folded-row">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
+          ${renderAttentionBadgeHtml(assessment.attentionLevel, {
+            compact: true,
+            overridden: Boolean(p.attention_override),
+          })}
+          <span class="psc-folded-summary">${esc(summaryLine)}</span>
+        </div>
+        <button type="button" class="btn sm" id="expandFoldedCardBtn">Expand full card</button>
+      </div>
+    </section>
+  `;
+}
 
-  const activeScreenerVal =
-    p.review_status === "needs_research" && !p.recommended_significance
-      ? "needs_research"
-      : p.recommended_significance || "";
-  const activeStaffVal =
-    p.review_status === "needs_research" && !p.significance_level
-      ? "needs_research"
-      : p.significance_level || "";
-
+function renderWatchlistParcelAssessmentCardHtml(vm) {
+  const { assessment, parcel: p, roleState, areaMeta, story, banners } = vm;
+  const { isStaff, isSignedIn, activeStaffSigVal, activeScreenerSigVal } = roleState;
+  const { areaPill, isTrackedArea, contribLabel } = areaMeta;
+  const { basesSelected, storySteps, storyCompletedCount } = story;
+  const { recheckBannerHtml, screenerBannerHtml } = banners;
+  const sigLabelHtml = isStaff
+    ? `Parcel Significance <span class="hint">assessed once per parcel; carries across future plat cycles</span>`
+    : `Recommend Parcel Significance <span class="hint">Screener recommendation${p.significance_level ? ` · Staff confirmed: ${esc(p.significance_level.replace(/_/g, " "))}` : ""}</span>`;
   return `
     <section class="parcel-sig-card" id="parcelSignificanceCard" data-parcel-id="${esc(assessment.parcelId)}">
       <div class="psc-head">
@@ -627,100 +804,33 @@ export function renderParcelSignificanceCardHtml({
           ${renderThreatStagePillHtml(p.threat_stage)}
           ${renderProtectionPillHtml(p.protection_level)}
           ${areaPill}
-          <span class="chip">${esc(contribLabel)}</span>
+          ${isTrackedArea ? `<span class="chip">${esc(contribLabel)}</span>` : ""}
           <span class="chip" title="Canonical Parcel / Campus Key">${esc(assessment.parcelId)}</span>
         </div>
       </div>
 
-      ${
-        Array.isArray(materialChanges) && materialChanges.length > 0
-          ? `<div class="psc-recheck-banner" data-parcel-recheck-banner="1">
-              <b>⚡ Needs Re-Check Since Prior Cycle:</b> ${esc(materialChanges.join("; "))}. Parcel significance carries forward automatically; confirm whether advocacy status or attention should change.
-            </div>`
-          : ""
-      }
+      ${recheckBannerHtml}
 
       ${
         !isSignedIn
           ? `<div class="psc-public-note">
-              <span><b>Once-Per-Parcel Significance &amp; Story Check:</b> Public permit and agenda signals are shown above. Sign in as Preservation Staff or Screener to record parcel significance, 10-minute story checks, and cross-cycle notes.</span>
+              <span><b>Once-Per-Parcel Significance &amp; Story Check:</b> Sign in as Preservation Staff or Screener to record parcel significance and 10-minute story checks.</span>
               <button type="button" class="btn sm primary" data-open-staff-auth="1">🔒 Sign In</button>
             </div>`
           : `
-            ${
-              isStaff && hasPendingScreenerRec
-                ? `<div class="psc-screener-rec-banner" id="screenerRecBanner">
-                    <div>
-                      <b>Screener Recommendation Pending Confirmation:</b> Recommended <b>${esc(p.recommended_significance.replace(/_/g, " "))}</b>${p.updated_by ? ` (${esc(p.updated_by)})` : ""}.
-                    </div>
-                    <button type="button" class="btn sm ok" id="approveScreenerSigBtn" data-approve-rec-sig="${esc(p.recommended_significance)}">✓ Confirm "${esc(p.recommended_significance.replace(/_/g, " "))}"</button>
-                  </div>`
-                : ""
-            }
-
+            ${screenerBannerHtml}
             <div class="psc-body">
-              <div class="field" style="margin-bottom:10px">
-                <label>
-                  ${
-                    isStaff
-                      ? `Parcel Significance <span class="hint">assessed once per parcel; carries across future plat cycles</span>`
-                      : `Recommend Parcel Significance <span class="hint">Screener recommendation${p.significance_level ? ` · Staff confirmed: ${esc(p.significance_level.replace(/_/g, " "))}` : ""}</span>`
-                  }
-                </label>
-                <div class="psc-sig-btns" role="group" aria-label="Parcel significance">
-                  ${sigChoices
-                    .map(([val, lbl]) => {
-                      const isOn = isStaff ? activeStaffVal === val : activeScreenerVal === val;
-                      const attr = isStaff
-                        ? `data-parcel-conf-sig="${val}"`
-                        : `data-parcel-rec-sig="${val}"`;
-                      return `<button type="button" class="psc-sig-btn ${isOn ? "on" : ""} sig-${val}" ${attr}>${esc(lbl)}</button>`;
-                    })
-                    .join("")}
-                </div>
-              </div>
-
-              <div class="grid3" style="margin-bottom:8px">
-                <div class="field" style="margin-bottom:4px">
-                  <label>Significance Basis</label>
-                  <div class="psc-basis-wrap">
-                    ${Object.entries(SIGNIFICANCE_BASIS_LABELS)
-                      .map(
-                        ([bk, blbl]) =>
-                          `<label class="psc-basis-chip ${basesSelected.has(bk) ? "on" : ""}">
-                            <input type="checkbox" data-parcel-basis="${bk}" ${basesSelected.has(bk) ? "checked" : ""}>
-                            <span>${esc(blbl)}</span>
-                          </label>`
-                      )
-                      .join("")}
-                  </div>
-                </div>
-                <div class="field" style="margin-bottom:4px">
-                  <label for="psc-integrity">Physical Integrity</label>
-                  <select id="psc-integrity" data-parcel-field="integrity">
-                    <option value="">(Not graded yet)</option>
-                    ${Object.entries(INTEGRITY_LABELS)
-                      .map(
-                        ([ik, ilbl]) =>
-                          `<option value="${ik}" ${p.integrity === ik ? "selected" : ""}>${esc(ilbl)}</option>`
-                      )
-                      .join("")}
-                  </select>
-                </div>
-                ${
-                  isStaff
-                    ? `<div class="field" style="margin-bottom:4px">
-                        <label for="psc-contrib-ov">Contributing Status</label>
-                        <select id="psc-contrib-ov" data-parcel-field="contributing_override">
-                          <option value="" ${!p.contributing_override ? "selected" : ""}>Auto (${esc(contribLabel)})</option>
-                          <option value="contributing" ${p.contributing_override === "contributing" ? "selected" : ""}>Override: Contributing</option>
-                          <option value="non_contributing" ${p.contributing_override === "non_contributing" ? "selected" : ""}>Override: Non-Contributing</option>
-                          <option value="outside_area" ${p.contributing_override === "outside_area" ? "selected" : ""}>Override: Outside Area</option>
-                        </select>
-                      </div>`
-                    : ""
-                }
-              </div>
+              ${renderSignificanceControlsHtml({
+                p,
+                isStaff,
+                isTrackedArea,
+                contribLabel,
+                activeStaffSigVal,
+                activeScreenerSigVal,
+                basesSelected,
+                sigLabelHtml,
+                gridMarginBottom: "8px",
+              })}
 
               ${
                 isStaff
@@ -760,35 +870,7 @@ export function renderParcelSignificanceCardHtml({
                   : ""
               }
 
-              ${
-                contextMode === "watchlist"
-                  ? ""
-                  : `<div class="field" style="margin-bottom:8px">
-                      <label for="parcelScreeningNotesInput">Cross-Cycle Parcel Notes <span class="hint">uncapped; follows this parcel across future filings</span></label>
-                      <textarea id="parcelScreeningNotesInput" rows="2" placeholder="Record architectural context, streetscape observations, or why this parcel matters...">${esc(assessment.screeningNotes || "")}</textarea>
-                    </div>`
-              }
-
-              <details class="psc-story-drawer" id="storyCheckDrawer" ${storyCompletedCount > 0 ? "open" : ""}>
-                <summary>
-                  <span>⏱ 10-Minute Story Check (${storyCompletedCount}/4 steps checked)</span>
-                  <span style="font-size:12px;color:var(--muted);font-weight:400">Sanborn · City Directories · Architect/Permit · Blockface</span>
-                </summary>
-                <div class="psc-story-grid">
-                  ${storySteps
-                    .map(
-                      (st) => `
-                      <div class="psc-story-row">
-                        <label class="psc-story-chk">
-                          <input type="checkbox" data-story-check="${esc(st.key)}" ${st.checked ? "checked" : ""}>
-                          <span>${esc(st.label)}</span>
-                        </label>
-                        <input type="text" data-story-note="${esc(st.key)}" value="${esc(st.note)}" placeholder="${esc(st.placeholder)}">
-                      </div>`
-                    )
-                    .join("")}
-                </div>
-              </details>
+              ${renderStoryCheckDrawerHtml({ storySteps, storyCompletedCount })}
             </div>
           `
       }
@@ -796,157 +878,772 @@ export function renderParcelSignificanceCardHtml({
   `;
 }
 
-export function renderSourceConflictWritebackCardHtml({
-  conflictReport,
-  role = "public",
-  defaultAddress = "",
-  defaultBuildingName = "",
-  defaultArchitect = "",
-  defaultDistrict = "",
-  defaultYearBuilt = "",
-} = {}) {
-  if (!conflictReport || !conflictReport.canWritebackToAtlas) return "";
-  const isStaff = role === "staff";
-  if (!conflictReport.hasConflicts && !isStaff) return "";
-
-  const recYr = conflictReport.isDemolishedWriteback
-    ? ""
-    : conflictReport.fields.find((f) => f.fieldKey === "year_built")?.recommendedValue ||
-      defaultYearBuilt ||
-      "";
-  const numericDefaultYr = /^\d{4}$/.test(String(recYr)) ? String(recYr) : "";
-
+function renderAgendaDecisionHeaderHtml(vm) {
+  const { assessment, parcel: p, areaMeta, agenda } = vm;
+  const { areaPill, isTrackedArea, contribLabel } = areaMeta;
+  const { isConfirmed, isWaitingForDocs, hasPendingScreenerRec, linkedActiveWatch, linkedWatch } = agenda;
   return `
-    <section class="conflict-card ${conflictReport.hasConflicts ? "has-conflict" : ""}" id="sourceConflictWritebackCard">
-      <div class="cc-head">
-        <div>
-          <b>${
-            conflictReport.hasConflicts
-              ? `⚖️ Source Disagreement Detected Across Records (${conflictReport.fields.length} field${conflictReport.fields.length === 1 ? "" : "s"})`
-              : `🗺️ Public Atlas Curated Override Sync (HCAD ${esc(conflictReport.hcadNum)})`
-          }</b>
-          <div style="font-size:12px;color:var(--muted)">
-            ${
-              conflictReport.hasConflicts
-                ? "Compare HCAD, Plat, Atlas footprint, and Approved_Edits values side-by-side and publish verified facts back to the public map."
-                : "Publish verified construction year, architect, building name, or vacant-lot suppression directly to Approved_Edits."
-            }
-          </div>
+      <div class="psc-head">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${
+            isConfirmed || p.significance_level || p.recommended_significance || p.recommended_outcome
+              ? renderAttentionBadgeHtml(assessment.attentionLevel, {
+                  overridden: Boolean(p.attention_override),
+                })
+              : `<span class="chip">Unscreened</span>`
+          }
+          <span class="psc-explain">${esc(
+            isConfirmed
+              ? assessment.attentionExplanation
+              : isWaitingForDocs
+              ? "Paused in Waiting for Docs until Plat or Notice PDF posts"
+              : hasPendingScreenerRec
+              ? "Screener suggestion ready for Staff confirmation"
+              : "Choose a decision below"
+          )}</span>
+        </div>
+        <div class="chips" style="margin-top:0">
+          ${renderProtectionPillHtml(p.protection_level)}
+          ${areaPill}
+          ${isTrackedArea ? `<span class="chip">${esc(contribLabel)}</span>` : ""}
+          ${
+            linkedActiveWatch
+              ? `<button type="button" class="assist-pill ok" id="viewLinkedWatchBtn" data-watch-id="${esc(linkedWatch.id)}">✓ On Watchlist · Open Dossier -></button>`
+              : ""
+          }
         </div>
       </div>
+  `;
+}
 
-      ${
-        conflictReport.fields.length > 0
-          ? `<div class="cc-diff-list">
-              ${conflictReport.fields
-                .map(
-                  (f) => `
-                  <div class="cc-diff-row" data-conflict-field="${esc(f.fieldKey)}">
-                    <div class="cc-diff-lbl">${esc(f.label)}</div>
-                    <div class="cc-diff-pills">
-                      ${renderConflictDiffPillsHtml(f)}
-                    </div>
-                  </div>`
-                )
-                .join("")}
-            </div>`
-          : ""
-      }
+function renderAgendaDecisionControlsHtml(vm) {
+  const { parcel: p, roleState, areaMeta, story, agenda } = vm;
+  const { isStaff, activeStaffSigVal, activeScreenerSigVal } = roleState;
+  const { isTrackedArea, contribLabel } = areaMeta;
+  const { basesSelected } = story;
+  const { activeDecisionVal, activeClosedOutcome, sigLabelHtml, isNoHistoricImpact, activeThreatSet } = agenda;
+  const closedOutcomeHtml =
+    isStaff &&
+    (activeDecisionVal === "closed_not_relevant" ||
+      activeDecisionVal === "closed_lost" ||
+      p.advocacy_status === "closed")
+      ? `<div class="field" style="margin-bottom:10px;max-width:340px">
+          <label for="psc-outcome">Closed Outcome Detail <span class="hint">separates Lost vs. Not Relevant</span></label>
+          <select id="psc-outcome" data-parcel-field="outcome">
+            ${Object.entries(OUTCOME_LABELS)
+              .map(
+                ([ok, olbl]) =>
+                  `<option value="${ok}" ${activeClosedOutcome === ok ? "selected" : ""}>${esc(olbl)}</option>`
+              )
+              .join("")}
+          </select>
+        </div>`
+      : "";
 
-      ${
-        isStaff
-          ? `<details ${conflictReport.hasConflicts ? "open" : ""} style="margin-top:8px">
-              <summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:var(--survey)">
-                1-Click Update Public Atlas (Approved_Edits)
-              </summary>
-              <div class="grid3" style="margin-top:8px">
-                <div class="field" style="margin-bottom:6px">
-                  <label for="wb-year">Verified Year Built</label>
-                  <input id="wb-year" type="text" inputmode="numeric" value="${esc(numericDefaultYr)}" placeholder="e.g. 1928">
-                </div>
-                <div class="field" style="margin-bottom:6px">
-                  <label for="wb-name">Building / Historic Name</label>
-                  <input id="wb-name" type="text" value="${esc(defaultBuildingName)}" placeholder="Optional historic name">
-                </div>
-                <div class="field" style="margin-bottom:6px">
-                  <label for="wb-arch">Architect / Style</label>
-                  <input id="wb-arch" type="text" value="${esc(defaultArchitect)}" placeholder="Optional architect">
+  return `
+              <div class="field" style="margin-bottom:10px">
+                <label>
+                  ${
+                    isStaff
+                      ? `Decision <span class="hint">choose outcome, then click Confirm below</span>`
+                      : `Recommended Outcome <span class="hint">Screener suggestion; Preservation Staff confirms final status</span>`
+                  }
+                </label>
+                <div class="p0-decision-btns" role="group" aria-label="Parcel decision">
+                  ${UNIFIED_DECISION_OPTIONS.map((opt) => {
+                    const isOn = activeDecisionVal === opt.key;
+                    return `<button type="button" class="p0-dec-btn ${isOn ? "on" : ""} dec-${esc(opt.key)}" data-unified-decision="${esc(opt.key)}" title="${esc(opt.desc)}">${esc(opt.label)} <span class="p0-tier-sub">${esc(opt.tierHint)}</span></button>`;
+                  }).join("")}
                 </div>
               </div>
-              <div class="grid2" style="margin-top:4px">
-                <div class="field" style="margin-bottom:6px">
-                  <label for="wb-cite">Verification Citation</label>
-                  <input id="wb-cite" type="text" placeholder="e.g. Verified via 1928 Houston City Directory &amp; Sanborn Vol. 3">
+
+              ${closedOutcomeHtml}
+
+              ${renderSignificanceControlsHtml({
+                p,
+                isStaff,
+                isTrackedArea,
+                contribLabel,
+                activeStaffSigVal,
+                activeScreenerSigVal,
+                basesSelected,
+                sigLabelHtml,
+                gridMarginBottom: "10px",
+              })}
+
+              <div class="field" style="margin-bottom:10px">
+                <label>Threat Categories <span class="hint">select all that apply, or choose No historic impact</span></label>
+                <div class="p0-threat-row">
+                  <div class="p0-threat-pills" role="group" aria-label="Threat categories">
+                    ${PHASE0_THREAT_CATEGORY_OPTIONS.map((opt) => {
+                      const isOn = !isNoHistoricImpact && activeThreatSet.has(opt.key);
+                      return `<button type="button" class="p0-threat-pill ${isOn ? "on" : ""}" data-threat-cat-toggle="${esc(opt.key)}" aria-pressed="${isOn ? "true" : "false"}" title="${esc(opt.hint)}">${esc(opt.label)}</button>`;
+                    }).join("")}
+                  </div>
+                  <button type="button" class="p0-no-impact-btn ${isNoHistoricImpact ? "on" : ""}" id="noHistoricImpactToggle" data-no-historic-impact-toggle="1" aria-pressed="${isNoHistoricImpact ? "true" : "false"}" title="Clears threat categories for this filing while preserving parcel significance">
+                    ${isNoHistoricImpact ? "✓ No historic impact" : "No historic impact"}
+                  </button>
                 </div>
-                <div class="field" style="margin-bottom:6px;justify-content:flex-end">
-                  <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;margin-top:18px">
-                    <input id="wb-suppress-vacant" type="checkbox" ${conflictReport.isDemolishedWriteback ? "checked" : ""}>
-                    <span>Suppress as Demolished / Vacant Lot on Public Map (clears stale polygons)</span>
+              </div>
+  `;
+}
+
+function renderAgendaNotesAndActionsHtml(vm) {
+  const { assessment, parcel: p, roleState, story, agenda } = vm;
+  const { isStaff } = roleState;
+  const { storySteps, storyCompletedCount } = story;
+  const {
+    platItem,
+    review,
+    sourcesOpen,
+    followupOpen,
+    isWaitingForDocs,
+    preferWatchlistPrimary,
+    showAddWatchlistBtn,
+    linkedActiveWatch,
+    isSavedSyncedText,
+  } = agenda;
+  const buildingSummaryValue =
+    agenda.buildingSummaryDraft !== undefined
+      ? agenda.buildingSummaryDraft
+      : p.building_summary || "";
+  const screeningNotesValue =
+    agenda.screeningNotesDraft !== undefined
+      ? agenda.screeningNotesDraft
+      : stripTrailingNoteMetadata(assessment.screeningNotes || "");
+  const buildingSummaryStamp =
+    p.building_summary && p.updated_at ? `Last updated ${toChicagoCalendarDate(p.updated_at)}` : "";
+  return `
+              ${renderStoryCheckDrawerHtml({
+                storySteps,
+                storyCompletedCount,
+                extraStyle: "margin-bottom:10px",
+              })}
+
+              <div class="grid2" style="margin-bottom:8px">
+                <div class="field" style="margin-bottom:4px">
+                  <label for="parcelBuildingSummaryInput">
+                    Building Summary
+                    <span class="hint">${buildingSummaryStamp ? esc(buildingSummaryStamp) : "parcel-level description; editable in place"}</span>
                   </label>
+                  <textarea id="parcelBuildingSummaryInput" rows="2" placeholder="Describe the structure, style, architect, or blockface context...">${esc(buildingSummaryValue)}</textarea>
+                </div>
+                <div class="field" style="margin-bottom:4px">
+                  <label for="parcelScreeningNotesInput">
+                    Filing Decision Notes
+                    <span class="hint">dated log across cycles (stamped on ${isStaff ? "Confirm" : "Send Suggestion"})</span>
+                  </label>
+                  <textarea id="parcelScreeningNotesInput" rows="2" placeholder="Why this filing is Act, Watch, Record, or Closed...">${esc(screeningNotesValue)}</textarea>
                 </div>
               </div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">
-                <input type="hidden" id="wb-hcad" value="${esc(conflictReport.hcadNum)}">
-                <input type="hidden" id="wb-addr" value="${esc(defaultAddress)}">
-                <input type="hidden" id="wb-dist" value="${esc(defaultDistrict)}">
-                <span id="wb-status-msg" style="font-size:12px;color:var(--muted)">Writes directly to Approved_Edits and live map overrides.</span>
-                <button type="button" class="btn sm primary" id="publishApprovedOverrideBtn">✓ Publish to Public Atlas (Approved_Edits)</button>
+
+              <div class="p0-optional-meta-bar">
+                <button type="button" class="p0-inline-toggle" id="toggleSourcesFieldBtn" aria-expanded="${sourcesOpen ? "true" : "false"}">${sourcesOpen ? "− Sources" : "+ Add source"}</button>
+                <button type="button" class="p0-inline-toggle" id="toggleFollowupFieldBtn" aria-expanded="${followupOpen ? "true" : "false"}">${followupOpen ? "− Follow-up date" : "+ Add follow-up date"}</button>
               </div>
-            </details>`
-          : ""
+              ${
+                sourcesOpen
+                  ? `<div class="field" style="margin-top:6px;margin-bottom:6px">
+                      <label for="r-src">Sources <span class="hint">links or citations, one per line</span></label>
+                      <textarea id="r-src" data-k="sources" rows="2">${esc(review?.sources || "")}</textarea>
+                    </div>`
+                  : ""
+              }
+              ${
+                followupOpen
+                  ? `<div class="field" style="margin-top:6px;margin-bottom:6px">
+                      <label for="r-fu">Follow-up <span class="hint">next check date or decision needed</span></label>
+                      <input id="r-fu" data-k="followup" value="${esc(review?.followup || "")}" placeholder="e.g. Check after 12/17 hearing">
+                    </div>`
+                  : ""
+              }
+
+              <div class="p0-action-bar">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  <button type="button" class="btn sm ${isWaitingForDocs ? "watch-active" : ""}" id="markWaitingForDocsBtn" data-occ="${esc(platItem?._occKey || "")}">
+                    ${isWaitingForDocs ? "↩ Return from Waiting for Docs" : "⏳ Waiting for documents"}
+                  </button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                  ${
+                    isStaff
+                      ? `
+                        <button type="button" class="btn sm ${preferWatchlistPrimary ? "" : "primary"}" id="confirmUnifiedDecisionBtn" data-occ="${esc(platItem?._occKey || "")}">
+                          ✓ Confirm
+                        </button>
+                        ${
+                          showAddWatchlistBtn
+                            ? `<button type="button" class="btn sm ${preferWatchlistPrimary ? "primary" : ""}" id="confirmAddWatchlistBtn" data-occ="${esc(platItem?._occKey || "")}">
+                                ${linkedActiveWatch ? "✓ Confirm & Sync Watchlist" : "+ Confirm & Add to Watchlist"}
+                              </button>`
+                            : ""
+                        }
+                      `
+                      : `
+                        <button type="button" class="btn sm primary" id="sendScreenerSuggestionBtn" data-occ="${esc(platItem?._occKey || "")}">
+                          ✓ Send Suggestion
+                        </button>
+                      `
+                  }
+                </div>
+              </div>
+              <div class="saved" id="savedNote">${esc(isSavedSyncedText)}</div>
+  `;
+}
+
+function renderAgendaUnifiedDecisionPanelHtml(vm) {
+  const { assessment, roleState, agenda, banners } = vm;
+  const { isStaff, isSignedIn } = roleState;
+  const { isPinned, pinState, hasNextUnscreened, isConfirmed, activeDecisionVal, unscreenedSuggestion } = agenda;
+  const { recheckBannerHtml, screenerBannerHtml } = banners;
+
+  const vacantSuggestionBannerHtml =
+    !isConfirmed &&
+    !activeDecisionVal &&
+    unscreenedSuggestion?.suggestionKind === "closed_vacant"
+      ? `<div class="psc-vacant-suggestion" data-vacant-suggestion="1">
+          <span><b>Suggested: Closed / Not Relevant (Vacant Lot)</b> · Unconfirmed until you click ${isStaff ? "Confirm" : "Send Suggestion"}.</span>
+          ${
+            isSignedIn
+              ? `<button type="button" class="btn sm" id="applyVacantSuggestionBtn">Select Closed - Not Relevant</button>`
+              : ""
+          }
+        </div>`
+      : "";
+  const pinnedBarHtml = isPinned
+    ? `<div class="psc-pinned-bar" id="postActionPinnedBar" data-pinned-occ="${esc(pinState.pinnedOccKey)}">
+        <div class="psc-pinned-msg">✓ ${esc(pinState.actionLabel)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="btn sm primary" id="nextUnscreenedParcelBtn" ${hasNextUnscreened ? "" : "disabled"}>
+            ${hasNextUnscreened ? "Next Unscreened Parcel ->" : "All items screened"}
+          </button>
+          <button type="button" class="btn sm" id="undoPinnedActionBtn">Undo</button>
+        </div>
+      </div>`
+    : "";
+
+  return `
+    <section class="parcel-sig-card phase0-decision-panel" id="parcelSignificanceCard" data-parcel-id="${esc(assessment.parcelId)}">
+      ${pinnedBarHtml}
+      ${renderAgendaDecisionHeaderHtml(vm)}
+      ${recheckBannerHtml}
+      ${vacantSuggestionBannerHtml}
+      ${
+        !isSignedIn
+          ? `<div class="psc-public-note">
+              <span><b>Screening Decision:</b> Public filing signals are visible below. Sign in as Preservation Staff or Screener to screen parcels and sync decisions.</span>
+              <button type="button" class="btn sm primary" data-open-staff-auth="1">🔒 Sign In</button>
+            </div>`
+          : `
+            ${screenerBannerHtml}
+            <div class="psc-body">
+              ${renderAgendaDecisionControlsHtml(vm)}
+              ${renderAgendaNotesAndActionsHtml(vm)}
+            </div>
+          `
       }
     </section>
   `;
 }
 
-/**
- * Derive synchronized initial `#r-year` (`reviewYear`) and `#wb-year` (`writebackYear`)
- * values from one unified tri-state calculation so both inputs stay aligned across standing,
- * overridden-vacant, and explicitly cleared parcels.
- */
-export function resolveAgendaDetailYearValues({
-  primaryOvIsDemolished = false,
-  siteDemo = null,
-  reviewYearBuilt = "",
-  effectivePreScreenYear = "",
-} = {}) {
-  const suppressed = Boolean(siteDemo?.yearSuppressed);
-  const writebackYear =
-    primaryOvIsDemolished || suppressed ? "" : String(effectivePreScreenYear || "");
-  const reviewYear = suppressed
-    ? ""
-    : String(reviewYearBuilt || effectivePreScreenYear || "");
-  return { writebackYear, reviewYear };
+function buildAgendaDecisionViewModel({
+  assessment,
+  parcel,
+  role,
+  isStaff,
+  platItem,
+  review,
+  linkedWatch,
+  pinState,
+  isPinned,
+  hasNextUnscreened,
+  hasPendingScreenerRec,
+  unscreenedSuggestion,
+  isSavedSyncedText,
+  resolvedDraft,
+  hasUnconfirmedMaterialChanges,
+}) {
+  const activeDecisionVal =
+    resolvedDraft.decision ||
+    resolveActiveDecisionSelection({ parcel, review, role });
+  const activeClosedOutcome =
+    resolvedDraft.closedOutcome !== undefined && resolvedDraft.closedOutcome !== ""
+      ? resolvedDraft.closedOutcome
+      : resolveDefaultClosedOutcome({
+          decision: activeDecisionVal,
+          existingOutcome: parcel.outcome,
+          isWatchlist: Boolean(linkedWatch),
+        });
+  const effectiveThreats = resolveEffectiveThreatCategories({
+    parcel,
+    platItem,
+    review,
+    draft: {
+      threatCategories: resolvedDraft.threatCategories,
+      noHistoricImpact: resolvedDraft.noHistoricImpact,
+    },
+  });
+  const isWaitingForDocs = isItemWaitingForDocs({
+    parcel,
+    review,
+    hasAuthoritativeCloud: Boolean(assessment.rawCloudParcel || assessment.decision),
+  });
+  const isConfirmed = isAgendaDecisionConfirmed({
+    parcel,
+    review,
+    tier: review?.tier || assessment.derivedTier || "",
+    hasUnconfirmedMaterialChanges,
+  });
+  const linkedActiveWatch = Boolean(
+    linkedWatch && !isArchivedWatchlistStatus(linkedWatch.trackerStatus)
+  );
+  const showAddWatchlistBtn =
+    isStaff &&
+    (activeDecisionVal === "act" ||
+      activeDecisionVal === "watch" ||
+      activeDecisionVal === "record" ||
+      !activeDecisionVal);
+  const preferWatchlistPrimary =
+    showAddWatchlistBtn && (activeDecisionVal === "act" || activeDecisionVal === "watch");
+  const hasSourcesVal = Boolean(sanitizeMonitoringText(review?.sources || ""));
+  const hasFollowupVal = Boolean(sanitizeMonitoringText(review?.followup || ""));
+  const sigLabelHtml = isStaff
+    ? `Parcel Significance <span class="hint">carries across future plat cycles</span>`
+    : `Recommended Significance <span class="hint">${parcel.significance_level ? `Staff confirmed: ${esc(parcel.significance_level.replace(/_/g, " "))}` : "optional"}</span>`;
+
+  return {
+    platItem,
+    review,
+    linkedWatch,
+    linkedActiveWatch,
+    pinState,
+    isPinned,
+    hasNextUnscreened,
+    hasPendingScreenerRec,
+    unscreenedSuggestion,
+    isSavedSyncedText,
+    activeDecisionVal,
+    activeClosedOutcome,
+    isNoHistoricImpact: effectiveThreats.noHistoricImpact,
+    activeThreatSet: new Set(effectiveThreats.threatCategories),
+    isWaitingForDocs,
+    isConfirmed,
+    showAddWatchlistBtn,
+    preferWatchlistPrimary,
+    sourcesOpen: Boolean(resolvedDraft.showSources || hasSourcesVal),
+    followupOpen: Boolean(resolvedDraft.showFollowup || hasFollowupVal),
+    screeningNotesDraft: resolvedDraft.screeningNotesDraft,
+    buildingSummaryDraft: resolvedDraft.buildingSummaryDraft,
+    sigLabelHtml,
+  };
 }
 
-/**
- * Pure decision helper computing whether a `#r-year` edit or clear should mirror into `#wb-year`
- * (owned by `renderSourceConflictWritebackCardHtml`) without overriding an active demolished/vacant
- * suppression checkbox. Keeps `monitoringWorkbenchUi.js` strictly zero-DOM.
- */
-export function computeSyncedWritebackYear(
-  rawVal,
-  { clearNonNumeric = false, suppressVacant = false } = {}
-) {
-  const cleanText = normalizeNonZeroYearText(rawVal);
-  if (!cleanText) {
-    return { shouldUpdate: true, value: "" };
+export function renderParcelSignificanceCardHtml({
+  assessment,
+  role = "public",
+  materialChanges = [],
+  contextMode = "agenda",
+  agenda = {},
+} = {}) {
+  if (!assessment || !assessment.parcel) return "";
+  const {
+    platItem = null,
+    review = null,
+    linkedWatch = null,
+    pinState = null,
+    draftState = null,
+    isFoldedExpanded = false,
+    hasNextUnscreened = true,
+    unscreenedSuggestion = null,
+    isSavedSyncedText = "",
+  } = agenda || {};
+  const p = assessment.parcel;
+  const isStaff = role === "staff";
+  const isScreener = role === "screener";
+  const isSignedIn = isStaff || isScreener;
+  const isAgenda = contextMode !== "watchlist";
+  const resolvedDraft = {
+    decision: draftState?.decision || "",
+    significance: draftState?.significance || "",
+    closedOutcome: draftState?.closedOutcome || "",
+    threatCategories: draftState?.threatCategories ?? null,
+    noHistoricImpact: draftState?.noHistoricImpact ?? null,
+    showSources: Boolean(draftState?.showSources),
+    showFollowup: Boolean(draftState?.showFollowup),
+    screeningNotesDraft: draftState?.screeningNotesDraft,
+    buildingSummaryDraft: draftState?.buildingSummaryDraft,
+  };
+
+  const basesSelected = new Set(parseDelimitedList(p.significance_basis));
+  const storySteps = STORY_CHECK_STEPS.map((st) => ({
+    ...st,
+    ...(assessment.storyCheck?.[st.key] || { checked: false, note: "" }),
+  }));
+  const storyCompletedCount = storySteps.filter((s) => s.checked || s.note).length;
+
+  const areaStatus = assessment.areaContext?.priorityStatus || "outside";
+  const areaCutoff =
+    assessment.areaContext?.ageRuleCutoffYear || MONITORING_SCHEMA_CONTRACT.defaultAgeCutoffYear;
+  const isTrackedArea = areaStatus === "priority" || areaStatus === "candidate";
+  const areaPill =
+    areaStatus === "priority"
+      ? `<span class="chip strong">Priority Area (&lt;= ${areaCutoff})</span>`
+      : areaStatus === "candidate"
+      ? `<span class="chip watch">Candidate Area (&lt;= ${areaCutoff})</span>`
+      : "";
+  const contribLabel =
+    p.contributing_status === "contributing"
+      ? "Original to priority area block"
+      : p.contributing_status === "non_contributing"
+      ? "Not original to block"
+      : "Outside tracked area";
+
+  const hasPendingScreenerRec = hasPendingScreenerRecommendation(p);
+  const recSigText = p.recommended_significance
+    ? p.recommended_significance.replace(/_/g, " ")
+    : "";
+  const recOutText = p.recommended_outcome
+    ? formatRecommendedOutcomeLabel(p.recommended_outcome)
+    : "";
+  const parsedNotes = parseDatedScreeningNotes(assessment.screeningNotes || "");
+  const latestNotePreview = parsedNotes[0]?.body || "";
+
+  const isPinned = Boolean(isAgenda && isOccKeyPinned(pinState, platItem?._occKey));
+  const hasUnconfirmedMaterialChanges =
+    review?.tierConfirmed !== true && Array.isArray(materialChanges) && materialChanges.length > 0;
+  const isFolded =
+    isAgenda &&
+    !hasUnconfirmedMaterialChanges &&
+    isConfirmedRecordOrClosedFoldable({
+      parcel: p,
+      review,
+      isPinned,
+      isExpanded: isFoldedExpanded,
+    });
+
+  if (isFolded) {
+    return renderFoldedPlatDecisionCardHtml({ assessment, p, review });
   }
-  const standing4 = extractStandingYear(cleanText);
-  if (standing4) {
-    return suppressVacant
-      ? { shouldUpdate: false, value: "" }
-      : { shouldUpdate: true, value: String(standing4) };
+
+  const activeScreenerSigVal =
+    resolvedDraft.significance ||
+    (p.review_status === "needs_research" && !p.recommended_significance
+      ? "needs_research"
+      : p.recommended_significance || "");
+  const activeStaffSigVal =
+    resolvedDraft.significance ||
+    (p.review_status === "needs_research" && !p.significance_level
+      ? "needs_research"
+      : p.significance_level || "");
+
+  const screenerBannerHtml =
+    isStaff && hasPendingScreenerRec
+      ? `<div class="psc-screener-rec-banner" id="screenerRecBanner" data-pending-screener-rec="1">
+          <div style="flex:1;min-width:220px">
+            <b>Screener Recommendation Pending Confirmation:</b>
+            ${recOutText ? `Decision <b>${esc(recOutText)}</b>` : ""}
+            ${recOutText && recSigText ? " · " : ""}
+            ${recSigText ? `Significance <b>${esc(recSigText)}</b>` : ""}
+            ${p.updated_by ? ` <span style="color:#3B5998">(${esc(p.updated_by)})</span>` : ""}
+            ${latestNotePreview ? `<div style="margin-top:3px;font-size:12px;color:#1E3A8A">Note: ${esc(latestNotePreview.length > 140 ? latestNotePreview.slice(0, 137) + "..." : latestNotePreview)}</div>` : ""}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn sm ok" id="approveScreenerSigBtn" data-approve-rec-sig="${esc(p.recommended_significance || "")}" data-approve-rec-outcome="${esc(p.recommended_outcome || "")}">✓ Confirm Recommendation</button>
+            <button type="button" class="btn sm" id="adjustScreenerRecBtn">Adjust &amp; Confirm</button>
+          </div>
+        </div>`
+      : "";
+
+  const recheckBannerHtml =
+    Array.isArray(materialChanges) && materialChanges.length > 0
+      ? `<div class="psc-recheck-banner" data-parcel-recheck-banner="1">
+          <b>⚡ Needs Re-Check Since Prior Cycle:</b> ${esc(materialChanges.join("; "))}. Parcel significance carries forward automatically; confirm whether the decision should change.
+        </div>`
+      : "";
+
+  const viewModel = {
+    assessment,
+    parcel: p,
+    roleState: {
+      isStaff,
+      isSignedIn,
+      activeStaffSigVal,
+      activeScreenerSigVal,
+    },
+    areaMeta: {
+      areaPill,
+      isTrackedArea,
+      contribLabel,
+    },
+    story: {
+      basesSelected,
+      storySteps,
+      storyCompletedCount,
+    },
+    banners: {
+      recheckBannerHtml,
+      screenerBannerHtml,
+    },
+  };
+
+  if (!isAgenda) {
+    return renderWatchlistParcelAssessmentCardHtml(viewModel);
   }
-  if (clearNonNumeric) {
-    return { shouldUpdate: true, value: "" };
-  }
-  return { shouldUpdate: false, value: "" };
+
+  viewModel.agenda = buildAgendaDecisionViewModel({
+    assessment,
+    parcel: p,
+    role,
+    isStaff,
+    platItem,
+    review,
+    linkedWatch,
+    pinState,
+    isPinned,
+    hasNextUnscreened,
+    hasPendingScreenerRec,
+    unscreenedSuggestion,
+    isSavedSyncedText,
+    resolvedDraft,
+    hasUnconfirmedMaterialChanges,
+  });
+
+  return renderAgendaUnifiedDecisionPanelHtml(viewModel);
+}
+
+function renderInlineConflictBoxHtml(fieldObj) {
+  if (!fieldObj) return "";
+  return `<div class="wb-inline-conflict" data-conflict-field="${esc(fieldObj.fieldKey)}">
+    <span class="wb-conflict-lbl">${esc(fieldObj.label)}:</span>
+    <span class="cc-diff-pills">${renderConflictDiffPillsHtml(fieldObj)}</span>
+  </div>`;
+}
+
+function renderCorrectionActionFooterHtml({
+  report,
+  defaultAddress,
+  defaultDistrict,
+  caps,
+  isStaff,
+  isAgenda,
+}) {
+  const statusCopy = caps.canPublishApprovedEdits
+    ? "Monitoring edits save to the shared workbook; Publish writes directly to Approved_Edits."
+    : isStaff
+    ? "Add a 13-digit HCAD account number above to enable publishing to the Public Atlas."
+    : "Changes save to the parcel monitoring record for Staff review.";
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px">
+      ${
+        isAgenda
+          ? ""
+          : `<input type="hidden" id="wb-hcad" value="${esc(report.hcadNum || "")}">
+      <input type="hidden" id="wb-addr" value="${esc(defaultAddress)}">`
+      }
+      <input type="hidden" id="wb-dist" value="${esc(defaultDistrict)}">
+      <span id="wb-status-msg" style="font-size:12px;color:var(--muted)">${statusCopy}</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        ${
+          isAgenda && caps.canEditParcelCorrections
+            ? `<button type="button" class="btn sm" id="saveParcelCorrectionsBtn">Save Parcel Data</button>`
+            : ""
+        }
+        ${
+          caps.canPublishApprovedEdits
+            ? `<button type="button" class="btn sm primary" id="publishApprovedOverrideBtn">✓ Publish to Public Atlas (Approved_Edits)</button>`
+            : ""
+        }
+      </div>
+    </div>
+  `;
+}
+
+export function renderSourceConflictWritebackCardHtml({
+  conflictReport,
+  role = "public",
+  contextMode = "agenda",
+  defaults = {},
+  correctionsDraft = null,
+  parcelBreakdownHtml = "",
+  capabilities = null,
+} = {}) {
+  const defaultAddress = defaults?.address ?? "";
+  const defaultHcad = defaults?.hcad ?? "";
+  const defaultBuildingName = defaults?.buildingName ?? "";
+  const defaultArchitect = defaults?.architect ?? "";
+  const defaultDistrict = defaults?.district ?? "";
+  const defaultYearBuilt = defaults?.yearBuilt ?? "";
+  const defaultDesignationNote = defaults?.designationNote ?? "";
+  const corrDraft = correctionsDraft && typeof correctionsDraft === "object" ? correctionsDraft : {};
+  const isStaff = role === "staff";
+  const isScreener = role === "screener";
+  const isSignedIn = isStaff || isScreener;
+  const report = conflictReport || {};
+  const actionableFields = Array.isArray(report.actionableFields)
+    ? report.actionableFields
+    : Array.isArray(report.fields)
+    ? report.fields
+    : [];
+  const hasActionable = Boolean(
+    report.hasActionableConflicts !== undefined
+      ? report.hasActionableConflicts
+      : report.hasConflicts || actionableFields.length > 0
+  );
+  const caps = {
+    canEditParcelCorrections:
+      capabilities?.canEditParcelCorrections !== undefined
+        ? Boolean(capabilities.canEditParcelCorrections)
+        : isSignedIn,
+    canPublishApprovedEdits:
+      capabilities?.canPublishApprovedEdits !== undefined
+        ? Boolean(capabilities.canPublishApprovedEdits)
+        : Boolean(isStaff && report.canWritebackToAtlas),
+  };
+
+  if (!caps.canEditParcelCorrections && !hasActionable) return "";
+
+  const fieldsByKey =
+    report.fieldsByKey && typeof report.fieldsByKey === "object"
+      ? report.fieldsByKey
+      : Object.fromEntries(actionableFields.map((f) => [f.fieldKey, f]));
+  const yearConflict = fieldsByKey.year_built || null;
+  const standingConflict = fieldsByKey.standing_status || null;
+  const designationConflict = fieldsByKey.designation_note || null;
+
+  const isAgenda = contextMode !== "watchlist";
+  const baselineWbYear = isAgenda
+    ? String(defaultYearBuilt || "")
+    : (() => {
+        const recYr = report.isDemolishedWriteback
+          ? ""
+          : yearConflict?.recommendedValue || defaultYearBuilt || "";
+        return /^\d{4}$/.test(String(recYr)) ? String(recYr) : "";
+      })();
+  const baselineVacant = Boolean(report.isDemolishedWriteback);
+  const shownAddress = corrDraft.address !== undefined ? String(corrDraft.address) : String(defaultAddress);
+  const shownHcad = corrDraft.hcad !== undefined ? String(corrDraft.hcad) : String(defaultHcad);
+  const shownYear = corrDraft.yearBuilt !== undefined ? String(corrDraft.yearBuilt) : baselineWbYear;
+  const shownBuildingName =
+    corrDraft.buildingName !== undefined ? String(corrDraft.buildingName) : String(defaultBuildingName);
+  const shownArchitect =
+    corrDraft.architect !== undefined ? String(corrDraft.architect) : String(defaultArchitect);
+  const shownCitation =
+    corrDraft.citation !== undefined ? String(corrDraft.citation) : "";
+  const shownDesignationNote =
+    corrDraft.designationNote !== undefined
+      ? String(corrDraft.designationNote)
+      : String(defaultDesignationNote);
+  const shownVacant = corrDraft.vacant !== undefined ? Boolean(corrDraft.vacant) : baselineVacant;
+
+  const drawerTitle = isStaff ? "Corrections" : "Suggested Corrections";
+  const drawerSub = isStaff
+    ? "Public Atlas & parcel data updates"
+    : "Update parcel address, HCAD account numbers, building name, or year";
+  const roDisabled = caps.canEditParcelCorrections ? "" : " disabled";
+
+  return `
+    <section class="conflict-card ${hasActionable ? "has-conflict" : ""}" id="sourceConflictWritebackCard" data-has-actionable-conflict="${hasActionable ? "1" : "0"}">
+      <details data-drawer-key="corrections" ${hasActionable ? "open" : ""}>
+        <summary class="cc-summary">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <b>${esc(drawerTitle)}</b>
+            <span style="font-size:12px;color:var(--muted);font-weight:400">${esc(drawerSub)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            ${
+              hasActionable
+                ? `<span class="chip strong" data-conflict-count="${actionableFields.length}">⚠ ${actionableFields.length} discrepanc${actionableFields.length === 1 ? "y" : "ies"}</span>`
+                : `<span class="chip">No data conflicts</span>`
+            }
+          </div>
+        </summary>
+
+        <div class="cc-drawer-body">
+          ${
+            isAgenda
+              ? `<div class="grid2" style="margin-top:8px">
+                  <div class="field" style="margin-bottom:6px">
+                    <label for="wb-addr-input">Street Address <span class="hint">primary display title</span></label>
+                    <input id="wb-addr-input" type="text" value="${esc(shownAddress)}" placeholder="Street address"${roDisabled}>
+                  </div>
+                  <div class="field" style="margin-bottom:6px">
+                    <label for="wb-hcad-input">HCAD Account #(s) <span class="hint">comma-separate multiple 13-digit parcels</span></label>
+                    <div style="display:flex;gap:6px">
+                      <input id="wb-hcad-input" type="text" style="flex:1" value="${esc(shownHcad)}" placeholder="e.g. 0621100000014, 0621100000015"${roDisabled}>
+                      <button type="button" class="btn sm" data-lookup-multi-hcad="1"${roDisabled}>Lookup Ages</button>
+                    </div>
+                  </div>
+                </div>
+                ${parcelBreakdownHtml || ""}`
+              : ""
+          }
+
+          <div class="${isStaff ? "grid3" : "grid2"}" style="margin-top:8px">
+            <div class="field wb-field-box ${yearConflict ? "has-field-conflict" : ""}" style="margin-bottom:6px">
+              <label for="wb-year">Verified Year Built <span class="hint">blank if vacant/unknown</span></label>
+              <input id="wb-year" type="text" inputmode="numeric" value="${esc(shownYear)}" placeholder="e.g. 1928"${roDisabled}>
+              ${renderInlineConflictBoxHtml(yearConflict)}
+            </div>
+            <div class="field" style="margin-bottom:6px">
+              <label for="wb-name">Building / Historic Name</label>
+              <input id="wb-name" type="text" value="${esc(shownBuildingName)}" placeholder="Optional historic name"${roDisabled}>
+            </div>
+            ${
+              isStaff
+                ? `<div class="field" style="margin-bottom:6px">
+                    <label for="wb-arch">Architect / Style <span class="hint">Public Atlas publish</span></label>
+                    <input id="wb-arch" type="text" value="${esc(shownArchitect)}" placeholder="Optional architect"${roDisabled}>
+                  </div>`
+                : ""
+            }
+          </div>
+
+          <div class="${isStaff ? "grid2" : ""}" style="margin-top:4px">
+            ${
+              isStaff
+                ? `<div class="field" style="margin-bottom:6px">
+                    <label for="wb-cite">Verification Citation <span class="hint">Public Atlas publish</span></label>
+                    <input id="wb-cite" type="text" value="${esc(shownCitation)}" placeholder="e.g. Verified via 1928 Houston City Directory &amp; Sanborn Vol. 3"${roDisabled}>
+                  </div>`
+                : ""
+            }
+            <div class="field wb-field-box ${standingConflict ? "has-field-conflict" : ""}" style="margin-bottom:6px;justify-content:center">
+              <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer;margin-top:8px">
+                <input id="wb-suppress-vacant" type="checkbox" ${shownVacant ? "checked" : ""}${roDisabled}>
+                <span>Demolished / Vacant Lot (clears stale footprint on Public Map)</span>
+              </label>
+              ${renderInlineConflictBoxHtml(standingConflict)}
+            </div>
+          </div>
+
+          ${
+            isStaff
+              ? `<div class="field wb-field-box ${designationConflict ? "has-field-conflict" : ""}" style="margin-top:4px;margin-bottom:8px">
+                  <label for="wb-designation-note">Internal Historic Designation Note <span class="hint">Staff-only; preserved across nightly sweeps</span></label>
+                  <input id="wb-designation-note" type="text" value="${esc(shownDesignationNote)}" placeholder="Optional internal designation or district note (auto-detected designations stay in header)">
+                  ${renderInlineConflictBoxHtml(designationConflict)}
+                </div>`
+              : ""
+          }
+
+          ${renderCorrectionActionFooterHtml({
+            report,
+            defaultAddress,
+            defaultDistrict,
+            caps,
+            isStaff,
+            isAgenda,
+          })}
+        </div>
+      </details>
+    </section>
+  `;
 }
 
 /**
  * Strictly `Staff`-only Strategy, Outreach & 1-Click Watch Person / Firm Card.
- * Returns `""` (zero DOM nodes) whenever `role !== "staff"`.
+ * Returns `""` (zero DOM nodes) whenever `role !== "staff"` or `hideStaffNotes === true`.
+ * Collapses by default when empty; auto-opens when notes exist.
  */
 export function renderStaffOnlyStrategyCardHtml({
   parcelId = "",
@@ -954,9 +1651,17 @@ export function renderStaffOnlyStrategyCardHtml({
   candidateEntities = [],
   watchedEntities = [],
   role = "public",
+  hideStaffNotes = false,
 } = {}) {
-  if (role !== "staff" || !parcelId) return "";
+  if (role !== "staff" || !parcelId || hideStaffNotes) return "";
   const st = strategyRecord || {};
+  const stratNotes = sanitizeMonitoringText(st.strategy_notes ?? st.private_strategy_notes ?? "");
+  const outreachNotes = sanitizeMonitoringText(
+    st.owner_relationship_notes ?? st.owner_outreach_log ?? ""
+  );
+  const contactNotes = sanitizeMonitoringText(st.contact_notes ?? st.sensitive_contacts ?? "");
+  const hasExistingNotes = Boolean(stratNotes || outreachNotes || contactNotes);
+
   const watchedKeys = new Set(
     (Array.isArray(watchedEntities) ? watchedEntities : [])
       .filter((w) => w && w.active !== false && String(w.active).toLowerCase() !== "false")
@@ -966,7 +1671,7 @@ export function renderStaffOnlyStrategyCardHtml({
   const cleanCandidates = Array.from(
     new Set(
       (Array.isArray(candidateEntities) ? candidateEntities : [])
-        .map((c) => sanitizeMonitoringText(c))
+        .map((c) => sanitizeMonitoringText(typeof c === "object" ? c?.name || "" : c))
         .filter((c) => c && c.length >= 3 && !/^see hcad|^not recorded|^none/i.test(c))
     )
   );
@@ -976,64 +1681,66 @@ export function renderStaffOnlyStrategyCardHtml({
 
   return `
     <section class="staff-strategy-card" id="staffOnlyStrategyCard" data-staff-only-card="1" data-parcel-id="${esc(parcelId)}">
-      <div class="ssc-head">
-        <div>
-          <b>🔒 Staff-Only Advocacy Strategy, Contacts &amp; Watched Entities</b>
-          <span class="chip" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;margin-left:6px">Staff Restricted Vault</span>
+      <details data-drawer-key="staff-notes" ${hasExistingNotes ? "open" : ""}>
+        <summary class="ssc-head">
+          <div>
+            <b>🔒 Staff-Only Notes &amp; Watched Entities</b>
+            <span class="chip" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;margin-left:6px">Staff Restricted Vault</span>
+          </div>
+          <span style="font-size:11.5px;color:var(--muted)">${hasExistingNotes ? "Notes recorded · " : ""}Isolated Staff_Only workbook · Hidden from Screeners</span>
+        </summary>
+        <div class="grid2" style="margin-top:8px">
+          <div class="field" style="margin-bottom:6px">
+            <label for="so-strategy-notes">Private Advocacy Strategy &amp; Negotiation Notes</label>
+            <textarea id="so-strategy-notes" rows="2" placeholder="Confidential partner notes, acquisition leads, council office discussions...">${esc(stratNotes)}</textarea>
+          </div>
+          <div class="field" style="margin-bottom:6px">
+            <label for="so-outreach-log">Owner / Partner Outreach &amp; Relationship Notes</label>
+            <textarea id="so-outreach-log" rows="2" placeholder="Direct owner/attorney contacts, outreach dates, confidential status...">${esc(outreachNotes)}</textarea>
+          </div>
         </div>
-        <span style="font-size:11.5px;color:var(--muted)">Stored in isolated Staff_Only workbook · Hidden from Screeners &amp; public bundle</span>
-      </div>
-      <div class="grid2" style="margin-top:8px">
-        <div class="field" style="margin-bottom:6px">
-          <label for="so-strategy-notes">Private Advocacy Strategy &amp; Negotiation Notes</label>
-          <textarea id="so-strategy-notes" rows="2" placeholder="Confidential partner notes, acquisition leads, council office discussions...">${esc(st.strategy_notes ?? st.private_strategy_notes ?? "")}</textarea>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <label for="so-contacts" style="font-size:12px;font-weight:600">Key Contact Phone / Email:</label>
+            <input id="so-contacts" type="text" value="${esc(contactNotes)}" placeholder="Optional private contact info" style="padding:4px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;min-width:210px;background:#fff">
+          </div>
+          <button type="button" class="btn sm primary" id="saveStaffStrategyBtn" data-parcel-id="${esc(parcelId)}">💾 Save Staff-Only Notes</button>
         </div>
-        <div class="field" style="margin-bottom:6px">
-          <label for="so-outreach-log">Owner / Partner Outreach &amp; Relationship Notes</label>
-          <textarea id="so-outreach-log" rows="2" placeholder="Direct owner/attorney contacts, outreach dates, confidential status...">${esc(st.owner_relationship_notes ?? st.owner_outreach_log ?? "")}</textarea>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          <label for="so-contacts" style="font-size:12px;font-weight:600">Key Contact Phone / Email:</label>
-          <input id="so-contacts" type="text" value="${esc(st.contact_notes ?? st.sensitive_contacts ?? "")}" placeholder="Optional private contact info" style="padding:4px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;min-width:210px;background:#fff">
-        </div>
-        <button type="button" class="btn sm primary" id="saveStaffStrategyBtn" data-parcel-id="${esc(parcelId)}">💾 Save Staff-Only Notes</button>
-      </div>
 
-      <div class="ssc-entities-bar">
-        <div style="font-size:12px;font-weight:600;margin-bottom:4px">
-          👁️ 1-Click Watch Repeat Developer / Firm / Principal (Flags Future Plat &amp; Permit Filings)
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <div class="ssc-entities-bar">
+          <div style="font-size:12px;font-weight:600;margin-bottom:4px">
+            👁️ 1-Click Watch Repeat Developer / Firm / Principal (Flags Future Plat &amp; Permit Filings)
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            ${
+              cleanCandidates.length > 0
+                ? cleanCandidates
+                    .map((ent) => {
+                      const isWatched = watchedKeys.has(ent.toUpperCase());
+                      return `<button type="button" class="assist-pill ${isWatched ? "ok" : ""}" data-watch-entity-toggle="${esc(ent)}" title="${isWatched ? "Already on Staff Watched Entities list" : "Click to flag future filings by this developer/firm"}">${isWatched ? "✓ Watching: " : "+ Watch Firm: "}${esc(ent)}</button>`;
+                    })
+                    .join("")
+                : `<span style="font-size:12px;color:var(--muted)">Add developer, owner, or applicant names to enable 1-click firm watch.</span>`
+            }
+            <input id="so-custom-entity-input" type="text" placeholder="Add developer / LLC / architect..." style="padding:4px 8px;font-size:12px;border:1px solid var(--line);border-radius:4px;width:205px;background:#fff">
+            <button type="button" class="btn sm" id="addCustomWatchedEntityBtn">+ Watch</button>
+          </div>
           ${
-            cleanCandidates.length > 0
-              ? cleanCandidates
-                  .map((ent) => {
-                    const isWatched = watchedKeys.has(ent.toUpperCase());
-                    return `<button type="button" class="assist-pill ${isWatched ? "ok" : ""}" data-watch-entity-toggle="${esc(ent)}" title="${isWatched ? "Already on Staff Watched Entities list" : "Click to flag future filings by this developer/firm"}">${isWatched ? "✓ Watching: " : "+ Watch Firm: "}${esc(ent)}</button>`;
-                  })
-                  .join("")
-              : `<span style="font-size:12px;color:var(--muted)">Add developer, owner, or applicant names to enable 1-click firm watch.</span>`
+            activeWatched.length > 0
+              ? `<div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center">
+                  <span style="font-size:11.5px;color:var(--muted)">Active Watched Firms (${activeWatched.length}):</span>
+                  ${activeWatched
+                    .slice(0, 18)
+                    .map(
+                      (w) =>
+                        `<span class="doc-pill" style="font-size:11.5px"><span>${esc(w.entity_name)}</span><button type="button" data-remove-watched-entity="${esc(w.entity_id || w.entity_name)}" title="Stop watching ${esc(w.entity_name)}" aria-label="Remove ${esc(w.entity_name)}">×</button></span>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
           }
-          <input id="so-custom-entity-input" type="text" placeholder="Add developer / LLC / architect..." style="padding:4px 8px;font-size:12px;border:1px solid var(--line);border-radius:4px;width:205px;background:#fff">
-          <button type="button" class="btn sm" id="addCustomWatchedEntityBtn">+ Watch</button>
         </div>
-        ${
-          activeWatched.length > 0
-            ? `<div style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-                <span style="font-size:11.5px;color:var(--muted)">Active Watched Firms (${activeWatched.length}):</span>
-                ${activeWatched
-                  .slice(0, 18)
-                  .map(
-                    (w) =>
-                      `<span class="doc-pill" style="font-size:11.5px"><span>${esc(w.entity_name)}</span><button type="button" data-remove-watched-entity="${esc(w.entity_id || w.entity_name)}" title="Stop watching ${esc(w.entity_name)}" aria-label="Remove ${esc(w.entity_name)}">×</button></span>`
-                  )
-                  .join("")}
-              </div>`
-            : ""
-        }
-      </div>
+      </details>
     </section>
   `;
 }

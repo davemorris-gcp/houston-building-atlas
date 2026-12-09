@@ -12,7 +12,8 @@
  * (`tests/unit/run_all.mjs`) verify every merge, compaction, and network-fallback path.
  */
 
-import { parseIsoEpochMs, sanitizeActivityText } from "./activityLogHelpers.js?v=20261208a";
+import { parseIsoEpochMs, sanitizeActivityText } from "./activityLogHelpers.js?v=20261208b";
+import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261208b";
 
 export const ROAMING_SCHEMA_VERSION = 1;
 export const ROAMING_STORAGE_PREFIX = "ph_atlas_roaming_user_v1:";
@@ -28,16 +29,7 @@ export const DEFAULT_SHEET_WEBHOOK_URL =
 export const DEFAULT_SHEET_PUBLISHED_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vS6oiB-T1JH-oy8coeDD1Gqey_l9rP7Its3NWe7KerNQyBF_Mqrx1NHPLWV8yKTtgS0CTXoJySi3jcO/pub?gid=1876369840&single=true&output=csv";
 
-const ALLOWED_PREF_KEYS = new Set([
-  "actStream",
-  "actGroupBy",
-  "lastMode",
-  "cycleViewMode",
-  "reviewerName",
-  "inspectorWide",
-  "ecosystemTheme",
-  "actRange",
-]);
+const ALLOWED_PREF_KEYS = new Set(MONITORING_SCHEMA_CONTRACT.enums.allowedRoamingPrefKeys || []);
 
 export function normalizeStaffEmail(rawEmail) {
   const s = String(rawEmail ?? "")

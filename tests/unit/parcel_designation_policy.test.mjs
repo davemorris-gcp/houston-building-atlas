@@ -17,6 +17,7 @@ import {
   stripBindingHistoricDistrictSegments,
 } from "../../app/js/parcelDesignationPolicy.js";
 import { resolveEffectiveParcelAssessment } from "../../app/js/monitoringWorkbenchUi.js";
+import { classifyUnscreenedPlatSuggestion } from "../../app/js/parcelMonitoringModel.js";
 import {
   applyWatchlistDirectDesignationEdit,
   normalizeWatchProperty,
@@ -572,3 +573,64 @@ test("transitioning from explicit None found to non-district designations preser
   assert.equal(noLimitedLeak.designationSummary, "Good Brick Award");
   assert.equal(noLimitedLeak.protectionLevel, "none");
 });
+
+test("Phase 0 binding-HD vacancy guard distinguishes City Historic Districts / PLMs from NRHP, Potential, and City Landmarks", () => {
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      designations: ["City historic district (High First Ward Historic District)"],
+    }).suggestionKind,
+    "vacant_binding_hd"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      historicDistrict: "Old Sixth Ward",
+    }).suggestionKind,
+    "vacant_binding_hd"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      designations: ["Protected Landmark (Example Mansion)"],
+    }).suggestionKind,
+    "vacant_binding_hd"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      protectionLevel: "binding",
+    }).suggestionKind,
+    "vacant_binding_hd"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      designations: ["National Register Historic District (Houston Heights)"],
+    }).suggestionKind,
+    "closed_vacant"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      designations: ["Potential Historic District (Montrose)"],
+    }).suggestionKind,
+    "closed_vacant"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      designations: ["City Landmark"],
+    }).suggestionKind,
+    "closed_vacant"
+  );
+  assert.equal(
+    classifyUnscreenedPlatSuggestion({
+      isConfirmedVacant: true,
+      oldestYr: 1935,
+      designations: [],
+    }).suggestionKind,
+    "none"
+  );
+});
+

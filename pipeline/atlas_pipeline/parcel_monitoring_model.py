@@ -35,6 +35,18 @@ _VALID_INTEGRITY_SET = frozenset(MONITORING_SCHEMA_CONTRACT["enums"]["integrityG
 _VALID_PROTECTION_SET = frozenset(MONITORING_SCHEMA_CONTRACT["enums"]["protectionLevels"])
 _VALID_ADVOCACY_SET = frozenset(MONITORING_SCHEMA_CONTRACT["enums"]["advocacyStatuses"])
 _VALID_OUTCOME_SET = frozenset(MONITORING_SCHEMA_CONTRACT["enums"]["outcomes"])
+_TIER3_CLOSED_OUTCOMES_SET = frozenset(
+    MONITORING_SCHEMA_CONTRACT["enums"].get("tier3ClosedOutcomes") or ()
+)
+_VALID_RECOMMENDED_OUTCOME_SET = frozenset(
+    MONITORING_SCHEMA_CONTRACT["enums"].get("recommendedOutcomes") or ()
+)
+_VALID_THREAT_CATEGORY_SET = frozenset(
+    MONITORING_SCHEMA_CONTRACT["enums"].get("threatCategoryKeys") or ()
+)
+_THREAT_CATEGORY_LEGACY_ALIASES: dict[str, str] = dict(
+    MONITORING_SCHEMA_CONTRACT["enums"].get("threatCategoryLegacyAliases") or {}
+)
 
 _PIPELINE_MACHINE_PARCEL_COLS = frozenset(
     MONITORING_SCHEMA_CONTRACT["columnOwnership"]["pipelineMachineOwnedParcelCols"]
@@ -45,6 +57,17 @@ _SCREENER_DECISION_COLS = frozenset(
 _STAFF_ONLY_DECISION_COLS = frozenset(
     MONITORING_SCHEMA_CONTRACT["columnOwnership"]["staffOnlyDecisionCols"]
 )
+_SCREENER_WRITABLE_PARCEL_META_COLS = frozenset(
+    MONITORING_SCHEMA_CONTRACT["columnOwnership"].get("screenerWritableParcelMetaCols") or ()
+)
+_STAFF_ONLY_PARCEL_META_COLS = frozenset(
+    MONITORING_SCHEMA_CONTRACT["columnOwnership"].get("staffOnlyParcelMetaCols") or ()
+)
+_SCREENER_ALLOWED_ROUTING_PATCH_KEYS = frozenset(
+    MONITORING_SCHEMA_CONTRACT["columnOwnership"].get("screenerAllowedRoutingPatchKeys") or ()
+)
+_BUILDING_SUMMARY_MAX_CHARS = int(MONITORING_SCHEMA_CONTRACT.get("buildingSummaryMaxChars") or 4000)
+_DESIGNATION_NOTE_MAX_CHARS = int(MONITORING_SCHEMA_CONTRACT.get("designationNoteMaxChars") or 2000)
 
 _CORP_NOISE_TOKENS_RE = re.compile(
     r"\b(?:LLC|L\s*L\s*C|INC|INCORPORATED|CORP|CORPORATION|LTD|LIMITED|LP|L\s*P|LLP|CO|COMPANY|PROPERTIES|INVESTMENTS|HOLDINGS|GROUP|TRUST|ESTATE\s+OF|ET\s+AL)\b",
@@ -64,6 +87,99 @@ def sanitize_monitoring_text(raw_val: Any) -> str:
         .replace("\u2013", "-")
         .strip()
     )
+
+
+def parse_monitoring_bool(raw_val: Any) -> bool:
+    return raw_val is True or sanitize_monitoring_text(raw_val).lower() == "true"
+
+
+def _has_explicit_monitoring_bool(raw_val: Any) -> bool:
+    return raw_val is True or raw_val is False or sanitize_monitoring_text(raw_val).lower() in ("true", "false")
+
+
+_PLACEHOLDER_DESIGNATION_RE = re.compile(r"^(?:none|none\s+found|not\s+checked\s+yet)$", re.IGNORECASE)
+
+
+def is_placeholder_or_empty_designation(raw_val: Any = "") -> bool:
+    s = sanitize_monitoring_text(raw_val)
+    return not s or bool(_PLACEHOLDER_DESIGNATION_RE.match(s))
+
+
+def is_closed_outcome_compatible_with_decision(decision: str = "", outcome: str = "") -> bool:
+    dec = sanitize_monitoring_text(decision).lower()
+    out = sanitize_monitoring_text(outcome).lower()
+    if not out:
+        return False
+    if dec == "closed_lost":
+        return out in ("lost", "lost_before_review")
+    if dec == "closed_not_relevant":
+        return out == "not_relevant" or out in _TIER3_CLOSED_OUTCOMES_SET
+    return False
+
+
+def resolve_default_closed_outcome(
+    *,
+    decision: str = "",
+    existing_outcome: str = "",
+    is_watchlist: bool = False,
+) -> str:
+    dec = sanitize_monitoring_text(decision).lower()
+    existing = sanitize_monitoring_text(existing_outcome).lower()
+    if dec == "closed_lost":
+        if is_closed_outcome_compatible_with_decision("closed_lost", existing):
+            return existing
+        return "lost" if is_watchlist else "lost_before_review"
+    if dec == "closed_not_relevant":
+        if is_closed_outcome_compatible_with_decision("closed_not_relevant", existing):
+            return existing
+        return "not_relevant"
+    if dec == "closed":
+        if existing and existing in _VALID_OUTCOME_SET:
+            return existing
+        return "not_relevant"
+    return ""
+
+
+def _pick_merged_decision_value(
+    patch_obj: dict[str, Any] | None,
+    base_decision: dict[str, Any] | None,
+    base_parcel: dict[str, Any] | None,
+    key: str,
+    default: str = "",
+) -> Any:
+    if patch_obj is not None and key in patch_obj and patch_obj[key] is not None:
+        return patch_obj[key]
+    if (
+        base_decision is not None
+        and key in base_decision
+        and base_decision[key] is not None
+        and str(base_decision[key]).strip() != ""
+    ):
+        return base_decision[key]
+    if (
+        base_parcel is not None
+        and key in base_parcel
+        and base_parcel[key] is not None
+        and str(base_parcel[key]).strip() != ""
+    ):
+        return base_parcel[key]
+    return default
+
+
+def _pick_merged_bool_value(
+    patch_obj: dict[str, Any] | None,
+    base_decision: dict[str, Any] | None,
+    base_parcel: dict[str, Any] | None,
+    key: str,
+    default: bool = False,
+) -> bool:
+    if patch_obj is not None and key in patch_obj and patch_obj[key] is not None:
+        return parse_monitoring_bool(patch_obj[key])
+    if base_decision is not None and _has_explicit_monitoring_bool(base_decision.get(key)):
+        return parse_monitoring_bool(base_decision.get(key))
+    if base_parcel is not None and _has_explicit_monitoring_bool(base_parcel.get(key)):
+        return parse_monitoring_bool(base_parcel.get(key))
+    return bool(default)
 
 
 def compute_public_plat_suggested_tier(
@@ -107,6 +223,286 @@ def compute_public_plat_suggested_tier(
     if min_yr <= oldest_yr <= default_cutoff:
         return "2"
     return ""
+
+
+def classify_unscreened_plat_suggestion(
+    *,
+    oldest_yr: int = 0,
+    designations: Any = (),
+    historic_district: str = "",
+    protection_level: str = "",
+    is_confirmed_vacant: bool = False,
+) -> dict[str, str]:
+    """Phase 0 unscreened plat suggestion classifier matching JS `classifyUnscreenedPlatSuggestion` 1:1."""
+    yr = _safe_int(oldest_yr)
+    if not is_confirmed_vacant or yr > 0:
+        return {"suggestedTier": "", "suggestionKind": "none", "reason": ""}
+    desig_list = parse_delimited_list(designations)
+    clean_hd = sanitize_monitoring_text(historic_district)
+    clean_hd_low = clean_hd.lower()
+    is_bare_coh_hd = bool(
+        not is_placeholder_or_empty_designation(clean_hd)
+        and not _RE_POTENTIAL_DISTRICT.search(clean_hd_low)
+        and not _RE_NRHP_GENERIC.search(clean_hd_low)
+    )
+    combined = "; ".join([*desig_list, *([clean_hd] if clean_hd else [])])
+    has_binding_hd = bool(
+        is_bare_coh_hd
+        or is_binding_historic_district_text(clean_hd)
+        or is_binding_historic_district_text(combined)
+    )
+    explicit_prot = sanitize_monitoring_text(protection_level).lower()
+    prot = (
+        "binding"
+        if explicit_prot == "binding"
+        else classify_protection_level(combined, in_historic_district=has_binding_hd)
+    )
+    if prot == "binding":
+        return {
+            "suggestedTier": "",
+            "suggestionKind": "vacant_binding_hd",
+            "reason": (
+                "Vacant lot in binding Historic District or Protected Landmark "
+                "(infill / lot-split review)."
+            ),
+        }
+    return {
+        "suggestedTier": "",
+        "suggestionKind": "closed_vacant",
+        "reason": (
+            "Confirmed vacant lot outside binding Historic Districts "
+            "(suggested Closed / Not Relevant)."
+        ),
+    }
+
+
+def normalize_threat_category_keys(raw_val: Any) -> list[str]:
+    """Normalize multi-select threat category keys matching JS `normalizeThreatCategoryKeys` 1:1."""
+    out: list[str] = []
+    for tok in parse_delimited_list(raw_val, split_array_elements=True):
+        low = tok.lower()
+        mapped = low if low in _VALID_THREAT_CATEGORY_SET else _THREAT_CATEGORY_LEGACY_ALIASES.get(low, "")
+        if mapped and mapped not in out:
+            out.append(mapped)
+    return out
+
+
+def normalize_waiting_state_json(raw_val: Any) -> str:
+    """Normalize compact `waiting_state_json` matching JS `normalizeWaitingStateJson` 1:1."""
+    if not raw_val:
+        return ""
+    obj: Any = raw_val
+    if isinstance(raw_val, str):
+        trimmed = sanitize_monitoring_text(raw_val)
+        if not trimmed:
+            return ""
+        try:
+            obj = json.loads(trimmed)
+        except Exception:
+            return ""
+    if not isinstance(obj, dict):
+        return ""
+    if not bool(obj.get("waitingForDocs")):
+        return ""
+    snap = obj.get("waitingDocSnapshot") if isinstance(obj.get("waitingDocSnapshot"), dict) else {}
+    out_obj: dict[str, Any] = {
+        "waitingForDocs": True,
+        "waitingSinceIso": sanitize_monitoring_text(obj.get("waitingSinceIso") or ""),
+        "waitingDocSnapshot": {
+            "hasPlatPdf": bool(snap.get("hasPlatPdf")),
+            "hasNoticePdf": bool(snap.get("hasNoticePdf")),
+        },
+    }
+    held_cycle = sanitize_monitoring_text(obj.get("heldCycleKey") or "")
+    held_app = sanitize_monitoring_text(obj.get("heldAppNo") or "")
+    if held_cycle:
+        out_obj["heldCycleKey"] = held_cycle
+    if held_app:
+        out_obj["heldAppNo"] = held_app
+    return json.dumps(
+        out_obj,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+
+
+def resolve_confirmed_unified_outcome(parcel: dict[str, Any] | None) -> str:
+    """Derive Staff-confirmed unified disposition matching JS `resolveConfirmedUnifiedOutcome` 1:1."""
+    if not isinstance(parcel, dict):
+        return ""
+    outcome = sanitize_monitoring_text(parcel.get("outcome")).lower()
+    adv = sanitize_monitoring_text(parcel.get("advocacy_status")).lower()
+    sig = sanitize_monitoring_text(parcel.get("significance_level")).lower()
+    att_ov = sanitize_monitoring_text(parcel.get("attention_override")).lower()
+    has_staff_confirmation = bool(
+        sig or outcome or att_ov or adv in ("active_advocacy", "recording_only", "closed")
+    )
+    if not has_staff_confirmation:
+        return ""
+    if outcome in ("lost", "lost_before_review"):
+        return "closed_lost"
+    if outcome == "not_relevant" or adv == "closed":
+        return "closed_not_relevant"
+    if adv == "recording_only":
+        return "record"
+    if att_ov == "act" or adv == "active_advocacy":
+        return "act"
+    if att_ov == "watch":
+        return "watch"
+    if att_ov == "record":
+        return "record"
+    att = compute_attention_level({**parcel, "recommended_significance": ""})
+    if att == "act":
+        return "watch" if (sig == "moderate" and adv != "active_advocacy") else "act"
+    if att == "watch":
+        return "watch"
+    return "record"
+
+
+def has_pending_screener_recommendation(parcel: dict[str, Any] | None) -> bool:
+    """Return True when a Screener recommendation awaits Staff confirmation (JS parity)."""
+    if not isinstance(parcel, dict):
+        return False
+    rec_sig = sanitize_monitoring_text(parcel.get("recommended_significance")).lower()
+    conf_sig = sanitize_monitoring_text(parcel.get("significance_level")).lower()
+    rec_out = sanitize_monitoring_text(parcel.get("recommended_outcome")).lower()
+    conf_out = resolve_confirmed_unified_outcome(parcel)
+    if rec_sig and rec_sig != conf_sig:
+        return True
+    if rec_out and rec_out != conf_out:
+        return True
+    return False
+
+
+def map_unified_decision_to_parcel_fields(
+    *,
+    decision: str = "",
+    closed_outcome: str = "",
+    significance: str = "",
+    is_watchlist: bool = False,
+    protection_level: str = "none",
+    threat_stage: int = 3,
+    next_hearing_date_cst: str = "",
+    as_of_date_cst: str = "",
+) -> dict[str, str]:
+    """Map unified Phase 0 decision onto canonical fields + legacy Tier 1-4 (JS parity)."""
+    dec = sanitize_monitoring_text(decision).lower()
+    raw_closed_out = sanitize_monitoring_text(closed_outcome).lower()
+    sig_raw = sanitize_monitoring_text(significance).lower()
+    sig = sig_raw if sig_raw in _VALID_SIGNIFICANCE_SET else ""
+    prot = sanitize_monitoring_text(protection_level).lower() or "none"
+    stage = max(0, min(6, _safe_int(threat_stage)))
+    clean_next_hearing = sanitize_monitoring_text(next_hearing_date_cst)
+    effective_as_of = sanitize_monitoring_text(as_of_date_cst) or (
+        to_chicago_calendar_date(dt.datetime.now(dt.timezone.utc).isoformat())
+        if clean_next_hearing
+        else ""
+    )
+
+    if dec == "act":
+        eff_sig = sig if (sig and sig != "not_significant") else "high"
+        # Intentionally omit temporary urgent-hearing options on `act` so an explicit Staff `Act`
+        # confirmation on a `threat_stage == 0` parcel persists `attention_override: "act"`
+        # durably rather than dropping to `"watch"` after the hearing window passes.
+        natural_att = compute_attention_level(
+            {
+                "review_status": "assessed",
+                "significance_level": eff_sig,
+                "protection_level": prot,
+                "threat_stage": stage,
+                "advocacy_status": "active_advocacy",
+                "outcome": "",
+                "attention_override": "",
+            }
+        )
+        return {
+            "review_status": "assessed",
+            "significance_level": eff_sig,
+            "advocacy_status": "active_advocacy",
+            "outcome": "",
+            "attention_override": "" if natural_att == "act" else "act",
+            "recommended_outcome": "",
+            "legacyTier": "1",
+        }
+    if dec == "watch":
+        eff_sig = sig if (sig and sig != "not_significant") else "moderate"
+        # Include urgent-hearing context on `watch` so explicit Staff `Watch` persists
+        # `attention_override: "watch"` when an upcoming hearing within `hearingUrgentWindowDays`
+        # (14 days) would otherwise elevate a `threat_stage == 0` parcel back to `"act"`.
+        natural_att = compute_attention_level(
+            {
+                "review_status": "assessed",
+                "significance_level": eff_sig,
+                "protection_level": prot,
+                "threat_stage": stage,
+                "advocacy_status": "monitoring",
+                "outcome": "",
+                "attention_override": "",
+            },
+            as_of_date_cst=effective_as_of if clean_next_hearing else "",
+            next_hearing_date_cst=clean_next_hearing,
+        )
+        return {
+            "review_status": "assessed",
+            "significance_level": eff_sig,
+            "advocacy_status": "monitoring",
+            "outcome": "",
+            "attention_override": "" if natural_att == "watch" else "watch",
+            "recommended_outcome": "",
+            "legacyTier": "2",
+        }
+    if dec == "record":
+        return {
+            "review_status": "assessed",
+            "significance_level": sig or "not_significant",
+            "advocacy_status": "recording_only",
+            "outcome": "",
+            "attention_override": "",
+            "recommended_outcome": "",
+            "legacyTier": "3",
+        }
+    if dec == "closed_lost" or (
+        dec == "closed" and is_closed_outcome_compatible_with_decision("closed_lost", raw_closed_out)
+    ):
+        eff_lost_outcome = resolve_default_closed_outcome(
+            decision="closed_lost",
+            existing_outcome=raw_closed_out,
+            is_watchlist=is_watchlist,
+        )
+        return {
+            "review_status": "assessed",
+            "significance_level": sig or "",
+            "advocacy_status": "closed",
+            "outcome": eff_lost_outcome,
+            "attention_override": "",
+            "recommended_outcome": "",
+            "legacyTier": "4",
+        }
+    if dec in ("closed_not_relevant", "closed"):
+        eff_out = resolve_default_closed_outcome(
+            decision=dec,
+            existing_outcome=raw_closed_out,
+            is_watchlist=is_watchlist,
+        )
+        legacy_tier = "3" if eff_out in _TIER3_CLOSED_OUTCOMES_SET else "4"
+        return {
+            "review_status": "assessed",
+            "significance_level": sig or ("not_significant" if eff_out == "not_relevant" else ""),
+            "advocacy_status": "closed",
+            "outcome": eff_out,
+            "attention_override": "",
+            "recommended_outcome": "",
+            "legacyTier": legacy_tier,
+        }
+    return {
+        "review_status": "not_reviewed",
+        "significance_level": sig,
+        "advocacy_status": "monitoring",
+        "outcome": "",
+        "attention_override": "",
+        "recommended_outcome": "",
+        "legacyTier": "",
+    }
 
 
 def to_chicago_calendar_date(raw_ts_or_date: Any) -> str:
@@ -1105,26 +1501,36 @@ def derive_legacy_tier_from_parcel(parcel: dict[str, Any] | None) -> str:
     outcome = sanitize_monitoring_text(parcel.get("outcome")).lower()
     adv = sanitize_monitoring_text(parcel.get("advocacy_status")).lower()
     rev = sanitize_monitoring_text(parcel.get("review_status")).lower()
-    sig = (
-        sanitize_monitoring_text(parcel.get("significance_level")).lower()
-        or sanitize_monitoring_text(parcel.get("recommended_significance")).lower()
-    )
+    conf_sig = sanitize_monitoring_text(parcel.get("significance_level")).lower()
+    rec_sig = sanitize_monitoring_text(parcel.get("recommended_significance")).lower()
+    rec_outcome = sanitize_monitoring_text(parcel.get("recommended_outcome")).lower()
+    att_ov = sanitize_monitoring_text(parcel.get("attention_override")).lower()
+    sig = conf_sig or rec_sig
     att = sanitize_monitoring_text(
         parcel.get("attention_level")
     ).lower() or compute_attention_level(parcel)
 
     if (
         outcome in ("not_relevant", "lost", "lost_before_review")
-        or (adv == "closed" and outcome not in ("saved", "no_longer_threatened"))
+        or (adv == "closed" and outcome not in _TIER3_CLOSED_OUTCOMES_SET)
     ):
         return "4"
     if adv == "recording_only":
         return "3"
+    is_unconfirmed_screener_only = (
+        not conf_sig
+        and not outcome
+        and not att_ov
+        and adv != "active_advocacy"
+        and bool(rec_outcome or rec_sig)
+    )
+    if is_unconfirmed_screener_only:
+        return ""
     if att == "act":
         return "2" if (sig == "moderate" and adv != "active_advocacy") else "1"
     if att == "watch":
         return "2"
-    if rev == "assessed" or outcome in ("saved", "no_longer_threatened"):
+    if rev == "assessed" or outcome in _TIER3_CLOSED_OUTCOMES_SET:
         return "3"
     return ""
 
@@ -1300,6 +1706,14 @@ def normalize_parcel_record(
     yr_num = parse_standing_year(raw_yr)
     hcad_yr_num = parse_standing_year(raw.get("hcad_year_built"))
 
+    rec_out_raw = sanitize_monitoring_text(raw.get("recommended_outcome")).lower()
+    rec_outcome = rec_out_raw if rec_out_raw in _VALID_RECOMMENDED_OUTCOME_SET else ""
+    no_historic_impact = parse_monitoring_bool(raw.get("no_historic_impact"))
+    threat_cats = [] if no_historic_impact else normalize_threat_category_keys(raw.get("threat_categories"))
+    building_summary = sanitize_monitoring_text(raw.get("building_summary") or "")[:_BUILDING_SUMMARY_MAX_CHARS]
+    designation_note = sanitize_monitoring_text(raw.get("designation_note") or "")[:_DESIGNATION_NOTE_MAX_CHARS]
+    waiting_state_json = normalize_waiting_state_json(raw.get("waiting_state_json"))
+
     normalized: dict[str, Any] = {
         "parcel_id": parcel_id,
         "hcad_num": clean_hcad or (related_hcads[0] if related_hcads else ""),
@@ -1340,6 +1754,12 @@ def normalize_parcel_record(
         "added_at": sanitize_monitoring_text(raw.get("added_at") or ""),
         "updated_by": sanitize_monitoring_text(raw.get("updated_by") or ""),
         "updated_at": sanitize_monitoring_text(raw.get("updated_at") or ""),
+        "recommended_outcome": rec_outcome,
+        "threat_categories": "; ".join(threat_cats),
+        "no_historic_impact": no_historic_impact,
+        "building_summary": building_summary,
+        "designation_note": designation_note,
+        "waiting_state_json": waiting_state_json,
     }
 
     normalized["contributing_status"] = compute_contributing_status(normalized, area_ctx)
@@ -1413,6 +1833,106 @@ def resolve_merged_area_ids(
     if inferred:
         return "; ".join(inferred)
     return CLEARED_AREA_IDS_SENTINEL if effective_replace else ""
+
+
+def _validate_parcel_decision_rbac(role: str, patch_obj: dict[str, Any]) -> dict[str, Any] | None:
+    for staff_col in _STAFF_ONLY_DECISION_COLS:
+        if staff_col in patch_obj and patch_obj[staff_col] is not None and role != "staff":
+            return {
+                "ok": False,
+                "conflict": False,
+                "forbiddenField": staff_col,
+                "error": f"Role '{role}' cannot modify staff-only field '{staff_col}'.",
+            }
+    if role == "screener":
+        for meta_col in _STAFF_ONLY_PARCEL_META_COLS:
+            if meta_col in patch_obj and patch_obj[meta_col] is not None:
+                return {
+                    "ok": False,
+                    "conflict": False,
+                    "forbiddenField": meta_col,
+                    "error": f"Role '{role}' cannot modify staff-only parcel field '{meta_col}'.",
+                }
+        for pk, pv in patch_obj.items():
+            if pv is None:
+                continue
+            if (
+                pk not in _SCREENER_DECISION_COLS
+                and pk not in _SCREENER_WRITABLE_PARCEL_META_COLS
+                and pk not in _SCREENER_ALLOWED_ROUTING_PATCH_KEYS
+            ):
+                return {
+                    "ok": False,
+                    "conflict": False,
+                    "forbiddenField": pk,
+                    "error": f"Role '{role}' is not allowed to write field '{pk}'.",
+                }
+    if "recommended_outcome" in patch_obj and patch_obj["recommended_outcome"] is not None:
+        raw_rec_out = sanitize_monitoring_text(patch_obj["recommended_outcome"]).lower()
+        if raw_rec_out not in _VALID_RECOMMENDED_OUTCOME_SET:
+            return {
+                "ok": False,
+                "conflict": False,
+                "error": f"Invalid recommended_outcome: '{patch_obj['recommended_outcome']}'.",
+            }
+    return None
+
+
+def _validate_screener_campus_guard(
+    role: str,
+    existing_parcel: dict[str, Any] | None,
+    existing_decision: dict[str, Any] | None,
+    patch_obj: dict[str, Any],
+) -> dict[str, Any] | None:
+    if role != "screener":
+        return None
+    cur_canon_pid = (
+        resolve_canonical_parcel_id(
+            parcel_id=str(existing_parcel.get("parcel_id") or ""),
+            campus_group_id=str(existing_parcel.get("campus_group_id") or ""),
+            hcad_ids=[existing_parcel.get("hcad_num") or ""],
+        )
+        if isinstance(existing_parcel, dict)
+        else ""
+    )
+    raw_dec_pid = (
+        sanitize_monitoring_text(existing_decision.get("parcel_id"))
+        if isinstance(existing_decision, dict)
+        else ""
+    )
+    cur_dec_pid = resolve_canonical_parcel_id(parcel_id=raw_dec_pid) if raw_dec_pid else ""
+    patch_specifies_id = bool(patch_obj.get("parcel_id") or patch_obj.get("campus_group_id"))
+    target_pid = resolve_canonical_parcel_id(
+        parcel_id=str(patch_obj.get("parcel_id") or (existing_parcel or {}).get("parcel_id") or ""),
+        campus_group_id=str(
+            patch_obj.get("campus_group_id")
+            or ("" if patch_specifies_id else (existing_parcel or {}).get("campus_group_id") or "")
+        ),
+        hcad_ids=[patch_obj.get("hcad_num") or (existing_parcel or {}).get("hcad_num") or ""],
+    )
+    raw_replace_pid = sanitize_monitoring_text(patch_obj.get("replace_parcel_id"))
+    explicit_replace_pid = (
+        resolve_canonical_parcel_id(parcel_id=raw_replace_pid) if raw_replace_pid else ""
+    )
+    touches_campus = (
+        is_campus_parcel_id(target_pid)
+        or is_campus_parcel_id(explicit_replace_pid)
+        or is_campus_parcel_id(cur_canon_pid)
+        or is_campus_parcel_id(cur_dec_pid)
+    )
+    if touches_campus and (
+        not isinstance(existing_parcel, dict)
+        or cur_canon_pid != target_pid
+        or (explicit_replace_pid and explicit_replace_pid != target_pid)
+        or (cur_dec_pid and cur_dec_pid != target_pid)
+    ):
+        return {
+            "ok": False,
+            "conflict": False,
+            "forbiddenField": "campus_group_id",
+            "error": "Screener role cannot create, dismantle, or re-key CAMPUS parcel assemblages.",
+        }
+    return None
 
 
 def merge_parcel_and_decision_concurrent(
@@ -1502,23 +2022,42 @@ def merge_parcel_and_decision_concurrent(
             "decision": dict(base_decision) if existing_decision is not None else None,
         }
 
-    for staff_col in _STAFF_ONLY_DECISION_COLS:
-        if staff_col in patch_obj and patch_obj[staff_col] is not None and role != "staff":
-            return {
-                "ok": False,
-                "conflict": False,
-                "forbiddenField": staff_col,
-                "error": f"Role '{role}' cannot modify staff-only field '{staff_col}'.",
-            }
+    rbac_err = _validate_parcel_decision_rbac(role, patch_obj)
+    if rbac_err:
+        return rbac_err
+    campus_err = _validate_screener_campus_guard(role, existing_parcel, existing_decision, patch_obj)
+    if campus_err:
+        return campus_err
 
-    def _pick(key: str, default: str = "") -> str:
-        if key in patch_obj and patch_obj[key] is not None:
-            return sanitize_monitoring_text(patch_obj[key])
-        if key in base_decision and base_decision[key] is not None:
-            return sanitize_monitoring_text(base_decision[key])
-        if key in base_parcel and base_parcel[key] is not None:
-            return sanitize_monitoring_text(base_parcel[key])
-        return default
+    staff_patch = patch_obj if role == "staff" else None
+
+    def _pick(key: str, default: str = "", *, staff_only: bool = False, parcel_fallback: bool = True) -> str:
+        return sanitize_monitoring_text(
+            _pick_merged_decision_value(
+                staff_patch if staff_only else patch_obj,
+                base_decision,
+                base_parcel if parcel_fallback else None,
+                key,
+                default,
+            )
+        )
+
+    patch_specifies_id = bool(patch_obj.get("parcel_id") or patch_obj.get("campus_group_id"))
+    next_parcel_id = resolve_canonical_parcel_id(
+        parcel_id=str(
+            patch_obj.get("parcel_id")
+            or base_parcel.get("parcel_id")
+            or base_decision.get("parcel_id")
+            or ""
+        ),
+        campus_group_id=str(
+            patch_obj.get("campus_group_id")
+            or ("" if patch_specifies_id else base_parcel.get("campus_group_id") or "")
+        ),
+        hcad_ids=[patch_obj.get("hcad_num") or base_decision.get("hcad_num") or base_parcel.get("hcad_num") or ""],
+        app_no=str(patch_obj.get("latest_app_no") or base_decision.get("latest_app_no") or ""),
+        address=str(patch_obj.get("primary_address") or base_parcel.get("primary_address") or ""),
+    )
 
     raw_story = patch_obj.get("story_check_json")
     if isinstance(raw_story, (dict, list)):
@@ -1526,82 +2065,63 @@ def merge_parcel_and_decision_concurrent(
             _sanitize_payload_dashes(raw_story), separators=(",", ":"), ensure_ascii=False
         )
     else:
-        story_check_str = _pick("story_check_json", "")
+        story_check_str = _pick("story_check_json", "", parcel_fallback=False)
+
+    next_no_historic_impact = _pick_merged_bool_value(
+        patch_obj, base_decision, base_parcel, "no_historic_impact", False
+    )
+    next_threat_categories = (
+        ""
+        if next_no_historic_impact
+        else "; ".join(
+            normalize_threat_category_keys(
+                _pick_merged_decision_value(
+                    patch_obj, base_decision, base_parcel, "threat_categories", ""
+                )
+            )
+        )
+    )
+    next_building_summary = _pick("building_summary", "")[:_BUILDING_SUMMARY_MAX_CHARS]
+    next_designation_note = _pick("designation_note", "", staff_only=True)[:_DESIGNATION_NOTE_MAX_CHARS]
+    next_waiting_state_json = normalize_waiting_state_json(
+        _pick_merged_decision_value(patch_obj, base_decision, base_parcel, "waiting_state_json", "")
+    )
+    next_rec_out_raw = _pick("recommended_outcome", "").lower()
+    next_rec_outcome = (
+        next_rec_out_raw if next_rec_out_raw in _VALID_RECOMMENDED_OUTCOME_SET else ""
+    )
 
     next_decision: dict[str, Any] = {
-        "decision_id": base_decision.get("decision_id")
-        or f"DEC:{resolve_canonical_parcel_id(parcel_id=str(patch_obj.get('parcel_id') or base_parcel.get('parcel_id') or ''), campus_group_id=str(patch_obj.get('campus_group_id') or base_parcel.get('campus_group_id') or ''), hcad_ids=[patch_obj.get('hcad_num') or base_parcel.get('hcad_num') or ''], app_no=str(patch_obj.get('latest_app_no') or ''), address=str(patch_obj.get('primary_address') or base_parcel.get('primary_address') or ''))}",
-        "parcel_id": str(
-            base_decision.get("parcel_id")
-            or base_parcel.get("parcel_id")
-            or patch_obj.get("parcel_id")
-            or ""
-        ),
-        "hcad_num": normalize_hcad13(
-            patch_obj.get("hcad_num")
-            or base_decision.get("hcad_num")
-            or base_parcel.get("hcad_num")
-            or ""
-        ),
-        "latest_app_no": _pick("latest_app_no", ""),
-        "latest_cycle_key": _pick("latest_cycle_key", ""),
+        "decision_id": f"DEC:{next_parcel_id}" if next_parcel_id else str(base_decision.get("decision_id") or ""),
+        "parcel_id": next_parcel_id,
+        "hcad_num": normalize_hcad13(_pick("hcad_num", "")),
+        "latest_app_no": _pick("latest_app_no", "", parcel_fallback=False),
+        "latest_cycle_key": _pick("latest_cycle_key", "", parcel_fallback=False),
         "actor_role": role,
         "review_status": _pick("review_status", "not_reviewed"),
         "recommended_significance": _pick("recommended_significance", ""),
-        "significance_level": sanitize_monitoring_text(patch_obj["significance_level"])
-        if (role == "staff" and "significance_level" in patch_obj and patch_obj["significance_level"] is not None)
-        else sanitize_monitoring_text(
-            base_decision.get("significance_level")
-            if base_decision.get("significance_level") is not None
-            else (base_parcel.get("significance_level") or "")
-        ),
+        "significance_level": _pick("significance_level", "", staff_only=True),
         "significance_basis": "; ".join(parse_delimited_list(patch_obj["significance_basis"]))
         if ("significance_basis" in patch_obj and patch_obj["significance_basis"] is not None)
         else _pick("significance_basis", ""),
-        "contributing_override": sanitize_monitoring_text(patch_obj["contributing_override"])
-        if (role == "staff" and "contributing_override" in patch_obj and patch_obj["contributing_override"] is not None)
-        else sanitize_monitoring_text(
-            base_decision.get("contributing_override")
-            if base_decision.get("contributing_override") is not None
-            else (base_parcel.get("contributing_override") or "")
-        ),
+        "contributing_override": _pick("contributing_override", "", staff_only=True),
         "integrity": _pick("integrity", ""),
-        "standing_status": _pick("standing_status", ""),
-        "advocacy_status": sanitize_monitoring_text(patch_obj["advocacy_status"])
-        if (role == "staff" and "advocacy_status" in patch_obj and patch_obj["advocacy_status"] is not None)
-        else sanitize_monitoring_text(
-            base_decision.get("advocacy_status")
-            if base_decision.get("advocacy_status") is not None
-            else (base_parcel.get("advocacy_status") or "monitoring")
-        ),
-        "outcome": sanitize_monitoring_text(patch_obj["outcome"])
-        if (role == "staff" and "outcome" in patch_obj and patch_obj["outcome"] is not None)
-        else sanitize_monitoring_text(
-            base_decision.get("outcome")
-            if base_decision.get("outcome") is not None
-            else (base_parcel.get("outcome") or "")
-        ),
-        "attention_override": sanitize_monitoring_text(patch_obj["attention_override"])
-        if (role == "staff" and "attention_override" in patch_obj and patch_obj["attention_override"] is not None)
-        else sanitize_monitoring_text(
-            base_decision.get("attention_override")
-            if base_decision.get("attention_override") is not None
-            else (base_parcel.get("attention_override") or "")
-        ),
-        "screening_notes": sanitize_monitoring_text(
-            patch_obj["screening_notes"]
-            if ("screening_notes" in patch_obj and patch_obj["screening_notes"] is not None)
-            else (base_decision.get("screening_notes") or "")
-        ),
+        "standing_status": _pick("standing_status", "", parcel_fallback=False),
+        "advocacy_status": _pick("advocacy_status", "monitoring", staff_only=True),
+        "outcome": _pick("outcome", "", staff_only=True),
+        "attention_override": _pick("attention_override", "", staff_only=True),
+        "screening_notes": _pick("screening_notes", "", parcel_fallback=False),
         "story_check_json": story_check_str,
-        "atlas_writeback_summary": sanitize_monitoring_text(
-            patch_obj["atlas_writeback_summary"]
-        )
-        if (role == "staff" and "atlas_writeback_summary" in patch_obj and patch_obj["atlas_writeback_summary"] is not None)
-        else sanitize_monitoring_text(base_decision.get("atlas_writeback_summary") or ""),
+        "atlas_writeback_summary": _pick("atlas_writeback_summary", "", staff_only=True, parcel_fallback=False),
         "decided_by": sanitize_monitoring_text(actor_label or "Preservation Staff"),
         "decided_at": ts,
         "history_json": "",
+        "recommended_outcome": next_rec_outcome,
+        "threat_categories": next_threat_categories,
+        "no_historic_impact": next_no_historic_impact,
+        "building_summary": next_building_summary,
+        "designation_note": next_designation_note,
+        "waiting_state_json": next_waiting_state_json,
     }
 
     prior_history: list[dict[str, Any]] = []
@@ -1621,6 +2141,7 @@ def merge_parcel_and_decision_concurrent(
             "by": next_decision["decided_by"],
             "review_status": next_decision["review_status"],
             "recommended_significance": next_decision["recommended_significance"],
+            "recommended_outcome": next_decision["recommended_outcome"],
             "significance_level": next_decision["significance_level"],
             "advocacy_status": next_decision["advocacy_status"],
             "outcome": next_decision["outcome"],
@@ -1635,6 +2156,11 @@ def merge_parcel_and_decision_concurrent(
         if v is not None
         and k not in _STAFF_ONLY_DECISION_COLS
         and k not in _SCREENER_DECISION_COLS
+        and (
+            role == "staff"
+            or k in _SCREENER_WRITABLE_PARCEL_META_COLS
+            or k in _SCREENER_ALLOWED_ROUTING_PATCH_KEYS
+        )
         and k != "area_ids"
         and k != "replace_area_ids"
     }
@@ -1665,6 +2191,7 @@ def merge_parcel_and_decision_concurrent(
         ),
         "review_status": next_decision["review_status"],
         "recommended_significance": next_decision["recommended_significance"],
+        "recommended_outcome": next_decision["recommended_outcome"],
         "significance_level": next_decision["significance_level"],
         "significance_basis": next_decision["significance_basis"],
         "contributing_override": next_decision["contributing_override"],
@@ -1672,6 +2199,11 @@ def merge_parcel_and_decision_concurrent(
         "advocacy_status": next_decision["advocacy_status"],
         "outcome": next_decision["outcome"],
         "attention_override": next_decision["attention_override"],
+        "threat_categories": next_decision["threat_categories"],
+        "no_historic_impact": next_decision["no_historic_impact"],
+        "building_summary": next_decision["building_summary"],
+        "designation_note": next_decision["designation_note"],
+        "waiting_state_json": next_decision["waiting_state_json"],
         "added_at": base_parcel.get("added_at") or ts,
         "updated_by": next_decision["decided_by"],
         "updated_at": ts,

@@ -468,8 +468,9 @@ def test_watchlist_non_year_edits_preserve_authoritative_cloud_unset_year(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1920s"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1920s"
 
 
 def test_fetch_watch_hcad_btn_suppresses_autofill_for_cloud_cleared_unparceled_card(
@@ -728,9 +729,10 @@ def test_replacing_hcad_on_agenda_linked_watchlist_updates_agenda_and_preserves_
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("#r-hcad").input_value() == "0999999000002"
-    assert page.locator("#r-year").input_value() == "1934"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("#wb-hcad-input").input_value() == "0999999000002"
+    assert page.locator("#wb-year").input_value() == "1934"
 
 
 def test_clearing_or_invalidating_watch_hcad_detaches_parcel_id_from_removed_hcad(
@@ -900,9 +902,10 @@ def test_detaching_hcad_on_agenda_linked_watchlist_isolates_unparceled_row_from_
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("#r-hcad").input_value() == "0111111111111"
-    assert page.locator("#r-year").input_value() == "1949"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("#wb-hcad-input").input_value() == "0111111111111"
+    assert page.locator("#wb-year").input_value() == "1949"
     assert page.locator("#staffOnlyStrategyCard").get_attribute("data-parcel-id") == "0111111111111"
 
 
@@ -987,8 +990,9 @@ def test_watchlist_year_edit_preserves_distinct_linked_agenda_parcel_year(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == ""
 
 
 def test_replacing_hcad_on_lost_agenda_linked_watchlist_updates_review_without_stale_static_hcad(
@@ -1071,9 +1075,10 @@ def test_replacing_hcad_on_lost_agenda_linked_watchlist_updates_review_without_s
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("#r-hcad").input_value() == "0999999000002"
-    assert page.locator("#r-year").input_value() == "1934"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("#wb-hcad-input").input_value() == "0999999000002"
+    assert page.locator("#wb-year").input_value() == "1934"
 
 
 def test_watchlist_override_publish_preserves_distinct_linked_agenda_parcel_year(
@@ -1167,8 +1172,9 @@ def test_watchlist_override_publish_preserves_distinct_linked_agenda_parcel_year
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == ""
 
 
 def test_fetch_watch_hcad_btn_autofills_standing_year_when_replacing_locally_cleared_hcad(
@@ -1295,9 +1301,10 @@ def test_watchlist_year_edit_syncs_onto_unparceled_linked_agenda_item(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("#r-hcad").input_value() == "0999999000001"
-    assert page.locator("#r-year").input_value() == "1926"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("#wb-hcad-input").input_value() == "0999999000001"
+    assert page.locator("#wb-year").input_value() == "1926"
 
 
 def test_lost_watchlist_hcad_reassignment_without_year_change_updates_linked_agenda_parcel(
@@ -1373,8 +1380,9 @@ def test_lost_watchlist_hcad_reassignment_without_year_change_updates_linked_age
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("#r-hcad").input_value() == "0999999000002"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("#wb-hcad-input").input_value() == "0999999000002"
     assert page.locator("#staffOnlyStrategyCard").get_attribute("data-parcel-id") == "0999999000002"
 
 
@@ -1573,8 +1581,9 @@ def test_watchlist_mistyped_hcad_reassignment_preserves_unrelated_old_hcad_plat(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("#r-hcad").input_value() == "0111111111111"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("#wb-hcad-input").input_value() == "0111111111111"
     assert page.locator("#staffOnlyStrategyCard").get_attribute("data-parcel-id") == "0111111111111"
 
 
@@ -1716,11 +1725,12 @@ def test_single_hcad_watchlist_save_preserves_multi_hcad_non_campus_plat(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
-    assert page.locator("input[name='tier'][value='1']").is_checked()
-    assert "0999999000001" in page.locator("#r-hcad").input_value()
-    assert "0999999000002" in page.locator("#r-hcad").input_value()
-    assert page.locator("#r-year").input_value() == "1934"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
+    assert page.locator("[data-unified-decision='act'].on").count() == 1
+    assert "0999999000001" in page.locator("#wb-hcad-input").input_value()
+    assert "0999999000002" in page.locator("#wb-hcad-input").input_value()
+    assert page.locator("#wb-year").input_value() == "1934"
 
 
 def test_watchlist_inline_tier_change_preserves_cloud_unset_year(
@@ -1800,8 +1810,8 @@ def test_watchlist_inline_tier_change_preserves_cloud_unset_year(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("input[name='tier'][value='1']", timeout=10000)
-    assert page.locator("input[name='tier'][value='1']").is_checked()
+    page.wait_for_selector("[data-unified-decision='act']", timeout=10000)
+    assert page.locator("[data-unified-decision='act'].on").count() == 1
 
 
 def test_watchlist_only_multihcad_save_persists_related_hcads_in_cloud_parcel(
@@ -1924,11 +1934,12 @@ def test_single_hcad_watchlist_clear_preserves_shared_multi_hcad_cloud_row_and_a
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("input[name='tier'][value='1']").is_checked()
-    assert page.locator("#r-year").input_value() == "1934"
-    assert "0999999000001" in page.locator("#r-hcad").input_value()
-    assert "0999999000002" in page.locator("#r-hcad").input_value()
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("[data-unified-decision='act'].on").count() == 1
+    assert page.locator("#wb-year").input_value() == "1934"
+    assert "0999999000001" in page.locator("#wb-hcad-input").input_value()
+    assert "0999999000002" in page.locator("#wb-hcad-input").input_value()
 
 
 def test_single_hcad_watchlist_vacant_publish_preserves_shared_multi_hcad_cloud_row(
@@ -2014,8 +2025,9 @@ def test_single_hcad_watchlist_vacant_publish_preserves_shared_multi_hcad_cloud_
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1934"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1934"
 
 
 def test_multi_hcad_watchlist_save_persists_related_hcads_and_preserves_narrower_agenda_year(
@@ -2101,10 +2113,11 @@ def test_multi_hcad_watchlist_save_persists_related_hcads_and_preserves_narrower
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("input[name='tier'][value='1']").is_checked()
-    assert page.locator("#r-year").input_value() == "1930"
-    assert page.locator("#r-hcad").input_value() == "0999999000001"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("[data-unified-decision='act'].on").count() == 1
+    assert page.locator("#wb-year").input_value() == "1930"
+    assert page.locator("#wb-hcad-input").input_value() == "0999999000001"
 
 
 def test_campus_watchlist_year_edit_persists_with_linked_single_lot_agenda(
@@ -2437,8 +2450,9 @@ def test_expanding_watchlist_hcad_and_year_preserves_single_lot_agenda_human_yea
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1955"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1955"
 
     # Also verify persistence after full reload
     reload_clearing_non_auth_storage(page)
@@ -2446,8 +2460,9 @@ def test_expanding_watchlist_hcad_and_year_preserves_single_lot_agenda_human_yea
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1955"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1955"
 
 
 def test_two_save_watchlist_and_agenda_hcad_reassignment_escape_index_derived_campus(
@@ -2564,11 +2579,12 @@ def test_two_save_watchlist_and_agenda_hcad_reassignment_escape_index_derived_ca
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-hcad", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-hcad-input", timeout=10000)
     assert page.locator("#staffOnlyStrategyCard").get_attribute("data-parcel-id") == "CAMPUS:OLD"
     agenda_patch_idx = len(saved_parcel_patches)
-    page.fill("#r-hcad", "0555555000005")
-    page.locator("#r-hcad").dispatch_event("change")
+    page.fill("#wb-hcad-input", "0555555000005")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: any(
@@ -2964,8 +2980,9 @@ def test_campus_vacant_single_lot_stays_suppressed_and_overlap_save_preserves_un
     page.locator('#tabs [data-g="all"]').click()
     vacant_row = page.locator("#list .row[data-occ='2026-10-15::2026-9501']")
     vacant_row.click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == ""
     assert "1925" not in vacant_row.inner_text()
 
     # Part 2: [A, B] Watchlist save with tier + year edit alongside overlapping [A, C] Agenda plat

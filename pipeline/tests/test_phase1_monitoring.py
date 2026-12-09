@@ -2479,5 +2479,477 @@ def test_agenda_migration_preserves_prior_human_designation_on_later_unchecked_c
     assert by_pid["0530390000842"]["protection_level"] == "binding"
 
 
+def test_phase0_unscreened_vacant_suggestion_and_binding_hd_guard() -> None:
+    """Binding HD vacant lots surface vacant_binding_hd while undesignated/NRHP vacant lots suggest closed_vacant."""
+    crockett = pmm.classify_unscreened_plat_suggestion(
+        oldest_yr=0,
+        designations=["City historic district (High First Ward Historic District)"],
+        historic_district="High First Ward Historic District",
+        is_confirmed_vacant=True,
+    )
+    assert crockett["suggestionKind"] == "vacant_binding_hd"
+    assert crockett["suggestedTier"] == ""
+
+    bare_hd = pmm.classify_unscreened_plat_suggestion(
+        oldest_yr=0,
+        historic_district="Old Sixth Ward",
+        is_confirmed_vacant=True,
+    )
+    assert bare_hd["suggestionKind"] == "vacant_binding_hd"
+
+    winton = pmm.classify_unscreened_plat_suggestion(
+        oldest_yr=0,
+        designations=[],
+        is_confirmed_vacant=True,
+    )
+    assert winton["suggestionKind"] == "closed_vacant"
+    assert winton["suggestedTier"] == ""
+
+    nrhp_vacant = pmm.classify_unscreened_plat_suggestion(
+        oldest_yr=0,
+        designations=["National Register Historic District (Heights)"],
+        is_confirmed_vacant=True,
+    )
+    assert nrhp_vacant["suggestionKind"] == "closed_vacant"
+
+
+def test_phase0_winton_non_coercion_and_unified_decision_mapping() -> None:
+    """Screener recommendations never coerce into confirmed tiers, and closed_not_relevant preserves saved/moved/altered/no_longer_threatened."""
+    winton_rec = {
+        "review_status": "assessed",
+        "recommended_significance": "not_significant",
+        "recommended_outcome": "closed_not_relevant",
+        "significance_level": "",
+        "advocacy_status": "monitoring",
+        "outcome": "",
+        "attention_override": "",
+        "threat_stage": 3,
+    }
+    assert pmm.derive_legacy_tier_from_parcel(winton_rec) == ""
+    assert pmm.resolve_confirmed_unified_outcome(winton_rec) == ""
+    assert pmm.has_pending_screener_recommendation(winton_rec) is True
+
+    mapped_lost_plat = pmm.map_unified_decision_to_parcel_fields(
+        decision="closed_lost", significance="high", is_watchlist=False
+    )
+    assert mapped_lost_plat["outcome"] == "lost_before_review"
+    assert mapped_lost_plat["attention_override"] == ""
+    assert mapped_lost_plat["legacyTier"] == "4"
+    assert pmm.resolve_confirmed_unified_outcome(mapped_lost_plat) == "closed_lost"
+
+    mapped_lost_wl = pmm.map_unified_decision_to_parcel_fields(
+        decision="closed_lost", significance="high", is_watchlist=True
+    )
+    assert mapped_lost_wl["outcome"] == "lost"
+
+    for closed_out in ("saved", "no_longer_threatened", "moved", "altered"):
+        mapped = pmm.map_unified_decision_to_parcel_fields(
+            decision="closed_not_relevant", closed_outcome=closed_out, significance="high"
+        )
+        assert mapped["outcome"] == closed_out
+        assert mapped["legacyTier"] == "3"
+        assert pmm.derive_legacy_tier_from_parcel(mapped) == "3"
+
+
+def test_phase0_screener_rbac_allowlist_and_no_historic_impact_precedence() -> None:
+    """Python concurrent merge enforces the closed Screener allowlist and base_decision precedence for no_historic_impact."""
+    for forbidden_key, val in [
+        ("watch_property_id", "wl-1"),
+        ("protection_level", "binding"),
+        ("designation_summary", "Protected Landmark"),
+        ("designation_note", "Staff internal note"),
+        ("threat_stage", 5),
+        ("unknown_col", "nope"),
+    ]:
+        res = pmm.merge_parcel_and_decision_concurrent(
+            existing_parcel={"parcel_id": "0665300000001"},
+            patch={"parcel_id": "0665300000001", forbidden_key: val},
+            actor_role="screener",
+        )
+        assert res["ok"] is False
+        assert res["forbiddenField"] == forbidden_key
+
+    bad_rec_out = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={"parcel_id": "0665300000001"},
+        patch={"parcel_id": "0665300000001", "recommended_outcome": "bogus_tier"},
+        actor_role="screener",
+    )
+    assert bad_rec_out["ok"] is False
+
+    campus_create = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel=None,
+        patch={"parcel_id": "CAMPUS:NEW_FORGED", "screening_notes": "nope"},
+        actor_role="screener",
+    )
+    assert campus_create["ok"] is False
+    assert campus_create["forbiddenField"] == "campus_group_id"
+
+    campus_dismantle = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={"parcel_id": "CAMPUS:EXISTING", "campus_group_id": "CAMPUS:EXISTING"},
+        patch={"replace_parcel_id": "CAMPUS:EXISTING", "parcel_id": "0665300000001"},
+        actor_role="screener",
+    )
+    assert campus_dismantle["ok"] is False
+    assert campus_dismantle["forbiddenField"] == "campus_group_id"
+
+    ok_scr = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={"parcel_id": "0665300000001"},
+        patch={
+            "parcel_id": "0665300000001",
+            "review_status": "assessed",
+            "recommended_outcome": "closed_not_relevant",
+            "threat_categories": ["Lot split"],
+            "no_historic_impact": True,
+            "building_summary": "Vacant lot.",
+            "waiting_state_json": {
+                "waitingForDocs": True,
+                "waitingSinceIso": "2026-12-08T18:00:00Z",
+                "waitingDocSnapshot": {"hasPlatPdf": False, "hasNoticePdf": False},
+                "heldCycleKey": "2026-12-10",
+                "heldAppNo": "2026-2001",
+            },
+        },
+        actor_role="screener",
+    )
+    assert ok_scr["ok"] is True
+    assert ok_scr["parcel"]["recommended_outcome"] == "closed_not_relevant"
+    assert ok_scr["parcel"]["no_historic_impact"] is True
+    assert ok_scr["parcel"]["threat_categories"] == ""
+    assert '"heldCycleKey":"2026-12-10"' in ok_scr["parcel"]["waiting_state_json"]
+    assert '"heldAppNo":"2026-2001"' in ok_scr["parcel"]["waiting_state_json"]
+
+    scr_high_only = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={"parcel_id": "0665300000001", "hcad_num": "0665300000001", "year_built": 1930, "no_historic_impact": True},
+        existing_decision={"parcel_id": "0665300000001", "no_historic_impact": False},
+        patch={
+            "parcel_id": "0665300000001",
+            "review_status": "assessed",
+            "recommended_significance": "high",
+            "super_neighborhood": "INDEPENDENCE HEIGHTS",
+            "next_hearing_date_cst": "2026-12-17",
+        },
+        actor_role="screener",
+        now_iso="2026-12-08T18:00:00Z",
+    )
+    assert scr_high_only["ok"] is True
+    assert scr_high_only["parcel"]["no_historic_impact"] is False
+    assert "area:priority:independence_heights" in scr_high_only["parcel"]["area_ids"]
+    assert pmm.derive_legacy_tier_from_parcel(scr_high_only["parcel"]) == ""
+
+
+def test_phase0_differential_python_js_model_parity() -> None:
+    """Differential probe confirms 1:1 behavioral parity between Python and JS Phase 0 helpers."""
+    winton_rec = {
+        "review_status": "assessed",
+        "recommended_significance": "not_significant",
+        "recommended_outcome": "closed_not_relevant",
+        "significance_level": "",
+        "advocacy_status": "monitoring",
+        "outcome": "",
+        "attention_override": "",
+        "threat_stage": 3,
+    }
+    crockett = pmm.classify_unscreened_plat_suggestion(
+        oldest_yr=0,
+        designations=["City historic district (High First Ward Historic District)"],
+        historic_district="High First Ward Historic District",
+        is_confirmed_vacant=True,
+    )
+    winton = pmm.classify_unscreened_plat_suggestion(oldest_yr=0, designations=[], is_confirmed_vacant=True)
+    mapped_lost_plat = pmm.map_unified_decision_to_parcel_fields(
+        decision="closed_lost", significance="high", is_watchlist=False
+    )
+    mapped_moved = pmm.map_unified_decision_to_parcel_fields(
+        decision="closed_not_relevant", closed_outcome="moved", significance="high"
+    )
+    node_bin = shutil.which("node") or "node"
+    js_model_url = (REPO_ROOT / "app" / "js" / "parcelMonitoringModel.js").as_uri()
+    js_probe = f"""
+import {{
+  classifyUnscreenedPlatSuggestion,
+  deriveLegacyTierFromParcel,
+  hasPendingScreenerRecommendation,
+  mapUnifiedDecisionToParcelFields,
+  normalizeThreatCategoryKeys,
+  normalizeWaitingStateJson,
+  resolveConfirmedUnifiedOutcome,
+}} from {json.dumps(js_model_url)};
+const out = {{
+  crockett: classifyUnscreenedPlatSuggestion({{
+    oldestYr: 0,
+    designations: ["City historic district (High First Ward Historic District)"],
+    historicDistrict: "High First Ward Historic District",
+    isConfirmedVacant: true,
+  }}),
+  winton: classifyUnscreenedPlatSuggestion({{ oldestYr: 0, designations: [], isConfirmedVacant: true }}),
+  wintonTier: deriveLegacyTierFromParcel({json.dumps(winton_rec)}),
+  wintonPending: hasPendingScreenerRecommendation({json.dumps(winton_rec)}),
+  lostPlat: mapUnifiedDecisionToParcelFields({{ decision: "closed_lost", significance: "high", isWatchlist: false }}),
+  movedClosed: mapUnifiedDecisionToParcelFields({{ decision: "closed_not_relevant", closedOutcome: "moved", significance: "high" }}),
+  threats: normalizeThreatCategoryKeys(["Significant building threatened", "variance_dpv"]),
+  waitJson: normalizeWaitingStateJson({{ waitingForDocs: true, waitingSinceIso: "2026-12-08T18:00:00Z", waitingDocSnapshot: {{ hasPlatPdf: true, hasNoticePdf: false }} }}),
+  confLost: resolveConfirmedUnifiedOutcome({json.dumps(mapped_lost_plat)}),
+}};
+console.log(JSON.stringify(out));
+"""
+    proc = subprocess.run([node_bin, "--input-type=module", "-e", js_probe], capture_output=True, text=True, check=True)
+    js_res = json.loads(proc.stdout.strip())
+    assert js_res["crockett"] == crockett
+    assert js_res["winton"] == winton
+    assert js_res["wintonTier"] == ""
+    assert js_res["wintonPending"] is True
+    assert js_res["lostPlat"] == mapped_lost_plat
+    assert js_res["movedClosed"] == mapped_moved
+    assert js_res["threats"] == pmm.normalize_threat_category_keys(["Significant building threatened", "variance_dpv"])
+    assert js_res["waitJson"] == pmm.normalize_waiting_state_json({
+        "waitingForDocs": True,
+        "waitingSinceIso": "2026-12-08T18:00:00Z",
+        "waitingDocSnapshot": {"hasPlatPdf": True, "hasNoticePdf": False},
+    })
+    assert js_res["confLost"] == "closed_lost"
+
+
+def test_phase0_public_bundle_gate_strips_and_flags_private_keys(tmp_path: Path) -> None:
+    """PublicBundleGate strips and flags every newly added Phase 0 private plat item key."""
+    for leaked_key in (
+        "recommendedOutcome",
+        "threatCategories",
+        "noHistoricImpact",
+        "buildingSummary",
+        "designationNote",
+        "waitingState",
+    ):
+        leaked_plat = {
+            "cycleKey": "2026-12-17",
+            "items": [{"app": "2026-9999", leaked_key: "PRIVATE_VALUE"}],
+            "cycles": {"2026-12-17": {"items": [{"app": "2026-9999", leaked_key: "PRIVATE_VALUE"}]}},
+        }
+        cleaned = pbg.sanitize_public_plat_agenda_dataset(leaked_plat)
+        assert leaked_key not in cleaned["items"][0], f"sanitize_public_plat_agenda_dataset kept {leaked_key}"
+        assert leaked_key not in cleaned["cycles"]["2026-12-17"]["items"][0]
+        fake_repo = tmp_path / f"repo_{leaked_key}"
+        data_dir = fake_repo / "app" / "public" / "data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        (data_dir / "plat_agenda_monitor.json").write_text(json.dumps(leaked_plat), encoding="utf-8")
+        vios = pbg.validate_public_bundle_zero_leaks(fake_repo)
+        assert any(leaked_key in v for v in vios), f"PublicBundleGate failed to flag leaked key {leaked_key}"
+
+
+def test_phase0_python_screener_campus_decision_rekey_and_explicit_closed_lost_outcome() -> None:
+    """Screener cannot re-key a CAMPUS:* Decision via replace_parcel_id, and explicit closed_outcome wins."""
+    campus_decision_rekey = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={"parcel_id": "0665300000022", "hcad_num": "0665300000022"},
+        existing_decision={"parcel_id": "CAMPUS:HISTORIC_QUAD", "decision_id": "DEC:CAMPUS:HISTORIC_QUAD"},
+        patch={
+            "parcel_id": "0665300000022",
+            "replace_parcel_id": "CAMPUS:HISTORIC_QUAD",
+            "screening_notes": "Attempted re-key",
+        },
+        actor_role="screener",
+    )
+    assert campus_decision_rekey["ok"] is False
+    assert campus_decision_rekey["forbiddenField"] == "campus_group_id"
+
+    explicit_lost_before = pmm.map_unified_decision_to_parcel_fields(
+        decision="closed_lost",
+        significance="high",
+        is_watchlist=True,
+        closed_outcome="lost_before_review",
+    )
+    assert explicit_lost_before["outcome"] == "lost_before_review"
+    assert explicit_lost_before["legacyTier"] == "4"
+
+    explicit_lost = pmm.map_unified_decision_to_parcel_fields(
+        decision="closed_lost",
+        significance="high",
+        is_watchlist=False,
+        closed_outcome="lost",
+    )
+    assert explicit_lost["outcome"] == "lost"
+    assert explicit_lost["legacyTier"] == "4"
+
+
+def test_phase0_python_empty_decision_cells_fallback_and_campus_canonicalization() -> None:
+    """Empty '' Google Sheets Decisions cells fall back to Parcels, and Screener CAMPUS updates match Code.cjs."""
+    merged = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={
+            "parcel_id": "0665300000055",
+            "review_status": "assessed",
+            "significance_level": "high",
+            "significance_basis": "architecture",
+            "contributing_override": "contributing",
+            "integrity": "good",
+            "advocacy_status": "active_advocacy",
+            "outcome": "saved",
+            "attention_override": "act",
+            "building_summary": "1929 stucco bungalow",
+            "designation_note": "Staff internal lead",
+            "threat_categories": "building_threatened",
+            "recommended_outcome": "watch",
+        },
+        existing_decision={
+            "decision_id": "DEC:0665300000055",
+            "parcel_id": "0665300000055",
+            "review_status": "",
+            "significance_level": "",
+            "significance_basis": "",
+            "contributing_override": "",
+            "integrity": "",
+            "advocacy_status": "",
+            "outcome": "",
+            "attention_override": "",
+            "building_summary": "",
+            "designation_note": "",
+            "threat_categories": "",
+            "recommended_outcome": "",
+            "no_historic_impact": "",
+        },
+        patch={"parcel_id": "0665300000055", "screening_notes": "Partial update"},
+        actor_role="staff",
+    )
+    assert merged["ok"] is True
+    assert merged["parcel"]["review_status"] == "assessed"
+    assert merged["parcel"]["significance_level"] == "high"
+    assert merged["parcel"]["contributing_override"] == "contributing"
+    assert merged["parcel"]["advocacy_status"] == "active_advocacy"
+    assert merged["parcel"]["outcome"] == "saved"
+    assert merged["parcel"]["attention_override"] == "act"
+    assert merged["parcel"]["building_summary"] == "1929 stucco bungalow"
+    assert merged["parcel"]["designation_note"] == "Staff internal lead"
+    assert merged["parcel"]["threat_categories"] == "building_threatened"
+    assert merged["parcel"]["recommended_outcome"] == "watch"
+
+    # Migrated Tier 2 parcel resolves to watch (parity with derive_legacy_tier_from_parcel)
+    migrated_t2 = {
+        "review_status": "assessed",
+        "significance_level": "moderate",
+        "advocacy_status": "monitoring",
+        "outcome": "",
+        "attention_override": "",
+        "protection_level": "none",
+        "threat_stage": 3,
+    }
+    assert pmm.derive_legacy_tier_from_parcel(migrated_t2) == "2"
+    assert pmm.resolve_confirmed_unified_outcome(migrated_t2) == "watch"
+    assert pmm.has_pending_screener_recommendation({**migrated_t2, "recommended_outcome": "watch"}) is False
+    assert pmm.has_pending_screener_recommendation({**migrated_t2, "recommended_outcome": "act"}) is True
+
+    # Re-keying prioritizes patch.parcel_id and updates decision_id (Code.cjs parity)
+    rekeyed = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={"parcel_id": "UNPARCELED:2026-1001"},
+        existing_decision={"decision_id": "DEC:UNPARCELED:2026-1001", "parcel_id": "UNPARCELED:2026-1001"},
+        patch={
+            "parcel_id": "0123456789012",
+            "replace_parcel_id": "UNPARCELED:2026-1001",
+            "hcad_num": "0123456789012",
+        },
+        actor_role="staff",
+    )
+    assert rekeyed["ok"] is True
+    assert rekeyed["parcel"]["parcel_id"] == "0123456789012"
+    assert rekeyed["decision"]["parcel_id"] == "0123456789012"
+    assert rekeyed["decision"]["decision_id"] == "DEC:0123456789012"
+
+    implicit_campus = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={
+            "parcel_id": "0111111111111",
+            "campus_group_id": "CAMPUS:ST_JOHN",
+            "hcad_num": "0111111111111",
+        },
+        existing_decision={"parcel_id": "campus:st-john"},
+        patch={"screening_notes": "Standing campus building"},
+        actor_role="screener",
+    )
+    assert implicit_campus["ok"] is True
+
+    canonical_campus = pmm.merge_parcel_and_decision_concurrent(
+        existing_parcel={
+            "parcel_id": "CAMPUS:ST_JOHN",
+            "campus_group_id": "CAMPUS:ST_JOHN",
+            "hcad_num": "0111111111111",
+        },
+        existing_decision={"parcel_id": "CAMPUS:ST_JOHN"},
+        patch={
+            "parcel_id": "campus:st-john",
+            "replace_parcel_id": "campus:st-john",
+            "screening_notes": "Canonical match",
+        },
+        actor_role="screener",
+    )
+    assert canonical_campus["ok"] is True
+
+
+def test_phase0_python_map_unified_decision_preserves_watch_during_urgent_hearing_stage0() -> None:
+    """Python and JS map_unified_decision_to_parcel_fields match on urgent-hearing Watch/Act boundaries."""
+    import datetime as dt
+
+    # Exact hearingUrgentWindowDays boundary: 14 days away is urgent -> "watch", 15 days is non-urgent -> ""
+    watch_day14 = pmm.map_unified_decision_to_parcel_fields(
+        decision="watch",
+        significance="moderate",
+        protection_level="none",
+        threat_stage=0,
+        as_of_date_cst="2026-12-09",
+        next_hearing_date_cst="2026-12-23",
+    )
+    assert watch_day14["review_status"] == "assessed"
+    assert watch_day14["advocacy_status"] == "monitoring"
+    assert watch_day14["attention_override"] == "watch"
+
+    watch_day15 = pmm.map_unified_decision_to_parcel_fields(
+        decision="watch",
+        significance="moderate",
+        protection_level="none",
+        threat_stage=0,
+        as_of_date_cst="2026-12-09",
+        next_hearing_date_cst="2026-12-24",
+    )
+    assert watch_day15["attention_override"] == ""
+
+    # Omitted as_of_date_cst must default to today's Chicago date (not "") so near-future hearings stay Watch
+    near_future_ymd = pmm.to_chicago_calendar_date(
+        (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=5)).isoformat()
+    )
+    watch_default_as_of = pmm.map_unified_decision_to_parcel_fields(
+        decision="watch",
+        significance="moderate",
+        protection_level="none",
+        threat_stage=0,
+        next_hearing_date_cst=near_future_ymd,
+    )
+    assert watch_default_as_of["attention_override"] == "watch"
+
+    act_urgent_stage0 = pmm.map_unified_decision_to_parcel_fields(
+        decision="act",
+        significance="high",
+        protection_level="none",
+        threat_stage=0,
+        as_of_date_cst="2026-12-09",
+        next_hearing_date_cst="2026-12-23",
+    )
+    assert act_urgent_stage0["attention_override"] == "act"
+
+    # Direct JS/Python parity check across all 4 urgent-hearing boundary cases
+    node_bin = shutil.which("node") or "node"
+    js_model_url = (REPO_ROOT / "app" / "js" / "parcelMonitoringModel.js").as_uri()
+    js_probe = f"""
+import {{ mapUnifiedDecisionToParcelFields }} from {json.dumps(js_model_url)};
+console.log(JSON.stringify({{
+  watchDay14: mapUnifiedDecisionToParcelFields({{ decision: "watch", significance: "moderate", protectionLevel: "none", threatStage: 0, asOfDateCst: "2026-12-09", nextHearingDateCst: "2026-12-23" }}),
+  watchDay15: mapUnifiedDecisionToParcelFields({{ decision: "watch", significance: "moderate", protectionLevel: "none", threatStage: 0, asOfDateCst: "2026-12-09", nextHearingDateCst: "2026-12-24" }}),
+  watchDefaultAsOf: mapUnifiedDecisionToParcelFields({{ decision: "watch", significance: "moderate", protectionLevel: "none", threatStage: 0, nextHearingDateCst: {json.dumps(near_future_ymd)} }}),
+  actUrgentStage0: mapUnifiedDecisionToParcelFields({{ decision: "act", significance: "high", protectionLevel: "none", threatStage: 0, asOfDateCst: "2026-12-09", nextHearingDateCst: "2026-12-23" }}),
+}}));
+"""
+    proc = subprocess.run([node_bin, "--input-type=module", "-e", js_probe], capture_output=True, text=True, check=True)
+    js_out = json.loads(proc.stdout.strip())
+    assert js_out["watchDay14"] == watch_day14
+    assert js_out["watchDay15"] == watch_day15
+    assert js_out["watchDefaultAsOf"] == watch_default_as_of
+    assert js_out["actUrgentStage0"] == act_urgent_stage0
+
+
+
+
 
 

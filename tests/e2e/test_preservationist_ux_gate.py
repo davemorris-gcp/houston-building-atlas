@@ -10,9 +10,14 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from playwright.sync_api import expect
+
 from _monitoring_e2e_fixtures import (
     make_monotonic_utc_clock,
+    open_evidence_details,
     open_source_conflict_details,
+    reload_waiting_for_cloud_pull,
+    select_agenda_unified_decision,
     setup_real_committed_data_monitoring_page,
     setup_smoke_monitoring_page,
     wait_for_parcel_year_patch,
@@ -181,12 +186,12 @@ def test_preservationist_gate_designated_queue_and_non_teleporting_confirm(
     assert page.locator("#list .row[data-occ='2026-10-15::2026-9610'][data-confirmed='0']").count() == 1
 
     page.locator("#list .row[data-occ='2026-10-15::DPV-26083840']").click()
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=10000)
+    page.wait_for_selector("#parcelSignificanceCard .p0-decision-btns", timeout=10000)
     assert page.locator("#promoteWatchBtn").count() == 0, "Competing #promoteWatchBtn must not render"
-    assert page.locator("#notOnWatchlistBadge").is_visible()
 
     wl_before = int(page.locator("#modeWatchlistCount").inner_text().strip())
-    page.click("#confirmTierWatchBtn")
+    select_agenda_unified_decision(page, "act")
+    page.click("#confirmAddWatchlistBtn")
 
     wait_until(
         page,
@@ -196,6 +201,7 @@ def test_preservationist_gate_designated_queue_and_non_teleporting_confirm(
     )
     assert page.locator("#modeAgendaBtn").get_attribute("aria-selected") == "true"
     assert page.locator('#tabs [data-g="check"]').is_visible()
+    assert page.locator("#postActionPinnedBar").is_visible(), "Just-confirmed card must stay pinned (zero silent card-swap)"
     assert page.locator("#list .row[data-occ='2026-10-15::DPV-26083840']").count() == 0
     assert int(page.locator('#tabs [data-g="check"] .c').inner_text().strip()) == check_tab_count - 1
     assert int(page.locator('#funnel .stage[data-stage="check"] .n').inner_text().strip()) == check_tab_count - 1
@@ -256,36 +262,33 @@ def test_preservationist_gate_year_built_live_sync_and_clear(
     )
     saved_parcel_patches = env["saved_parcel_patches"]
 
-    # Vacant Historic District parcel starts blank in both inputs
+    # Vacant Historic District parcel starts blank in consolidated #wb-year (no duplicate #r-year)
     page.locator("#list .row[data-occ='2026-10-15::2026-9610']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
     open_source_conflict_details(page)
-    assert page.locator("#r-year").input_value() == ""
+    assert page.locator("#r-year").count() == 0, "Duplicate #r-year must be retired in Phase 0"
     assert page.locator("#wb-year").input_value() == ""
 
-    # Scenario-owned standing parcel starts matched in both inputs and live-mirrors edits + clear
+    # Scenario-owned standing parcel starts at 1942 in #wb-year and preserves focus on edit + clear
     page.locator("#list .row[data-occ='2026-10-15::2026-9615']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
     open_source_conflict_details(page)
-    assert page.locator("#r-year").input_value() == "1942"
     assert page.locator("#wb-year").input_value() == "1942"
 
-    page.locator("#r-year").click()
-    page.fill("#r-year", "1939")
-    assert page.evaluate("() => document.activeElement?.id || ''") == "r-year"
+    page.locator("#wb-year").click()
+    page.fill("#wb-year", "1939")
+    assert page.evaluate("() => document.activeElement?.id || ''") == "wb-year"
     assert page.locator("#wb-year").input_value() == "1939"
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "")
+    page.fill("#wb-year", "")
     assert page.locator("#wb-year").input_value() == ""
-    page.locator("#r-year").blur()
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
         patch_idx,
         "0888111000001",
         0,
-        "Clearing #r-year must sync #wb-year='' and persist strict year_built=0",
+        "Clearing #wb-year must persist strict year_built=0",
     )
     assert page.locator("#wb-year").input_value() == ""
 
@@ -294,9 +297,9 @@ def test_preservationist_gate_binding_hd_codesignation_persistence(
     guarded_page: Any,
     atlas_base_url: str,
 ) -> None:
-    """P0-4: Contributing City Historic District plats render Binding protection and WATCH
-    attention, and selecting a co-designated non-district option in #r-des preserves City
-    Historic District protection and subdivision_name in cloud sync."""
+    """P0-4: Contributing City Historic District plats render Binding protection, auto-detected
+    designation header chip (retiring legacy #r-des), and Staff-only internal #wb-designation-note
+    without clobbering machine-owned designation_summary or binding protection_level."""
     page = guarded_page
     env = _open_cycle_needs_screening(
         page,
@@ -311,23 +314,22 @@ def test_preservationist_gate_binding_hd_codesignation_persistence(
     open_source_conflict_details(page)
     sig_card_text = page.locator("#parcelSignificanceCard").inner_text()
     assert "Protection: Binding (Ch. 33 HAHC)" in sig_card_text
-    assert page.locator("#psc-contrib-ov option:checked").inner_text().strip() == "Auto (Contributing)"
-    assert "WATCH" in sig_card_text
-    assert "RECORD · Log" not in sig_card_text
-    assert page.locator("#r-des").input_value() == "City historic district"
-    assert page.locator("#r-year").input_value() == "1923"
+    assert page.locator("#psc-contrib-ov option:checked").inner_text().strip() == "Auto (Original to priority area block)"
+    assert page.locator("#r-des").count() == 0, "Legacy #r-des dropdown must be retired in Phase 0"
+    assert "City historic district (Sample Historic District)" in page.locator(".p0-header-chips").inner_text()
     assert page.locator("#wb-year").input_value() == "1923"
 
     hd_patch_start = len(saved_parcel_patches)
-    page.select_option("#r-des", "Good Brick Award")
+    page.fill("#wb-designation-note", "Good Brick Award")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: any(
             (p.get("patch") or {}).get("parcel_id") == "0530390000003"
-            and "Good Brick Award" in str((p.get("patch") or {}).get("designation_summary") or "")
+            and (p.get("patch") or {}).get("designation_note") == "Good Brick Award"
             for p in saved_parcel_patches[hd_patch_start:]
         ),
-        "Selecting #r-des on co-designated HD plat must sync resolved designation_summary to cloud",
+        "Editing #wb-designation-note on HD plat must sync designation_note while keeping binding protection",
     )
     hd_patch = next(
         (p.get("patch") or {})
@@ -345,8 +347,8 @@ def test_preservationist_gate_vacant_hd_non_contributing(
     guarded_page: Any,
     atlas_base_url: str,
 ) -> None:
-    """P0-4: Vacant lot inside a City Historic District renders Binding protection, City
-    historic district dropdown selection, and Auto (Non-Contributing)."""
+    """P0-4 & UT-1: Vacant lot inside a City Historic District renders Binding protection,
+    neutral HD infill chip (never Closed suggestion), and Auto (Not original to block)."""
     page = guarded_page
     _open_cycle_needs_screening(
         page,
@@ -358,17 +360,19 @@ def test_preservationist_gate_vacant_hd_non_contributing(
     page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
     vac_text = page.locator("#parcelSignificanceCard").inner_text()
     assert "Protection: Binding (Ch. 33 HAHC)" in vac_text
-    assert page.locator("#psc-contrib-ov option:checked").inner_text().strip() == "Auto (Non-Contributing)"
-    assert page.locator("#r-des").input_value() == "City historic district"
+    assert page.locator("#psc-contrib-ov option:checked").inner_text().strip() == "Auto (Not original to block)"
+    assert page.locator('[data-vacant-binding-hd-chip="1"]').is_visible()
+    assert page.locator('[data-vacant-suggested-chip="1"]').count() == 0
+    assert page.locator('[data-vacant-suggestion="1"]').count() == 0
 
 
 def test_preservationist_gate_priority_area_attention_and_confirm_persistence(
     guarded_page: Any,
     atlas_base_url: str,
 ) -> None:
-    """P0-4: Priority Area neighborhoods render Contributing + WATCH attention, omit client-inferred
+    """P0-4: Priority Area neighborhoods render Original to priority area block, omit client-inferred
     area_ids on unhydrated wire patches so the server infers area_ids from super_neighborhood
-    without clobbering server overrides, and preserve hydrated area_ids on Tier confirmation."""
+    without clobbering server overrides, and preserve hydrated area_ids on Watch confirmation."""
     page = guarded_page
     env = _open_cycle_needs_screening(
         page,
@@ -384,16 +388,13 @@ def test_preservationist_gate_priority_area_attention_and_confirm_persistence(
     open_source_conflict_details(page)
     tw_text = page.locator("#parcelSignificanceCard").inner_text()
     assert "Priority Area (<= 1976)" in tw_text
-    assert page.locator("#psc-contrib-ov option:checked").inner_text().strip() == "Auto (Contributing)"
+    assert page.locator("#psc-contrib-ov option:checked").inner_text().strip() == "Auto (Original to priority area block)"
     assert "Outside Tracked Area" not in tw_text
-    assert "WATCH" in tw_text
-    assert "RECORD · Log" not in tw_text
-    assert page.locator("#r-year").input_value() == "1955"
     assert page.locator("#wb-year").input_value() == "1955"
 
     patch_start = len(saved_parcel_patches)
-    page.fill("#parcelScreeningNotesInput", "Priority area contributing context note")
-    page.locator("#parcelScreeningNotesInput").blur()
+    page.fill("#wb-name", "Third Ward Sample Bungalow")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: any(
@@ -415,8 +416,9 @@ def test_preservationist_gate_priority_area_attention_and_confirm_persistence(
     assert persisted.get("attention_level") == "watch"
 
     confirm_patch_start = len(saved_parcel_patches)
-    page.locator('input[name="tier"][value="2"]').check()
-    page.click("#confirmTierWatchBtn")
+    page.fill("#parcelScreeningNotesInput", "Priority area contributing context note")
+    select_agenda_unified_decision(page, "watch")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(
@@ -425,22 +427,21 @@ def test_preservationist_gate_priority_area_attention_and_confirm_persistence(
             and "THIRD WARD" in str((p.get("patch") or {}).get("super_neighborhood") or "").upper()
             for p in saved_parcel_patches[confirm_patch_start:]
         ),
-        "Agenda confirmation via queueCloudSyncPlatReview must preserve hydrated area_ids and super_neighborhood",
+        "Agenda Watch confirmation must preserve hydrated area_ids and super_neighborhood",
     )
     confirmed_persisted = parcels_by_id.get("1172400000002") or {}
     assert "area:priority:third_ward" in str(confirmed_persisted.get("area_ids") or "")
     assert confirmed_persisted.get("contributing_status") == "contributing"
-    # Confirming Tier 2 sets moderate significance on an unprotected Stage 3 plat,
-    # elevating attention from unassessed Priority Area WATCH to ACT.
-    assert confirmed_persisted.get("attention_level") == "act"
+    # Phase 0 unified Watch decision honors explicit Watch attention deterministically
+    assert confirmed_persisted.get("attention_level") == "watch"
 
 
 def test_preservationist_gate_linked_agenda_r_des_reset_clears_cloud(
     guarded_page: Any,
     atlas_base_url: str,
 ) -> None:
-    """Selecting then resetting #r-des back to Not checked yet on a linked Watchlist plat clears
-    Watchlist and cloud designation_summary instead of snapping #r-des back on re-render."""
+    """Editing then clearing Staff internal #wb-designation-note on a linked Watchlist plat
+    persists and clears designation_note cleanly without disturbing auto-detected designation_summary."""
     page = guarded_page
     next_iso = make_monotonic_utc_clock()
     linked_tw = _make_third_ward_item()
@@ -472,25 +473,29 @@ def test_preservationist_gate_linked_agenda_r_des_reset_clears_cloud(
     page.locator('#tabs [data-g="all"]').click()
     page.wait_for_selector("#list .row[data-occ='2026-10-15::2026-9620']", timeout=10000)
     page.locator("#list .row[data-occ='2026-10-15::2026-9620']").click()
-    page.wait_for_selector("#r-des", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-designation-note", timeout=10000)
 
-    page.select_option("#r-des", "Good Brick Award")
+    page.fill("#wb-designation-note", "Good Brick Award")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
-        lambda: page.locator("#r-des").input_value() == "Good Brick Award",
-        "#r-des must reflect Good Brick Award selection",
+        lambda: env["parcels_by_id"].get("1172400000002", {}).get("designation_note") == "Good Brick Award",
+        "#wb-designation-note must persist Good Brick Award",
     )
     reset_patch_start = len(saved_parcel_patches)
-    page.select_option("#r-des", "Not checked yet")
+    open_source_conflict_details(page)
+    page.fill("#wb-designation-note", "")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
-        lambda: page.locator("#r-des").input_value() == "Not checked yet"
+        lambda: page.locator("#wb-designation-note").input_value() == ""
         and any(
             (p.get("patch") or {}).get("parcel_id") == "1172400000002"
-            and (p.get("patch") or {}).get("designation_summary") == ""
+            and (p.get("patch") or {}).get("designation_note") == ""
             for p in saved_parcel_patches[reset_patch_start:]
         ),
-        "Resetting #r-des back to Not checked yet must stay reset and clear cloud designation_summary",
+        "Clearing #wb-designation-note must stay cleared and sync empty designation_note to cloud",
     )
 
 
@@ -632,31 +637,22 @@ def test_preservationist_gate_unauthenticated_read_only_lock(
         seed_auth=False,
     )
     page.locator("#list .row[data-occ='2026-10-15::2026-9630']").click()
-    page.wait_for_selector("#r-hcad-inline", timeout=10000)
+    page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
 
     lock_state = page.evaluate(
-        """() => {
-            const ids = ['r-address', 'r-year', 'r-hcad', 'r-hcad-inline', 'r-des', 'r-threat', 'r-why', 'r-src', 'r-fu'];
-            const fieldStates = Object.fromEntries(ids.map(id => [id, Boolean(document.getElementById(id)?.matches(':disabled'))]));
-            const radios = Array.from(document.querySelectorAll('input[name="tier"]'));
-            const reviewBtns = Array.from(document.querySelectorAll('section.review button:not([data-open-staff-auth]):not(#jumpWatchDossierBtn)'));
-            const mhLookupBtn = document.querySelector('.mh-inline-fieldset button[data-lookup-multi-hcad]');
-            return {
-                fieldStates,
-                allRadiosDisabled: radios.length > 0 && radios.every(r => r.matches(':disabled')),
-                allReviewActionBtnsDisabled: reviewBtns.length > 0 && reviewBtns.every(b => b.matches(':disabled')),
-                mhLookupDisabled: Boolean(mhLookupBtn?.matches(':disabled')),
-                confSigButtons: document.querySelectorAll('[data-parcel-conf-sig]').length,
-                staffOnlyCards: document.querySelectorAll('#staffOnlyStrategyCard').length,
-                hasSignInPrompt: Boolean(document.querySelector('section.review [data-open-staff-auth="1"]')),
-            };
-        }"""
+        """() => ({
+            unifiedDecisionBtns: document.querySelectorAll('[data-unified-decision]').length,
+            confSigButtons: document.querySelectorAll('[data-parcel-conf-sig]').length,
+            confirmBtns: document.querySelectorAll('#confirmUnifiedDecisionBtn, #confirmAddWatchlistBtn, #sendScreenerSuggestionBtn').length,
+            correctionsCardCount: document.querySelectorAll('#sourceConflictWritebackCard').length,
+            staffOnlyCards: document.querySelectorAll('#staffOnlyStrategyCard').length,
+            hasSignInPrompt: Boolean(document.querySelector('#parcelSignificanceCard [data-open-staff-auth="1"]')),
+        })"""
     )
-    assert all(lock_state["fieldStates"].values()), f"Expected all review & missing-HCAD fields disabled when signed out: {lock_state}"
-    assert lock_state["allRadiosDisabled"] is True
-    assert lock_state["allReviewActionBtnsDisabled"] is True
-    assert lock_state["mhLookupDisabled"] is True
+    assert lock_state["unifiedDecisionBtns"] == 0
     assert lock_state["confSigButtons"] == 0
+    assert lock_state["confirmBtns"] == 0
+    assert lock_state["correctionsCardCount"] == 0
     assert lock_state["staffOnlyCards"] == 0
     assert lock_state["hasSignInPrompt"] is True
 
@@ -664,28 +660,23 @@ def test_preservationist_gate_unauthenticated_read_only_lock(
     page.locator('#tabs [data-g="out"]').click()
     page.wait_for_selector("#list .row[data-occ='2026-10-15::2026-9640']", timeout=10000)
     page.locator("#list .row[data-occ='2026-10-15::2026-9640']").click()
-    page.wait_for_selector("#overrideScreenOutBtn", timeout=10000)
-    assert page.evaluate("() => Boolean(document.getElementById('overrideScreenOutBtn')?.matches(':disabled'))") is True
+    expect(page.locator("#overrideScreenOutBtn")).to_be_disabled(timeout=10000)
 
-    # Signing in via the inline prompt unlocks #overrideScreenOutBtn, Your Review, and .mh-inline-fieldset
-    page.locator('section.review [data-open-staff-auth="1"]').click()
+    # Signing in via the inline prompt unlocks #overrideScreenOutBtn, Decision Panel, and Corrections HCAD Lookup
+    page.locator('#parcelSignificanceCard [data-open-staff-auth="1"]').click()
     page.wait_for_selector("#sa-email", timeout=5000)
     page.fill("#sa-email", "staff@preservation.example.org")
     page.fill("#sa-passkey", "test-passkey-2026")
     page.click("#saVerify")
-    page.wait_for_selector(".modal-back", state="detached", timeout=10000)
-    wait_until(
-        page,
-        lambda: page.evaluate(
-            "() => !document.getElementById('overrideScreenOutBtn')?.matches(':disabled') && !document.getElementById('r-year')?.matches(':disabled') && !document.getElementById('r-why')?.matches(':disabled')"
-        ),
-        "Signing in must unlock #overrideScreenOutBtn and Your Review inputs",
-    )
+    expect(page.locator(".modal-back")).to_have_count(0, timeout=10000)
+    expect(page.locator("#overrideScreenOutBtn")).to_be_enabled(timeout=10000)
+    expect(page.locator("[data-unified-decision]")).to_have_count(5)
     page.locator('#tabs [data-g="check"]').click()
     page.wait_for_selector("#list .row[data-occ='2026-10-15::2026-9630']", timeout=10000)
     page.locator("#list .row[data-occ='2026-10-15::2026-9630']").click()
-    page.wait_for_selector("#r-hcad-inline", timeout=10000)
-    assert page.evaluate("() => !document.getElementById('r-hcad-inline')?.matches(':disabled') && !document.querySelector('.mh-inline-fieldset button[data-lookup-multi-hcad]')?.matches(':disabled')") is True
+    open_source_conflict_details(page)
+    expect(page.locator("#wb-hcad-input")).to_be_enabled()
+    expect(page.locator("#sourceConflictWritebackCard button[data-lookup-multi-hcad]")).to_be_enabled()
 
 
 def test_preservationist_gate_real_data_zero_horizontal_overflow(
@@ -824,29 +815,17 @@ def test_preservationist_gate_real_data_watchlist_draft_isolation(
 
     # Switch to gate-wl-2 and verify BOTH cached doc drafts and the mounted #we-name input stay isolated
     page.locator("#list .row[data-watch-id='gate-wl-2']").click()
-    wait_until(
-        page,
-        lambda: page.evaluate("() => document.getElementById('detail')?.dataset?.renderedWatchId === 'gate-wl-2'"),
-        "Switching Watchlist row must render gate-wl-2",
-    )
-    page.wait_for_selector("#newDocLabel", timeout=10000)
-    assert page.locator("#newDocLabel").input_value() == ""
+    expect(page.locator("#detail")).to_have_attribute("data-rendered-watch-id", "gate-wl-2", timeout=10000)
+    expect(page.locator("#newDocLabel")).to_have_value("")
     page.click("#toggleEditWatchPropBtn")
-    page.wait_for_selector("#we-name", timeout=10000)
-    assert page.locator("#we-name").input_value() == "Gate Watchlist Two"
+    expect(page.locator("#we-name")).to_have_value("Gate Watchlist Two", timeout=10000)
 
     # Switch back to gate-wl-1 and confirm its allowlisted cached draft stayed strictly scoped to gate-wl-1
     page.locator("#list .row[data-watch-id='gate-wl-1']").click()
-    wait_until(
-        page,
-        lambda: page.evaluate("() => document.getElementById('detail')?.dataset?.renderedWatchId === 'gate-wl-1'"),
-        "Switching back must render gate-wl-1",
-    )
-    page.wait_for_selector("#newDocLabel", timeout=10000)
-    assert page.locator("#newDocLabel").input_value() == "UNSAVED_DOC_DRAFT_ONE"
+    expect(page.locator("#detail")).to_have_attribute("data-rendered-watch-id", "gate-wl-1", timeout=10000)
+    expect(page.locator("#newDocLabel")).to_have_value("UNSAVED_DOC_DRAFT_ONE")
     page.click("#toggleEditWatchPropBtn")
-    page.wait_for_selector("#we-name", timeout=10000)
-    assert page.locator("#we-name").input_value() == "Gate Watchlist One"
+    expect(page.locator("#we-name")).to_have_value("Gate Watchlist One", timeout=10000)
 
 
 def test_preservationist_gate_watchlist_designation_downgrade_and_neighborhood_sync(
@@ -941,9 +920,9 @@ def test_preservationist_gate_watchlist_designation_downgrade_and_neighborhood_s
 
     wait_until(
         page,
-        lambda: "Outside Tracked Area" in page.locator("#parcelSignificanceCard").inner_text()
-        and "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text(),
-        "Moving #we-nb out of a Priority Area must immediately clear Priority Area in #parcelSignificanceCard",
+        lambda: "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text()
+        and page.locator("#psc-contrib-ov").count() == 0,
+        "Moving #we-nb out of a Priority Area must hide Priority Area badge & #psc-contrib-ov in #parcelSignificanceCard",
     )
     wait_until(
         page,
@@ -1042,9 +1021,9 @@ def test_preservationist_gate_linked_agenda_priority_exit_persists_across_reload
 
     wait_until(
         page,
-        lambda: "Outside Tracked Area" in page.locator("#parcelSignificanceCard").inner_text()
-        and "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text(),
-        "Linked Watchlist #we-nb edit out of Priority Area must immediately show Outside Tracked Area",
+        lambda: "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text()
+        and page.locator("#psc-contrib-ov").count() == 0,
+        "Linked Watchlist #we-nb edit out of Priority Area must immediately hide Priority Area badge",
     )
     wait_until(
         page,
@@ -1068,9 +1047,9 @@ def test_preservationist_gate_linked_agenda_priority_exit_persists_across_reload
 
     wait_until(
         page,
-        lambda: "Outside Tracked Area" in page.locator("#parcelSignificanceCard").inner_text()
-        and "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text(),
-        "Clearing #we-nb on linked Priority Area dossier must stay Outside Tracked Area",
+        lambda: "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text()
+        and page.locator("#psc-contrib-ov").count() == 0,
+        "Clearing #we-nb on linked Priority Area dossier must stay outside tracked areas",
     )
     wait_until(
         page,
@@ -1084,7 +1063,7 @@ def test_preservationist_gate_linked_agenda_priority_exit_persists_across_reload
     )
     assert env["parcels_by_id"][hcad].get("area_ids") == "none"
 
-    # 3. Switch to Agenda mode and reload -> must stay Outside Tracked Area without resurrection
+    # 3. Switch to Agenda mode and reload -> must stay outside tracked areas without resurrection
     page.click("#modeAgendaBtn")
     page.wait_for_selector("#cycleSelect", timeout=10000)
     page.select_option("#cycleSelect", "2026-10-15")
@@ -1092,8 +1071,8 @@ def test_preservationist_gate_linked_agenda_priority_exit_persists_across_reload
     page.wait_for_selector(f"#list .row[data-occ='2026-10-15::{app_no}']", timeout=10000)
     page.locator(f"#list .row[data-occ='2026-10-15::{app_no}']").click()
     page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
-    assert "Outside Tracked Area" in page.locator("#parcelSignificanceCard").inner_text()
     assert "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text()
+    assert page.locator("#psc-contrib-ov").count() == 0
 
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
@@ -1103,17 +1082,16 @@ def test_preservationist_gate_linked_agenda_priority_exit_persists_across_reload
     page.wait_for_selector(f"#list .row[data-occ='2026-10-15::{app_no}']", timeout=10000)
     page.locator(f"#list .row[data-occ='2026-10-15::{app_no}']").click()
     page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
-    assert "Outside Tracked Area" in page.locator("#parcelSignificanceCard").inner_text()
     assert "Priority Area (<= 1976)" not in page.locator("#parcelSignificanceCard").inner_text()
+    assert page.locator("#psc-contrib-ov").count() == 0
 
 
 def test_preservationist_gate_agenda_r_des_reset_enables_lookup_ages(
     guarded_page: Any,
     atlas_base_url: str,
 ) -> None:
-    """Resetting Agenda #r-des from None found back to Not checked yet clears designation locks on
-    both the Agenda review and linked Watchlist dossier so Lookup Ages auto-populates a newly
-    discovered City Historic District."""
+    """Lookup Ages inside the permanent Corrections drawer auto-populates newly discovered
+    City Historic District protection into header chips and #parcelSignificanceCard."""
     page = guarded_page
     next_iso = make_monotonic_utc_clock()
     hcad = "0530390000789"
@@ -1147,13 +1125,12 @@ def test_preservationist_gate_agenda_r_des_reset_enables_lookup_ages(
             "updatedAt": next_iso(),
         }
     }
-    env = setup_smoke_monitoring_page(
+    setup_smoke_monitoring_page(
         page,
         atlas_base_url,
         agenda_mutator=lambda payload: payload["cycles"]["2026-10-15"]["items"].insert(0, linked_item),
         extra_seed_props=list(watchlist_by_id.values()),
     )
-    saved_parcel_patches = env["saved_parcel_patches"]
 
     lookup_fc = json.dumps(
         {
@@ -1184,42 +1161,18 @@ def test_preservationist_gate_agenda_r_des_reset_enables_lookup_ages(
     page.locator('#tabs [data-g="all"]').click()
     page.wait_for_selector(f"#list .row[data-occ='2026-10-15::{app_no}']", timeout=10000)
     page.locator(f"#list .row[data-occ='2026-10-15::{app_no}']").click()
-    page.wait_for_selector("#r-des", timeout=10000)
+    open_source_conflict_details(page)
 
-    # Select None found (latching designationExplicitNone), then reset back to Not checked yet
-    desig_start = len(saved_parcel_patches)
-    page.select_option("#r-des", "None found")
+    # Lookup Ages inside permanent Corrections drawer auto-populates newly discovered City Historic District
+    page.locator('#sourceConflictWritebackCard [data-lookup-multi-hcad]').first.click()
     wait_until(
         page,
-        lambda: page.locator("#r-des").input_value() == "None found"
-        and any(
-            (p.get("patch") or {}).get("parcel_id") == hcad
-            and (p.get("patch") or {}).get("designation_summary") == "None found"
-            for p in saved_parcel_patches[desig_start:]
+        lambda: "Protection: Binding (Ch. 33 HAHC)" in page.locator("#parcelSignificanceCard").inner_text()
+        and (
+            "City historic district" in page.locator(".p0-header-chips").inner_text()
+            or "Old Sixth Ward" in page.locator(".p0-header-chips").inner_text()
         ),
-        "Selecting None found in #r-des must update cloud Parcels",
+        "Lookup Ages must auto-populate newly discovered City Historic District into header chips and Binding protection",
     )
 
-    reset_start = len(saved_parcel_patches)
-    page.select_option("#r-des", "Not checked yet")
-    wait_until(
-        page,
-        lambda: page.locator("#r-des").input_value() == "Not checked yet"
-        and any(
-            (p.get("patch") or {}).get("parcel_id") == hcad
-            and (p.get("patch") or {}).get("designation_summary") == ""
-            and (p.get("patch") or {}).get("protection_level") == "none"
-            for p in saved_parcel_patches[reset_start:]
-        ),
-        "Resetting #r-des back to Not checked yet must clear cloud Parcels designation",
-    )
-
-    # Lookup Ages must now auto-populate the mocked City Historic District
-    page.locator("[data-lookup-multi-hcad]").first.click()
-    wait_until(
-        page,
-        lambda: page.locator("#r-des").input_value() == "City historic district"
-        and "Protection: Binding (Ch. 33 HAHC)" in page.locator("#parcelSignificanceCard").inner_text(),
-        "Lookup Ages after #r-des reset from None found must auto-populate newly discovered City Historic District",
-    )
 

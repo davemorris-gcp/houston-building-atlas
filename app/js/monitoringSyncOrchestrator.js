@@ -22,7 +22,7 @@ import {
   resolveCanonicalParcelId,
   resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261208a";
+} from "./parcelMonitoringModel.js?v=20261208b";
 import {
   DESIGNATION_OPTIONS,
   isPlaceholderDesignation,
@@ -31,7 +31,7 @@ import {
   resolveEffectiveDesignationAndProtection,
   resolveParcelDesignationState,
   stripBindingHistoricDistrictSegments,
-} from "./parcelDesignationPolicy.js?v=20261208a";
+} from "./parcelDesignationPolicy.js?v=20261208b";
 import {
   applyReviewYearTransition,
   applyWatchPropertyYearTransition,
@@ -42,7 +42,7 @@ import {
   normalizeNonZeroYearText,
   resolveLinkedReviewPatchYear,
   resolvePublishedOverrideYear,
-} from "./yearBuiltStateHelpers.js?v=20261208a";
+} from "./yearBuiltStateHelpers.js?v=20261208b";
 import {
   asPlainObject,
   canReuseWatchlistMetadataForAgenda,
@@ -65,22 +65,22 @@ import {
   resolvePersistedParcelId,
   resolveScopedWatchlistMemberHcads,
   resolveWatchPropParcelId,
-} from "./parcelIdentityPolicy.js?v=20261208a";
+} from "./parcelIdentityPolicy.js?v=20261208b";
 import {
   resolvePublishedOverrideParcelYear,
   shouldPreserveExistingStandingForUncoveredSiblings,
-} from "./parcelCloudWritePolicy.js?v=20261208a";
+} from "./parcelCloudWritePolicy.js?v=20261208b";
 import {
   propagatePlatReviewFieldsAcrossCycles,
   stripCorporateSuffixCommas,
-} from "./platMonitorHelpers.js?v=20261208a";
+} from "./platMonitorHelpers.js?v=20261208b";
 import {
   applyDesignationStateToWatchProperty,
   findLinkedPlatReviewsForWatchProperty,
   isArchivedWatchlistStatus,
   syncWatchlistTierToPlatReviews,
   syncWatchlistYearToPlatReviews,
-} from "./watchlistSyncHelpers.js?v=20261208a";
+} from "./watchlistSyncHelpers.js?v=20261208b";
 
 /**
  * Returns `true` when a Watchlist dossier's `ownerOfRecord` is blank, a placeholder (`See HCAD` /

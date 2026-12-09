@@ -12,11 +12,13 @@ if str(E2E_DIR) not in sys.path:
     sys.path.insert(0, str(E2E_DIR))
 
 from _monitoring_e2e_fixtures import (  # noqa: E402
+    expand_folded_decision_if_needed,
     open_source_conflict_details,
     past_utc_iso,
     pmm,
     reload_clearing_non_auth_storage,
     reload_waiting_for_cloud_pull,
+    select_agenda_unified_decision,
     setup_smoke_monitoring_page,
     wait_for_parcel_year_patch,
     wait_until,
@@ -59,28 +61,30 @@ def test_agenda_year_edit_on_unassigned_tier_preserves_linked_watchlist_and_focu
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
 
-    # Type yearBuilt without blurring so debounced input flush runs mid-typing
+    # Type yearBuilt while verifying focus stays undisturbed (zero destructive re-render mid-typing),
+    # then save via #saveParcelCorrectionsBtn to sync passively to cloud parcel and linked Watchlist dossier.
     wl_idx = len(saved_watch_dossiers)
     patch_idx = len(saved_parcel_patches)
-    page.locator("#r-year").click()
-    page.locator("#r-year").fill("1927")
+    page.locator("#wb-year").click()
+    page.locator("#wb-year").fill("1927")
+    assert page.evaluate("() => document.activeElement?.id") == "wb-year"
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
         patch_idx,
         "0999999000001",
         1927,
-        "Debounced Agenda yearBuilt edit synced 1927 to cloud parcel",
+        "Agenda Corrections Save synced 1927 to cloud parcel",
     )
     wait_until(
         page,
         lambda: len(saved_watch_dossiers) > wl_idx,
-        "Linked Watchlist dossier synced passively on Agenda yearBuilt edit",
+        "Linked Watchlist dossier synced passively on Agenda yearBuilt save",
     )
-    # Focus must stay on #r-year (no destructive render() mid-typing)
-    assert page.evaluate("() => document.activeElement?.id") == "r-year"
     # Watchlist dossier must remain Active / High Priority (NOT archived or tombstoned) with updated year
     live_wp = watchlist_by_id["smoke-wl-linked-unassigned"]
     assert live_wp.get("trackerStatus") == "Active / High Priority"
@@ -119,9 +123,9 @@ def test_archived_watchlist_tier_reselect_renders_confirm_button(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("input[name='tier'][value='1']", timeout=10000)
-    page.locator("input[name='tier'][value='1']").click()
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=10000)
+    expand_folded_decision_if_needed(page)
+    select_agenda_unified_decision(page, "act")
+    page.wait_for_selector("#confirmAddWatchlistBtn", timeout=10000)
 
 
 def test_passive_agenda_year_edit_preserves_rereview_and_syncs_archived_watchlist(
@@ -193,11 +197,12 @@ def test_passive_agenda_year_edit_preserves_rereview_and_syncs_archived_watchlis
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
     wl_idx = len(saved_watch_dossiers)
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1927")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1927")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -220,15 +225,16 @@ def test_passive_agenda_year_edit_preserves_rereview_and_syncs_archived_watchlis
     assert active_wp["trackerStatus"] == "Active / High Priority"
     assert str(active_wp["yearBuilt"]) == "1927"
     # Materially changed Agenda review must stay unconfirmed (Confirm button still visible)
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=5000)
+    page.wait_for_selector("#confirmAddWatchlistBtn", timeout=5000)
 
     # Scenario 2: Tier 2 Agenda item linked to archived Watchlist dossier still syncs passive year
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
     wl_idx2 = len(saved_watch_dossiers)
     patch_idx2 = len(saved_parcel_patches)
-    page.fill("#r-year", "1931")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1931")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -299,20 +305,16 @@ def test_rereview_tier_radio_change_stays_unconfirmed_and_preserves_active_watch
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("input[name='tier'][value='2']", timeout=10000)
+    page.wait_for_selector("[data-unified-decision='watch']", timeout=10000)
 
     wl_idx = len(saved_watch_dossiers)
     patch_idx = len(saved_parcel_patches)
-    page.locator("input[name='tier'][value='2']").click()
-    wait_until(
-        page,
-        lambda: len(saved_parcel_patches) > patch_idx,
-        "Agenda review tier radio selection persisted to cloud",
-    )
+    select_agenda_unified_decision(page, "watch")
     # Confirm button MUST still be visible (item stayed unconfirmed with reReviewReason intact)
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=5000)
-    # Linked active Tier 1 Watchlist dossier must NOT be downgraded or written by passive radio click
+    page.wait_for_selector("#confirmAddWatchlistBtn", timeout=5000)
+    # Linked active Tier 1 Watchlist dossier must NOT be downgraded or written by passive decision pill click
     assert len(saved_watch_dossiers) == wl_idx
+    assert len(saved_parcel_patches) == patch_idx
     assert watchlist_by_id["smoke-wl-rereview-tier-guard"]["tier"] == "1"
     assert watchlist_by_id["smoke-wl-rereview-tier-guard"]["trackerStatus"] == "Active / High Priority"
 
@@ -322,7 +324,7 @@ def test_rereview_tier_radio_change_stays_unconfirmed_and_preserves_active_watch
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=10000)
+    page.wait_for_selector("#confirmAddWatchlistBtn", timeout=10000)
 
 
 def test_multihcad_related_hcads_cloud_hydration_survives_partial_demolition(
@@ -382,9 +384,10 @@ def test_multihcad_related_hcads_cloud_hydration_survives_partial_demolition(
         "() => document.documentElement.dataset.atlasOverridesHydrated === '1'",
         timeout=15000,
     )
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1950"
-    assert "0999999000099" in page.locator("#r-hcad").input_value()
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1950"
+    assert "0999999000099" in page.locator("#wb-hcad-input").input_value()
 
 
 def test_carried_multicycle_review_preserves_cloud_and_watchlist_years_across_prepare_cycles(
@@ -489,8 +492,9 @@ def test_carried_multicycle_review_preserves_cloud_and_watchlist_years_across_pr
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9588']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == ""
 
     # Part 2: Watchlist standing year save (1938) on Cycle 2's annex parcel survives prepareAllCycles() + reload
     page.click("#modeWatchlistBtn")
@@ -518,14 +522,16 @@ def test_carried_multicycle_review_preserves_cloud_and_watchlist_years_across_pr
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9588']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1938"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1938"
 
     page.select_option("#cycleSelect", "2026-10-01")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-01::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1925"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1925"
 
 
 def test_agenda_tier3_radio_on_active_confirmed_tier3_watchlist_persists_confirmed_across_reload(
@@ -573,16 +579,17 @@ def test_agenda_tier3_radio_on_active_confirmed_tier3_watchlist_persists_confirm
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("input[name='tier'][value='3']", timeout=10000)
+    page.wait_for_selector("[data-unified-decision='record']", timeout=10000)
 
     patch_idx = len(saved_parcel_patches)
-    page.locator("input[name='tier'][value='3']").click()
+    select_agenda_unified_decision(page, "record")
+    page.click("#confirmUnifiedDecisionBtn")
     wait_until(
         page,
         lambda: len(saved_parcel_patches) > patch_idx,
-        "Tier 3 radio change synced to cloud",
+        "Record (Tier 3) confirmation synced to cloud",
     )
-    # Item is immediately confirmed in Tier 3 (appears in Tier 3 tab with ✓ badge, not Needs Screening)
+    # Item is immediately confirmed in Record (Tier 3) tab with ✓ badge, not Needs Screening
     page.locator('#tabs [data-g="t3"]').click()
     page.wait_for_selector("#list .row[data-occ='2026-10-15::2026-9501']", timeout=10000)
     assert "✓" in page.locator("#list .row[data-occ='2026-10-15::2026-9501']").inner_text()
@@ -594,8 +601,9 @@ def test_agenda_tier3_radio_on_active_confirmed_tier3_watchlist_persists_confirm
     page.wait_for_selector("#list .row[data-occ='2026-10-15::2026-9501']", timeout=10000)
     assert "✓" in page.locator("#list .row[data-occ='2026-10-15::2026-9501']").inner_text()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("input[name='tier'][value='3']", timeout=10000)
-    assert page.locator("input[name='tier'][value='3']").is_checked()
+    expand_folded_decision_if_needed(page)
+    page.wait_for_selector("[data-unified-decision='record']", timeout=10000)
+    assert page.locator("[data-unified-decision='record'].on").count() == 1
 
 
 def test_agenda_hydration_and_sync_isolate_detached_unparceled_watchlist_parcel(
@@ -658,11 +666,12 @@ def test_agenda_hydration_and_sync_isolate_detached_unparceled_watchlist_parcel(
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='0111111111111']", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1949"
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == "1949"
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1951")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1951")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -762,11 +771,12 @@ def test_agenda_hydration_and_sync_isolate_distinct_linked_watchlist_parcel(
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='0999999000002']", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1934"
+    open_source_conflict_details(page)
+    assert page.locator("#wb-year").input_value() == "1934"
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1938")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1938")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -776,7 +786,8 @@ def test_agenda_hydration_and_sync_isolate_distinct_linked_watchlist_parcel(
         "Agenda passive year edit wrote 1938 to 0999999000002",
     )
     confirm_idx = len(saved_parcel_patches)
-    page.click("#confirmTierWatchBtn")
+    select_agenda_unified_decision(page, "act")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(
@@ -858,23 +869,18 @@ def test_agenda_tier_radios_and_downgrade_isolate_detached_watchlist_card(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("input[name='tier'][value='2']", timeout=10000)
+    page.wait_for_selector("[data-unified-decision='watch']", timeout=10000)
 
-    patch_idx = len(saved_parcel_patches)
-    page.locator("input[name='tier'][value='2']").click()
-    wait_until(
-        page,
-        lambda: len(saved_parcel_patches) > patch_idx,
-        "Tier 2 radio change synced Agenda 2026-9501",
-    )
-    assert page.locator("#confirmTierWatchBtn").is_visible()
+    select_agenda_unified_decision(page, "watch")
+    assert page.locator("#confirmAddWatchlistBtn").is_visible()
 
     downgrade_idx = len(saved_parcel_patches)
-    page.locator("input[name='tier'][value='4']").click()
+    select_agenda_unified_decision(page, "closed_not_relevant")
+    page.click("#confirmUnifiedDecisionBtn")
     wait_until(
         page,
         lambda: len(saved_parcel_patches) > downgrade_idx,
-        "Tier 4 radio change synced Agenda 2026-9501",
+        "Closed decision synced Agenda 2026-9501",
     )
     page.click("#modeWatchlistBtn")
     page.wait_for_selector("#list .row[data-watch-id='plat-2026-9501']", timeout=10000)
@@ -963,7 +969,14 @@ def test_agenda_campus_assemblage_isolates_distinct_single_parcel_watchlist_and_
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='CAMPUS:OAKDALE']", timeout=10000)
 
     sig_idx = len(saved_parcel_patches)
+    wl_idx = len(saved_watch_dossiers)
     page.locator("[data-parcel-conf-sig='high']").click()
+    assert not any(
+        (p.get("patch") or p).get("parcel_id") == "0999999000088"
+        for p in saved_parcel_patches[sig_idx:]
+    )
+    select_agenda_unified_decision(page, "act")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(
@@ -971,10 +984,8 @@ def test_agenda_campus_assemblage_isolates_distinct_single_parcel_watchlist_and_
             and (p.get("patch") or p).get("significance_level") == "high"
             for p in saved_parcel_patches[sig_idx:]
         ),
-        "Agenda Significance click wrote onto CAMPUS:OAKDALE",
+        "Agenda Significance + Confirm wrote onto CAMPUS:OAKDALE",
     )
-    wl_idx = len(saved_watch_dossiers)
-    page.click("#confirmTierWatchBtn")
     wait_until(
         page,
         lambda: any(
@@ -1044,9 +1055,10 @@ def test_pre_hcad_watchlist_inherits_agenda_hcad_without_duplication(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#confirmTierWatchBtn", timeout=10000)
+    page.wait_for_selector("#parcelSignificanceCard", timeout=10000)
     wl_idx = len(saved_watch_dossiers)
-    page.click("#confirmTierWatchBtn")
+    select_agenda_unified_decision(page, "act")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(
@@ -1104,10 +1116,11 @@ def test_single_hcad_agenda_edit_preserves_multi_hcad_cloud_members(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1931")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1931")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -1186,8 +1199,8 @@ def test_detached_watchlist_tier4_archive_leaves_parceled_agenda_at_tier1(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("input[name='tier'][value='1']", timeout=10000)
-    assert page.locator("input[name='tier'][value='1']").is_checked()
+    page.wait_for_selector("[data-unified-decision='act']", timeout=10000)
+    assert page.locator("[data-unified-decision='act'].on").count() == 1
 
 
 def test_agenda_hcad_replacement_redirects_parcel_writes_and_preserves_old_parcel(
@@ -1249,10 +1262,11 @@ def test_agenda_hcad_replacement_redirects_parcel_writes_and_preserves_old_parce
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='0111111111111']", timeout=10000)
+    open_source_conflict_details(page)
 
     hcad_patch_idx = len(saved_parcel_patches)
-    page.fill("#r-hcad", "0999999000002")
-    page.locator("#r-hcad").blur()
+    page.fill("#wb-hcad-input", "0999999000002")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: any(
@@ -1267,8 +1281,8 @@ def test_agenda_hcad_replacement_redirects_parcel_writes_and_preserves_old_parce
     )
 
     yr_patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1936")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1936")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -1338,10 +1352,11 @@ def test_partial_assemblage_agenda_sync_preserves_primary_hcad_and_unions_cloud_
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='0444444444444']", timeout=10000)
+    open_source_conflict_details(page)
 
     union_patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1928")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1928")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -1441,7 +1456,7 @@ def test_disjoint_watchlist_permanent_remove_preserves_agenda_tier_and_cloud_par
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='0444444444444']", timeout=10000)
-    assert page.locator("input[name='tier'][value='1']").is_checked()
+    assert page.locator("[data-unified-decision='act'].on").count() == 1
     assert parcels_by_id["0444444444444"]["year_built"] == 1928
     assert parcels_by_id["0444444444444"].get("advocacy_status", "") != "closed"
 
@@ -1519,9 +1534,10 @@ def test_campus_sibling_plat_year_edit_reconciles_human_locked_sibling_review(
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='CAMPUS:OAKDALE']", timeout=10000)
 
+    open_source_conflict_details(page)
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1920")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1920")
+    page.click("#saveParcelCorrectionsBtn")
     wait_for_parcel_year_patch(
         page,
         saved_parcel_patches,
@@ -1533,8 +1549,9 @@ def test_campus_sibling_plat_year_edit_reconciles_human_locked_sibling_review(
 
     # Without reloading, sibling Plat 2 on 0999999000002 immediately reconciles to 1920
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
-    assert page.locator("#r-year").input_value() == "1920"
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
+    assert page.locator("#wb-year").input_value() == "1920"
 
 
 def test_single_lot_agenda_clear_preserves_unindexed_campus_watchlist_year(
@@ -1582,11 +1599,12 @@ def test_single_lot_agenda_clear_preserves_unindexed_campus_watchlist_year(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: len(saved_parcel_patches) > patch_idx,
@@ -1829,11 +1847,12 @@ def test_unparceled_agenda_clear_preserves_campus_watchlist_and_cloud_year(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: len(saved_parcel_patches) > patch_idx,
@@ -1890,9 +1909,10 @@ def test_single_lot_campus_agenda_newer_annex_preserves_older_campus_cloud_year(
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
     page.wait_for_selector("#staffOnlyStrategyCard[data-parcel-id='CAMPUS:OAKDALE']", timeout=10000)
 
+    open_source_conflict_details(page)
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-year", "1985")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1985")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: any(
@@ -1907,7 +1927,7 @@ def test_single_lot_campus_agenda_newer_annex_preserves_older_campus_cloud_year(
         "Cloud RPC onSuccess completed after newer annex sync",
     )
     assert parcels_by_id["CAMPUS:OAKDALE"]["year_built"] == 1925
-    assert page.locator("#r-year").input_value() == "1985"
+    assert page.locator("#wb-year").input_value() == "1985"
 
 
 def test_single_lot_campus_demolished_agenda_stays_vacant_across_rpc_and_reload(
@@ -2000,7 +2020,7 @@ def test_single_lot_campus_demolished_agenda_stays_vacant_across_rpc_and_reload(
         "Cloud RPC onSuccess completed prepareAllCycles and role-cache sync",
     )
     assert parcels_by_id["CAMPUS:ST_LUKE"]["year_built"] == 1925
-    assert page.locator("#r-year").input_value() == ""
+    assert page.locator("#wb-year").input_value() == ""
     assert "Pre-1976" not in page.locator("#list .row[data-occ='2026-10-15::2026-9501']").inner_text()
 
     # Persist the newly published Vacant/Demolished override on 0999999000001 alongside the
@@ -2060,10 +2080,11 @@ def test_single_lot_campus_demolished_agenda_stays_vacant_across_rpc_and_reload(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-year", timeout=10000)
+    open_source_conflict_details(page)
+    page.wait_for_selector("#wb-year", timeout=10000)
     wait_until(
         page,
-        lambda: page.locator("#r-year").input_value() == "",
+        lambda: page.locator("#wb-year").input_value() == "",
         "Post-reload single-lot demolished plat stays Vacant/Demolished after lazy Atlas override hydration",
     )
     assert "Pre-1976" not in page.locator("#list .row[data-occ='2026-10-15::2026-9501']").inner_text()
@@ -2137,14 +2158,15 @@ def test_render_detail_single_lot_second_campus_member_stays_vacant(
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9502']").click()
-    page.wait_for_selector("#wb-hcad", state="attached", timeout=10000)
+    page.wait_for_selector("#wb-hcad-input", state="attached", timeout=10000)
     wait_until(
         page,
         lambda: page.evaluate("() => document.documentElement.dataset.atlasOverridesHydrated === '1'"),
         "Curated overrides hydrated for secondary campus member",
     )
-    assert page.locator("#wb-hcad").input_value() == "0999999000002"
-    assert page.locator("#r-year").input_value() == ""
+    open_source_conflict_details(page)
+    assert page.locator("#wb-hcad-input").input_value() == "0999999000002"
+    assert page.locator("#wb-year").input_value() == ""
     assert "Pre-1976" not in page.locator("#list .row[data-occ='2026-10-15::2026-9502']").inner_text()
 
 
@@ -2216,7 +2238,8 @@ def test_pre_hcad_multihcad_assessment_click_promotes_all_hcads_without_detachin
         "Pre-HCAD Watchlist card promoted with all constituent HCADs",
     )
     confirm_idx = len(saved_watch_dossiers)
-    page.click("#confirmTierWatchBtn")
+    select_agenda_unified_decision(page, "act")
+    page.click("#confirmAddWatchlistBtn")
     wait_until(
         page,
         lambda: any(
@@ -2317,9 +2340,10 @@ def test_pre_hcad_campus_member_assessment_click_promotes_hcad_and_keeps_sync(
     )
 
     # Subsequent Agenda year edit still syncs onto the promoted single-lot Watchlist dossier
+    open_source_conflict_details(page)
     yr_wl_idx = len(saved_watch_dossiers)
-    page.fill("#r-year", "1938")
-    page.locator("#r-year").blur()
+    page.fill("#wb-year", "1938")
+    page.click("#saveParcelCorrectionsBtn")
     wait_until(
         page,
         lambda: any(
@@ -2404,11 +2428,12 @@ def test_campus_single_lot_agenda_edit_preserves_shared_address_and_watchlist_av
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-occ='2026-10-15::2026-9501']").click()
-    page.wait_for_selector("#r-why", timeout=10000)
+    page.wait_for_selector("#parcelScreeningNotesInput", timeout=10000)
 
     patch_idx = len(saved_parcel_patches)
-    page.fill("#r-why", "Single-lot review note under shared campus")
-    page.locator("#r-why").blur()
+    page.fill("#parcelScreeningNotesInput", "Single-lot review note under shared campus")
+    select_agenda_unified_decision(page, "record")
+    page.click("#confirmUnifiedDecisionBtn")
     wait_until(
         page,
         lambda: any(

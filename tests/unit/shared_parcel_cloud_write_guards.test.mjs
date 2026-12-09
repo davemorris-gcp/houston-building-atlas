@@ -2881,3 +2881,77 @@ test("unhydrated Approved_Edits publishes omit year_built end-to-end with truste
     assert.equal("year_built" in write.patchFields, false);
   });
 });
+
+test("Phase 0 Screener cloud write guards never auto-inject Staff-only parcel metaCols or backfill threat_stage", () => {
+  const hydratedCloud = normalizeParcelRecord({
+    parcel_id: "0180700000001",
+    hcad_num: "0180700000001",
+    related_hcads: "0180700000001",
+    primary_address: "1807 CROCKETT ST",
+    year_built: 0,
+    designation_summary: "City historic district (High First Ward Historic District)",
+    protection_level: "binding",
+    threat_stage: 3,
+  });
+  const assess = resolveEffectiveParcelAssessment({
+    platItem: {
+      app: "2026-1760",
+      hcad: "0180700000001",
+      hd: "High First Ward Historic District",
+      atlas: { primaryAddress: "1807 CROCKETT ST", designations: ["City historic district (High First Ward Historic District)"] },
+    },
+    review: { hcad: "0180700000001" },
+    parcelsById: new Map([["0180700000001", hydratedCloud]]),
+  });
+
+  const scrWrite = resolveSafeParcelCloudWriteFields({
+    platItem: { app: "2026-1760", hcad: "0180700000001" },
+    review: { hcad: "0180700000001" },
+    assessment: assess,
+    yearPolicy: { mode: "trusted", year: undefined },
+    threatStage: 3,
+    actorRole: "screener",
+    extraPatch: {
+      parcel_id: "0180700000001",
+      review_status: "assessed",
+      recommended_outcome: "watch",
+      recommended_significance: "moderate",
+    },
+  });
+  assert.equal("threat_stage" in scrWrite.patchFields, false);
+  assert.equal("designation_summary" in scrWrite.patchFields, false);
+  assert.equal("protection_level" in scrWrite.patchFields, false);
+
+  const merged = mergeParcelAndDecisionConcurrent({
+    existingParcel: hydratedCloud,
+    patch: scrWrite.patchFields,
+    actorRole: "screener",
+    actorLabel: "Screener",
+    nowIso: "2026-12-08T19:00:00Z",
+  });
+  assert.equal(merged.ok, true, merged.error);
+  assert.equal(merged.parcel.recommended_outcome, "watch");
+
+  const scrPlan = planParcelAssessmentCommit({
+    mergedParcel: merged.parcel,
+    effectivePatch: scrWrite.effectiveExtraPatch,
+    platItem: { app: "2026-1760" },
+    review: {},
+    isParcelHydrated: true,
+    actorRole: "screener",
+  });
+  assert.equal(scrPlan.shouldBackfillThreatStage, false);
+
+  // Explicit Undo reset to not_reviewed clears derived Agenda tier cleanly
+  const resetPlan = planParcelAssessmentCommit({
+    mergedParcel: { review_status: "not_reviewed", significance_level: "", outcome: "", advocacy_status: "monitoring" },
+    effectivePatch: { review_status: "not_reviewed", significance_level: "", outcome: "" },
+    platItem: { app: "2026-1760" },
+    review: { tier: "4", tierConfirmed: true },
+    isParcelHydrated: true,
+    actorRole: "staff",
+  });
+  assert.equal(resetPlan.shouldUpdateAgendaTier, true);
+  assert.equal(resetPlan.nextDerivedTier, "");
+});
+

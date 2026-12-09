@@ -127,6 +127,7 @@ CARRY_FORWARD_REVIEW_FIELDS = (
     "why",
     "sources",
     "followup",
+    "waitingState",
 )
 RETRACTED_BASELINE_PLAT_SEEDS = {
     "DPV-26073533": {"2603 MILAM ST 15", "2603 MILAM"},
@@ -142,7 +143,10 @@ INST_RE = re.compile(
     re.I,
 )
 
-from atlas_pipeline.parcel_monitoring_model import compute_public_plat_suggested_tier
+from atlas_pipeline.parcel_monitoring_model import (
+    classify_unscreened_plat_suggestion,
+    compute_public_plat_suggested_tier,
+)
 
 GENERIC_STANDALONE_PLAT_NAMES = {
     "RESERVE",
@@ -1127,7 +1131,10 @@ def resolve_multi_parcel_building_tier(
     all_parcels_confirmed_vacant = bool(confirmed_vacant) or (
         bool(parcel_summaries) and all(p.get("isVacant") for p in parcel_summaries)
     )
-    is_confirmed_vacant = bool(all_parcels_confirmed_vacant and oldest_yr == 0 and not unique_desigs)
+    # Decouple factual site vacancy from historic-district designation eligibility so vacant
+    # infill lots inside binding Historic Districts (e.g. 1807 Crockett St) retain factual
+    # confirmedVacant=True without triggering Closed / Not Relevant dismissal.
+    is_confirmed_vacant = bool(all_parcels_confirmed_vacant and oldest_yr == 0)
 
     if norm_override_tier in ("1", "2", "3", "4"):
         suggested_tier = norm_override_tier
@@ -1137,8 +1144,14 @@ def resolve_multi_parcel_building_tier(
             designations=unique_desigs,
             flags=flag_set,
             super_n=norm_sn,
-            is_confirmed_vacant=is_confirmed_vacant,
+            is_confirmed_vacant=bool(is_confirmed_vacant and not unique_desigs),
         )
+
+    unscreened_suggestion = classify_unscreened_plat_suggestion(
+        oldest_yr=oldest_yr,
+        designations=unique_desigs,
+        is_confirmed_vacant=is_confirmed_vacant,
+    )
 
     return {
         "oldestYearBuilt": oldest_yr,
@@ -1147,6 +1160,7 @@ def resolve_multi_parcel_building_tier(
         "parcels": parcel_summaries,
         "designations": unique_desigs,
         "suggestedTier": suggested_tier,
+        "unscreenedSuggestion": unscreened_suggestion,
         "confirmedVacant": is_confirmed_vacant,
     }
 

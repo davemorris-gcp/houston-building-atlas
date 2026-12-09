@@ -12,7 +12,7 @@ import {
   parseClerkLegalTokens,
   formatClerkPartyTokens,
   cleanClerkSubdivisionDesc,
-} from "./clerkSearchHelpers.js?v=20261208a";
+} from "./clerkSearchHelpers.js?v=20261208b";
 import {
   THREAT_CATEGORIES,
   parseHcadAccountList,
@@ -25,7 +25,7 @@ import {
   stripCorporateSuffixCommas,
   cleanEntityListString,
   canonicalPropertyAddressKey,
-} from "./platMonitorHelpers.js?v=20261208a";
+} from "./platMonitorHelpers.js?v=20261208b";
 import {
   canonicalizeCampusId,
   computeAttentionLevel,
@@ -39,7 +39,7 @@ import {
   resolveCanonicalParcelId,
   resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261208a";
+} from "./parcelMonitoringModel.js?v=20261208b";
 import {
   EXPLICIT_NONE_DESIGNATION,
   extractSpecificHistoricDistrictName,
@@ -48,7 +48,7 @@ import {
   isUncheckedDesignation,
   normalizeHumanWatchlistDesignationInput,
   resolveEffectiveDesignationAndProtection,
-} from "./parcelDesignationPolicy.js?v=20261208a";
+} from "./parcelDesignationPolicy.js?v=20261208b";
 import {
   applyReviewYearTransition,
   applyWatchPropertyYearTransition,
@@ -56,14 +56,14 @@ import {
   isWatchPropertyYearCleared,
   normalizeNonZeroYearText,
   resolveSyncYearTransitionArgs,
-} from "./yearBuiltStateHelpers.js?v=20261208a";
+} from "./yearBuiltStateHelpers.js?v=20261208b";
 import {
   hasOverlappingHcads,
   isIsoTimestampStrictlyNewer,
   mutateReviewFieldTag,
   resolveWatchlistSpatialAreaInputs,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261208a";
+} from "./parcelIdentityPolicy.js?v=20261208b";
 
 export {
   stripCorporateSuffixCommas,
@@ -124,6 +124,217 @@ export function isArchivedWatchlistStatus(propOrStatus) {
       ? propOrStatus.trim()
       : String(propOrStatus.trackerStatus || "").trim();
   return ARCHIVED_TRACKER_STATUSES.includes(st);
+}
+
+function isInactiveOrBlankWatchlistStatus(status) {
+  const cur = String(status || "").trim();
+  return (
+    !cur ||
+    isArchivedWatchlistStatus(cur) ||
+    isRemovedWatchlistTombstone(cur) ||
+    cur === "Lost" ||
+    cur === "Saved"
+  );
+}
+
+/**
+ * Resolve the next Watchlist trackerStatus when a dossier's tier or terminal outcome changes.
+ * Handles closed_lost ("Lost"), closed saved ("Saved"), Tier 4 archiving, Tier 3 demotion/un-archiving,
+ * and Tier 1/2 reactivation from Archived, removal tombstones, Lost, Saved, or blank statuses without
+ * clobbering active custom statuses.
+ */
+export function resolveNextWatchlistTrackerStatus({
+  currentStatus = "",
+  nextTier = "",
+  outcome = "",
+} = {}) {
+  const cur = String(currentStatus || "").trim();
+  const tier = String(nextTier || "").trim();
+  const out = String(outcome || "").trim().toLowerCase();
+  if (out === "lost" || out === "lost_before_review") {
+    return "Lost";
+  }
+  if (out === "saved") {
+    return "Saved";
+  }
+  if (tier === "4") {
+    return "Archived (Tier 4)";
+  }
+  const isInactiveOrBlank = isInactiveOrBlankWatchlistStatus(cur);
+  if (tier === "3") {
+    if (isInactiveOrBlank || cur === "Active / High Priority") {
+      return "Monitoring";
+    }
+    return cur;
+  }
+  if (tier === "1" || tier === "2") {
+    if (isInactiveOrBlank) {
+      return tier === "1" ? "Active / High Priority" : "Monitoring";
+    }
+    return cur;
+  }
+  return cur;
+}
+
+/**
+ * Cohesive Watchlist lifecycle transition computing coupled `trackerStatus`, `archivedAt`,
+ * and `removedFromWatchlist` fields together so archive, unarchive, and reactivation paths
+ * stay synchronized across Watchlist tier changes and Screener recommendation confirmations.
+ */
+export function resolveWatchlistLifecycleTransition({
+  currentStatus = "",
+  currentArchivedAt = "",
+  currentRemovedFromWatchlist = false,
+  nextTier = "",
+  outcome = "",
+  nowIso = "",
+} = {}) {
+  const cur = String(currentStatus || "").trim();
+  const prevArchivedAt = String(currentArchivedAt || "").trim();
+  const ts = String(nowIso || "").trim() || new Date().toISOString();
+  const wasArchived = isArchivedWatchlistStatus(cur);
+  const trackerStatus = resolveNextWatchlistTrackerStatus({
+    currentStatus: cur,
+    nextTier,
+    outcome,
+  });
+  const isNowArchived = isArchivedWatchlistStatus(trackerStatus);
+  const isStillTombstone =
+    isRemovedWatchlistTombstone(trackerStatus) ||
+    (!trackerStatus && Boolean(currentRemovedFromWatchlist));
+  const archivedAt = isNowArchived
+    ? wasArchived && prevArchivedAt
+      ? prevArchivedAt
+      : ts
+    : isStillTombstone
+    ? prevArchivedAt
+    : "";
+  const removedFromWatchlist = isStillTombstone ? Boolean(currentRemovedFromWatchlist) : false;
+  return {
+    trackerStatus,
+    archivedAt,
+    removedFromWatchlist,
+  };
+}
+
+/**
+ * Resolve bidirectional Watchlist tier/status form coupling (`changedField: "tier" | "status"`).
+ * Given `{ changedField, tier, status, existingOutcome, graduateToLost }`, returns `{ tier, status }`
+ * restricting Tier 4 outcome carryover strictly to `lost`/`lost_before_review`, keeping explicit
+ * Tier 3 statuses unaffected by stale outcomes, and promoting Tier 3/4 to Tier 1 on `Active / High Priority`.
+ */
+export function resolveWatchlistEditFormCoupling({
+  changedField = "tier",
+  tier = "",
+  status = "",
+  existingOutcome = "",
+  graduateToLost = false,
+} = {}) {
+  const cleanTier = String(tier || "").trim();
+  const cleanStatus = String(status || "").trim();
+  const exOut = String(existingOutcome || "").trim().toLowerCase();
+
+  if (changedField === "status") {
+    if (cleanStatus === "Archived (Tier 4)" || cleanStatus === "Lost") {
+      return { tier: "4", status: cleanStatus };
+    }
+    if (cleanStatus === "Archived (Tier 3)" || cleanStatus === "Saved") {
+      return { tier: "3", status: cleanStatus };
+    }
+    if (cleanStatus === "Active / High Priority" && (cleanTier === "3" || cleanTier === "4")) {
+      return { tier: "1", status: cleanStatus };
+    }
+    if (cleanTier === "4") {
+      return { tier: "2", status: cleanStatus };
+    }
+    return { tier: cleanTier, status: cleanStatus };
+  }
+
+  let outcome = "";
+  if (cleanTier === "4") {
+    if (
+      cleanStatus === "Lost" ||
+      Boolean(graduateToLost) ||
+      exOut === "lost" ||
+      exOut === "lost_before_review"
+    ) {
+      outcome = exOut === "lost_before_review" ? "lost_before_review" : "lost";
+    }
+  } else if (cleanTier === "3" && cleanStatus === "Saved") {
+    outcome = "saved";
+  }
+
+  const nextStatus =
+    resolveNextWatchlistTrackerStatus({
+      currentStatus: cleanStatus,
+      nextTier: cleanTier,
+      outcome,
+    }) || cleanStatus;
+  return { tier: cleanTier, status: nextStatus };
+}
+
+/**
+ * Reconcile Watchlist Edit Form Save fields (`tier`, `trackerStatus`, `tierConfirmed`, `archivedAt`,
+ * `removedFromWatchlist`) consistently with `resolveWatchlistLifecycleTransition`, preserving
+ * explicit `Lost` on Tier 4, `Saved` / `Archived (Tier 3)` on Tier 3, and cleanly un-archiving
+ * inactive statuses when promoted to Tier 1/2/3.
+ */
+export function resolveWatchlistEditFormSaveLifecycle({
+  chosenTier = "",
+  chosenStatus = "",
+  previousTier = "",
+  previousStatus = "",
+  previousArchivedAt = "",
+  previousRemovedFromWatchlist = false,
+  existingOutcome = "",
+  nowIso = "",
+} = {}) {
+  const tier = String(chosenTier || "").trim();
+  const status = String(chosenStatus || "").trim();
+  const prevTier = String(previousTier || "").trim();
+  const prevStatus = String(previousStatus || "").trim();
+  const exOut = String(existingOutcome || "").trim().toLowerCase();
+  const ts = String(nowIso || "").trim() || new Date().toISOString();
+  const prevWasArchived = isArchivedWatchlistStatus(prevStatus);
+  const prevArchivedTs = prevWasArchived ? String(previousArchivedAt || "").trim() : "";
+
+  if (tier === "3" && status === "Archived (Tier 3)") {
+    return {
+      tier,
+      trackerStatus: "Archived (Tier 3)",
+      tierConfirmed: false,
+      archivedAt: prevArchivedTs || ts,
+      removedFromWatchlist: false,
+    };
+  }
+
+  let formOutcome = "";
+  if (tier === "4" && status === "Lost") {
+    formOutcome = exOut === "lost_before_review" ? "lost_before_review" : "lost";
+  } else if (status === "Saved" && (tier === "3" || (tier === prevTier && status === prevStatus))) {
+    // Preserve explicit Saved status on Tier 3 or on metadata-only saves where tier & status did not change.
+    formOutcome = "saved";
+  }
+
+  const lifecycle = resolveWatchlistLifecycleTransition({
+    currentStatus: status,
+    currentArchivedAt: prevArchivedTs,
+    currentRemovedFromWatchlist: previousRemovedFromWatchlist,
+    nextTier: tier,
+    outcome: formOutcome,
+    nowIso: ts,
+  });
+  const tierConfirmed =
+    tier === "1" ||
+    tier === "2" ||
+    (tier === "3" && !isArchivedWatchlistStatus(lifecycle.trackerStatus));
+  return {
+    tier,
+    trackerStatus: lifecycle.trackerStatus,
+    tierConfirmed,
+    archivedAt: lifecycle.archivedAt,
+    removedFromWatchlist: lifecycle.removedFromWatchlist,
+  };
 }
 
 /**
@@ -1586,6 +1797,12 @@ export function normalizeWatchProperty(rawProp = {}) {
       rawProp.recommended_significance ??
       migratedParcelDefaults.recommended_significance
   ).trim();
+  const recommendedOutcome = String(
+    rawProp.recommendedOutcome ??
+      rawProp.recommended_outcome ??
+      migratedParcelDefaults.recommended_outcome ??
+      ""
+  ).trim();
   const significanceLevel = String(
     rawProp.significanceLevel ??
       rawProp.significance_level ??
@@ -1636,9 +1853,11 @@ export function normalizeWatchProperty(rawProp = {}) {
     deriveLegacyTierFromParcel({
       review_status: reviewStatus,
       recommended_significance: recommendedSignificance,
+      recommended_outcome: recommendedOutcome,
       significance_level: significanceLevel,
       advocacy_status: advocacyStatus,
       outcome,
+      attention_override: attentionOverride,
       attention_level: attentionLevel,
     }) || tier;
 
@@ -1687,6 +1906,7 @@ export function normalizeWatchProperty(rawProp = {}) {
     derivedTier,
     reviewStatus,
     recommendedSignificance,
+    recommendedOutcome,
     significanceLevel,
     significanceBasis,
     contributingStatus,
@@ -2854,11 +3074,16 @@ export function syncWatchlistTierToPlatReviews({
       }
     }
 
+    const prevTierConfirmed = Boolean(
+      curRev.tierConfirmed && String(curRev.tier || "") === cleanTier
+    );
     curRev.tier = cleanTier;
+    delete curRev.derivedFromParcel;
     curRev.tierConfirmed =
       cleanTier === "1" ||
       cleanTier === "2" ||
-      (cleanTier === "3" && !isArchivedWatchlistStatus(prop) && Boolean(prop.tierConfirmed));
+      !respectNewerReviews ||
+      ((cleanTier === "3" || cleanTier === "4") && (Boolean(prop.tierConfirmed) || prevTierConfirmed));
     if (isIsoTimestampStrictlyNewer(ts, curRev.updated)) curRev.updated = ts;
     if (reviewer) curRev.reviewer = reviewer;
     mutateReviewFieldTag(curRev, "humanEditedFields", "tier", "add");

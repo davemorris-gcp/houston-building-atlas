@@ -16,6 +16,11 @@ from conftest import (
     configure_fast_e2e_context,
     wait_for_atlas_ready as _wait_for_atlas_ready,
 )
+from _monitoring_e2e_fixtures import (
+    open_evidence_details,
+    open_source_conflict_details,
+    open_staff_notes_details,
+)
 
 
 SYNTHETIC_OUTER_CORE_PARCELS_GEOJSON: dict[str, Any] = {
@@ -606,16 +611,14 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     page.select_option("#cycleSelect", "2026-10-29")
     page.wait_for_selector("#list .row[data-occ='2026-10-29::2026-1585']", timeout=5000)
     page.locator("#list .row[data-occ='2026-10-29::2026-1585']").first.click()
+    open_evidence_details(page)
     montrose_detail = page.locator("#detail").inner_text()
     assert "Nov 12, 2026" in montrose_detail or "11/12/2026" in montrose_detail
     assert page.locator("#detail a", has_text="Public Hearing Notice PDF").count() >= 1
     assert page.locator("#detail .links a", has_text="Plat PDF").count() == 0
     assert page.locator("#detail a", has_text="Open Submittal Plat PDF").count() == 0
-    assert "Plat PDF not posted (Notice-only item)" in montrose_detail
-    r_threat_selected = page.evaluate(
-        "() => document.querySelector('#r-threat')?.selectedOptions?.[0]?.textContent?.trim() || ''"
-    )
-    assert r_threat_selected != ""
+    assert "Plat PDF not posted (Notice-only" in montrose_detail
+    assert page.locator("#parcelSignificanceCard [data-threat-cat-toggle].on").count() >= 1
     page.select_option("#cycleSelect", "all")
 
     # Verify Amerimex Motors (2026-1659) multi-HCAD & cross-cycle history
@@ -623,6 +626,7 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     page.wait_for_selector("#list .row:has-text('2026-1659')", timeout=5000)
     assert page.locator("#list .row").count() >= 1
     page.locator("#list .row").first.click()
+    open_evidence_details(page)
     amerimex_detail = page.locator("#detail").inner_text()
     assert "2026-1659" in amerimex_detail
     assert "10/15/2026" in amerimex_detail or "2026-10-15" in amerimex_detail
@@ -641,7 +645,7 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
         or "Restore Pass 1 Screen-Out" in detail_after_override
     )
 
-    # IT-4: Explicit Confirm Tier & Add to Watchlist workflow + two-way Tier 3 downgrade soft-archive vs hard-remove
+    # IT-4: Explicit Confirm & Add to Watchlist workflow + two-way Record (Tier 3) downgrade soft-archive vs hard-remove
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="check"]').click()
     page.wait_for_selector("#list .row", timeout=10000)
@@ -659,19 +663,15 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
                 const liveRow = document.querySelector(`#list .row[data-occ="${CSS.escape(occ)}"]`);
                 if (!liveRow) continue;
                 liveRow.click();
-                if (document.getElementById('jumpWatchDossierBtn')) {
+                if (document.getElementById('viewLinkedWatchBtn')) {
                     continue;
                 }
-                const btn = document.getElementById('confirmTierWatchBtn');
-                if (btn && btn.innerText.includes('Confirm Tier')) {
-                    return btn.dataset.occ || '';
-                }
-                const t2Radio = document.querySelector('input[name="tier"][value="2"]');
-                if (t2Radio) {
-                    t2Radio.click();
-                    const btnAfter = document.getElementById('confirmTierWatchBtn');
-                    if (btnAfter && btnAfter.innerText.includes('Confirm Tier')) {
-                        return btnAfter.dataset.occ || '';
+                const watchBtn = document.querySelector('[data-unified-decision="watch"]');
+                if (watchBtn) {
+                    watchBtn.click();
+                    const confirmBtn = document.getElementById('confirmAddWatchlistBtn');
+                    if (confirmBtn) {
+                        return occ;
                     }
                 }
             }
@@ -680,24 +680,26 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     )
     assert target_occ != ""
 
-    # Clicking Tier 2 radio alone must NOT auto-add to Watchlist before clicking #confirmTierWatchBtn
+    # Clicking Watch decision alone must NOT auto-add to Watchlist before clicking #confirmAddWatchlistBtn
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count
 
-    # Click explicit Confirm Tier & Add to Watchlist -> Watchlist count increases by 1
-    # and the confirmed Tier 1/2 item moves out of Needs Screening immediately.
-    page.click("#confirmTierWatchBtn")
+    # Click explicit Confirm & Add to Watchlist -> Watchlist count increases by 1
+    # and the confirmed Watch item moves out of Needs Screening while card stays pinned!
+    page.click("#confirmAddWatchlistBtn")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count + 1
     assert page.locator(f'#list .row[data-occ="{target_occ}"]').count() == 0
+    assert page.locator("#postActionPinnedBar").is_visible()
 
-    # Re-select target_occ from All tab and downgrade untouched plat-* dossier to Tier 3 ->
-    # stays out of Needs Screening once confirmed, moves into Tier 3 tab, is removed cleanly
+    # Re-select target_occ from All tab and downgrade untouched plat-* dossier to Record (Tier 3) ->
+    # stays out of Needs Screening once confirmed, moves into Record tab, is removed cleanly
     # from active Watchlist, and does NOT resurrect even when stale cloud row is returned.
     target_app = target_occ.split("::", 1)[1] if "::" in target_occ else target_occ
     page.locator('#tabs [data-g="all"]').click()
     page.locator(f'#list .row[data-occ="{target_occ}"]').click()
-    page.locator('input[name="tier"][value="3"]').click()
-    if page.locator("#confirmTier3Btn").count() > 0:
-        page.click("#confirmTier3Btn")
+    if page.locator("#expandFoldedCardBtn").count() > 0:
+        page.click("#expandFoldedCardBtn")
+    page.locator('[data-unified-decision="record"]').click()
+    page.click("#confirmUnifiedDecisionBtn")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count
     page.locator('#tabs [data-g="check"]').click()
     assert page.locator(f'#list .row[data-occ="{target_occ}"]').count() == 0
@@ -707,31 +709,27 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     page.wait_for_selector("#list .row", timeout=15000)
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count
 
-    # Switch to Tier 3 tab, re-select target_occ, promote again, add human research, then downgrade to Tier 3 -> soft-archived ("Archived (Tier 3)")
+    # Switch to Record (Tier 3) tab, re-select target_occ, expand folded card, promote again, add human research, then downgrade to Record -> soft-archived ("Archived (Tier 3)")
     page.select_option("#cycleSelect", "2026-10-15")
     page.locator('#tabs [data-g="t3"]').click()
     target_row_t3 = page.locator(f'#list .row[data-occ="{target_occ}"]')
     assert target_row_t3.count() == 1
     target_row_t3.click()
-    page.locator('input[name="tier"][value="1"]').click()
-    # In Tier 3 tab, changing tier to 1 moves target_occ out of Tier 3; switch to Tier 1 tab and re-select target_occ to click #confirmTierWatchBtn
-    page.locator('#tabs [data-g="t1"]').click()
-    page.locator(f'#list .row[data-occ="{target_occ}"]').click()
-    page.click("#confirmTierWatchBtn")
+    if page.locator("#expandFoldedCardBtn").count() > 0:
+        page.click("#expandFoldedCardBtn")
+    page.locator('[data-unified-decision="act"]').click()
+    page.click("#confirmAddWatchlistBtn")
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count + 1
 
-    page.click("#jumpWatchDossierBtn")
+    page.click("#viewLinkedWatchBtn")
     page.fill("#snowIn-entities", "Preservation Test Holdings LLC")
     page.click('[data-add-term-cat="entities"]')
     page.click("#jumpBackToPlatItemBtn")
 
     page.locator('#tabs [data-g="t1"]').click()
     page.locator(f'#list .row[data-occ="{target_occ}"]').click()
-    page.locator('input[name="tier"][value="3"]').click()
-    page.locator('#tabs [data-g="t3"]').click()
-    page.locator(f'#list .row[data-occ="{target_occ}"]').click()
-    if page.locator("#confirmTier3Btn").count() > 0:
-        page.click("#confirmTier3Btn")
+    page.locator('[data-unified-decision="record"]').click()
+    page.click("#confirmUnifiedDecisionBtn")
 
     # Active Watchlist count returns to initial_wl_count, while Archived (Tier 3) preserves the researched dossier
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == initial_wl_count
@@ -741,7 +739,7 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     page.locator(f'#list .row[data-watch-id="plat-{target_app}"]').click()
     assert "Preservation Test Holdings LLC" in page.locator("#detail").inner_text()
 
-    # Reclassify to Tier 4 via quick tier button -> transitions to Archived (Tier 4) and syncs to Tier 4 tab
+    # Reclassify to Tier 4 via quick tier button -> transitions to Archived (Tier 4) and syncs to Closed (Tier 4) tab
     page.click('[data-wl-inline-tier="4"]')
     page.select_option("#wlStatusFilter", "Archived (Tier 4)")
     assert page.locator(f'#list .row[data-watch-id="plat-{target_app}"]').count() == 1
@@ -2148,6 +2146,7 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     page.fill("#q", "801 McGowen")
     page.wait_for_selector("#list .row[data-app='DPV-26073533']", timeout=5000)
     page.locator("#list .row[data-app='DPV-26073533']").click()
+    open_evidence_details(page)
     mcgowen_txt = page.locator("#detail").inner_text()
     assert "0132680000011" in mcgowen_txt
     assert "2603 MILAM" not in mcgowen_txt.upper()
@@ -2155,6 +2154,7 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     page.fill("#q", "Montrose Residences")
     page.wait_for_selector("#list .row[data-app='2026-1585']", timeout=5000)
     page.locator("#list .row[data-app='2026-1585']").click()
+    open_evidence_details(page)
     montrose_txt = page.locator("#detail").inner_text()
     assert (
         "1226 W PIERCE" in montrose_txt.upper()
@@ -2169,19 +2169,23 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     page.select_option("#fAgendaPresence", "not_on_agenda")
     assert page.locator("#list .row[data-app='2026-1620']").count() == 1
     page.locator("#list .row[data-app='2026-1620']").click()
-    assert "Cycle filing only" in page.locator("#detail").inner_text() or "Not on posted" in page.locator("#detail").inner_text()
+    assert (
+        "Cycle Filing Only" in page.locator("#detail").inner_text()
+        or "Not on posted" in page.locator("#detail").inner_text()
+    )
 
     page.select_option("#fAgendaPresence", "on_agenda")
     assert page.locator("#list .row[data-app='2026-1620']").count() == 0
     page.select_option("#fAgendaPresence", "")
 
     # 5. F2-07: Andores Rest shows linkedAppNo 2026-1647 + Plat PDF (both pre- and post-Notice PDF posting);
-    #    Aisla Villas shows either unposted PH-* notice helper or graduated Public Hearing Notice PDF;
-    #    and unposted PH-* Section III items render the Section III Future Public Hearing Agenda Item helper.
+    #    Aisla Villas shows either unposted PH-* COH Planning Notices link or graduated Public Hearing Notice PDF;
+    #    and unposted PH-* Section III items render the COH Planning Notices link inside Evidence.
     page.fill("#q", "Andores Rest")
     andores_row = page.locator("#list .row", has_text="Andores Rest").first
     andores_row.wait_for(state="visible", timeout=5000)
     andores_row.click()
+    open_evidence_details(page)
     ph131_txt = page.locator("#detail").inner_text()
     assert "2026-1647" in ph131_txt
     assert page.locator("#detail .links a", has_text="Plat PDF").count() >= 1
@@ -2191,9 +2195,9 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     aisla_row.wait_for(state="visible", timeout=5000)
     aisla_app = str(aisla_row.get_attribute("data-app") or "")
     aisla_row.click()
+    open_evidence_details(page)
     ph132_txt = page.locator("#detail").inner_text()
     if aisla_app.upper().startswith("PH-"):
-        assert "Section III Future Public Hearing Agenda Item" in ph132_txt
         assert page.locator("#detail a", has_text="COH Planning Notices").count() >= 1
     else:
         assert "Public Hearing Notice PDF" in ph132_txt
@@ -2204,47 +2208,49 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     unposted_ph_row = page.locator(f"#list .row[data-app='{target_unposted_app}']").first
     unposted_ph_row.wait_for(state="visible", timeout=5000)
     unposted_ph_row.click()
-    unposted_ph_txt = page.locator("#detail").inner_text()
-    assert "Section III Future Public Hearing Agenda Item" in unposted_ph_txt
+    open_evidence_details(page)
     assert page.locator("#detail a", has_text="COH Planning Notices").count() >= 1
 
-    # 6. F2-09: Typing in #r-why must NOT mutate/replace #list DOM nodes or interrupt caret focus until blur/change,
+    # 6. F2-09: Typing in #parcelScreeningNotesInput must NOT mutate/replace #list DOM nodes or interrupt caret focus until blur/change,
     #    AND blurring onto another #list .row must switch selection on the very FIRST click (never swallowed by blur).
     page.fill("#q", "")
     page.wait_for_selector("#list .row[data-app='2026-1445']", timeout=5000)
     page.locator("#list .row[data-app='2026-1445']").click()
     page.evaluate("() => { window.__testRowRef = document.querySelector('#list .row[data-app=\"2026-1445\"]'); }")
-    why_box = page.locator("#r-why")
+    why_box = page.locator("#parcelScreeningNotesInput")
     why_box.click()
     why_box.type("Typed smoothly without list redraw")
     typing_check = page.evaluate(
         """() => ({
             sameNode: window.__testRowRef === document.querySelector('#list .row[data-app="2026-1445"]'),
             activeId: document.activeElement ? document.activeElement.id : '',
-            val: document.getElementById('r-why')?.value || '',
+            val: document.getElementById('parcelScreeningNotesInput')?.value || '',
         })"""
     )
-    assert typing_check["sameNode"] is True, "Typing in #r-why must NOT re-render/replace sidebar row nodes on input"
-    assert typing_check["activeId"] == "r-why"
+    assert typing_check["sameNode"] is True, "Typing in #parcelScreeningNotesInput must NOT re-render/replace sidebar row nodes on input"
+    assert typing_check["activeId"] == "parcelScreeningNotesInput"
     assert "Typed smoothly without list redraw" in typing_check["val"]
 
-    # Directly click a DIFFERENT row in #list while #r-why still holds active focus:
-    # must commit + propagate AND select DPV-26073533 on the single first click without swallowing mousedown->mouseup.
+    # Directly click a DIFFERENT row in #list while #parcelScreeningNotesInput still holds active focus:
+    # must preserve buffered draft AND select DPV-26073533 on the single first click without swallowing mousedown->mouseup.
     page.locator("#list .row[data-app='DPV-26073533']").click()
+    open_evidence_details(page)
     assert "0132680000011" in page.locator("#detail").inner_text()
 
+    page.fill("#q", "Citadel on Delano")
+    page.locator("#list .row[data-app='2026-1445']").click()
+    assert "Typed smoothly without list redraw" in page.locator("#parcelScreeningNotesInput").input_value()
+
+    # Confirm Act + Add to Watchlist so the buffered note commits across cycles before switching cycles
+    page.locator('[data-unified-decision="act"]').click()
+    page.click("#confirmAddWatchlistBtn")
     page.select_option("#cycleSelect", "2026-10-15")
     page.fill("#q", "Citadel on Delano")
     page.locator("#list .row[data-app='2026-1445']").click()
-    assert "Typed smoothly without list redraw" in page.locator("#r-why").input_value()
+    assert "Typed smoothly without list redraw" in page.locator("#parcelScreeningNotesInput").input_value()
 
-    # 7. F2-01 & F2-02: Promote 2026-1445 to Watchlist -> toggle Tier 1 -> Tier 2 on Watchlist -> syncs back to Biweekly Monitor -> Remove permanently via #removeFromWatchlistBtn
-    page.locator("input[name='tier'][value='1']").click()
-    page.fill("#q", "")
-    page.locator("#tabs [data-g='t1']").click()
-    page.locator("#list .row[data-app='2026-1445']").click()
-    page.click("#confirmTierWatchBtn")
-    page.click("#jumpWatchDossierBtn")
+    # 7. F2-01 & F2-02: Jump to linked Watchlist -> toggle Tier 1 -> Tier 2 on Watchlist -> syncs back to Biweekly Monitor -> Remove permanently via #removeFromWatchlistBtn
+    page.click("#viewLinkedWatchBtn")
 
     assert page.locator("#detail [data-wl-inline-tier='2']").count() == 1
     page.click("#detail [data-wl-inline-tier='2']")
@@ -2853,10 +2859,12 @@ def test_phase1_it4_public_screener_staff_rbac_cross_tab_signout_account_switch_
         assert tab1.locator("#approveScreenerSigBtn").count() == 0
         assert tab1.locator("[data-parcel-conf-sig]").count() == 0
 
-        # Screener records 10-Minute Story Check + Recommend Significance = high
+        # Screener records 10-Minute Story Check + Recommend Significance = high and sends suggestion
         tab1.locator("#storyCheckDrawer summary").click()
         tab1.locator("[data-story-check='city_directories_1866_1926']").check()
         tab1.locator("[data-parcel-rec-sig='high']").click()
+        tab1.locator("[data-unified-decision='act']").click()
+        tab1.click("#sendScreenerSuggestionBtn")
         tab1.wait_for_function(
             "() => true",
             timeout=2000,
@@ -2891,6 +2899,7 @@ def test_phase1_it4_public_screener_staff_rbac_cross_tab_signout_account_switch_
         tab1.click("#approveScreenerSigBtn")
 
         assert tab1.locator("#staffOnlyStrategyCard").is_visible()
+        open_staff_notes_details(tab1)
         tab1.fill("#so-strategy-notes", "Confidential easement outreach plan")
         tab1.fill("#so-outreach-log", "Left message with owner representative")
         tab1.fill("#so-contacts", "counsel@example.org")
@@ -3162,8 +3171,17 @@ def test_phase1_it5_cross_cycle_parcel_significance_persistence_and_material_del
     assert page.locator("[data-parcel-recheck-banner]").count() == 1
     assert "ACT" in page.locator("#parcelSignificanceCard [data-attention-badge]").inner_text().upper()
 
-    # 3. Rapid sequential parcel assessment edits inside the 650ms debounce window accumulate both fields and preserve server expected_updated_at without self-conflicting
+    # 3. On Cycle 3 (unconfirmed material-change re-check), clicking significance stays buffered in draft until Confirm
     rpc_count_before = sum(1 for c in mock_state["rpcLog"] if c.get("action") == "upsert_parcel_decision")
+    page.locator("[data-parcel-conf-sig='moderate']").click()
+    assert mock_state["decisions"]["0420090000088"]["significance_level"] == "high"
+
+    # Switch back to confirmed Cycle 2 (2026-10-15) to verify rapid sequential edits inside the 650ms debounce window
+    # accumulate both fields and preserve server expected_updated_at without self-conflicting
+    page.select_option("#cycleSelect", "2026-10-15")
+    page.locator("#tabs [data-g='all']").click()
+    page.locator("#list .row[data-app='2026-8801']").first.click()
+    page.wait_for_selector("#parcelSignificanceCard", state="visible", timeout=10000)
     updated_note = f"{long_uncapped_note} Confirmed C3N variance escalation note."
     page.locator("#parcelScreeningNotesInput").fill(updated_note)
     page.locator("#parcelScreeningNotesInput").dispatch_event("change")
@@ -3595,11 +3613,8 @@ def test_watchlist_and_agenda_cross_property_draft_isolation_and_async_publish(
         page.wait_for_selector(f"#staffOnlyStrategyCard[data-parcel-id='{parcel_id}']", timeout=10000)
 
     def _open_writeback_details() -> None:
-        page.evaluate(
-            "() => { const ds = document.querySelectorAll('#sourceConflictWritebackCard details'); "
-            "if (!ds.length) throw new Error('Missing #sourceConflictWritebackCard details'); "
-            "ds.forEach(d => { d.open = true; }); }"
-        )
+        open_source_conflict_details(page)
+        open_staff_notes_details(page)
 
     def _assert_snapshot_matches(actual: dict[str, Any], expected: dict[str, Any], label: str) -> None:
         diffs = {
@@ -3684,6 +3699,7 @@ def test_watchlist_and_agenda_cross_property_draft_isolation_and_async_publish(
     _wait_until(page, lambda: len(pending_writeback_routes) == 1, "admin_approve request suspended in flight")
     page.fill("#wb-name", "Beta Post-Click Edit")
     _select_watch_prop("prop-iso-c", "0333333000003")
+    open_staff_notes_details(page)
     page.fill("#so-strategy-notes", "KEEP-C-INFLIGHT-NOTE")
     pending_writeback_routes.pop().fulfill(
         status=200,
@@ -3719,6 +3735,7 @@ def test_watchlist_and_agenda_cross_property_draft_isolation_and_async_publish(
     # 5. Switch back to Prop A: its own unsaved drafts remain preserved on Prop A only, and
     #    reverting #so-strategy-notes to its blank default removes it across switches.
     _select_watch_prop("prop-iso-a", "0111111000001")
+    open_staff_notes_details(page)
     assert page.locator("#wb-hcad").input_value() == "0111111000001"
     assert page.locator("#so-strategy-notes").input_value() == "SENTINEL-A-STRATEGY"
     assert page.locator("#wb-cite").input_value() == "SENTINEL-A-CITATION"
@@ -3765,10 +3782,10 @@ def test_watchlist_and_agenda_cross_property_draft_isolation_and_async_publish(
     page.click("#modeAgendaBtn")
     page.wait_for_selector("#list .row[data-occ]", timeout=10000)
     page.locator("#list .row[data-occ]").first.click()
-    page.wait_for_selector("#so-strategy-notes", timeout=10000)
+    page.wait_for_selector("#staffOnlyStrategyCard", timeout=10000)
+    _open_writeback_details()
     page.fill("#parcelScreeningNotesInput", "SENTINEL-AGENDA-SCREENING")
     page.fill("#so-strategy-notes", "SENTINEL-AGENDA-ONLY")
-    _open_writeback_details()
     page.fill("#wb-cite", "SENTINEL-AGENDA-CITE")
     page.click("#modeWatchlistBtn")
     page.wait_for_selector("#staffOnlyStrategyCard", timeout=10000)
@@ -3780,6 +3797,7 @@ def test_watchlist_and_agenda_cross_property_draft_isolation_and_async_publish(
     assert "SENTINEL-A" not in json.dumps(after_mode_c)
 
     # 8. Sign-out must wipe unsaved Watchlist drafts from memory so same-tab re-sign-in starts clean.
+    open_staff_notes_details(page)
     page.fill("#so-strategy-notes", "SENTINEL-SECRET-BEFORE-SIGNOUT")
     page.click("#staffAuthBtn")
     page.wait_for_selector("#saLock", timeout=5000)

@@ -14,30 +14,32 @@
 
 import {
   classifyProtectionLevel,
+  classifyUnscreenedPlatSuggestion,
   computeAttentionLevel,
   computePublicPlatSuggestedTier,
   deriveLegacyTierFromParcel,
   migrateLegacyTierToParcelFields,
   parseDelimitedList,
   parseRelatedHcads,
-} from "./parcelMonitoringModel.js?v=20261208a";
+} from "./parcelMonitoringModel.js?v=20261208b";
 import {
   applyReviewYearTransition,
   extractStandingYearOrDecade,
   isReviewYearCleared,
   normalizeNonZeroYearText,
-} from "./yearBuiltStateHelpers.js?v=20261208a";
+} from "./yearBuiltStateHelpers.js?v=20261208b";
 import {
   hasHcadsOutsideSet,
   pruneStaleCarriedFromCycle,
   resolveAgendaEffectiveHcads,
   resolveParcelIdForHcadEdit,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261208a";
-import { isUncheckedDesignation } from "./parcelDesignationPolicy.js?v=20261208a";
+} from "./parcelIdentityPolicy.js?v=20261208b";
+import { isUncheckedDesignation } from "./parcelDesignationPolicy.js?v=20261208b";
 
 export {
   classifyProtectionLevel,
+  classifyUnscreenedPlatSuggestion,
   computeAttentionLevel,
   computePublicPlatSuggestedTier,
   deriveLegacyTierFromParcel,
@@ -63,6 +65,7 @@ export const CARRY_FORWARD_REVIEW_FIELDS = [
   "why",
   "sources",
   "followup",
+  "waitingState",
 ];
 
 export const RETRACTED_BASELINE_PLAT_SEEDS = {
@@ -406,8 +409,13 @@ export function resolveMultiParcelBuildingTier(
     parcelSummaries.find((p) => p.address)?.address ||
     "";
 
-  const isConfirmedVacantParcel =
-    Boolean(allParcelsConfirmedVacant) && uniqueDesignations.length === 0 && oldestYearBuilt === 0;
+  const factualConfirmedVacant = Boolean(allParcelsConfirmedVacant) && oldestYearBuilt === 0;
+  const isConfirmedVacantParcel = factualConfirmedVacant && uniqueDesignations.length === 0;
+  const unscreenedSuggestion = classifyUnscreenedPlatSuggestion({
+    oldestYr: oldestYearBuilt,
+    designations: uniqueDesignations,
+    isConfirmedVacant: factualConfirmedVacant,
+  });
   const suggestedTier = overrideSuggestedTier
     ? String(overrideSuggestedTier).trim()
     : computePublicPlatSuggestedTier({
@@ -451,7 +459,8 @@ export function resolveMultiParcelBuildingTier(
     protectionLevel,
     suggestedAttentionLevel,
     suggestedTier,
-    confirmedVacant: allParcelsConfirmedVacant,
+    unscreenedSuggestion,
+    confirmedVacant: factualConfirmedVacant,
   };
 }
 
@@ -948,15 +957,18 @@ export function classifyPlatItem(it = {}, reviewOverride = null, siteYearContext
 export function isPlatItemInQueueGroup(
   item,
   groupKey,
-  { tier = "", isConfirmed = false } = {}
+  { tier = "", isConfirmed = false, isWaitingForDocs = false } = {}
 ) {
   const grp = item?._c?.group || "";
   if (groupKey === "all") return true;
+  if (groupKey === "waiting") {
+    return Boolean(isWaitingForDocs) && !isConfirmed;
+  }
   if (groupKey === "t1" || groupKey === "t2" || groupKey === "t3" || groupKey === "t4") {
-    return String(tier || "") === groupKey[1];
+    return Boolean(isConfirmed) && String(tier || "") === groupKey[1];
   }
   if (groupKey === "check") {
-    return (grp === "check" || grp === "designated") && !isConfirmed;
+    return (grp === "check" || grp === "designated") && !isConfirmed && !isWaitingForDocs;
   }
   return grp === groupKey;
 }
@@ -1933,6 +1945,7 @@ export function linkCrossCycleHistory(cyclesMap = {}, cycleOrder = []) {
         why: r.why || "",
         sources: r.sources || "",
         followup: r.followup || "",
+        waitingState: r.waitingState || "",
       };
 
       const indexKeys = new Set(cKeys);
