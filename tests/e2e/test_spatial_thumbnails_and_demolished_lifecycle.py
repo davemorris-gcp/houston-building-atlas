@@ -286,21 +286,26 @@ def test_e2e_plat_monitor_and_watchlist_spatial_thumbnails_desktop_and_mobile(
         f"{atlas_base_url}/plat-monitor.html?mode=agenda&cycle=2026-12-03&app=2026-1883",
         wait_until="domcontentloaded",
     )
+    # F7: Full interactive 610-Loop spatial thumbnail moved to top-left Plat Monitor detail header;
+    # Evidence retains [data-plattracker-gis-box="1"] GIS metadata without a duplicate thumbnail.
+    page.wait_for_selector("#app:not(.hidden)", timeout=30000)
+    gis_thumb = page.locator('[data-plat-detail-spatial-thumb="1"] [data-spatial-thumb="1"]')
+    gis_thumb.wait_for(state="visible", timeout=20000)
+    assert gis_thumb.locator("svg.atlas-spatial-overlay-svg path").count() == 1
+
     open_evidence_details(page)
     gis_box = page.locator('[data-plattracker-gis-box="1"]')
     gis_box.wait_for(state="visible", timeout=20000)
-    gis_thumb = gis_box.locator('[data-spatial-thumb="1"]')
-    gis_thumb.wait_for(state="visible", timeout=10000)
+    assert gis_box.locator('[data-spatial-thumb="1"]').count() == 0
 
     gis_text, _ = url_harvester.harvest_text_and_urls(gis_box, "sct:plat-monitor-gis-box")
     _assert_zero_forbidden_dashes(gis_text, "plat-monitor GIS box")
     assert "Where:" in gis_text
-    assert gis_thumb.locator("svg.atlas-spatial-overlay-svg path").count() == 1
 
     gis_toggle = gis_thumb.locator('[data-spatial-pip-toggle="1"]')
     page.wait_for_function(
         """() => Boolean(
-            document.querySelector('[data-plattracker-gis-box="1"] .atlas-spatial-pip-popover polygon[stroke="#c43d2f"]')
+            document.querySelector('[data-plat-detail-spatial-thumb="1"] .atlas-spatial-pip-popover polygon[stroke="#c43d2f"]')
         )""",
         timeout=15000,
     )

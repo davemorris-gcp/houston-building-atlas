@@ -205,7 +205,13 @@ section.review h3{margin:0 0 12px;font-size:16px;display:flex;justify-content:sp
 .stage.demo-stage{cursor:pointer;background:linear-gradient(180deg,#FDF7F5 0%,#F9EFEA 100%);transition:background .15s}
 .stage.demo-stage:hover{background:#F5E5DD}
 .stage.demo-stage .n{color:var(--t1);font-size:18px}
-.demo-benchmarks-drawer{background:#FAF8F4;border-bottom:2px solid #D9CDBE;padding:14px 20px;font-size:13px}
+.demo-benchmarks-drawer{display:grid;grid-template-rows:0fr;opacity:0;background:#FAF8F4;border-bottom:0 solid #D9CDBE;font-size:13px;transition:grid-template-rows 220ms cubic-bezier(.22,1,.36,1),opacity 180ms ease,border-bottom-width 180ms ease}
+.demo-benchmarks-drawer.is-open{grid-template-rows:1fr;opacity:1;border-bottom-width:2px}
+.demo-benchmarks-inner{overflow:hidden;min-height:0;padding:0 20px;transition:padding 220ms cubic-bezier(.22,1,.36,1)}
+.demo-benchmarks-drawer.is-open .demo-benchmarks-inner{padding:14px 20px}
+#toggleDemoBenchmarksBtn .toggle-chev{display:inline-block;font-size:11px;margin-left:2px;transition:transform 180ms ease}
+#toggleDemoBenchmarksBtn[aria-expanded="true"]{background:var(--survey);border-color:#7EA6CE;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+#toggleDemoBenchmarksBtn[aria-expanded="true"] .toggle-chev{transform:rotate(180deg)}
 .demo-benchmarks-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .demo-benchmarks-head h3{margin:0;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .demo-kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-bottom:14px}
@@ -279,7 +285,7 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
 .act-prop-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
 .act-prop-title{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
 .act-prop-sub{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
-.plat-gis-box{display:grid;grid-template-columns:168px minmax(0,1fr);gap:14px;align-items:center;background:#F3F8FC;border:1px solid #C5DCEF;border-radius:8px;padding:10px 12px;margin:10px 0 12px}
+.plat-gis-box{display:block;background:#F3F8FC;border:1px solid #C5DCEF;border-radius:8px;padding:10px 12px;margin:10px 0 12px}
 .plat-gis-svg-wrap{display:flex;align-items:center;justify-content:center}
 .re-review-banner{background:#FFF4E5;border:1px solid #F0B465;color:#7A4100;padding:9px 12px;border-radius:6px;margin:8px 0 12px;font-size:13px;line-height:1.45}
 
@@ -389,6 +395,34 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
 .wb-conflict-lbl{font-weight:700}
 .hide-staff-notes-btn.active{background:#FEF3C7;border-color:#D97706;color:#92400E;font-weight:600}
 .p0-header-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.p0-detail-head-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
+.p0-detail-head-main{flex:1 1 260px;min-width:0}
+.row-with-thumb{display:flex;gap:10px;align-items:flex-start}
+.row-thumb-slot{flex:0 0 auto;margin-top:2px}
+.row-body-slot{flex:1 1 0;min-width:0}
+.act-thumb-row{display:flex;gap:10px;align-items:flex-start}
+.act-thumb-row > .act-thumb-body{flex:1 1 0;min-width:0}
+.drawer-chev{display:inline-block;font-size:12px;color:var(--survey);transition:transform 160ms ease}
+details[open] > summary .drawer-chev{transform:rotate(90deg)}
+.drawer-toggle-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:12px;border:1px solid #B8D0E8;background:#F2F7FC;color:var(--survey);white-space:nowrap}
+details[open] > summary .drawer-toggle-pill{background:var(--survey);border-color:var(--survey);color:#fff}
+details:not([open]) > summary .toggle-when-open{display:none}
+details[open] > summary .toggle-when-closed{display:none}
+.p0-address-list-drawer{margin:8px 0 10px;border:1px solid var(--line-soft);border-radius:6px;background:#F8FAFC;padding:7px 10px}
+.p0-address-list-drawer > summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:600;list-style:none}
+.p0-address-list-drawer > summary::-webkit-details-marker{display:none}
+.p0-address-list-items{margin:8px 0 0;padding-left:18px;columns:2;column-gap:18px;font-size:12px;line-height:1.45;color:var(--ink)}
+.p0-confirm-hint{font-size:12px;color:var(--muted);font-style:italic}
+.p0-send-error{font-size:12px;color:var(--t1);font-weight:600}
+.btn.is-sent{background:var(--ok-soft);border-color:#95D5B2;color:var(--ok);opacity:1 !important}
+.btn.is-sending{opacity:0.75}
+.hdr-sync-badge{display:inline-flex;align-items:center;gap:5px;background:#182430;border:1px solid #35495C;border-radius:4px;padding:4px 9px;font-size:12px;color:#CFE0EE;white-space:nowrap}
+.hdr-sync-badge.syncing{border-color:#60A5FA;color:#DBEAFE}
+.hdr-sync-badge.synced{border-color:#40916C;color:#D8F3DC}
+.hdr-sync-badge.error{border-color:#E5A5A0;color:#FADBD8}
+@media (prefers-reduced-motion:reduce){
+  .demo-benchmarks-drawer,.demo-benchmarks-inner,#toggleDemoBenchmarksBtn .toggle-chev,.drawer-chev{transition:none}
+}
 
 @media screen and (max-width:900px){
   html,body{overflow-x:hidden;max-width:100vw}
@@ -411,6 +445,7 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
   .detail{padding:16px 14px calc(48px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
   .funnel{flex-wrap:wrap}.stage{flex:1 1 45%;padding:10px 12px}.stage::after{display:none}
   .grid2,.grid3,.psc-story-row,.snowball-grid,.facts,.plat-gis-box{grid-template-columns:minmax(0,1fr)}
+  .p0-address-list-items{columns:1}
   .facts .fact{grid-column:1 / -1 !important;min-width:0}
   .wl-card{padding:14px 12px;min-width:0;max-width:100%;overflow-x:hidden}
   .links a,.links button,.links span.dis{max-width:100%;white-space:normal;word-break:break-word}
@@ -451,7 +486,7 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
     <a class="btn dark" href="index.html" title="Return to interactive Houston Building Atlas map">← Back to Atlas Map</a>
     <a class="btn dark" href="index.html#layers=permit_watch,hahc_coa" title="Open Monthly HAHC Certificate of Appropriateness (COA) &amp; Designation Precedent Tracker on the Atlas Map">🏛 HAHC COA Tracker</a>
     <a class="btn dark" href="data-ecosystem.html" title="Open the interactive &amp; printable Houston Building Atlas Data Ecosystem &amp; Provenance Atlas (29 institutions, 47 data feeds)">🗺️ Data Sources &amp; Ecosystem</a>
-    <button class="btn dark" id="toggleDemoBenchmarksBtn" type="button" aria-expanded="false" title="View 2020-2025 calendar-year and 2026 YTD demolition permit totals across City of Houston, HCAD Countywide, and HAHC Historic Districts">📊 Demolition Stats (<span id="hdrDemoYtdCount">1,755</span> YTD)</button>
+    <button class="btn dark" id="toggleDemoBenchmarksBtn" type="button" aria-expanded="false" aria-controls="demoBenchmarksDrawer" title="View 2020-2025 calendar-year and 2026 YTD demolition permit totals across City of Houston, HCAD Countywide, and HAHC Historic Districts">📊 Demolition Stats (<span id="hdrDemoYtdCount">1,755</span> YTD) <span class="toggle-chev" aria-hidden="true">▾</span></button>
     <a class="btn dark hidden" id="staffGuideDocBtn" href="https://docs.google.com/document/d/1Zu9xfCFgpegvBSiMedImvVRaONztjX8Q3-wqsmFbirw/edit?resourcekey=0-NXfEeitCarjEuB7ZOVdTEg" target="_blank" rel="noopener" title="Open Preservation Houston Plat &amp; Property Monitoring Guide in Google Docs (Staff Admins only)">📘 Monitoring Guide (Google Doc ↗)</a>
 
     <span id="agendaHeaderControls" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -468,12 +503,12 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
 
     <span id="watchlistHeaderControls" class="hidden" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span id="watchlistSweepBadge" class="hdr-meta-badge" title="Automated daily 7:00 AM CT sweeps across Comptroller, HCAD, TABC, COH Plats, TDLR TABS, 311, Sold Permits, and DSHS Asbestos"></span>
-      <button class="btn dark" id="openDondbHeaderBtn" type="button" title="Upload and cross-check a City of Houston Dangerous Buildings CSV list against all 1.5M Harris County buildings &amp; historic overlays">🏚 Cross-Check Dangerous Buildings CSV</button>
+      <button class="btn dark hidden" id="openDondbHeaderBtn" type="button" title="Upload and cross-check a City of Houston Dangerous Buildings CSV list against all 1.5M Harris County buildings &amp; historic overlays">🏚 Cross-Check Dangerous Buildings CSV</button>
     </span>
 
     <span id="activityHeaderControls" class="hidden" style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span id="activitySweepHealthBadge" class="hdr-meta-badge" title="Automated daily 7:00 AM CT 8-agency sweep status across Comptroller, HCAD, TABC, COH Plats, TDLR TABS, 311, Sold Permits, and DSHS Asbestos"></span>
-      <button class="btn dark" id="markCaughtUpBtn" type="button" title="Save your browser read watermark so Since Last Visit only shows future changes">✓ Mark Caught Up</button>
+      <button class="btn dark hidden" id="markCaughtUpBtn" type="button" title="Save your browser read watermark so Since Last Visit only shows future changes">✓ Mark Caught Up</button>
       <button class="btn dark" id="copyActivityBriefingBtn" type="button" title="Copy formatted plain-text summary of visible What's New &amp; Daily Log updates">📋 Copy Briefing</button>
     </span>
 
@@ -483,9 +518,11 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
     </span>
 
     <button class="btn dark" id="staffAuthBtn" type="button" title="Preservation Houston Staff Admin Sign-In (Google Sheet Editor Verification &amp; Live Cloud Sync)">🔒 Staff Sign-In</button>
-    <label for="reviewer">Reviewer</label>
-    <input id="reviewer" type="text" placeholder="Your name" autocomplete="name">
-    <div class="menu" id="loadMenu">
+    <span id="cloudSyncBadge" class="hdr-sync-badge hidden" role="status" aria-live="polite" title="Google Workspace cloud synchronization status"></span>
+    <button class="btn dark hidden" id="refreshCloudSyncBtn" type="button" title="Pull latest Staff and Screener decisions and Watchlist updates from Google Workspace">↻ Refresh</button>
+    <label for="reviewer" id="reviewerLabel" class="hidden">Reviewer</label>
+    <input id="reviewer" class="hidden" type="text" placeholder="Your name" autocomplete="name">
+    <div class="menu hidden" id="loadMenu">
       <button class="btn dark" id="loadBtn" aria-haspopup="true" aria-expanded="false">Open</button>
       <div class="menu-list hidden" role="menu">
         <button role="menuitem" data-act="reload-live">Reload live Houston Building Atlas cycles<small>Recent COH Plat Spreadsheets + Section K DPV Variances + Notices</small></button>
@@ -498,7 +535,7 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
         <a role="menuitem" id="loadMenuSheetLink" class="hidden" href="https://docs.google.com/spreadsheets/d/1dpd9A5z4SmFkHut-fmBi8deIDGVZ8bDzYVdP88-_ZDs/edit#gid=1383259584" target="_blank" rel="noopener">Open Community Moderation Hub (Google Sheet ↗)<small>Optional spreadsheet view for community date/photo suggestions (Staff Admins only)</small></a>
       </div>
     </div>
-    <div class="menu" id="exportMenu">
+    <div class="menu hidden" id="exportMenu">
       <button class="btn primary" id="exportBtn" aria-haspopup="true" aria-expanded="false">Save &amp; Export</button>
       <div class="menu-list hidden" role="menu">
         <button role="menuitem" data-act="print">Print Plat Report or save as PDF<small>Summary counts, Tier 1 write-ups &amp; Tier 2/3 tables</small></button>
@@ -545,7 +582,7 @@ button.read-toggle-btn:hover{background:#EAF2FA;color:var(--survey);border-color
 
 <div id="app">
   <div class="funnel" id="funnel"></div>
-  <section class="demo-benchmarks-drawer hidden" id="demoBenchmarksDrawer" aria-label="Annual and 2026 YTD Demolition Permit Benchmarks"></section>
+  <section class="demo-benchmarks-drawer" id="demoBenchmarksDrawer" aria-hidden="true" inert aria-label="Annual and 2026 YTD Demolition Permit Benchmarks"><div class="demo-benchmarks-inner" id="demoBenchmarksInner"></div></section>
   <div class="toolbar" id="agendaToolbar">
     <div class="tabs" role="tablist" id="tabs"></div>
     <div class="filters">
@@ -649,7 +686,7 @@ import {
   formatDemolitionPolicyBriefText,
   formatDemolitionPolicyBriefRichHtml,
   buildDemolitionBenchmarksTablesHtml,
-} from "./js/platMonitorHelpers.js?v=20261208b";
+} from "./js/platMonitorHelpers.js?v=20261209a";
 
 import {
   TRACKER_STATUSES,
@@ -693,7 +730,7 @@ import {
   parseCsvRfc4180,
   parseAndMatchDangerousBuildingsCsv,
   buildDangerousBuildingsNotificationText,
-} from "./js/watchlistSyncHelpers.js?v=20261208b";
+} from "./js/watchlistSyncHelpers.js?v=20261209a";
 
 import {
   ACTIVITY_STREAM_META,
@@ -714,18 +751,18 @@ import {
   sanitizeActivityEventForRender,
   formatActivityBriefingText,
   formatExternalAgencySweepError,
-} from "./js/activityLogHelpers.js?v=20261208b";
+} from "./js/activityLogHelpers.js?v=20261209a";
 
 import {
   buildAddressShardUrl,
   decodeGzipJsonResponse,
   decompressAddressShardBytes,
   normalizeAddressShardPrefix,
-} from "./js/clerkSearchHelpers.js?v=20261208b";
+} from "./js/clerkSearchHelpers.js?v=20261209a";
 
 import {
   explainWatchlistCheckText,
-} from "./js/permitPlainEnglish.js?v=20261208b";
+} from "./js/permitPlainEnglish.js?v=20261209a";
 
 import {
   DEFAULT_SHEET_WEBHOOK_URL,
@@ -745,13 +782,14 @@ import {
   saveLocalUserRoamingState,
   pushCloudUserRoamingState,
   syncUserRoamingStateWithCloud,
-} from "./js/userRoamingState.js?v=20261208b";
+} from "./js/userRoamingState.js?v=20261209a";
 
 import {
   computeHoustonDowntownContext,
   ensureSpatialContextThumbnailsInitialized,
+  renderCompactSpatialThumbnailHtml,
   renderSpatialContextThumbnailHtml,
-} from "./js/spatialContextThumbnails.js?v=20261208b";
+} from "./js/spatialContextThumbnails.js?v=20261209a";
 
 import {
   buildCampusParcelIndex,
@@ -777,13 +815,13 @@ import {
   resolveDefaultClosedOutcome,
   resolveNextHearingDateCst,
   sanitizeMonitoringText,
-} from "./js/parcelMonitoringModel.js?v=20261208b";
+} from "./js/parcelMonitoringModel.js?v=20261209a";
 
 import {
   DESIGNATION_OPTIONS,
   isUncheckedDesignation,
   resolveParcelDesignationState,
-} from "./js/parcelDesignationPolicy.js?v=20261208b";
+} from "./js/parcelDesignationPolicy.js?v=20261209a";
 
 import {
   classifyWatchlistAgendaParcelRelation,
@@ -803,7 +841,7 @@ import {
   resolveWatchPropParcelId,
   unwrapCuratedOverridesMap,
   canReuseWatchlistMetadataForAgenda,
-} from "./js/parcelIdentityPolicy.js?v=20261208b";
+} from "./js/parcelIdentityPolicy.js?v=20261209a";
 
 import {
   collectOptimisticPeerDesignationUpdates,
@@ -814,7 +852,7 @@ import {
   resolveSafeAgendaCloudPatchYear,
   resolveSafeParcelCloudWriteFields,
   resolveSharedParcelHcadGuard,
-} from "./js/parcelCloudWritePolicy.js?v=20261208b";
+} from "./js/parcelCloudWritePolicy.js?v=20261209a";
 
 import {
   applyHumanYearInputToReview,
@@ -831,7 +869,7 @@ import {
   resolveAssessmentFallbackYear,
   resolveEffectiveParcelYearLabel,
   resolveFetchedWatchlistYearAutofill,
-} from "./js/yearBuiltStateHelpers.js?v=20261208b";
+} from "./js/yearBuiltStateHelpers.js?v=20261209a";
 
 import {
   callMonitoringRpc,
@@ -849,21 +887,21 @@ import {
   signOutMonitoringSession,
   subscribeCrossTabAuthChanges,
   verifyAndSignInMonitoring,
-} from "./js/monitoringAuthClient.js?v=20261208b";
+} from "./js/monitoringAuthClient.js?v=20261209a";
 
 import {
   buildApprovedOverrideWritebackPayload,
   buildCuratedOverrideCacheEntry,
   detectParcelSourceConflicts,
   resolveDefaultWritebackBuildingName,
-} from "./js/sourceConflictResolver.js?v=20261208b";
+} from "./js/sourceConflictResolver.js?v=20261209a";
 
 import {
   MODERATION_CATEGORIES,
   buildModerationDecisionPayload,
   classifyModerationQueueItem,
   filterModerationQueueItems,
-} from "./js/communityModerationQueue.js?v=20261208b";
+} from "./js/communityModerationQueue.js?v=20261209a";
 
 import {
   STORY_CHECK_STEPS,
@@ -878,34 +916,40 @@ import {
   renderStaffOnlyStrategyCardHtml,
   resolveEffectiveParcelAssessment,
   serializeStoryCheck,
-} from "./js/monitoringWorkbenchUi.js?v=20261208b";
+} from "./js/monitoringWorkbenchUi.js?v=20261209a";
 
 import {
   AGENDA_DECISION_DRAFT_KEYS,
   AGENDA_NOTE_DRAFT_KEYS,
   buildRoleScopedUndoPatch,
   buildScreenerSendSuggestionPatch,
+  buildScreenerSuggestionFingerprint,
   buildStaffConfirmRecommendationPatch,
   clearPostActionPinState,
   cloneSnapshot,
   comparePlatItemsByNextActionDate,
+  computeStaffScreenerActionState,
   createPostActionPinState,
   createWaitingForDocsState,
+  deriveMonitoringUiCapabilities,
+  deriveScreenerSendState,
   formatNoteForCommit,
+  formatPlatHeadlineAddress,
   formatRecommendedOutcomeLabel,
   isAgendaDecisionConfirmed,
   isItemWaitingForDocs,
   isOccKeyPinned,
   parseWaitingStateJson,
-  resolveActiveDecisionSelection,
+  resolveAgendaFormSnapshot,
   resolveEffectiveThreatCategories,
   resolveMissingFootprintStreetViewHint,
   resolveNextUnscreenedOccKey,
+  resolvePreservedSelectionAcrossViewMode,
   shouldAutoClearWaitingForDocs,
   stripTrailingNoteMetadata,
   toggleNoHistoricImpact,
   toggleThreatCategorySelection,
-} from "./js/platCardFlowHelpers.js?v=20261208b";
+} from "./js/platCardFlowHelpers.js?v=20261209a";
 
 import {
   applyAgendaConfirmToReviewAndWatchProperty,
@@ -924,16 +968,19 @@ import {
   resolveOverridePublishWatchContext,
   syncWatchlistPropertySaveToCycles,
   syncWatchlistTierOnlyToCycles,
-} from "./js/monitoringSyncOrchestrator.js?v=20261208b";
+} from "./js/monitoringSyncOrchestrator.js?v=20261209a";
 
-import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261208b";
+import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261209a";
 
 ensureSpatialContextThumbnailsInitialized();
 
-/* ---------- Storage ---------- */
+/* ---------- Storage (strictly auth-gated writes in anonymous mode) ---------- */
 const store = {
   get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(_e){ return null; } },
-  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(_e){ return false; } },
+  set(k,v){
+    if (!deriveMonitoringUiCapabilities(readActiveMonitoringSession()).canPersistLocalState) return false;
+    try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(_e){ return false; }
+  },
   keys(){ try{ return Object.keys(localStorage); }catch(_e){ return []; } }
 };
 const LAST_MODE_KEY = "phpam:lastMode";
@@ -1160,7 +1207,7 @@ function syncHideStaffNotesButtonsUi() {
     btn.textContent = hidden ? "👁️ Show Staff-Only Notes" : "🙈 Hide Staff-Only Notes";
   }
 }
-function applyParcelSyncSettlementUi(outcome, resp, meta) {
+function applyParcelSyncSettlementUi(outcome, resp, meta, { skipRender = false } = {}) {
   const settlement = reconcileParcelSyncSettlement({
     outcome,
     resp,
@@ -1179,7 +1226,7 @@ function applyParcelSyncSettlementUi(outcome, resp, meta) {
   if (settlement.shouldPersistRoleCache) {
     persistMonitoringSnapshotToRoleCache();
   }
-  if (settlement.shouldRenderIfNotTyping) {
+  if (!skipRender && settlement.shouldRenderIfNotTyping) {
     const activeEl = document.activeElement;
     const isTyping = Boolean(
       activeEl && (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA")
@@ -1487,7 +1534,7 @@ function requestAtlasLookupHydration(){
 
 function ensureMonitorManifest(){
   if (!monitorManifestPromise) {
-    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261208b")
+    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261209a")
       .then(r => r.ok ? r.json() : null)
       .catch(() => null);
   }
@@ -1499,10 +1546,10 @@ async function ensureLocalAtlasLookupContext(){
   if (!atlasLookupCachePromise) {
     atlasLookupCachePromise = (async () => {
       const [ovRes, bldRes, pclRes, ovlRes] = await Promise.all([
-        fetch("public/data/curated_overrides.json?v=20261208b").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/buildings.geojson?v=20261208b").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/parcels.geojson?v=20261208b").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/overlays.json?v=20261208b").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/curated_overrides.json?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/buildings.geojson?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/parcels.geojson?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/overlays.json?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
       ]);
       const localHcadMap = new Map();
       const ingestFc = (fc) => {
@@ -2915,6 +2962,10 @@ function applyRoamingStateToView(
 
 function commitRoamingStateMutation(nextState, { syncCloud = true } = {}){
   const sess = getStaffSession();
+  const caps = deriveMonitoringUiCapabilities(sess);
+  if (!caps.canPersistLocalState) {
+    return roamingState;
+  }
   const email = sess ? sess.email : "";
   const latestOnDisk = loadLocalUserRoamingState({ email });
   const mergedNext = mergeUserRoamingStates(latestOnDisk, nextState);
@@ -2931,6 +2982,7 @@ function commitRoamingStateMutation(nextState, { syncCloud = true } = {}){
 }
 
 function persistModeChoice(nextMode){
+  if (!deriveMonitoringUiCapabilities(getStaffSession()).canPersistLocalState) return;
   if (nextMode === "agenda" || nextMode === "watchlist" || nextMode === "activity" || nextMode === "moderation") {
     store.set(LAST_MODE_KEY, nextMode);
     commitRoamingStateMutation(applyRoamingPrefUpdate(roamingState, "lastMode", nextMode));
@@ -2975,6 +3027,7 @@ function resolvePlatJumpTarget({ ck = "", appNo = "", occKey = "" } = {}){
 }
 
 function markActivityCaughtUp(){
+  if (!deriveMonitoringUiCapabilities(getStaffSession()).canMarkActivityRead) return;
   const prevSnapshot = JSON.parse(JSON.stringify(roamingState));
   const actCtx = getActivityViewContext();
   const nextWm = buildMarkCaughtUpState({
@@ -3007,6 +3060,7 @@ function markActivityCaughtUp(){
 }
 
 function toggleSingleActivityEventRead(eventId){
+  if (!deriveMonitoringUiCapabilities(getStaffSession()).canMarkActivityRead) return;
   const cleanId = String(eventId || "").trim();
   if (!cleanId) return;
   const actCtx = getActivityViewContext();
@@ -3026,6 +3080,7 @@ function toggleSingleActivityEventRead(eventId){
 }
 
 function markPropertyGroupEventsRead(eventIds = [], propLabel = ""){
+  if (!deriveMonitoringUiCapabilities(getStaffSession()).canMarkActivityRead) return;
   const ids = (Array.isArray(eventIds) ? eventIds : []).map(x => String(x || "").trim()).filter(Boolean);
   if (!ids.length) return;
   const nextRoaming = applyBatchEventsReadState(roamingState, ids, true, Date.now());
@@ -3070,7 +3125,7 @@ async function copyCurrentActivityBriefing(){
 function ensureLazyHahcTrackerLoaded(){
   if (hahcFetchStarted) return;
   hahcFetchStarted = true;
-  fetch("public/data/hahc_coa_tracker.json?v=20261208b")
+  fetch("public/data/hahc_coa_tracker.json?v=20261209a")
     .then(r => (r.ok ? r.json() : null))
     .then(data => {
       if (data && typeof data === "object") {
@@ -3149,13 +3204,14 @@ function buildDemoStageHtml(){
   const fy25Str = Number(fy25Row.total_permits ?? defCoh[1].total_permits).toLocaleString("en-US");
   const hdrCnt = $("#hdrDemoYtdCount");
   if (hdrCnt) hdrCnt.textContent = ytdStr;
-  const isOpen = !$("#demoBenchmarksDrawer")?.classList.contains("hidden");
-  return `<div class="stage demo-stage" data-toggle-demo-benchmarks="1" role="button" tabindex="0" aria-expanded="${String(Boolean(isOpen))}" title="Click to toggle 2020-2025 calendar-year and 2026 YTD demolition permit tables (City of Houston, HCAD Countywide &amp; HAHC)"><div class="n">${ytdStr} / ${fy25Str}</div><div class="l">2026 YTD / '25 COH Demos (📊 View Table)</div></div>`;
+  const isOpen = Boolean($("#demoBenchmarksDrawer")?.classList.contains("is-open"));
+  return `<div class="stage demo-stage" data-toggle-demo-benchmarks="1" role="button" tabindex="0" aria-expanded="${String(isOpen)}" title="Click to toggle 2020-2025 calendar-year and 2026 YTD demolition permit tables (City of Houston, HCAD Countywide &amp; HAHC)"><div class="n">${ytdStr} / ${fy25Str}</div><div class="l">2026 YTD / '25 COH Demos (📊 ${isOpen ? "Hide" : "View"} Table)</div></div>`;
 }
 
 function renderDemoBenchmarksDrawer(){
   const drawer = $("#demoBenchmarksDrawer");
-  if (!drawer) return;
+  const inner = $("#demoBenchmarksInner") || drawer;
+  if (!drawer || !inner) return;
   const payload = getPermitAlertsPayloadCache();
   const b = resolveAnnualDemolitionBenchmarks(payload);
   const def = DEFAULT_ANNUAL_DEMOLITION_BENCHMARKS;
@@ -3172,7 +3228,7 @@ function renderDemoBenchmarksDrawer(){
   const activeCrit = Number(s.critical_count ?? 9);
   const activeWatch = Number(s.watch_count ?? 14);
 
-  drawer.innerHTML = `
+  inner.innerHTML = `
     <div class="demo-benchmarks-head">
       <h3>📊 Demolition &amp; Preservation Activity Benchmarks (2020 - 2026 YTD · Updated through ${esc(b.updated_through || "2026-10-28")})</h3>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -3215,11 +3271,20 @@ function toggleDemoBenchmarksDrawer(forceState){
   const btn = $("#toggleDemoBenchmarksBtn");
   if (!drawer) return;
   renderDemoBenchmarksDrawer();
-  const nextOpen = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
-  drawer.classList.toggle("hidden", !nextOpen);
+  const currentlyOpen = drawer.classList.contains("is-open");
+  const nextOpen = typeof forceState === "boolean" ? forceState : !currentlyOpen;
+  drawer.classList.toggle("is-open", nextOpen);
+  drawer.setAttribute("aria-hidden", String(!nextOpen));
+  drawer.inert = !nextOpen;
   if (btn) btn.setAttribute("aria-expanded", String(nextOpen));
   document.querySelectorAll("[data-toggle-demo-benchmarks]").forEach(el => {
     el.setAttribute("aria-expanded", String(nextOpen));
+    const lblEl = el.querySelector(".l");
+    if (lblEl) {
+      lblEl.textContent = nextOpen
+        ? "2026 YTD / '25 COH Demos (📊 Hide Table)"
+        : "2026 YTD / '25 COH Demos (📊 View Table)";
+    }
   });
 }
 
@@ -3389,12 +3454,99 @@ function renderActivityLedger(actCtx){
   $("#list").innerHTML = headHtml + rowsHtml;
 }
 
-function renderSingleActivityCardHtml(ev, wm){
+function parseFiniteCoord(val){
+  if (val === null || val === undefined || val === "") return NaN;
+  const n = Number(val);
+  return Number.isFinite(n) && n !== 0 ? n : NaN;
+}
+
+function hasValidCoordPair(lat, lng){
+  return Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0;
+}
+
+function pickFirstValidCoordPair(...sources){
+  for (const src of sources) {
+    if (!src) continue;
+    const lat = parseFiniteCoord(src.lat);
+    const lng = parseFiniteCoord(src.lng);
+    if (hasValidCoordPair(lat, lng)) return { lat, lng };
+  }
+  return null;
+}
+
+function resolveLocalAtlasCoordsByHcads(hcadListOrStr){
+  const list = Array.isArray(hcadListOrStr)
+    ? hcadListOrStr
+    : parseHcadAccountList(hcadListOrStr || "").hcadIds;
+  const map = atlasLookupSnapshot?.localHcadMap;
+  if (!map || !list.length) return null;
+  let fallback = null;
+  for (const h of list) {
+    if (!h) continue;
+    const loc = map.get(h) || null;
+    if (!loc) continue;
+    const lat = parseFiniteCoord(loc.lat);
+    const lng = parseFiniteCoord(loc.lng);
+    const entry = {
+      lat,
+      lng,
+      geometry: loc.geometry || null,
+      historicDistrict: loc.historicDistrict || "",
+    };
+    if (hasValidCoordPair(entry.lat, entry.lng)) return entry;
+    if (!fallback && entry.geometry) fallback = entry;
+  }
+  return fallback;
+}
+
+function resolveActivitySpatialInput(evOrGrp, { matchedWatch = null, platItem = null } = {}){
+  const src = evOrGrp || {};
+  let lat = parseFiniteCoord(src.lat);
+  let lng = parseFiniteCoord(src.lng);
+  let polygonRings = null;
+  let neighborhood = src.neighborhood || "";
+  let historicDistrict = src.historicDistrict || "";
+
+  if (!hasValidCoordPair(lat, lng)) {
+    const wLat = parseFiniteCoord(matchedWatch?.lat);
+    const wLng = parseFiniteCoord(matchedWatch?.lng);
+    if (hasValidCoordPair(wLat, wLng)) {
+      lat = wLat;
+      lng = wLng;
+      neighborhood = neighborhood || matchedWatch.neighborhood || "";
+      historicDistrict = historicDistrict || matchedWatch.historicDistrict || "";
+    }
+  }
+  if (!hasValidCoordPair(lat, lng) && platItem) {
+    const pCtx = resolvePlatSpatialContext(platItem, revFor(platItem));
+    if (pCtx) {
+      lat = pCtx.lat;
+      lng = pCtx.lng;
+      polygonRings = pCtx.polygonRings;
+      neighborhood = neighborhood || pCtx.neighborhood;
+      historicDistrict = historicDistrict || pCtx.historicDistrict;
+    }
+  }
+  if (!hasValidCoordPair(lat, lng)) {
+    const loc = resolveLocalAtlasCoordsByHcads(src.hcad || "");
+    if (loc && hasValidCoordPair(loc.lat, loc.lng)) {
+      lat = loc.lat;
+      lng = loc.lng;
+      polygonRings = polygonRings || loc.geometry || null;
+      historicDistrict = historicDistrict || loc.historicDistrict || "";
+    }
+  }
+  if (!hasValidCoordPair(lat, lng)) return null;
+  return { lat, lng, polygonRings, neighborhood, historicDistrict };
+}
+
+function renderSingleActivityCardHtml(ev, wm, { showThumb = true } = {}){
   const s = sanitizeActivityEventForRender(ev);
+  const caps = deriveMonitoringUiCapabilities(getStaffSession());
   const isUnread = wm.unreadIds.has(s.id);
   const matchedWatch = (ev.watchPropertyId && (WL.watchedProperties || []).find(w => w.id === ev.watchPropertyId && !isRemovedWatchlistTombstone(w)))
     || (ev.stream === "permits" ? findMatchingWatchPropertyForAlert(ev, WL.watchedProperties || []) : null);
-  const canPromotePermit = !matchedWatch && ev.stream === "permits" && (ev.kind === "permit_coh_alert" || ev.kind === "permit_dshs_alert");
+  const canPromotePermit = caps.canManageWatchlist && !matchedWatch && ev.stream === "permits" && (ev.kind === "permit_coh_alert" || ev.kind === "permit_dshs_alert");
 
   const actionBtns = [];
   if (matchedWatch) {
@@ -3452,24 +3604,45 @@ function renderSingleActivityCardHtml(ev, wm){
     s.safeHcad ? `<span class="chip">HCAD ${s.safeHcad}</span>` : "",
   ].filter(Boolean).join("");
 
-  const readToggleHtml = isUnread
+  const readToggleHtml = !caps.canMarkActivityRead
+    ? ""
+    : isUnread
     ? `<button type="button" class="unread-dot unread-toggle-btn ${s.severity === "critical" || s.adverse ? "crit" : ""}" data-card-unread="1" data-toggle-event-read="${s.safeId}" title="Click to mark this item as read (syncs across your signed-in browsers)">● Unread · Mark Read</button>`
     : `<button type="button" class="read-toggle-btn" data-toggle-event-read="${s.safeId}" title="Keep unread so this item stays in Since Last Visit across your computers">○ Keep Unread</button>`;
 
-  return `<article class="act-card ${esc(s.severity)}" data-event-id="${s.safeId}" data-stream="${esc(s.stream)}" data-severity="${esc(s.severity)}">
+  const actSpatial = showThumb
+    ? resolveActivitySpatialInput(ev, { matchedWatch, platItem: platJump?.item || null })
+    : null;
+  const actThumbHtml = actSpatial
+    ? renderCompactSpatialThumbnailHtml({
+        lat: actSpatial.lat,
+        lng: actSpatial.lng,
+        polygonRings: actSpatial.polygonRings,
+        tone: s.severity === "critical" ? "critical" : s.severity === "warning" ? "watch" : "survey",
+        width: 54,
+        height: 40,
+        ariaLabel: `Location map for ${ev.address || ev.title || "activity event"}`,
+      })
+    : "";
+
+  const cardInnerHtml = `
     <div class="act-card-top">
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         <span class="act-stream-badge ${esc(s.stream)}">${esc(ACTIVITY_STREAM_META[s.stream]?.label || s.streamLabel)}</span>
         ${sevBadge}
-        ${isUnread ? readToggleHtml : ""}
+        ${isUnread && readToggleHtml ? readToggleHtml : ""}
         ${metaChips}
       </div>
-      ${!isUnread ? `<div>${readToggleHtml}</div>` : ""}
+      ${!isUnread && readToggleHtml ? `<div>${readToggleHtml}</div>` : ""}
     </div>
     <div class="act-card-title">${s.safeTitle}</div>
     ${s.safeSummary ? `<div class="act-card-sum">${s.safeSummary}</div>` : ""}
     ${s.safePlainEnglishNote ? `<div class="act-card-plain-note">${s.safePlainEnglishNote}</div>` : ""}
     ${actionBtns.length ? `<div class="act-actions">${actionBtns.join("")}</div>` : ""}
+  `;
+
+  return `<article class="act-card ${esc(s.severity)}" data-event-id="${s.safeId}" data-stream="${esc(s.stream)}" data-severity="${esc(s.severity)}">
+    ${actThumbHtml ? `<div class="act-thumb-row"><div class="row-thumb-slot">${actThumbHtml}</div><div class="act-thumb-body">${cardInnerHtml}</div></div>` : cardInnerHtml}
   </article>`;
 }
 
@@ -3489,6 +3662,7 @@ function renderActivityBriefing(actCtx){
   const { bundle, watermarkState: wm, filteredEvents } = actCtx;
   const banners = [];
   const staffSess = getStaffSession();
+  const caps = deriveMonitoringUiCapabilities(staffSess);
 
   if (!staffSess) {
     banners.push(`<div class="act-sync-callout" data-roaming-signin-callout="1">
@@ -3535,8 +3709,8 @@ function renderActivityBriefing(actCtx){
   } else if (view.actRange === "since_last_visit") {
     if (wm.isImplicitFirstVisit) {
       banners.push(`<div class="act-banner info" data-first-visit-banner="1">
-        <div><b>👋 Morning Briefing (${staffSess ? "Initial Account View" : "First Visit on This Browser"}):</b> Showing <b>${wm.unreadCount}</b> update${wm.unreadCount === 1 ? "" : "s"} from the past 7 days across all 4 monitoring streams (${sweepReassure}). Click <b>✓ Mark Caught Up</b> once reviewed to save your read watermark${staffSess ? " across all your browsers" : ""}. ${syncChipHtml}</div>
-        <button type="button" class="btn sm primary" data-mark-caught-up="1">✓ Mark Caught Up</button>
+        <div><b>👋 Morning Briefing (${staffSess ? "Initial Account View" : "Read-Only Preview"}):</b> Showing <b>${wm.unreadCount}</b> update${wm.unreadCount === 1 ? "" : "s"} from the past 7 days across all 4 monitoring streams (${sweepReassure}).${caps.canMarkActivityRead ? " Click <b>✓ Mark Caught Up</b> once reviewed to save your read watermark across all your browsers." : " Sign in to track read/unread progress across computers."} ${syncChipHtml}</div>
+        ${caps.canMarkActivityRead ? `<button type="button" class="btn sm primary" data-mark-caught-up="1">✓ Mark Caught Up</button>` : ""}
       </div>`);
     } else if (filteredEvents.length === 0 && !view.actQ && (view.actStream === "external" || view.actStream === "all")) {
       banners.push(`<div class="act-banner caughtup" data-caught-up-card="1">
@@ -3555,7 +3729,7 @@ function renderActivityBriefing(actCtx){
     } else {
       banners.push(`<div class="act-banner info">
         <div><b>📬 Since Last Visit (${esc(formatCaughtUpTimestamp(wm.caughtUpAt))}):</b> <b>${wm.unreadCount}</b> unread update${wm.unreadCount === 1 ? "" : "s"} (${wm.unreadAdverseCount} critical/adverse)${view.actStream === "external" ? " · <i>External signals only (staff edits hidden)</i>" : ""}. ${syncChipHtml}</div>
-        ${wm.unreadCount > 0 ? `<button type="button" class="btn sm primary" data-mark-caught-up="1">✓ Mark Caught Up</button>` : ""}
+        ${caps.canMarkActivityRead && wm.unreadCount > 0 ? `<button type="button" class="btn sm primary" data-mark-caught-up="1">✓ Mark Caught Up</button>` : ""}
       </div>`);
     }
   }
@@ -3581,6 +3755,31 @@ function renderActivityBriefing(actCtx){
     const propGroups = groupActivityEventsByProperty(filteredEvents);
     sectionsHtml = propGroups.map(grp => {
       const unreadInGroup = grp.events.filter(ev => wm.unreadIds.has(String(ev.id || ""))).map(ev => String(ev.id || "")).filter(Boolean);
+      const grpWatch = grp.watchPropertyId
+        ? (WL.watchedProperties || []).find(w => w.id === grp.watchPropertyId && !isRemovedWatchlistTombstone(w)) || null
+        : null;
+      const firstSpatialEv =
+        grp.events.find(e => hasValidCoordPair(parseFiniteCoord(e.lat), parseFiniteCoord(e.lng))) ||
+        grp.events[0] ||
+        {};
+      const firstPlatJump = grp.events
+        .map(e => (e.appNo ? resolvePlatJumpTarget({ ck: e.cycleKey || "", appNo: e.appNo || "", occKey: e.occKey || "" }) : null))
+        .find(x => x?.item) || null;
+      const grpSpatial = resolveActivitySpatialInput(
+        { lat: firstSpatialEv.lat, lng: firstSpatialEv.lng, hcad: grp.hcad || firstSpatialEv.hcad || "" },
+        { matchedWatch: grpWatch, platItem: firstPlatJump?.item || null }
+      );
+      const grpThumbHtml = grpSpatial
+        ? renderCompactSpatialThumbnailHtml({
+            lat: grpSpatial.lat,
+            lng: grpSpatial.lng,
+            polygonRings: grpSpatial.polygonRings,
+            tone: grp.maxSeverity === "critical" ? "critical" : grp.maxSeverity === "warning" ? "watch" : "survey",
+            width: 58,
+            height: 44,
+            ariaLabel: `Location map for ${grp.label}`,
+          })
+        : "";
       const propChips = [
         grp.yearBuilt ? `<span class="chip ${Number(grp.yearBuilt) <= 1940 ? "critical" : ""}">Built ${esc(grp.yearBuilt)}</span>` : "",
         grp.hcad ? `<span class="chip">HCAD ${esc(grp.hcad)}</span>` : "",
@@ -3588,7 +3787,7 @@ function renderActivityBriefing(actCtx){
         `<span class="chip">${grp.events.length} signal${grp.events.length === 1 ? "" : "s"}</span>`,
       ].filter(Boolean).join("");
       const hdrActions = [
-        unreadInGroup.length > 0
+        caps.canMarkActivityRead && unreadInGroup.length > 0
           ? `<button type="button" class="assist-pill ok" data-mark-group-read="${esc(JSON.stringify(unreadInGroup))}" data-mark-group-label="${esc(grp.label)}" title="Mark ${unreadInGroup.length} unread signal${unreadInGroup.length === 1 ? "" : "s"} on this property as read">✓ Mark Read (${unreadInGroup.length})</button>`
           : "",
         grp.watchPropertyId
@@ -3600,13 +3799,16 @@ function renderActivityBriefing(actCtx){
       ].filter(Boolean).join("");
       return `<section class="act-prop-group ${esc(grp.maxSeverity)}" data-act-prop-group="${esc(grp.key)}">
         <div class="act-prop-hdr">
-          <div>
-            <div class="act-prop-title">${esc(grp.label)}</div>
-            <div class="act-prop-sub">${propChips}</div>
+          <div class="act-thumb-row" style="flex:1;min-width:220px">
+            ${grpThumbHtml ? `<div class="row-thumb-slot">${grpThumbHtml}</div>` : ""}
+            <div class="act-thumb-body">
+              <div class="act-prop-title">${esc(grp.label)}</div>
+              <div class="act-prop-sub">${propChips}</div>
+            </div>
           </div>
           ${hdrActions ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${hdrActions}</div>` : ""}
         </div>
-        ${grp.events.map(ev => renderSingleActivityCardHtml(ev, wm)).join("")}
+        ${grp.events.map(ev => renderSingleActivityCardHtml(ev, wm, { showThumb: false })).join("")}
       </section>`;
     }).join("");
   } else {
@@ -3809,10 +4011,50 @@ function chipsHtml(it, max){
   return fl.map(f => `<span class="chip ${FLAG_INFO[f]?.[2] || ""}">${esc(FLAG_INFO[f]?.[0] || f)}</span>`).join("");
 }
 
+function resolvePlatSpatialContext(it, r = null){
+  if (!it || typeof it !== "object") return null;
+  const pt = it.platTracker || null;
+  const at = it.atlas || {};
+  let lat = NaN;
+  let lng = NaN;
+  let polygonRings = Array.isArray(pt?.polygon) && pt.polygon.length ? pt.polygon : null;
+  if (Array.isArray(pt?.interiorPoint) && pt.interiorPoint.length >= 2) {
+    lng = parseFiniteCoord(pt.interiorPoint[0]);
+    lat = parseFiniteCoord(pt.interiorPoint[1]);
+  }
+  if (!hasValidCoordPair(lat, lng) && Array.isArray(pt?.centroid) && pt.centroid.length >= 2) {
+    lng = parseFiniteCoord(pt.centroid[0]);
+    lat = parseFiniteCoord(pt.centroid[1]);
+  }
+  if (!hasValidCoordPair(lat, lng)) {
+    lat = parseFiniteCoord(at.lat);
+    lng = parseFiniteCoord(at.lng);
+  }
+  if (!hasValidCoordPair(lat, lng) || !polygonRings) {
+    const loc = resolveLocalAtlasCoordsByHcads(resolveAgendaEffectiveHcads(it, r || {}));
+    if (loc) {
+      if (!hasValidCoordPair(lat, lng)) {
+        lat = loc.lat;
+        lng = loc.lng;
+      }
+      if (!polygonRings && loc.geometry) polygonRings = loc.geometry;
+    }
+  }
+  if (!hasValidCoordPair(lat, lng)) return null;
+  return {
+    lat,
+    lng,
+    polygonRings,
+    neighborhood: String(at.superNeighborhoodMatch || it.superN || "").trim(),
+    historicDistrict: String(it.hd || "").trim(),
+  };
+}
+
 function renderList(precomputedActCtx = null){
   const items = filtered();
   const pinnedActive = isOccKeyPinned(view.postActionPin, view.selected);
   if (!items.length) {
+    if (!pinnedActive) view.selected = null;
     $("#list").innerHTML = `<div class="list-empty">${
       view.group === "waiting"
         ? "No filings currently waiting for documents."
@@ -3875,7 +4117,8 @@ function renderList(precomputedActCtx = null){
       ? `<span class="unread-dot ${unreadInfo.hasCritical ? "crit" : ""}" data-unread-badge="agenda" title="New or updated since your last What's New watermark">● ${unreadInfo.count > 1 ? `${unreadInfo.count} New` : "New"}</span>`
       : "";
     const primaryAddr = r.address || at.primaryAddress || "";
-    const mainTitle = primaryAddr ? primaryAddr : (it.name || "(no name)");
+    const formattedRowAddr = formatPlatHeadlineAddress(primaryAddr).headline;
+    const mainTitle = formattedRowAddr || it.name || "(no name)";
     const subParts = primaryAddr
       ? [it.name, it.prevSub && it.prevSub !== it.name ? `Orig: ${it.prevSub}` : "", it.superN].filter(Boolean)
       : [it.prevSub, it.superN].filter(Boolean);
@@ -3887,18 +4130,35 @@ function renderList(precomputedActCtx = null){
     const attBadge = it._parcelAssessment && isConf
       ? renderAttentionBadgeHtml(it._parcelAssessment.attentionLevel, { compact: true })
       : "";
+    const rowSpatial = resolvePlatSpatialContext(it, r);
+    const rowThumbHtml = rowSpatial
+      ? renderCompactSpatialThumbnailHtml({
+          lat: rowSpatial.lat,
+          lng: rowSpatial.lng,
+          polygonRings: rowSpatial.polygonRings,
+          tone: t === "1" ? "critical" : t === "2" ? "watch" : "survey",
+          width: 56,
+          height: 42,
+          ariaLabel: `Location map for ${mainTitle}`,
+        })
+      : "";
 
     return `<button class="row" data-occ="${esc(it._occKey)}" data-app="${esc(it.app)}" data-confirmed="${isConf ? "1" : "0"}" aria-current="${it._occKey === view.selected}">
-      <div class="top">
-        <span class="nm">${esc(mainTitle)}</span>
-        ${unreadChip}
-        ${attBadge}
-        ${isConf && t ? `<span class="tierbadge t${esc(t)}">Tier ${esc(t)} ✓</span>` : ""}
-        <span class="app">${esc(appLabel)}</span>
+      <div class="row-with-thumb">
+        ${rowThumbHtml ? `<div class="row-thumb-slot">${rowThumbHtml}</div>` : ""}
+        <div class="row-body-slot">
+          <div class="top">
+            <span class="nm">${esc(mainTitle)}</span>
+            ${unreadChip}
+            ${attBadge}
+            ${isConf && t ? `<span class="tierbadge t${esc(t)}">Tier ${esc(t)} ✓</span>` : ""}
+            <span class="app">${esc(appLabel)}</span>
+          </div>
+          <div class="sub">${esc(subParts.join(" · ") || it.type || "")}</div>
+          ${it._c.group === "out" && it._c.reason ? `<div class="screen-reason"><b>Screened Out:</b> ${esc(it._c.reason)}</div>` : ""}
+          <div class="chips">${waitingChip}${pendingRecChip}${pcChip}${agendaStatusChip}${hearingChip}${confirmedChip}${matChangeChip}${gisChip}${yrBadge}${chipsHtml(it, 3)}</div>
+        </div>
       </div>
-      <div class="sub">${esc(subParts.join(" · ") || it.type || "")}</div>
-      ${it._c.group === "out" && it._c.reason ? `<div class="screen-reason"><b>Screened Out:</b> ${esc(it._c.reason)}</div>` : ""}
-      <div class="chips">${waitingChip}${pendingRecChip}${pcChip}${agendaStatusChip}${hearingChip}${confirmedChip}${matChangeChip}${gisChip}${yrBadge}${chipsHtml(it, 3)}</div>
     </button>`;
   }).join("");
 }
@@ -3994,22 +4254,6 @@ function renderPlatPolygonSvgPreview(it, r){
   const zoneBadgeParts = [cleanHd || superNb, councilStr].filter(Boolean);
   const dtCtx = computeHoustonDowntownContext(cLat, cLng);
 
-  requestAtlasLookupHydration();
-  const thumbHtml = renderSpatialContextThumbnailHtml({
-    lat: cLat,
-    lng: cLng,
-    polygonRings: pt.polygon,
-    neighborhood: superNb,
-    historicDistrict: cleanHd,
-    overlaysData: atlasLookupSnapshot?.overlays || null,
-    theme: "light",
-    tone: "survey",
-    width: 164,
-    height: 106,
-    ariaLabel: `Surveyed plat boundary and Houston 610 Loop locator for ${at.primaryAddress || it.name || it.app}`,
-  });
-  if (!thumbHtml) return "";
-
   const statusChips = [
     pt.appStatus ? `<span class="chip watch">GIS Status: ${esc(pt.appStatus)}</span>` : "",
     pt.recordationStatus ? `<span class="chip ok">Recordation: ${esc(pt.recordationStatus)}</span>` : "",
@@ -4030,16 +4274,13 @@ function renderPlatPolygonSvgPreview(it, r){
     : "";
   return `
     <div class="plat-gis-box" data-plattracker-gis-box="1">
-      <div class="plat-gis-svg-wrap">
-        ${thumbHtml}
-      </div>
       <div>
         <div style="font-size:13px;font-weight:700;color:var(--survey);margin-bottom:4px">
           📐 City of Houston PlatTracker GIS Surveyed Boundary (App #${esc(pt.appNo || it.app)})
         </div>
         <div class="chips" style="margin-bottom:5px">${statusChips}</div>
         ${metaParts ? `<div style="font-size:12.5px;color:#3C4750">${esc(metaParts)}</div>` : ""}
-        ${dtCtx ? `<div style="font-size:12px;color:#475569;margin-top:3px"><b>Where:</b> ${esc(dtCtx.summaryText)} · <span style="color:#64748b">Hover or tap corner 610 Loop map to zoom out</span></div>` : ""}
+        ${dtCtx ? `<div style="font-size:12px;color:#475569;margin-top:3px"><b>Where:</b> ${esc(dtCtx.summaryText)}</div>` : ""}
         ${mapUrl ? `<div style="margin-top:6px"><a class="assist-pill" href="${esc(mapUrl)}" target="_blank" rel="noopener">🗺️ Inspect Plat Boundary Polygon on Atlas Map ↗</a></div>` : ""}
       </div>
     </div>
@@ -4078,8 +4319,9 @@ function renderDetail(){
 
   const linkedWatch = findLinkedWatchProp(it, r);
   const activeRole = getActiveMonitoringRole();
-  const isStaff = activeRole === "staff";
-  const isSignedIn = Boolean(getStaffSession());
+  const caps = deriveMonitoringUiCapabilities(getStaffSession());
+  const isStaff = caps.isStaff;
+  const isSignedIn = caps.isSignedIn;
   const roAttr = isSignedIn ? "" : " disabled";
   const parcelAssessment = resolveMonitoringAssessment({
     platItem: it,
@@ -4154,9 +4396,9 @@ function renderDetail(){
         <b>${it._c.overriddenFromOut ? "✓ Pass 1 Screen-Out Overridden (Moved to Needs Screening)" : "Pass 1 Automated Screen-Out:"}</b>
         ${esc(it._c.originalReason || it._c.reason || "No preservation risk flags triggered.")}
       </div>
-      <button type="button" class="btn sm ${it._c.overriddenFromOut ? "" : "primary"}" id="overrideScreenOutBtn"${roAttr}>
+      ${caps.canMutateWorkspace ? `<button type="button" class="btn sm ${it._c.overriddenFromOut ? "" : "primary"}" id="overrideScreenOutBtn"${roAttr}>
         ${it._c.overriddenFromOut ? "Restore Pass 1 Screen-Out" : "Override Screen-Out -> Move to Needs Screening"}
-      </button>
+      </button>` : ""}
     </div>
   ` : "";
 
@@ -4321,15 +4563,59 @@ function renderDetail(){
     yearBuilt: correctionsDefaultYear,
     designationNote: parcelAssessment.parcel.designation_note || "",
   };
+  const rawHeadlineInput = r.address || at.primaryAddress || "";
+  const headlineMeta = formatPlatHeadlineAddress(rawHeadlineInput);
+  const detailHeadlineText = headlineMeta.headline || it.name;
+  const detailSpatial = resolvePlatSpatialContext(it, r);
+  const detailDtCtx = detailSpatial ? computeHoustonDowntownContext(detailSpatial.lat, detailSpatial.lng) : null;
+  const detailSpatialThumbHtml = detailSpatial
+    ? renderSpatialContextThumbnailHtml({
+        lat: detailSpatial.lat,
+        lng: detailSpatial.lng,
+        polygonRings: detailSpatial.polygonRings,
+        neighborhood: detailSpatial.neighborhood,
+        historicDistrict: detailSpatial.historicDistrict,
+        overlaysData: atlasLookupSnapshot?.overlays || null,
+        theme: "light",
+        tone: "survey",
+        width: 156,
+        height: 98,
+        ariaLabel: `Block street map and Houston 610 Loop locator for ${detailHeadlineText}`,
+      })
+    : "";
+  const allAddressesDrawerHtml = headlineMeta.overflowCount > 0
+    ? `<details class="p0-address-list-drawer" data-drawer-key="all-addresses" data-all-addresses-count="${headlineMeta.totalCount}">
+        <summary>
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            <span class="drawer-chev" aria-hidden="true">&#9656;</span>
+            <span>All ${headlineMeta.totalCount} Parcel Addresses on This Filing</span>
+          </span>
+          <span class="drawer-toggle-pill"><span class="toggle-when-closed">Show list</span><span class="toggle-when-open">Hide</span></span>
+        </summary>
+        <ul class="p0-address-list-items">
+          ${headlineMeta.allAddresses.map(a => `<li>${esc(a)}</li>`).join("")}
+        </ul>
+      </details>`
+    : "";
+  const screenerSubState = activeRole === "screener"
+    ? resolveScreenerSubmissionStateForItem(it, parcelAssessment, r)
+    : null;
+
   setDetailRenderedHtml(`
-    <h2>${esc(r.address || at.primaryAddress || it.name)}</h2>
-    <div class="meta" style="margin-bottom:8px">
-      ${(r.address || at.primaryAddress) ? `<b>Plat / Project:</b> ${esc(it.name)} · ` : ""}
-      <b>${esc(it.app)}</b>${it.linkedAppNo && it.linkedAppNo !== it.app ? ` · <b>Submittal #${esc(it.linkedAppNo)}</b>` : ""} · <b>PC: ${esc(pcLong)}</b>
-      ${hearingLong ? ` · <b style="color:var(--survey)">Hearing: ${esc(hearingLong)}</b>` : ""}
-      ${it.agendaItemNo ? " · Item #" + esc(it.agendaItemNo) : ""} · ${esc(it.type)}${it.special ? " · " + esc(it.special) : ""}${it.deferral ? " · " + esc(it.deferral) : ""}
+    <div class="p0-detail-head-row">
+      ${detailSpatialThumbHtml ? `<div data-plat-detail-spatial-thumb="1" style="flex:0 0 auto">${detailSpatialThumbHtml}</div>` : ""}
+      <div class="p0-detail-head-main">
+        <h2>${esc(detailHeadlineText)}</h2>
+        <div class="meta" style="margin-bottom:6px">
+          ${(r.address || at.primaryAddress) ? `<b>Plat / Project:</b> ${esc(it.name)} · ` : ""}
+          <b>${esc(it.app)}</b>${it.linkedAppNo && it.linkedAppNo !== it.app ? ` · <b>Submittal #${esc(it.linkedAppNo)}</b>` : ""} · <b>PC: ${esc(pcLong)}</b>
+          ${hearingLong ? ` · <b style="color:var(--survey)">Hearing: ${esc(hearingLong)}</b>` : ""}
+          ${it.agendaItemNo ? " · Item #" + esc(it.agendaItemNo) : ""} · ${esc(it.type)}${it.special ? " · " + esc(it.special) : ""}${it.deferral ? " · " + esc(it.deferral) : ""}
+        </div>
+        ${(detailSpatial?.historicDistrict || detailSpatial?.neighborhood || detailDtCtx) ? `<div style="font-size:12px;color:#475569;margin-bottom:6px">📍 ${esc([detailSpatial?.historicDistrict, detailSpatial?.neighborhood, detailDtCtx?.summaryText].filter(Boolean).join(" · "))}</div>` : ""}
+        ${headerChips.length ? `<div class="p0-header-chips">${headerChips.join("")}</div>` : ""}
+      </div>
     </div>
-    ${headerChips.length ? `<div class="p0-header-chips">${headerChips.join("")}</div>` : ""}
     ${screenOutBanner}
 
     ${renderParcelSignificanceCardHtml({
@@ -4347,6 +4633,7 @@ function renderDetail(){
         hasNextUnscreened: Boolean(nextUnscreenedOcc),
         unscreenedSuggestion,
         isSavedSyncedText: savedSyncedText,
+        screenerSubmissionState: screenerSubState,
       },
     })}
 
@@ -4354,13 +4641,15 @@ function renderDetail(){
       <details class="p0-evidence-drawer" data-drawer-key="evidence">
         <summary>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="drawer-chev" aria-hidden="true">&#9656;</span>
             <b>Evidence</b>
             <span style="font-size:12px;color:var(--muted);font-weight:400">${esc(evidenceSummaryParts.join(" · ") || "Map, PDFs, parcel facts & prior cycles")}</span>
           </div>
-          <span style="font-size:12px;color:var(--survey);font-weight:600">Inspect links &amp; facts</span>
+          <span class="drawer-toggle-pill"><span class="toggle-when-closed">Inspect links &amp; facts</span><span class="toggle-when-open">Hide</span></span>
         </summary>
         <div class="p0-evidence-body">
           ${renderPlatPolygonSvgPreview(it, r)}
+          ${allAddressesDrawerHtml}
           <div class="links" style="margin:8px 0 10px">
             ${atlasMapLink(it, r)}
             ${/^https?:/i.test(it.pdf)
@@ -4417,8 +4706,8 @@ function renderDetail(){
       correctionsDraft: getAgendaCardDraft(it._occKey).corrections || null,
       parcelBreakdownHtml,
       capabilities: {
-        canEditParcelCorrections: isSignedIn,
-        canPublishApprovedEdits: isStaff && Boolean(conflictReport.canWritebackToAtlas),
+        canEditParcelCorrections: caps.canEditParcelCorrections,
+        canPublishApprovedEdits: caps.isStaff && Boolean(conflictReport.canWritebackToAtlas),
       },
     })}
 
@@ -5154,21 +5443,39 @@ function renderWatchlistSidebar(precomputedActCtx = null){
     const unreadChip = unreadInfo
       ? `<span class="unread-dot ${unreadInfo.hasCritical ? "crit" : ""}" data-unread-badge="watchlist" title="${unreadInfo.count} unread check/dossier update(s) since last visit">● ${unreadInfo.count} Updated</span>`
       : "";
+    const wlRowLoc = resolveLocalAtlasCoordsByHcads(p.hcadAccount || "");
+    const wlRowCoord = pickFirstValidCoordPair(p, wlRowLoc);
+    const wlRowThumbHtml = wlRowCoord
+      ? renderCompactSpatialThumbnailHtml({
+          lat: wlRowCoord.lat,
+          lng: wlRowCoord.lng,
+          polygonRings: wlRowLoc?.geometry || null,
+          tone: isLost ? "demolished" : t === "1" ? "critical" : "watch",
+          width: 56,
+          height: 42,
+          ariaLabel: `Location map for ${primaryTitle}`,
+        })
+      : "";
 
     return `<button class="row ${isArchived ? "archived-row" : ""}" data-watch-id="${esc(p.id)}" aria-current="${p.id === view.selectedWatchId}">
-      <div class="top">
-        <span class="nm">${esc(primaryTitle)}</span>
-        ${unreadChip}
-        <span class="tierbadge t${esc(t)}">Tier ${esc(t)}</span>
-      </div>
-      <div class="sub">${esc(subtitleParts.join(" · ") || (p.hcadAccount ? "HCAD " + p.hcadAccount : ""))}</div>
-      <div class="chips">
-        ${statusLabel ? `<span class="chip ${statusChipCls}" ${isLost ? 'style="background:#27272A;color:#F4F4F5;border-color:#52525B;"' : ""}>${esc(statusLabel)}</span>` : ""}
-        ${showLikelyDemoBadge ? `<span class="chip critical" title="${esc(p.likelyDemolishedReason || likelyDemoEval.reason || "Demolition window elapsed")} ">⚠ Confirm Demo Status</span>` : ""}
-        ${pcShort ? `<span class="chip hearing" title="Planning Commission Meeting Date">PC ${esc(pcShort)}</span>` : ""}
-        ${hearingShort && hearingShort !== pcShort ? `<span class="chip hearing" title="Scheduled Public Hearing Date">Hearing ${esc(hearingShort)}</span>` : ""}
-        ${p.secondaryAddresses && p.secondaryAddresses.length ? `<span class="chip">Perimeter: ${esc(p.secondaryAddresses[0])}</span>` : ""}
-        ${checksCount ? `<span class="chip watch">${checksCount} checks</span>` : ""}
+      <div class="row-with-thumb">
+        ${wlRowThumbHtml ? `<div class="row-thumb-slot">${wlRowThumbHtml}</div>` : ""}
+        <div class="row-body-slot">
+          <div class="top">
+            <span class="nm">${esc(primaryTitle)}</span>
+            ${unreadChip}
+            <span class="tierbadge t${esc(t)}">Tier ${esc(t)}</span>
+          </div>
+          <div class="sub">${esc(subtitleParts.join(" · ") || (p.hcadAccount ? "HCAD " + p.hcadAccount : ""))}</div>
+          <div class="chips">
+            ${statusLabel ? `<span class="chip ${statusChipCls}" ${isLost ? 'style="background:#27272A;color:#F4F4F5;border-color:#52525B;"' : ""}>${esc(statusLabel)}</span>` : ""}
+            ${showLikelyDemoBadge ? `<span class="chip critical" title="${esc(p.likelyDemolishedReason || likelyDemoEval.reason || "Demolition window elapsed")} ">⚠ Confirm Demo Status</span>` : ""}
+            ${pcShort ? `<span class="chip hearing" title="Planning Commission Meeting Date">PC ${esc(pcShort)}</span>` : ""}
+            ${hearingShort && hearingShort !== pcShort ? `<span class="chip hearing" title="Scheduled Public Hearing Date">Hearing ${esc(hearingShort)}</span>` : ""}
+            ${p.secondaryAddresses && p.secondaryAddresses.length ? `<span class="chip">Perimeter: ${esc(p.secondaryAddresses[0])}</span>` : ""}
+            ${checksCount ? `<span class="chip watch">${checksCount} checks</span>` : ""}
+          </div>
+        </div>
       </div>
     </button>`;
   }).join("");
@@ -6055,6 +6362,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
   const pct = Math.round(((cnt("Complete") + cnt("Flagged")) / activeDenom) * 100);
   const kd = p.keyDates || {};
   const staffSess = getStaffSession();
+  const caps = deriveMonitoringUiCapabilities(staffSess);
   const ctx = extractWatchPropertySearchContext(p);
   const isEditing = view.editingWatchId === p.id;
   const primaryHeading = p.address || p.propertyName;
@@ -6116,20 +6424,24 @@ function renderWatchlistDetail(precomputedActCtx = null){
     );
     if (matchedAl) wlPolyRings = [matchedAl.footprint_ring];
   }
-  if (!wlPolyRings.length && wlPaddedHcad) {
-    const ovEntry = getEffectiveCuratedOverrides()[wlPaddedHcad];
+  const wlLocCoords = resolveLocalAtlasCoordsByHcads(p.hcadAccount || wlPaddedHcad || "");
+  if (!wlPolyRings.length && (wlPaddedHcad || wlLocCoords)) {
+    const ovEntry = wlPaddedHcad ? getEffectiveCuratedOverrides()[wlPaddedHcad] : null;
     const fallbackGeom =
       ovEntry?.geometry ||
       ovEntry?._pre_suppress_geometry ||
-      atlasLookupSnapshot?.localHcadMap?.get(wlPaddedHcad)?.geometry ||
+      wlLocCoords?.geometry ||
       null;
     if (fallbackGeom) wlPolyRings = fallbackGeom;
   }
-  const wlDtCtx = computeHoustonDowntownContext(p.lat, p.lng);
-  const wlThumbHtml = (Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lng)))
+  const wlThumbCoord = pickFirstValidCoordPair(p, wlLocCoords);
+  const wlDtCtx = wlThumbCoord
+    ? computeHoustonDowntownContext(wlThumbCoord.lat, wlThumbCoord.lng)
+    : null;
+  const wlThumbHtml = wlThumbCoord
     ? renderSpatialContextThumbnailHtml({
-        lat: Number(p.lat),
-        lng: Number(p.lng),
+        lat: wlThumbCoord.lat,
+        lng: wlThumbCoord.lng,
         polygonRings: wlPolyRings,
         neighborhood: p.neighborhood || "",
         historicDistrict: p.historicDistrict || "",
@@ -6167,16 +6479,16 @@ function renderWatchlistDetail(precomputedActCtx = null){
         </div>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-        <button type="button" class="btn sm primary" id="wlHeaderPhotoBtn" title="Upload a photo file or link a Street View / Google Drive image for this property">📷 Set / Upload Photo</button>
+        ${caps.canManageWatchlist ? `<button type="button" class="btn sm primary" id="wlHeaderPhotoBtn" title="Upload a photo file or link a Street View / Google Drive image for this property">📷 Set / Upload Photo</button>` : ""}
         <a href="${esc(streetViewHref)}" target="_blank" rel="noopener" class="btn sm" style="text-decoration:none" title="Open 360-degree Google Street View for this property">🚶 Street View ↗</a>
-        <div style="display:inline-flex;gap:3px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:#fff" role="group" aria-label="Change Tier and sync with Biweekly Monitor">
+        ${caps.canManageWatchlist ? `<div style="display:inline-flex;gap:3px;align-items:center;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:#fff" role="group" aria-label="Change Tier and sync with Biweekly Monitor">
           <span style="font-size:11.5px;color:var(--muted);margin-right:2px">Tier:</span>
           ${[["1", "T1"], ["2", "T2"], ["3", "T3"], ["4", "T4 (Archive)"]].map(([tv, lbl]) =>
             `<button type="button" class="btn sm ${curTier === tv ? "primary" : ""}" data-wl-inline-tier="${tv}" style="padding:3px 8px;font-size:11.5px" title="Set to Tier ${tv} and auto-sync matching Biweekly Plat Monitor items">${lbl}</button>`
           ).join("")}
-        </div>
-        ${!isLost ? `<button type="button" class="btn sm" id="confirmWatchlistDemolishedBtn" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF" title="Confirm physical demolition and graduate this property to Lost Houston">⚫ Mark Demolished / Graduate to Lost Houston</button>` : ""}
-        <button type="button" class="btn sm" id="removeFromWatchlistBtn" style="color:var(--t1);border-color:#E5B4B0" title="Remove or archive this property from the Watchlist">🗑 Remove from Watchlist</button>
+        </div>` : ""}
+        ${caps.canManageWatchlist && !isLost ? `<button type="button" class="btn sm" id="confirmWatchlistDemolishedBtn" style="color:#4C1D95;border-color:#C4B5FD;background:#F5F3FF" title="Confirm physical demolition and graduate this property to Lost Houston">⚫ Mark Demolished / Graduate to Lost Houston</button>` : ""}
+        ${caps.canManageWatchlist ? `<button type="button" class="btn sm" id="removeFromWatchlistBtn" style="color:var(--t1);border-color:#E5B4B0" title="Remove or archive this property from the Watchlist">🗑 Remove from Watchlist</button>` : ""}
         ${p.appNo && S ? `<button type="button" class="btn sm" id="jumpBackToPlatItemBtn" data-app="${esc(p.appNo)}" data-cycle="${esc(p.sourceCycleKey || S.cycleKey)}">← View Plat Item (${esc(p.appNo)})</button>` : ""}
       </div>
     </div>
@@ -6198,7 +6510,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
           ${p.demolishedDate ? `Demolition / loss date: <b>${esc(p.demolishedDate)}</b>. ` : ""}This property's Watchlist status is set to <b>Lost</b> based on demolition permit or plat records, and daily 8-agency sweeps are paused. Click <b>Graduate to Lost Houston Catalog</b> if you want to publish a curated Lost Houston map entry.
         </div>
       </div>
-      <button type="button" class="btn sm primary" data-trigger-confirm-demolished="1" style="background:#7C3AED;border-color:#A78BFA;color:#fff;white-space:nowrap">🏛️ Graduate to Lost Houston Catalog</button>
+      ${caps.canManageWatchlist ? `<button type="button" class="btn sm primary" data-trigger-confirm-demolished="1" style="background:#7C3AED;border-color:#A78BFA;color:#fff;white-space:nowrap">🏛️ Graduate to Lost Houston Catalog</button>` : ""}
     </div>` : showLikelyDemoBanner ? `
     <div style="margin:8px 0 12px;padding:12px 14px;border-radius:6px;background:#FEF2F2;color:#7F1D1D;border:1px solid #FCA5A5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div style="flex:1;min-width:260px">
@@ -6207,7 +6519,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
           Automated multi-agency checks indicate physical demolition may be underway or complete: <b>${esc(likelyDemoReasonText)}</b>. Because HCAD tax rolls and satellite tiles lag by months, confirm on-site status and graduate this structure to <b>Lost Houston</b> if demolished.
         </div>
       </div>
-      <button type="button" class="btn sm primary" data-trigger-confirm-demolished="1" style="background:#991B1B;border-color:#7F1D1D;color:#fff;white-space:nowrap">⚫ Confirm Demolished &amp; Graduate to Lost Houston</button>
+      ${caps.canManageWatchlist ? `<button type="button" class="btn sm primary" data-trigger-confirm-demolished="1" style="background:#991B1B;border-color:#7F1D1D;color:#fff;white-space:nowrap">⚫ Confirm Demolished &amp; Graduate to Lost Houston</button>` : ""}
     </div>` : ""}
 
     <div class="links">
@@ -6292,10 +6604,10 @@ function renderWatchlistDetail(precomputedActCtx = null){
         <span>Property Information &amp; Key Dates</span>
         <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <span class="chip ${cnt("Flagged") ? "critical" : "ok"}">${pct}% Checklist Complete / Flagged</span>
-          <button type="button" class="btn sm ${isEditing ? "" : "primary"}" id="toggleEditWatchPropBtn">${isEditing ? "Close Editor" : "✏️ Edit Property Details"}</button>
+          ${caps.canMutateWorkspace ? `<button type="button" class="btn sm ${isEditing ? "" : "primary"}" id="toggleEditWatchPropBtn">${isEditing ? "Close Editor" : "✏️ Edit Property Details"}</button>` : ""}
         </span>
       </h3>
-      ${isEditing ? buildWatchPropEditFormHtml(p) : ""}
+      ${caps.canMutateWorkspace && isEditing ? buildWatchPropEditFormHtml(p) : ""}
 
       <div id="watchlistPhotoCard" style="margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
@@ -6305,14 +6617,14 @@ function renderWatchlistDetail(precomputedActCtx = null){
           </div>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
             <a class="assist-pill" href="${esc(streetViewHref)}" target="_blank" rel="noopener">🚶 Open 360° Google Street View ↗</a>
-            <button type="button" class="btn sm primary" id="wlPhotoUploadTriggerBtn">📷 Set / Upload Photo File</button>
+            ${caps.canManageWatchlist ? `<button type="button" class="btn sm primary" id="wlPhotoUploadTriggerBtn">📷 Set / Upload Photo File</button>
             <input type="file" id="wlPhotoFileInput" accept="image/*" class="hidden">
-            ${customPhotoSrc ? `<button type="button" class="btn sm" id="wlPhotoClearBtn" style="color:var(--t1)">Remove Custom Photo</button>` : ""}
+            ${customPhotoSrc ? `<button type="button" class="btn sm" id="wlPhotoClearBtn" style="color:var(--t1)">Remove Custom Photo</button>` : ""}` : ""}
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:${displayPhotoSrc ? "minmax(230px, 310px) 1fr" : "1fr"};gap:12px;align-items:start">
+        <div style="display:grid;grid-template-columns:${displayPhotoSrc && caps.canManageWatchlist ? "minmax(230px, 310px) 1fr" : "1fr"};gap:12px;align-items:start">
           ${displayPhotoSrc ? `
-            <div style="border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff">
+            <div style="border:1px solid var(--line);border-radius:5px;overflow:hidden;background:#fff;max-width:340px">
               <a href="${esc(customPhotoSrc || curatedPhoto?.fullUrl || streetViewHref)}" target="_blank" rel="noopener" title="Click to open full view or 360° Google Street View">
                 <img src="${esc(displayPhotoSrc)}" alt="${esc(primaryHeading)}" style="display:block;width:100%;max-height:195px;object-fit:cover">
               </a>
@@ -6322,10 +6634,10 @@ function renderWatchlistDetail(precomputedActCtx = null){
             </div>
           ` : `
             <div style="padding:10px 12px;border:1px dashed var(--line);border-radius:5px;background:#fff;font-size:12.5px;color:var(--muted)">
-              No custom photo uploaded yet. Click <b>📷 Set / Upload Photo File</b> to attach a field or Street View screenshot from your computer, paste a direct image or Google Drive photo URL below, or click <b>Open 360° Google Street View ↗</b>.
+              No custom photo recorded yet.${caps.canManageWatchlist ? " Click <b>📷 Set / Upload Photo File</b> to attach a field or Street View screenshot from your computer, paste a direct image or Google Drive photo URL below, or click <b>Open 360° Google Street View ↗</b>." : " Use <b>Open 360° Google Street View ↗</b> above to inspect the street view."}
             </div>
           `}
-          <div style="display:grid;gap:6px">
+          ${caps.canManageWatchlist ? `<div style="display:grid;gap:6px">
             <div style="font-size:12px;color:var(--muted);line-height:1.45">
               Upload a field photo or Street View screenshot from your computer (click <b>📷 Set / Upload Photo File</b>; auto-compressed &amp; synced to the Google Sheet) or paste an image / Google Drive photo share link below:
             </div>
@@ -6334,7 +6646,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
               <input id="wlPhotoCaptionInput" type="text" value="${esc(p.photoCaption || "")}" placeholder="Caption / credit (e.g. Street View Nov 2026)" style="width:220px;padding:5px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;background:#fff">
               <button type="button" class="btn sm" id="wlPhotoSaveBtn">Save Photo Info</button>
             </div>
-          </div>
+          </div>` : ""}
         </div>
       </div>
 
@@ -6371,19 +6683,22 @@ function renderWatchlistDetail(precomputedActCtx = null){
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
           ${driveLinks.length
-            ? driveLinks.map((dl, idx) => `<span class="doc-pill"><a href="${esc(dl.url)}" target="_blank" rel="noopener" title="${esc(dl.url)}">📄 ${esc(dl.label)} ↗</a><button type="button" data-rm-doc-idx="${idx}" title="Remove link" aria-label="Remove ${esc(dl.label)}">×</button></span>`).join("")
+            ? driveLinks.map((dl, idx) => `<span class="doc-pill"><a href="${esc(dl.url)}" target="_blank" rel="noopener" title="${esc(dl.url)}">📄 ${esc(dl.label)} ↗</a>${caps.canMutateWorkspace ? `<button type="button" data-rm-doc-idx="${idx}" title="Remove link" aria-label="Remove ${esc(dl.label)}">×</button>` : ""}</span>`).join("")
             : `<span style="font-size:12px;color:var(--muted)">No property-level Drive folders or PDFs linked yet.</span>`}
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        ${caps.canMutateWorkspace ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <input id="newDocLabel" type="text" placeholder="Label (e.g. Google Drive Folder, Deed PDF)" style="padding:5px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;width:235px;background:#fff">
           <input id="newDocUrl" type="url" placeholder="Paste Google Drive or document URL (http/https)" style="flex:1;min-width:220px;padding:5px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;background:#fff">
           <button type="button" class="btn sm" id="addPropDocLinkBtn">+ Attach Link</button>
-        </div>
+        </div>` : ""}
       </div>
 
       <div style="margin-top:12px">
-        <label for="wlNotesInput" style="font-size:12.5px;font-weight:600;display:block;margin-bottom:4px">Executive Summary &amp; Advocacy Notes</label>
-        <textarea id="wlNotesInput" style="width:100%;min-height:68px;border:1px solid var(--line);border-radius:4px;padding:8px;font-size:13.5px">${esc(p.notes || "")}</textarea>
+        ${caps.canMutateWorkspace
+          ? `<label for="wlNotesInput" style="font-size:12.5px;font-weight:600;display:block;margin-bottom:4px">Executive Summary &amp; Advocacy Notes</label>
+        <textarea id="wlNotesInput" style="width:100%;min-height:68px;border:1px solid var(--line);border-radius:4px;padding:8px;font-size:13.5px">${esc(p.notes || "")}</textarea>`
+          : `<div style="font-size:12.5px;font-weight:600;margin-bottom:4px">Executive Summary &amp; Advocacy Notes</div>
+        <div style="border:1px solid var(--line-soft);border-radius:4px;padding:8px 10px;font-size:13px;background:#F8FAFC;color:${p.notes ? "var(--ink)" : "var(--muted)"};white-space:pre-wrap">${esc(p.notes || "No public summary recorded.")}</div>`}
       </div>
 
       <div id="watchlistHistoryCard" style="margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)">
@@ -6392,25 +6707,28 @@ function renderWatchlistDetail(precomputedActCtx = null){
           ${historyFolderClean ? `<a class="assist-pill" href="${esc(historyFolderClean.url)}" target="_blank" rel="noopener">📂 Open Archival Research Folder (Drive / Dropbox) ↗</a>` : ""}
         </div>
         <div style="margin-bottom:8px">
-          <label for="wlHistoryInput" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Architectural &amp; Historical Background (Original Architect, Early Occupants, Significance, Historic Events)</label>
-          <textarea id="wlHistoryInput" placeholder="Record building history, architect/builder notes, city directory occupants, Sanborn map footprints, and historical significance..." style="width:100%;min-height:74px;border:1px solid var(--line);border-radius:4px;padding:8px;font-size:13.5px;background:#fff">${esc(p.buildingHistory || "")}</textarea>
+          ${caps.canMutateWorkspace
+            ? `<label for="wlHistoryInput" style="font-size:12px;font-weight:600;display:block;margin-bottom:4px">Architectural &amp; Historical Background (Original Architect, Early Occupants, Significance, Historic Events)</label>
+          <textarea id="wlHistoryInput" placeholder="Record building history, architect/builder notes, city directory occupants, Sanborn map footprints, and historical significance..." style="width:100%;min-height:74px;border:1px solid var(--line);border-radius:4px;padding:8px;font-size:13.5px;background:#fff">${esc(p.buildingHistory || "")}</textarea>`
+            : `<div style="font-size:12px;font-weight:600;margin-bottom:4px">Architectural &amp; Historical Background</div>
+          <div style="border:1px solid var(--line-soft);border-radius:4px;padding:8px 10px;font-size:13px;background:#fff;color:${p.buildingHistory ? "var(--ink)" : "var(--muted)"};white-space:pre-wrap">${esc(p.buildingHistory || "No historical background recorded yet.")}</div>`}
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+        ${caps.canMutateWorkspace ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
           <label for="wlHistoryFolderInput" style="font-size:12px;font-weight:600;white-space:nowrap">📂 Shared Research Folder (Dropbox or Google Drive):</label>
           <input id="wlHistoryFolderInput" type="url" value="${esc(p.historyFolderUrl || "")}" placeholder="Paste Dropbox or Google Drive folder link with news clippings / Sanborn maps (http/https)" style="flex:1;min-width:230px;padding:5px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;background:#fff">
           <button type="button" class="btn sm" id="wlHistoryFolderSaveBtn">Save Folder Link</button>
-        </div>
+        </div>` : ""}
         <div style="margin-bottom:6px;font-size:12px;font-weight:600">📰 Individual Historical Clippings, Sanborn Maps &amp; Archival Files (${historyLinks.length})</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">
           ${historyLinks.length
-            ? historyLinks.map((hl, idx) => `<span class="doc-pill"><a href="${esc(hl.url)}" target="_blank" rel="noopener" title="${esc(hl.url)}">📜 ${esc(hl.label)} ↗</a><button type="button" data-rm-hist-idx="${idx}" title="Remove historical link" aria-label="Remove ${esc(hl.label)}">×</button></span>`).join("")
+            ? historyLinks.map((hl, idx) => `<span class="doc-pill"><a href="${esc(hl.url)}" target="_blank" rel="noopener" title="${esc(hl.url)}">📜 ${esc(hl.label)} ↗</a>${caps.canMutateWorkspace ? `<button type="button" data-rm-hist-idx="${idx}" title="Remove historical link" aria-label="Remove ${esc(hl.label)}">×</button>` : ""}</span>`).join("")
             : `<span style="font-size:12px;color:var(--muted)">No individual news clippings or Sanborn map links attached yet.</span>`}
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        ${caps.canMutateWorkspace ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
           <input id="newHistLabel" type="text" placeholder="Clipping / Map Label (e.g. 1924 Sanborn Sheet 312, Chronicle 1952)" style="padding:5px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;width:270px;background:#fff">
           <input id="newHistUrl" type="url" placeholder="Paste Drive, Dropbox, Portal to Texas History, or archive URL (http/https)" style="flex:1;min-width:220px;padding:5px 8px;font-size:12.5px;border:1px solid var(--line);border-radius:4px;background:#fff">
           <button type="button" class="btn sm" id="addHistLinkBtn">+ Attach History Link</button>
-        </div>
+        </div>` : ""}
       </div>
 
       <div class="wl-progress">
@@ -6434,13 +6752,13 @@ function renderWatchlistDetail(precomputedActCtx = null){
             <h4><span>${esc(cat.label)}</span><span class="chip">${items.length}</span></h4>
             <div class="snowball-chips">
               ${items.length
-                ? items.map(val => `<span class="snowball-chip"><span class="cp" style="cursor:default">${esc(val)}</span><button type="button" class="rm" data-rm-term-cat="${esc(cat.key)}" data-rm-term-val="${esc(val)}" title="Remove search term" aria-label="Remove ${esc(val)}">×</button></span>`).join("")
+                ? items.map(val => `<span class="snowball-chip"><span class="cp" style="cursor:default">${esc(val)}</span>${caps.canMutateWorkspace ? `<button type="button" class="rm" data-rm-term-cat="${esc(cat.key)}" data-rm-term-val="${esc(val)}" title="Remove search term" aria-label="Remove ${esc(val)}">×</button>` : ""}</span>`).join("")
                 : `<span style="font-size:11.5px;color:var(--muted)">None added yet</span>`}
             </div>
-            <div class="snowball-add">
+            ${caps.canMutateWorkspace ? `<div class="snowball-add">
               <input id="snowIn-${esc(cat.key)}" type="text" placeholder="${esc(cat.placeholder)}" data-snow-input="${esc(cat.key)}">
               <button type="button" class="btn sm" data-add-term-cat="${esc(cat.key)}">+ Add</button>
-            </div>
+            </div>` : ""}
           </div>`;
         }).join("")}
       </div>
@@ -6490,26 +6808,29 @@ function renderWatchlistDetail(precomputedActCtx = null){
                   ${renderPortalPillsHtml(p, row)}
                 </td>
                 <td>
-                  <select class="status-sel ${esc(stClass)}" data-wl-row-id="${esc(rowId)}" aria-label="Status for ${esc(row.activity)}">
+                  ${caps.canMutateWorkspace
+                    ? `<select class="status-sel ${esc(stClass)}" data-wl-row-id="${esc(rowId)}" aria-label="Status for ${esc(row.activity)}">
                     ${["To Do", "In Progress", "Flagged", "Complete", "N/A"].map(opt => `<option value="${opt}" ${row.status === opt ? "selected" : ""}>${opt}</option>`).join("")}
-                  </select>
+                  </select>`
+                    : `<span class="chip ${row.status === "Flagged" ? "critical" : row.status === "Complete" ? "ok" : ""}">${esc(row.status || "To Do")}</span>`}
                   <div style="font-size:11px;color:var(--muted);margin-top:4px">Last: ${esc(row.lastChecked || (row.lastAutoSweepAt ? "Sweep " + row.lastAutoSweepAt.slice(0, 10) : "Not yet"))}</div>
-                  <button type="button" class="assist-pill stamp" data-quick-check-id="${esc(rowId)}" style="margin-top:5px" title="Log dated check ('No new filings') and move To Do -> In Progress">✓ Mark Checked</button>
+                  ${caps.canMutateWorkspace ? `<button type="button" class="assist-pill stamp" data-quick-check-id="${esc(rowId)}" style="margin-top:5px" title="Log dated check ('No new filings') and move To Do -> In Progress">✓ Mark Checked</button>` : ""}
                 </td>
                 <td>
                   ${(row.checks && row.checks.length)
                     ? `<ul class="chk-list">${row.checks.map((c, cIdx) => {
                         const plainNote = explainWatchlistCheckText(c.result, rowId);
                         const isEditingThisEntry = Boolean(
+                          caps.canMutateWorkspace &&
                           view.editingCheckTarget &&
                           view.editingCheckTarget.propId === p.id &&
                           view.editingCheckTarget.rowId === rowId &&
                           view.editingCheckTarget.checkIdx === cIdx
                         );
-                        return `<li style="${isEditingThisEntry ? "background:#EEF6FF;border-radius:4px;padding:3px 6px;" : ""}"><b>${esc(c.date)}:</b> ${esc(c.result)}${renderCheckLinksHtml(c.links)} <button type="button" class="assist-pill" data-edit-chk-row="${esc(rowId)}" data-edit-chk-idx="${cIdx}" style="padding:0 6px;font-size:11px;color:var(--survey);border-color:#B8D0E8;background:#F2F7FC;margin-left:4px" title="Edit this logged check entry's date, note, or link">✎ Edit</button> <button type="button" class="assist-pill" data-del-chk-row="${esc(rowId)}" data-del-chk-idx="${cIdx}" style="padding:0 5px;font-size:11px;color:var(--t1);border-color:#E5B4B0;background:#FDF2F1;margin-left:3px" title="Remove this logged check entry">× Remove</button>${plainNote ? `<div class="wl-check-plain-note">${esc(plainNote)}</div>` : ""}</li>`;
+                        return `<li style="${isEditingThisEntry ? "background:#EEF6FF;border-radius:4px;padding:3px 6px;" : ""}"><b>${esc(c.date)}:</b> ${esc(c.result)}${renderCheckLinksHtml(c.links)}${caps.canMutateWorkspace ? ` <button type="button" class="assist-pill" data-edit-chk-row="${esc(rowId)}" data-edit-chk-idx="${cIdx}" style="padding:0 6px;font-size:11px;color:var(--survey);border-color:#B8D0E8;background:#F2F7FC;margin-left:4px" title="Edit this logged check entry's date, note, or link">✎ Edit</button> <button type="button" class="assist-pill" data-del-chk-row="${esc(rowId)}" data-del-chk-idx="${cIdx}" style="padding:0 5px;font-size:11px;color:var(--t1);border-color:#E5B4B0;background:#FDF2F1;margin-left:3px" title="Remove this logged check entry">× Remove</button>` : ""}${plainNote ? `<div class="wl-check-plain-note">${esc(plainNote)}</div>` : ""}</li>`;
                       }).join("")}</ul>`
                     : '<div style="color:var(--muted);font-size:12px">No checks recorded yet.</div>'}
-                  ${(() => {
+                  ${caps.canMutateWorkspace ? (() => {
                     const editTarget = (view.editingCheckTarget && view.editingCheckTarget.propId === p.id && view.editingCheckTarget.rowId === rowId)
                       ? view.editingCheckTarget
                       : null;
@@ -6524,7 +6845,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
                         ? `<button type="button" class="btn primary" data-save-edit-chk-id="${esc(rowId)}" data-save-edit-chk-idx="${editTarget.checkIdx}">✓ Save Entry</button><button type="button" class="btn" data-cancel-edit-chk-id="${esc(rowId)}">Cancel</button>`
                         : `<button type="button" class="btn" data-add-chk-id="${esc(rowId)}">+ Log</button>`}
                     </div>`;
-                  })()}
+                  })() : ""}
                 </td>
               </tr>`;
             }).join("")}
@@ -7765,11 +8086,49 @@ function getStaffSession(){
   return readActiveMonitoringSession();
 }
 
+const screenerSubmissionByKey = new Map();
+let screenerSendSeqCounter = 0;
+let cloudSyncStatus = "idle"; // "idle" | "syncing" | "synced" | "error"
+let cloudSyncLastAt = "";
+
+function updateCloudSyncHeaderUI(){
+  const badge = $("#cloudSyncBadge");
+  const refreshBtn = $("#refreshCloudSyncBtn");
+  const caps = deriveMonitoringUiCapabilities(getStaffSession());
+  if (badge) {
+    badge.classList.toggle("hidden", !caps.canShowSyncRefresh);
+    badge.classList.remove("syncing", "synced", "error");
+    if (caps.canShowSyncRefresh) {
+      if (cloudSyncStatus === "syncing") {
+        badge.classList.add("syncing");
+        badge.textContent = "↻ Syncing...";
+      } else if (cloudSyncStatus === "error") {
+        badge.classList.add("error");
+        badge.textContent = "⚠ Sync issue";
+      } else if (cloudSyncLastAt) {
+        const hhmm = new Date(cloudSyncLastAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+        badge.classList.add("synced");
+        badge.textContent = `✓ Synced ${hhmm}`;
+      } else {
+        badge.classList.add("synced");
+        badge.textContent = "☁️ Synced";
+      }
+    }
+  }
+  if (refreshBtn) {
+    refreshBtn.classList.toggle("hidden", !caps.canShowSyncRefresh);
+    refreshBtn.disabled = cloudSyncStatus === "syncing";
+  }
+}
+
 function wipeInMemoryPrivateStateOnSignOut(){
   for (const k of Object.keys(cloudSyncTimers)) {
     clearTimeout(cloudSyncTimers[k]);
     delete cloudSyncTimers[k];
   }
+  screenerSubmissionByKey.clear();
+  cloudSyncStatus = "idle";
+  cloudSyncLastAt = "";
   resetAllWatchlistDraftState();
   roamingStateOwnerEmail = "";
   activeDraftSessionIdentity = "";
@@ -7814,11 +8173,28 @@ function updateStaffAuthButtonUI(){
   const menuSheetLink = $("#exportMenuSheetLink");
   const loadSheetLink = $("#loadMenuSheetLink");
   const sess = getStaffSession();
-  const isStaff = canAccessStaffOnly(sess);
-  if (guideBtn) guideBtn.classList.toggle("hidden", !sess);
-  if (menuGuideLink) menuGuideLink.classList.toggle("hidden", !sess);
+  const caps = deriveMonitoringUiCapabilities(sess);
+  const isStaff = caps.isStaff;
+  if (guideBtn) guideBtn.classList.toggle("hidden", !caps.isSignedIn);
+  if (menuGuideLink) menuGuideLink.classList.toggle("hidden", !caps.isSignedIn);
   if (menuSheetLink) menuSheetLink.classList.toggle("hidden", !isStaff);
   if (loadSheetLink) loadSheetLink.classList.toggle("hidden", !isStaff);
+  $("#reviewerLabel")?.classList.toggle("hidden", !caps.canShowReviewerInput);
+  $("#reviewer")?.classList.toggle("hidden", !caps.canShowReviewerInput);
+  $("#loadMenu")?.classList.toggle("hidden", !caps.canUseLocalImportExport);
+  $("#exportMenu")?.classList.toggle("hidden", !caps.canUseLocalImportExport);
+  $("#openDondbHeaderBtn")?.classList.toggle("hidden", !caps.canUseLocalImportExport);
+  $("#markCaughtUpBtn")?.classList.toggle("hidden", !caps.canMarkActivityRead);
+  $("#addCustomWatchPropBtn")?.classList.toggle("hidden", !caps.canManageWatchlist);
+  for (const wlBtnId of [
+    "#openDondbModalBtn",
+    "#exportWatchlistDocxBtn",
+    "#downloadWatchlistRealDocxBtn",
+    "#exportWatchlistCsvBtn",
+  ]) {
+    $(wlBtnId)?.classList.toggle("hidden", !caps.canUseLocalImportExport);
+  }
+  updateCloudSyncHeaderUI();
   if (!btn) return;
   if (sess) {
     const shortUser = esc((sess.email || "").split("@")[0]);
@@ -7970,6 +8346,8 @@ async function pullModerationQueue(){
 async function pullAuthenticatedMonitoringState({ promptOnExpired = false } = {}){
   const sess = getStaffSession();
   if (!sess || !sess.authorized) return false;
+  cloudSyncStatus = "syncing";
+  updateCloudSyncHeaderUI();
   try {
     const resp = await pullCloudMonitoringState({
       webhookUrl: SHEET_WEBHOOK_URL,
@@ -7978,12 +8356,22 @@ async function pullAuthenticatedMonitoringState({ promptOnExpired = false } = {}
         ? handleTokenExpiredPrompt
         : () => toast("Google Sign-In session expired - click Staff Sign-In to refresh private monitoring state."),
     });
-    if (!resp || !resp.ok) return false;
+    if (!resp || !resp.ok) {
+      cloudSyncStatus = "error";
+      updateCloudSyncHeaderUI();
+      return false;
+    }
+    for (const [k, entry] of Array.from(screenerSubmissionByKey.entries())) {
+      if (entry && entry.status !== "sending") screenerSubmissionByKey.delete(k);
+    }
     const { appliedWatch, appliedDecisions } = hydratePhase1MapsFromPayload(
       resp,
       resp.role || sess.role,
       { fromCloud: true }
     );
+    cloudSyncStatus = "synced";
+    cloudSyncLastAt = new Date().toISOString();
+    updateCloudSyncHeaderUI();
     // After hydrating fresh Parcels from cloud, prune stale pending unhydrated threat stages
     // unless a local write for that parcel is still pending or in flight.
     for (const pendingPid of Array.from(pendingUnhydratedThreatStageByParcelId.keys())) {
@@ -8034,6 +8422,8 @@ async function pullAuthenticatedMonitoringState({ promptOnExpired = false } = {}
     }
     return true;
   } catch (err) {
+    cloudSyncStatus = "error";
+    updateCloudSyncHeaderUI();
     console.warn("Could not pull authenticated monitoring state:", err);
     return false;
   }
@@ -8089,6 +8479,9 @@ function openStaffAuthModal({ isExpiredReauth = false } = {}){
       </div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4">
         Tip: Allow your browser or password manager to save this sign-in once so switching between office and home browsers is effortless.
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4">
+        Need access or adding a new Screener? <a href="https://docs.google.com/document/d/18NgeVZ8agpEVV6mG6Zzu2wIsS5muZVfXklGk7j-wetA/edit" target="_blank" rel="noopener">Open Plat Screening &amp; User Management Guide ↗</a>
       </div>
       <div id="sa-msg" style="font-size:12px;margin-top:8px;min-height:18px;color:var(--t1)"></div>
       ${canAccessStaffOnly(sess) ? `
@@ -8251,6 +8644,8 @@ function applyParcelAssessmentPatch(
     skipFlushPending = false,
     trustPatchYear = false,
     skipPrepare = false,
+    skipCloudEnqueue = false,
+    dryRun = false,
   } = {}
 ){
   const sess = getStaffSession();
@@ -8259,11 +8654,11 @@ function applyParcelAssessmentPatch(
     return null;
   }
   let flushedPendingYear = false;
-  if (platItem && !skipFlushPending && _pendingAgendaTextSave?.occKey === platItem._occKey) {
+  if (!dryRun && platItem && !skipFlushPending && _pendingAgendaTextSave?.occKey === platItem._occKey) {
     flushedPendingYear = Boolean(_pendingAgendaTextSave.fields?.has("yearBuilt"));
     flushPendingAgendaTextEdit({ syncLinkedWatchlist: false });
   }
-  const r = platItem ? revFor(platItem, true) : null;
+  const r = platItem ? revFor(platItem, !dryRun) : null;
   const linkedWp = watchProp || (platItem ? findLinkedWatchProp(platItem, r) : null);
   const currentAssessment =
     precomputedAssessment && !flushedPendingYear
@@ -8363,6 +8758,23 @@ function applyParcelAssessmentPatch(
     return null;
   }
   fullPatch.parcel_id = merged.parcel.parcel_id;
+
+  if (dryRun) {
+    if (sourceParcelId && merged.parcel.parcel_id !== sourceParcelId) {
+      fullPatch.replace_parcel_id = sourceParcelId;
+    }
+    const dryPrevDecidedAt =
+      parcelSyncCoordinator.getServerTimestamp(merged.parcel.parcel_id) ||
+      (sourceParcelId ? parcelSyncCoordinator.getServerTimestamp(sourceParcelId) : "") ||
+      currentAssessment.decidedAt ||
+      "";
+    return {
+      parcel: merged.parcel,
+      decision: merged.decision,
+      fullPatch,
+      prevDecidedAt: dryPrevDecidedAt,
+    };
+  }
 
   let prevDecidedAt = "";
   if (sourceParcelId && merged.parcel.parcel_id !== sourceParcelId) {
@@ -8515,13 +8927,15 @@ function applyParcelAssessmentPatch(
     persistMonitoringSnapshotToRoleCache();
   }
 
-  queueCloudSyncParcelDecision(merged.parcel.parcel_id, fullPatch, prevDecidedAt);
+  if (!skipCloudEnqueue) {
+    queueCloudSyncParcelDecision(merged.parcel.parcel_id, fullPatch, prevDecidedAt);
+  }
   if (reRender) {
     const sc = $("#detail")?.scrollTop || 0;
     render();
     if ($("#detail")) $("#detail").scrollTop = sc;
   }
-  return merged;
+  return { ...merged, fullPatch, prevDecidedAt };
 }
 
 function updateCachedParcelMetadataAndYear(parcelId, patch = {}, opts = {}){
@@ -9208,7 +9622,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
     try {
       let alData = getPermitAlertsPayloadCache();
       if (!alData) {
-        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261208b");
+        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261209a");
         if (alResp.ok) {
           alData = await alResp.json();
           setPermitAlertsPayloadCache(alData);
@@ -9267,7 +9681,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
 async function loadLiveAtlasCycle(forceReload){
   updateStaffAuthButtonUI();
   try {
-    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261208b";
+    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261209a";
     const [platResp, wlResp, alResp, actResp, bpResp] = await Promise.all([
       fetch("public/data/plat_agenda_monitor.json" + cacheQ, { cache: "no-cache" }),
       fetch("public/data/property_watchlist.json" + cacheQ, { cache: "no-cache" }),
@@ -9621,7 +10035,7 @@ function handleApproveScreenerRecommendationClick() {
       keepOnWatchlist: Boolean(undoCtx.linkedWp && legacyTier === "3"),
       skipCloudParcelIds: undoCtx.parcelId ? [undoCtx.parcelId] : null,
     });
-    clearAgendaCardDraftKeys(activeIt._occKey, AGENDA_DECISION_DRAFT_KEYS);
+    clearAgendaCardDraftKeys(activeIt._occKey, [...AGENDA_DECISION_DRAFT_KEYS, ...AGENDA_NOTE_DRAFT_KEYS]);
     const recLabelKey = p.recommended_outcome || legacyTierToUnifiedDecision(legacyTier) || "record";
     pinPostActionFromUndoContext(activeIt._occKey, undoCtx, {
       actionLabel: `Confirmed Screener recommendation (${formatRecommendedOutcomeLabel(recLabelKey)})`,
@@ -9689,26 +10103,429 @@ function handleApproveScreenerRecommendationClick() {
   }
 }
 
-function handleSendScreenerSuggestionClick() {
+function readAgendaFormDomValues() {
+  const dom = {};
+  if (document.querySelector("[data-parcel-basis]")) {
+    dom.basis = Array.from(document.querySelectorAll("[data-parcel-basis]:checked"))
+      .map(inp => inp.dataset.parcelBasis)
+      .filter(Boolean);
+  }
+  const intEl = $("#psc-integrity");
+  if (intEl) dom.integrity = intEl.value;
+  if (document.querySelector("[data-story-check]")) {
+    const storyCheck = {};
+    for (const st of STORY_CHECK_STEPS) {
+      const chkEl = document.querySelector(`[data-story-check="${st.key}"]`);
+      const noteEl = document.querySelector(`[data-story-note="${st.key}"]`);
+      storyCheck[st.key] = {
+        checked: Boolean(chkEl?.checked || noteEl?.value?.trim()),
+        note: noteEl?.value || "",
+      };
+    }
+    dom.storyCheck = storyCheck;
+  }
+  const sumEl = $("#parcelBuildingSummaryInput");
+  if (sumEl) dom.buildingSummary = sumEl.value;
+  const noteEl = $("#parcelScreeningNotesInput");
+  if (noteEl) dom.screeningNotes = noteEl.value;
+  const srcEl = $("#r-src");
+  if (srcEl) dom.sources = srcEl.value;
+  const fuEl = $("#r-fu");
+  if (fuEl) dom.followup = fuEl.value;
+  return dom;
+}
+
+function computeCurrentAgendaScreenerFingerprint(activeIt, assessment, review, draft = {}, { readDom = false } = {}) {
+  const snap = resolveAgendaFormSnapshot({
+    assessment,
+    platItem: activeIt,
+    review,
+    role: "screener",
+    draft,
+    domValues: readDom ? readAgendaFormDomValues() : null,
+  });
+  return {
+    fingerprint: buildScreenerSuggestionFingerprint({
+      decision: snap.decision,
+      significance: snap.significance,
+      basis: snap.basis,
+      integrity: snap.integrity,
+      threatCategories: snap.threatCategories,
+      noHistoricImpact: snap.noHistoricImpact,
+      storyCheck: snap.storyCheck,
+      buildingSummary: snap.buildingSummary,
+      screeningNotes: snap.screeningNotes,
+      sources: snap.sources,
+      followup: snap.followup,
+    }),
+    hasRecommendationChoice: snap.hasRecommendationChoice,
+  };
+}
+
+function resolveScreenerSubmissionStateForItem(activeIt, assessment, review) {
+  if (!activeIt || !activeIt._occKey) return null;
+  const existing = screenerSubmissionByKey.get(activeIt._occKey);
+  if (existing) return existing;
+  if (assessment?.parcel && hasPendingScreenerRecommendation(assessment.parcel)) {
+    const baseline = computeCurrentAgendaScreenerFingerprint(activeIt, assessment, review, {}, { readDom: false });
+    const seeded = {
+      status: "sent",
+      submittedFingerprint: baseline.fingerprint,
+      errorMessage: "",
+      requestSeq: 0,
+    };
+    screenerSubmissionByKey.set(activeIt._occKey, seeded);
+    return seeded;
+  }
+  return null;
+}
+
+function refreshScreenerSendButtonLive() {
+  if (view.mode !== "agenda" || !view.selected || getActiveMonitoringRole() !== "screener") return;
+  const btn = $("#sendScreenerSuggestionBtn");
+  if (!btn) return;
+  const activeIt = findItemBySelection(view.selected);
+  if (!activeIt) return;
+  const r = revFor(activeIt);
+  const assess = resolveMonitoringAssessment({
+    platItem: activeIt,
+    review: r,
+    watchProp: findLinkedWatchProp(activeIt, r),
+  });
+  const subState = resolveScreenerSubmissionStateForItem(activeIt, assess, r);
+  const cur = computeCurrentAgendaScreenerFingerprint(
+    activeIt,
+    assess,
+    r,
+    getAgendaCardDraft(activeIt._occKey),
+    { readDom: true }
+  );
+  const derived = deriveScreenerSendState({
+    submissionState: subState,
+    currentFingerprint: cur.fingerprint,
+    hasRecommendationChoice: cur.hasRecommendationChoice,
+  });
+  btn.textContent = derived.label;
+  btn.disabled = Boolean(derived.disabled);
+  btn.dataset.sendState = derived.status;
+  btn.classList.toggle("ok", derived.status === "sent");
+  btn.classList.toggle("primary", derived.status !== "sent");
+  btn.classList.toggle("is-sent", derived.cssModifier === "is-sent");
+  btn.classList.toggle("is-sending", derived.cssModifier === "is-sending");
+  btn.classList.toggle("is-update", derived.cssModifier === "is-update");
+  btn.classList.toggle("is-error", derived.cssModifier === "is-error");
+}
+
+function refreshStaffScreenerActionButtonsLive() {
+  if (view.mode !== "agenda" || !view.selected || getActiveMonitoringRole() !== "staff") return;
+  const approveBtn = $("#approveScreenerSigBtn");
+  const confirmBtn = $("#confirmUnifiedDecisionBtn");
+  if (!approveBtn && !confirmBtn) return;
+  const activeIt = findItemBySelection(view.selected);
+  if (!activeIt) return;
+  const r = revFor(activeIt);
+  const linkedWp = findLinkedWatchProp(activeIt, r);
+  const assess = resolveMonitoringAssessment({
+    platItem: activeIt,
+    review: r,
+    watchProp: linkedWp,
+  });
+  const p = assess.parcel;
+  const hasPendingRec = hasPendingScreenerRecommendation(p);
+  if (!hasPendingRec) return;
+  const draft = getAgendaCardDraft(activeIt._occKey);
+  const snap = resolveAgendaFormSnapshot({
+    assessment: assess,
+    platItem: activeIt,
+    review: r,
+    role: "staff",
+    draft,
+    domValues: readAgendaFormDomValues(),
+  });
+  const staffState = computeStaffScreenerActionState({
+    parcel: p,
+    decision: assess.decision,
+    draft,
+    contextMode: "agenda",
+    linkedActiveWatch: Boolean(linkedWp && !isArchivedWatchlistStatus(linkedWp.trackerStatus)),
+    hasPendingRec,
+    activeDecisionVal: snap.decision,
+    activeSigVal: snap.significance,
+    activeThreats: snap.threatCategories,
+    activeNoImpact: snap.noHistoricImpact,
+    baselineDecision: snap.baselineDecision,
+    baselineThreats: snap.baselineThreatCategories,
+    baselineNoImpact: snap.baselineNoImpact,
+    baselineScreeningNotes: snap.baselineScreeningNotes,
+    activeBasis: snap.basis,
+    activeIntegrity: snap.integrity,
+    activeSummary: snap.buildingSummary,
+    activeNotes: snap.screeningNotes,
+  });
+  if (approveBtn) {
+    approveBtn.disabled = !staffState.canApproveAsIs;
+    approveBtn.title = staffState.approveTitle;
+  }
+  if (confirmBtn) {
+    confirmBtn.disabled = Boolean(staffState.confirmDisabled);
+    confirmBtn.textContent = staffState.confirmLabel;
+    confirmBtn.dataset.staffAdjusted = staffState.isAdjusted ? "1" : "0";
+    confirmBtn.classList.toggle("primary", !staffState.confirmDisabled && staffState.watchlistBtnMode === "hidden");
+  }
+  const hintEl = document.querySelector("[data-staff-adjust-hint]");
+  if (hintEl) {
+    hintEl.style.display = staffState.confirmHelperText ? "" : "none";
+    if (staffState.confirmHelperText) hintEl.textContent = staffState.confirmHelperText;
+  }
+  const wlBtn = $("#confirmAddWatchlistBtn");
+  if (wlBtn && staffState.watchlistBtnLabel) {
+    wlBtn.textContent = staffState.watchlistBtnLabel;
+  }
+}
+
+function restoreCancelledPendingPatch(parcelId, patch, fallbackTs = "") {
+  if (!parcelId || !patch || typeof patch !== "object" || Object.keys(patch).length === 0) return;
+  parcelSyncCoordinator.enqueue(
+    parcelId,
+    patch,
+    parcelSyncCoordinator.getServerTimestamp(parcelId) || fallbackTs || ""
+  );
+}
+
+function cancelPendingDebouncesWithAliases(primaryParcelId, initialAliasId = "") {
+  const cancelledEntries = [];
+  const aliasSet = new Set();
+  const visited = new Set();
+  const queue = [];
+  const enqueuePid = (rawPid, isAlias) => {
+    const clean = String(rawPid || "").trim();
+    if (!clean) return;
+    if (isAlias && clean !== primaryParcelId) aliasSet.add(clean);
+    if (!visited.has(clean)) {
+      visited.add(clean);
+      queue.push(clean);
+    }
+  };
+  enqueuePid(initialAliasId, true);
+  enqueuePid(primaryParcelId, false);
+  while (queue.length > 0) {
+    const curPid = queue.shift();
+    const patch = parcelSyncCoordinator.cancelPendingDebounce(curPid);
+    if (patch && Object.keys(patch).length > 0) {
+      cancelledEntries.push({ parcelId: curPid, patch });
+      const repId = String(patch.replace_parcel_id || "").trim();
+      if (repId) enqueuePid(repId, true);
+    }
+  }
+  const mergedPatch = {};
+  for (const entry of cancelledEntries) {
+    Object.assign(mergedPatch, entry.patch);
+  }
+  const aliasParcelIds = Array.from(aliasSet);
+  return {
+    mergedPatch,
+    hasPending: Object.keys(mergedPatch).length > 0,
+    aliasParcelIds,
+    resolveExpectedTs(fallbackTs = "") {
+      return (
+        parcelSyncCoordinator.getServerTimestamp(primaryParcelId) ||
+        aliasParcelIds.map((id) => parcelSyncCoordinator.getServerTimestamp(id)).find(Boolean) ||
+        fallbackTs ||
+        ""
+      );
+    },
+    restoreAll(fallbackTs = "") {
+      for (const entry of cancelledEntries) {
+        restoreCancelledPendingPatch(entry.parcelId, entry.patch, fallbackTs);
+      }
+    },
+  };
+}
+
+async function handleDismissScreenerRecommendationClick() {
+  if (!canAccessStaffOnly(getStaffSession())) return;
+  const dismissBtn = $("#dismissScreenerRecBtn");
+  if (dismissBtn && dismissBtn.disabled) return;
+  const activeIt = view.mode === "agenda" ? findItemBySelection(view.selected) : null;
+  const activeWp = view.mode === "watchlist" ? getSelectedWatchProp() : null;
+  if (!activeIt && !activeWp) return;
+
+  const undoCtx = activeIt ? snapshotAgendaUndoContext(activeIt, "staff") : null;
+  const wlAssess = !activeIt && activeWp ? resolveMonitoringAssessment({ watchProp: activeWp }) : null;
+  const targetAssess = undoCtx ? undoCtx.assessment : wlAssess;
+  const parcelId = targetAssess?.parcelId || "";
+  if (!parcelId) return;
+
+  const prevWlParcel = !activeIt ? cloneSnapshot(monitoringParcelsById.get(parcelId) || targetAssess.rawCloudParcel || targetAssess.parcel) : null;
+  const prevWlDecision = !activeIt ? cloneSnapshot(monitoringDecisionsByParcelId.get(parcelId) || targetAssess.decision) : null;
+  const prevWlProp = !activeIt ? cloneSnapshot(activeWp) : null;
+
+  if (dismissBtn) {
+    dismissBtn.disabled = true;
+    dismissBtn.textContent = "Dismissing...";
+  }
+  // Capture any queued debounced autosave (including promoted replace_parcel_id aliases) so it flushes
+  // cleanly before dismissal rather than being dropped or racing an in-flight source-key RPC.
+  const pendingDebounces = cancelPendingDebouncesWithAliases(parcelId);
+  let pendingPatchFlushed = false;
+  try {
+    const resp = await parcelSyncCoordinator.runSerializedImmediate(
+      parcelId,
+      async ({ commitServerTimestamp, isCancelled }) => {
+        let expectedTs = pendingDebounces.resolveExpectedTs(targetAssess.decidedAt);
+        if (pendingDebounces.hasPending) {
+          const flushOut = await callMonitoringRpc({
+            webhookUrl: SHEET_WEBHOOK_URL,
+            action: "upsert_parcel_decision",
+            body: {
+              parcel_id: parcelId,
+              expected_updated_at: expectedTs,
+              patch: pendingDebounces.mergedPatch,
+            },
+            onTokenExpired: handleTokenExpiredPrompt,
+          });
+          if (isCancelled()) return { ok: false, cancelled: true };
+          if (!flushOut || !flushOut.ok) {
+            return flushOut;
+          }
+          pendingPatchFlushed = true;
+          const flushedTs = flushOut.decision?.decided_at || flushOut.parcel?.updated_at || "";
+          if (flushedTs) {
+            commitServerTimestamp(flushOut.decision?.parcel_id || parcelId, flushedTs);
+            expectedTs = flushedTs;
+          }
+        }
+        if (isCancelled()) return { ok: false, cancelled: true };
+        const out = await callMonitoringRpc({
+          webhookUrl: SHEET_WEBHOOK_URL,
+          action: "dismiss_screener_suggestion",
+          body: {
+            parcel_id: parcelId,
+            expected_updated_at: expectedTs,
+          },
+          onTokenExpired: handleTokenExpiredPrompt,
+        });
+        if (out && out.ok && out.decision && out.decision.parcel_id) {
+          commitServerTimestamp(
+            out.decision.parcel_id,
+            out.decision.decided_at || out.parcel?.updated_at || ""
+          );
+        }
+        return out;
+      },
+      { aliasParcelIds: pendingDebounces.aliasParcelIds }
+    );
+    if (resp?.cancelled || !canAccessStaffOnly(getStaffSession())) return;
+    if (!resp || !resp.ok) {
+      if (!pendingPatchFlushed && !resp?.conflict) {
+        pendingDebounces.restoreAll(targetAssess.decidedAt);
+      }
+      if (resp && resp.conflict) {
+        toast("Another reviewer updated this parcel concurrently; pulling latest cloud state.");
+        await pullAuthenticatedMonitoringState({ promptOnExpired: false });
+      } else {
+        toast(resp?.error || "Could not dismiss Screener suggestion. Please try again.");
+      }
+      render();
+      return;
+    }
+    if (resp.parcel && resp.parcel.parcel_id) {
+      monitoringParcelsById.set(resp.parcel.parcel_id, normalizeParcelRecord(resp.parcel, { areasById: monitoringAreasById }));
+    }
+    if (resp.decision && resp.decision.parcel_id) {
+      monitoringDecisionsByParcelId.set(resp.decision.parcel_id, resp.decision);
+    }
+    campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
+    cloudSyncStatus = "synced";
+    cloudSyncLastAt = new Date().toISOString();
+    updateCloudSyncHeaderUI();
+
+    if (activeIt) {
+      const r = revFor(activeIt, true);
+      r.recommendedOutcome = "";
+      r.updated = resp.decision?.decided_at || new Date().toISOString();
+      if (undoCtx.linkedWp) {
+        undoCtx.linkedWp.recommendedOutcome = "";
+        undoCtx.linkedWp.recommendedSignificance = "";
+        persistWatchlistPropertyEdit(undoCtx.linkedWp);
+      }
+      clearAgendaCardDraftKeys(activeIt._occKey, AGENDA_DECISION_DRAFT_KEYS);
+      if (S) {
+        prepareAllCycles();
+        persistAllCycles();
+      }
+      persistMonitoringSnapshotToRoleCache();
+      pinPostActionFromUndoContext(activeIt._occKey, undoCtx, {
+        actionLabel: "Dismissed Screener suggestion",
+        role: "staff",
+      });
+      render();
+      return;
+    }
+
+    if (activeWp) {
+      activeWp.recommendedOutcome = "";
+      activeWp.recommendedSignificance = "";
+      activeWp.updatedAt = resp.decision?.decided_at || new Date().toISOString();
+      persistWatchlistPropertyEdit(activeWp);
+      persistMonitoringSnapshotToRoleCache();
+      render();
+      toast("Dismissed Screener suggestion.", {
+        actionLabel: "Undo",
+        onAction: () => {
+          const undoPatch = buildRoleScopedUndoPatch({
+            role: "staff",
+            previousParcel: prevWlParcel,
+            previousDecision: prevWlDecision,
+            parcelId,
+          });
+          if (prevWlParcel) monitoringParcelsById.set(parcelId, cloneSnapshot(prevWlParcel));
+          if (prevWlDecision) monitoringDecisionsByParcelId.set(parcelId, cloneSnapshot(prevWlDecision));
+          if (prevWlProp) persistWatchlistPropertyEdit(cloneSnapshot(prevWlProp));
+          parcelSyncCoordinator.enqueue(
+            parcelId,
+            undoPatch,
+            parcelSyncCoordinator.getServerTimestamp(parcelId) || ""
+          );
+          persistMonitoringSnapshotToRoleCache();
+          render();
+          toast("Restored Screener suggestion.");
+        },
+      });
+    }
+  } catch (err) {
+    if (!pendingPatchFlushed && canAccessStaffOnly(getStaffSession())) {
+      pendingDebounces.restoreAll(targetAssess.decidedAt);
+    }
+    toast(err?.message || "Could not dismiss Screener suggestion.");
+    render();
+  }
+}
+
+async function handleSendScreenerSuggestionClick() {
   if (!requireStaffAuth("sending a Screener suggestion")) return;
   const activeIt = findItemBySelection(view.selected);
   if (!activeIt) return;
+  const targetOccKey = activeIt._occKey;
+  const existingEntry = screenerSubmissionByKey.get(targetOccKey);
+  if (existingEntry && existingEntry.status === "sending") return;
+
   const undoCtx = snapshotAgendaUndoContext(activeIt, "screener");
-  const p = undoCtx.assessment.parcel;
   const r = revFor(activeIt, true);
-  const draft = getAgendaCardDraft(activeIt._occKey);
-  const chosenOut =
-    draft.decision ||
-    resolveActiveDecisionSelection({ parcel: p, review: r, role: "screener" });
-  const chosenSig = draft.significance || p.recommended_significance || "";
-  if (!chosenOut && !chosenSig) {
+  const draft = getAgendaCardDraft(targetOccKey);
+  const domValues = readAgendaFormDomValues();
+  const snap = resolveAgendaFormSnapshot({
+    assessment: undoCtx.assessment,
+    platItem: activeIt,
+    review: r,
+    role: "screener",
+    draft,
+    domValues,
+  });
+  if (!snap.hasRecommendationChoice) {
     toast("Select a recommended outcome or significance first.");
     return;
   }
-  const checkedBases = Array.from(document.querySelectorAll("[data-parcel-basis]:checked"))
-    .map(inp => inp.dataset.parcelBasis)
-    .filter(Boolean);
-  const integrityVal = $("#psc-integrity")?.value ?? p.integrity ?? "";
   const noteCommit = collectAgendaNoteCommitFields({
     activeIt,
     assessment: undoCtx.assessment,
@@ -9716,35 +10533,196 @@ function handleSendScreenerSuggestionClick() {
     actorRole: "screener",
     fallbackToDom: true,
   });
-  const effThreats = resolveEffectiveThreatCategories({
-    parcel: p,
-    platItem: activeIt,
-    review: r,
-    draft,
-  });
+  const hasDomStory = Boolean(domValues.storyCheck && Object.keys(domValues.storyCheck).length > 0);
   const scrPatch = buildScreenerSendSuggestionPatch({
-    recommendedOutcome: chosenOut,
-    recommendedSignificance: chosenSig,
-    significanceBasis: checkedBases,
-    integrity: integrityVal,
-    threatCategories: effThreats.threatCategories,
-    noHistoricImpact: effThreats.noHistoricImpact,
+    recommendedOutcome: snap.decision,
+    recommendedSignificance: snap.significance,
+    significanceBasis: snap.basis,
+    integrity: snap.integrity,
+    threatCategories: snap.threatCategories,
+    noHistoricImpact: snap.noHistoricImpact,
     buildingSummary: noteCommit.patchFields.building_summary ?? "",
     screeningNotes: noteCommit.stampedNote ?? "",
     waitingStateJson: "",
   });
-  r.waitingState = "";
-  r.why = noteCommit.stampedNote ?? "";
-  applyParcelAssessmentPatch(scrPatch, { platItem: activeIt, reRender: false });
-  clearAgendaCardDraftKeys(activeIt._occKey, AGENDA_DECISION_DRAFT_KEYS);
-  const lbl = chosenOut
-    ? formatRecommendedOutcomeLabel(chosenOut)
-    : chosenSig.replace(/_/g, " ");
-  pinPostActionFromUndoContext(activeIt._occKey, undoCtx, {
-    actionLabel: `Suggestion sent to Staff: ${lbl}`,
-    role: "screener",
+  if (hasDomStory) {
+    scrPatch.story_check_json = serializeStoryCheck(snap.storyCheck);
+  }
+  const savedFp = buildScreenerSuggestionFingerprint({
+    decision: snap.decision,
+    significance: snap.significance,
+    basis: snap.basis,
+    integrity: snap.integrity,
+    threatCategories: snap.threatCategories,
+    noHistoricImpact: snap.noHistoricImpact,
+    storyCheck: snap.storyCheck,
+    buildingSummary: noteCommit.patchFields.building_summary ?? "",
+    screeningNotes: stripTrailingNoteMetadata(noteCommit.stampedNote ?? ""),
+    sources: snap.sources,
+    followup: snap.followup,
   });
-  render();
+
+  const reqSeq = ++screenerSendSeqCounter;
+  screenerSubmissionByKey.set(targetOccKey, {
+    status: "sending",
+    submittedFingerprint: existingEntry?.submittedFingerprint || "",
+    errorMessage: "",
+    requestSeq: reqSeq,
+  });
+  refreshScreenerSendButtonLive();
+
+  // Prepare the cloud payload without mutating in-memory parcel/decision stores or localStorage
+  // so a failed or conflicted RPC never leaks an unpersisted recommendation into local state.
+  const prepared = applyParcelAssessmentPatch(scrPatch, {
+    platItem: activeIt,
+    reRender: false,
+    skipFlushPending: true,
+    skipCloudEnqueue: true,
+    dryRun: true,
+  });
+  if (!prepared) {
+    screenerSubmissionByKey.set(targetOccKey, {
+      status: "error",
+      submittedFingerprint: existingEntry?.submittedFingerprint || "",
+      errorMessage: "Could not prepare suggestion payload.",
+      requestSeq: reqSeq,
+    });
+    if (view.mode === "agenda" && view.selected === targetOccKey) renderDetail();
+    return;
+  }
+
+  const targetParcelId = prepared.parcel.parcel_id;
+  const sourceParcelId =
+    prepared.fullPatch?.replace_parcel_id && prepared.fullPatch.replace_parcel_id !== targetParcelId
+      ? String(prepared.fullPatch.replace_parcel_id).trim()
+      : "";
+  // Cancel any earlier debounced autosaves across promoted source + target parcel IDs (including
+  // any replace_parcel_id carried on an already-promoted pending patch) and fold them cleanly.
+  const pendingDebounces = cancelPendingDebouncesWithAliases(targetParcelId, sourceParcelId);
+  const immediateWirePatch = {
+    ...pendingDebounces.mergedPatch,
+    ...prepared.fullPatch,
+  };
+
+  cloudSyncStatus = "syncing";
+  updateCloudSyncHeaderUI();
+  try {
+    const resp = await parcelSyncCoordinator.runSerializedImmediate(
+      targetParcelId,
+      async ({ commitServerTimestamp, isCancelled }) => {
+        if (isCancelled()) return { ok: false, cancelled: true };
+        const latestBeforeSend = screenerSubmissionByKey.get(targetOccKey);
+        if (!latestBeforeSend || latestBeforeSend.requestSeq !== reqSeq) {
+          return { ok: false, staleCancelled: true };
+        }
+        const expectedServerTs = pendingDebounces.resolveExpectedTs(prepared.prevDecidedAt);
+        const out = await callMonitoringRpc({
+          webhookUrl: SHEET_WEBHOOK_URL,
+          action: "upsert_parcel_decision",
+          body: {
+            parcel_id: targetParcelId,
+            expected_updated_at: expectedServerTs,
+            patch: immediateWirePatch,
+          },
+          onTokenExpired: handleTokenExpiredPrompt,
+        });
+        if (out && out.ok && !out.conflict) {
+          commitServerTimestamp(
+            out.parcel?.parcel_id || targetParcelId,
+            out.decision?.decided_at || out.parcel?.updated_at || ""
+          );
+        }
+        return out;
+      },
+      { aliasParcelIds: pendingDebounces.aliasParcelIds }
+    );
+    const latestEntry = screenerSubmissionByKey.get(targetOccKey);
+    if (!latestEntry || latestEntry.requestSeq !== reqSeq || resp?.staleCancelled || resp?.cancelled) return;
+
+    if (resp && resp.ok && !resp.conflict) {
+      r.waitingState = "";
+      r.why = noteCommit.stampedNote ?? "";
+      r.sources = snap.sources;
+      r.followup = snap.followup;
+      applyParcelAssessmentPatch(immediateWirePatch, {
+        platItem: activeIt,
+        reRender: false,
+        skipPrepare: true,
+        skipCloudEnqueue: true,
+      });
+      applyParcelSyncSettlementUi("success", resp, { parcelId: targetParcelId }, { skipRender: true });
+      cloudSyncStatus = "synced";
+      cloudSyncLastAt = new Date().toISOString();
+      updateCloudSyncHeaderUI();
+      screenerSubmissionByKey.set(targetOccKey, {
+        status: "sent",
+        submittedFingerprint: savedFp,
+        errorMessage: "",
+        requestSeq: reqSeq,
+      });
+      clearAgendaCardDraftKeys(targetOccKey, [...AGENDA_DECISION_DRAFT_KEYS, ...AGENDA_NOTE_DRAFT_KEYS]);
+      const lbl = snap.decision
+        ? formatRecommendedOutcomeLabel(snap.decision)
+        : snap.significance.replace(/_/g, " ");
+      if (view.mode === "agenda" && view.selected === targetOccKey) {
+        pinPostActionFromUndoContext(targetOccKey, undoCtx, {
+          actionLabel: `Suggestion sent to Staff: ${lbl}`,
+          role: "screener",
+        });
+        render();
+      } else {
+        refreshAgendaChromeAndList({ preserveScroll: true });
+        toast(`Suggestion sent to Staff: ${lbl}`);
+      }
+      return;
+    }
+
+    if (resp && resp.conflict) {
+      cloudSyncStatus = "error";
+      updateCloudSyncHeaderUI();
+      applyParcelSyncSettlementUi("conflict", resp, { parcelId: targetParcelId });
+      toast("Another reviewer updated this parcel concurrently; pulling latest cloud state.");
+      await pullAuthenticatedMonitoringState({ promptOnExpired: false });
+      const postPullEntry = screenerSubmissionByKey.get(targetOccKey);
+      if (getActiveMonitoringRole() === "screener" && postPullEntry && postPullEntry.requestSeq === reqSeq) {
+        screenerSubmissionByKey.set(targetOccKey, {
+          status: "error",
+          submittedFingerprint: "",
+          errorMessage: "Updated by another reviewer; reloaded latest cloud state.",
+          requestSeq: reqSeq,
+        });
+      }
+      if (view.mode === "agenda" && view.selected === targetOccKey) renderDetail();
+      return;
+    }
+
+    pendingDebounces.restoreAll(prepared.prevDecidedAt);
+    cloudSyncStatus = "error";
+    updateCloudSyncHeaderUI();
+    applyParcelSyncSettlementUi("error", resp || { ok: false }, { parcelId: targetParcelId });
+    screenerSubmissionByKey.set(targetOccKey, {
+      status: "error",
+      submittedFingerprint: existingEntry?.submittedFingerprint || "",
+      errorMessage: resp?.error || "Could not send suggestion. Please retry.",
+      requestSeq: reqSeq,
+    });
+    if (view.mode === "agenda" && view.selected === targetOccKey) renderDetail();
+  } catch (err) {
+    const latestEntry = screenerSubmissionByKey.get(targetOccKey);
+    if (!latestEntry || latestEntry.requestSeq !== reqSeq) return;
+    if (getActiveMonitoringRole() === "screener") {
+      pendingDebounces.restoreAll(prepared.prevDecidedAt);
+    }
+    cloudSyncStatus = "error";
+    updateCloudSyncHeaderUI();
+    screenerSubmissionByKey.set(targetOccKey, {
+      status: "error",
+      submittedFingerprint: existingEntry?.submittedFingerprint || "",
+      errorMessage: err?.message || "Network error sending suggestion. Please retry.",
+      requestSeq: reqSeq,
+    });
+    if (view.mode === "agenda" && view.selected === targetOccKey) renderDetail();
+  }
 }
 
 function handleStaffUnifiedConfirmClick(addToWatchlist) {
@@ -9758,15 +10736,19 @@ function handleStaffUnifiedConfirmClick(addToWatchlist) {
   const p = undoCtx.assessment.parcel;
   const r = revFor(activeIt, true);
   const draft = getAgendaCardDraft(activeIt._occKey);
-  const chosenDecision =
-    draft.decision ||
-    resolveActiveDecisionSelection({ parcel: p, review: r, role: "staff" }) ||
-    (addToWatchlist ? "act" : "");
+  const formSnap = resolveAgendaFormSnapshot({
+    assessment: undoCtx.assessment,
+    platItem: activeIt,
+    review: r,
+    role: "staff",
+    draft,
+  });
+  const chosenDecision = formSnap.decision || (addToWatchlist ? "act" : "");
   if (!chosenDecision) {
     toast("Choose Act, Watch, Record, or Closed before clicking Confirm.");
     return;
   }
-  const chosenSig = draft.significance || p.significance_level || p.recommended_significance || "";
+  const chosenSig = formSnap.significance || "";
   const closedOutcomeSel = $("#psc-outcome")?.value || draft.closedOutcome || "";
   const mapped = mapUnifiedDecisionToParcelFields({
     decision: chosenDecision,
@@ -9802,6 +10784,8 @@ function handleStaffUnifiedConfirmClick(addToWatchlist) {
     no_historic_impact: effThreats.noHistoricImpact,
     building_summary: noteCommit.patchFields.building_summary ?? "",
     screening_notes: noteCommit.stampedNote ?? "",
+    ...(Array.isArray(draft.basis) ? { significance_basis: draft.basis.join("; ") } : {}),
+    ...(draft.integrity !== undefined && draft.integrity !== null ? { integrity: draft.integrity } : {}),
   };
   applyParcelAssessmentPatch(fullStaffPatch, { platItem: activeIt, reRender: false, skipPrepare: true });
   r.tier = legacyTier || "3";
@@ -9827,7 +10811,7 @@ function handleStaffUnifiedConfirmClick(addToWatchlist) {
       skipCloudParcelIds: skipCloudIds,
     });
   }
-  clearAgendaCardDraftKeys(activeIt._occKey, AGENDA_DECISION_DRAFT_KEYS);
+  clearAgendaCardDraftKeys(activeIt._occKey, [...AGENDA_DECISION_DRAFT_KEYS, ...AGENDA_NOTE_DRAFT_KEYS]);
   const decLabel = formatRecommendedOutcomeLabel(chosenDecision);
   pinPostActionFromUndoContext(activeIt._occKey, undoCtx, {
     actionLabel: createdWatchId
@@ -10043,6 +11027,7 @@ function enqueueCloudUndoFromPin(pin) {
 function handleUndoPinnedActionClick() {
   const pin = view.postActionPin;
   if (!pin || !pin.pinnedOccKey) return;
+  screenerSubmissionByKey.delete(pin.pinnedOccKey);
   view.postActionPin = clearPostActionPinState();
   cancelPendingAgendaTextSaveForPin(pin);
   restoreAgendaReviewsFromPin(pin);
@@ -10207,6 +11192,19 @@ function handleSignificanceButtonClick(val, { isStaff }) {
 document.addEventListener("click", async e => {
   if (e.target.closest("#staffAuthBtn") || e.target.closest("[data-open-staff-auth]")) {
     openStaffAuthModal();
+    return;
+  }
+  if (e.target.closest("#refreshCloudSyncBtn")) {
+    if (!getStaffSession()) return;
+    const [pullOk] = await Promise.all([
+      pullAuthenticatedMonitoringState({ promptOnExpired: true }),
+      syncRoamingUserProfile({ includeAnonState: false }),
+    ]);
+    if (pullOk) {
+      toast("Refreshed latest decisions and Watchlist from Google Workspace.");
+    } else {
+      toast("Could not refresh from Google Workspace. Check your sign-in or connection.");
+    }
     return;
   }
   if (e.target.closest("#toggleDemoBenchmarksBtn") || e.target.closest("[data-toggle-demo-benchmarks]")) {
@@ -11412,6 +12410,15 @@ document.addEventListener("click", async e => {
     return;
   }
 
+  const collapseFoldedBtn = e.target.closest("#collapseFoldedCardBtn");
+  if (collapseFoldedBtn) {
+    if (view.selected) {
+      view.expandedFoldedOccKeys.delete(view.selected);
+      renderDetail();
+    }
+    return;
+  }
+
   const unifiedDecBtn = e.target.closest("[data-unified-decision]");
   if (unifiedDecBtn && view.mode === "agenda" && view.selected) {
     if (!requireStaffAuth("selecting a parcel decision")) return;
@@ -11488,14 +12495,8 @@ document.addEventListener("click", async e => {
     return;
   }
 
-  if (e.target.closest("#adjustScreenerRecBtn")) {
-    const decGroup = $("#parcelSignificanceCard .p0-decision-btns");
-    if (decGroup) {
-      decGroup.scrollIntoView({ behavior: "smooth", block: "center" });
-      const firstBtn = decGroup.querySelector("button");
-      if (firstBtn) firstBtn.focus();
-    }
-    toast("Pick your preferred decision or significance below, then click Confirm.");
+  if (e.target.closest("#dismissScreenerRecBtn")) {
+    await handleDismissScreenerRecommendationClick();
     return;
   }
 
@@ -11505,7 +12506,7 @@ document.addEventListener("click", async e => {
   }
 
   if (e.target.closest("#sendScreenerSuggestionBtn") && view.mode === "agenda" && view.selected) {
-    handleSendScreenerSuggestionClick();
+    await handleSendScreenerSuggestionClick();
     return;
   }
 
@@ -11927,7 +12928,12 @@ document.addEventListener("click", async e => {
     flushPendingAgendaTextEdit();
     view.postActionPin = clearPostActionPinState();
     view.group = tab.dataset.g;
+    const nextFiltered = filtered();
+    view.selected = nextFiltered.length ? nextFiltered[0]._occKey : null;
+    clearBootDeepLinkUrlParams();
     render();
+    if ($("#list")) $("#list").scrollTop = 0;
+    if ($("#detail")) $("#detail").scrollTop = 0;
     return;
   }
   const wlRow = e.target.closest(".row[data-watch-id]");
@@ -12008,7 +13014,7 @@ document.addEventListener("keydown", e => {
     const mb = document.querySelector(".modal-back");
     if (mb) mb.remove();
     const drawer = $("#demoBenchmarksDrawer");
-    if (drawer && !drawer.classList.contains("hidden")) {
+    if (drawer && drawer.classList.contains("is-open")) {
       toggleDemoBenchmarksDrawer(false);
     }
   }
@@ -12102,6 +13108,8 @@ $("#detail").addEventListener("input", e => {
     if (el.id === "parcelScreeningNotesInput") {
       if (activeIt) {
         patchAgendaCardDraft(activeIt._occKey, { screeningNotesDraft: el.value });
+        refreshScreenerSendButtonLive();
+        refreshStaffScreenerActionButtonsLive();
       } else {
         applyParcelAssessmentPatch(
           { screening_notes: el.value },
@@ -12111,6 +13119,8 @@ $("#detail").addEventListener("input", e => {
     } else if (el.id === "parcelBuildingSummaryInput") {
       if (activeIt) {
         patchAgendaCardDraft(activeIt._occKey, { buildingSummaryDraft: el.value });
+        refreshScreenerSendButtonLive();
+        refreshStaffScreenerActionButtonsLive();
       } else {
         applyParcelAssessmentPatch(
           { building_summary: el.value },
@@ -12131,6 +13141,7 @@ $("#detail").addEventListener("input", e => {
         { story_check_json: serializeStoryCheck(nextStory) },
         { platItem: activeIt, watchProp: activeWp, reRender: false, skipPrepare: true }
       );
+      refreshScreenerSendButtonLive();
     }
     return;
   }
@@ -12184,6 +13195,7 @@ $("#detail").addEventListener("input", e => {
     noteEl.textContent = "Saving " + new Date().toLocaleTimeString() + "...";
   }
   scheduleDebouncedAgendaTextSave(it._cycleKey, it.app, it._occKey, el.dataset.k);
+  refreshScreenerSendButtonLive();
 });
 
 $("#detail").addEventListener("change", e => {
@@ -12196,10 +13208,33 @@ $("#detail").addEventListener("change", e => {
     }
     const activeIt = view.mode === "agenda" ? findItemBySelection(view.selected) : null;
     const activeWp = view.mode === "watchlist" ? getSelectedWatchProp() : null;
+    const stageAgendaDraftIfPendingReview = (draftPatch) => {
+      if (!activeIt) return false;
+      const roleNow = getActiveMonitoringRole();
+      if (roleNow === "screener") {
+        patchAgendaCardDraft(activeIt._occKey, draftPatch);
+        refreshScreenerSendButtonLive();
+        return true;
+      }
+      if (roleNow === "staff") {
+        const curAssess = resolveMonitoringAssessment({
+          platItem: activeIt,
+          review: revFor(activeIt),
+          watchProp: findLinkedWatchProp(activeIt, revFor(activeIt)),
+        });
+        if (hasPendingScreenerRecommendation(curAssess.parcel)) {
+          patchAgendaCardDraft(activeIt._occKey, draftPatch);
+          renderDetail();
+          return true;
+        }
+      }
+      return false;
+    };
     if (el.dataset.parcelBasis) {
       const checkedBases = Array.from(document.querySelectorAll("[data-parcel-basis]:checked"))
         .map(inp => inp.dataset.parcelBasis)
         .filter(Boolean);
+      if (stageAgendaDraftIfPendingReview({ basis: checkedBases })) return;
       applyParcelAssessmentPatch(
         { significance_basis: checkedBases.join("; ") },
         { platItem: activeIt, watchProp: activeWp }
@@ -12207,6 +13242,9 @@ $("#detail").addEventListener("change", e => {
       return;
     }
     if (el.dataset.parcelField) {
+      if (el.dataset.parcelField === "integrity" && stageAgendaDraftIfPendingReview({ integrity: el.value })) {
+        return;
+      }
       if (el.dataset.parcelField === "outcome" && activeIt) {
         const outVal = String(el.value || "").trim().toLowerCase();
         if (isClosedOutcomeCompatibleWithDecision("closed_lost", outVal)) {
@@ -12424,6 +13462,18 @@ $("#cycleViewModeSelect")?.addEventListener("change", e => {
   if (!S) return;
   flushPendingAgendaTextEdit();
   view.postActionPin = clearPostActionPinState();
+  const prevIt = findItemBySelection(view.selected);
+  const prevSelection = prevIt
+    ? {
+        occKey: prevIt._occKey || view.selected || "",
+        app: prevIt.app || "",
+        linkedAppNo: prevIt.linkedAppNo || "",
+        allApps: getCanonicalPlatAppIds(prevIt),
+        _mergedApps: Array.isArray(prevIt._mergedApps) ? prevIt._mergedApps : [],
+        parcelId: prevIt._parcelAssessment?.parcelId || revFor(prevIt)?.parcelId || "",
+        hcads: resolveAgendaEffectiveHcads(prevIt, revFor(prevIt)),
+      }
+    : null;
   const modeVal = e.target.value;
   if (modeVal === "single") {
     const targetCk = (S.cycleKey && S.cycles[S.cycleKey]) ? S.cycleKey : S.cycleOrder[0];
@@ -12438,7 +13488,11 @@ $("#cycleViewModeSelect")?.addEventListener("change", e => {
     view.allCyclesMode = "merged";
     commitRoamingStateMutation(applyRoamingPrefUpdate(roamingState, "cycleViewMode", "merged"));
   }
-  view.selected = null;
+  const nextVisible = filtered();
+  view.selected = resolvePreservedSelectionAcrossViewMode({
+    prevSelection,
+    visibleItems: nextVisible,
+  });
   clearBootDeepLinkUrlParams();
   render();
 });
@@ -12547,6 +13601,7 @@ const drop = $("#drop");
 }));
 document.addEventListener("drop", async e => {
   if (e.target.closest("#dondbDropZone")) return;
+  if (!deriveMonitoringUiCapabilities(getStaffSession()).canUseLocalImportExport) return;
   const f = e.dataTransfer?.files?.[0];
   if (!f) return;
   if (/dondb/i.test(f.name)) {
@@ -12576,6 +13631,7 @@ document.addEventListener("drop", async e => {
   if (streamSel && view.actStream) streamSel.value = view.actStream;
   const grpSel = $("#actGroupBySelect");
   if (grpSel && view.actGroupBy) grpSel.value = view.actGroupBy;
+  updateStaffAuthButtonUI();
   updateModeButtons();
   loadLiveAtlasCycle(false);
 

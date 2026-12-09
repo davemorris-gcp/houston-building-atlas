@@ -1,7 +1,7 @@
 var DQUOTE_ = String.fromCharCode(34);
 var SQUOTE_ = String.fromCharCode(39);
-// Apps Script Version 13: Phase 0 unified screening, explicit Screener RBAC allowlists, and Watchlist rollback.
-var APPS_SCRIPT_VERSION_ = '13';
+// Apps Script Version 14: Staff suggestion dismissal, readable Area Name resolution, fail-closed roles, and human-friendly Sheet UX formatter.
+var APPS_SCRIPT_VERSION_ = '14';
 var SAFE_SHEET_CELL_CHAR_LIMIT_ = 48000;
 var MAX_SHEET_CELL_CHAR_LIMIT_ = 48500;
 
@@ -70,7 +70,7 @@ var TABLE_REGISTRY_ = {
     workbook: 'Monitoring_Core',
     sheetName: '_Monitoring_Roles',
     primaryKey: 'email',
-    hidden: true,
+    hidden: false,
     headers: ['email', 'role', 'assigned_areas', 'display_label', 'active', 'updated_at']
   },
   Staff_Parcel_Strategy: {
@@ -501,8 +501,25 @@ function readTableObjects_(ss, spec) {
   return out;
 }
 
+var CHECKBOX_BOOLEAN_HEADERS_ = {
+  active: true
+};
+
+function parseSheetBooleanCell_(rawVal) {
+  if (typeof rawVal === 'boolean') return rawVal;
+  if (rawVal === null || rawVal === undefined) return null;
+  var lowBool = String(rawVal).trim().toLowerCase();
+  if (lowBool === 'true' || lowBool === '1' || lowBool === 'yes') return true;
+  if (lowBool === 'false' || lowBool === '0' || lowBool === 'no') return false;
+  return null;
+}
+
 function formatCellForHeader_(colName, rawVal) {
   if (rawVal === null || rawVal === undefined || rawVal === '') return '';
+  if (CHECKBOX_BOOLEAN_HEADERS_[colName]) {
+    var parsedCheckbox = parseSheetBooleanCell_(rawVal);
+    if (parsedCheckbox !== null) return parsedCheckbox;
+  }
   if (typeof rawVal === 'boolean') return rawVal ? 'true' : 'false';
   if (typeof rawVal === 'number') return isFinite(rawVal) ? rawVal : '';
   var s = sanitizeDashesServer_(rawVal);
@@ -874,26 +891,148 @@ function writeUserRoamingState_(env, ss, rawEmail, incomingRaw) {
 
 /* ---------- Capability-Scoped Authentication & Role Resolution ---------- */
 
+function resolveActorDisplayLabel_(rawLabel, email, role) {
+  var cleanLabel = sanitizeDashesServer_(rawLabel).trim();
+  if (cleanLabel) return cleanLabel;
+  var cleanEmail = String(email || '').trim();
+  var atIdx = cleanEmail.indexOf('@');
+  if (atIdx > 0) {
+    var localPart = sanitizeDashesServer_(cleanEmail.slice(0, atIdx)).trim();
+    if (localPart) return localPart;
+  }
+  return String(role || '').trim().toLowerCase() === 'staff' ? 'Preservation Staff' : 'Screener';
+}
+
+function normalizeAreaLookupKeyServer_(val) {
+  return sanitizeDashesServer_(val)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function normalizeAreaSlugKeyServer_(val) {
+  return sanitizeDashesServer_(val)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function buildAreaLookupIndex_(areasRows) {
+  var byExact = Object.create(null);
+  var byNameKey = Object.create(null);
+  var bySlug = Object.create(null);
+
+  var indexEntry = function(areaId, name, aliases) {
+    var cleanId = sanitizeDashesServer_(areaId).trim();
+    if (!cleanId) return;
+    byExact[cleanId.toLowerCase()] = cleanId;
+    var lastColon = cleanId.lastIndexOf(':');
+    if (lastColon !== -1 && lastColon < cleanId.length - 1) {
+      var idTail = normalizeAreaSlugKeyServer_(cleanId.slice(lastColon + 1));
+      if (idTail) {
+        bySlug[idTail] = cleanId;
+        byExact[('area:' + idTail).toLowerCase()] = cleanId;
+      }
+    }
+    var names = [name].concat(Array.isArray(aliases) ? aliases : []);
+    for (var i = 0; i < names.length; i++) {
+      var n = sanitizeDashesServer_(names[i]).trim();
+      if (!n) continue;
+      var nk = normalizeAreaLookupKeyServer_(n);
+      var sk = normalizeAreaSlugKeyServer_(n);
+      if (nk) byNameKey[nk] = cleanId;
+      if (sk) {
+        bySlug[sk] = cleanId;
+        byExact[('area:' + sk).toLowerCase()] = cleanId;
+      }
+    }
+  };
+
+  for (var si = 0; si < PRIORITY_AREA_SEEDS_.length; si++) {
+    var seed = PRIORITY_AREA_SEEDS_[si];
+    indexEntry(seed.area_id, seed.name, seed.aliases);
+  }
+  var list = Array.isArray(areasRows) ? areasRows : [];
+  for (var ri = 0; ri < list.length; ri++) {
+    var row = list[ri];
+    if (!row || typeof row !== 'object') continue;
+    indexEntry(row.area_id, row.name, null);
+  }
+  return { byExact: byExact, byNameKey: byNameKey, bySlug: bySlug };
+}
+
+function resolveAssignedAreaTokens_(rawVal, areaIndex) {
+  var rawStr = sanitizeDashesServer_(rawVal).trim();
+  if (!rawStr) return { areaIds: [], unresolvedTokens: [] };
+  var tokens = rawStr.split(/[;|,]+/).map(function(s) { return s.trim(); }).filter(Boolean);
+  if (!tokens.length) return { areaIds: [], unresolvedTokens: [] };
+  if (tokens.length === 1 && tokens[0].toLowerCase() === 'all') {
+    return { areaIds: [], unresolvedTokens: [] };
+  }
+  var idx = areaIndex || buildAreaLookupIndex_([]);
+  var areaIds = [];
+  var unresolvedTokens = [];
+  var seen = Object.create(null);
+  var pushId = function(id) {
+    if (id && !seen[id]) {
+      seen[id] = true;
+      areaIds.push(id);
+    }
+  };
+  for (var i = 0; i < tokens.length; i++) {
+    var tok = tokens[i];
+    var low = tok.toLowerCase();
+    if (low === 'all') continue;
+    if (idx.byExact[low]) {
+      pushId(idx.byExact[low]);
+      continue;
+    }
+    var legacyBody = low.indexOf('area:') === 0 ? low.slice(5) : low;
+    var slug = normalizeAreaSlugKeyServer_(legacyBody);
+    if (slug && idx.bySlug[slug]) {
+      pushId(idx.bySlug[slug]);
+      continue;
+    }
+    var nameKey = normalizeAreaLookupKeyServer_(tok);
+    if (nameKey && idx.byNameKey[nameKey]) {
+      pushId(idx.byNameKey[nameKey]);
+      continue;
+    }
+    // Fail closed: never collapse unrecognized non-empty area tokens to [] (all areas).
+    var sentinel = 'UNRESOLVED:' + tok;
+    unresolvedTokens.push(tok);
+    pushId(sentinel);
+  }
+  return { areaIds: areaIds, unresolvedTokens: unresolvedTokens };
+}
+
+function isRoleRowExplicitlyActive_(rawActive) {
+  return parseSheetBooleanCell_(rawActive) === true;
+}
+
 function readMonitoringRolesMap_(ss) {
   var rows = readTableObjects_(ss, TABLE_REGISTRY_._Monitoring_Roles);
+  var areasRows = readTableObjects_(ss, TABLE_REGISTRY_.Areas);
+  var areaIndex = buildAreaLookupIndex_(areasRows);
   var byEmail = {};
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     var em = String(r.email || '').trim().toLowerCase();
     if (!em) continue;
-    var activeStr = String(r.active === undefined ? 'true' : r.active).trim().toLowerCase();
-    if (activeStr === 'false' || activeStr === '0' || activeStr === 'no') {
+    if (!isRoleRowExplicitlyActive_(r.active)) {
       byEmail[em] = { email: em, active: false };
       continue;
     }
     var role = String(r.role || '').trim().toLowerCase();
     if (role !== 'staff' && role !== 'screener') continue;
+    var resolvedAreas = resolveAssignedAreaTokens_(r.assigned_areas, areaIndex);
     byEmail[em] = {
       email: em,
       active: true,
       role: role,
-      assignedAreas: String(r.assigned_areas || '').split(/[;|,]+/).map(function(s) { return s.trim(); }).filter(Boolean),
-      displayLabel: String(r.display_label || (role === 'staff' ? 'Preservation Staff' : 'Screener')).trim()
+      assignedAreas: resolvedAreas.areaIds,
+      unresolvedAssignedAreas: resolvedAreas.unresolvedTokens,
+      displayLabel: resolveActorDisplayLabel_(r.display_label, em, role)
     };
   }
   return byEmail;
@@ -930,7 +1069,8 @@ function resolveUserRoleEntry_(ss, email) {
       active: true,
       role: 'staff',
       assignedAreas: [],
-      displayLabel: 'Preservation Staff'
+      unresolvedAssignedAreas: [],
+      displayLabel: resolveActorDisplayLabel_('', normEmail, 'staff')
     };
   }
   return null;
@@ -1033,6 +1173,7 @@ function buildAllowedActionsForActor_(actorType) {
       put_user_state: true,
       pull_monitoring_state: true,
       upsert_parcel_decision: true,
+      dismiss_screener_suggestion: true,
       upsert_watchlist_dossier: true,
       rollback_watchlist_dossier: true,
       upsert_staff_only: true,
@@ -1041,6 +1182,7 @@ function buildAllowedActionsForActor_(actorType) {
       moderate_submission: true,
       admin_approve: true,
       bootstrap_phase1_vaults: true,
+      format_human_sheets: true,
       pipeline_pull_monitoring: true,
       pipeline_push_sweep_results: true,
       pipeline_create_drive_backup: true
@@ -1109,6 +1251,7 @@ function resolveMonitoringAuth_(env, ss, payload) {
       email: roleEntry.email,
       displayLabel: roleEntry.displayLabel,
       assignedAreas: roleEntry.assignedAreas,
+      unresolvedAssignedAreas: roleEntry.unresolvedAssignedAreas || [],
       googleClientId: configuredClientId,
       allowedActions: buildAllowedActionsForActor_(roleEntry.role)
     };
@@ -1138,6 +1281,7 @@ function resolveMonitoringAuth_(env, ss, payload) {
         email: claimedEntry.email,
         displayLabel: claimedEntry.displayLabel,
         assignedAreas: claimedEntry.assignedAreas,
+        unresolvedAssignedAreas: claimedEntry.unresolvedAssignedAreas || [],
         googleClientId: configuredClientId,
         allowedActions: buildAllowedActionsForActor_('staff')
       };
@@ -1154,6 +1298,7 @@ function resolveMonitoringAuth_(env, ss, payload) {
         email: claimedEntry.email,
         displayLabel: claimedEntry.displayLabel,
         assignedAreas: claimedEntry.assignedAreas,
+        unresolvedAssignedAreas: claimedEntry.unresolvedAssignedAreas || [],
         googleClientId: configuredClientId,
         allowedActions: buildAllowedActionsForActor_('screener')
       };
@@ -2139,10 +2284,12 @@ function handleVerifyAdminAction_(ctx) {
   return createJsonResponse_(ctx.env, {
     ok: true,
     authorized: true,
+    version: APPS_SCRIPT_VERSION_,
     email: vAuth.email,
     role: vAuth.role,
     displayLabel: vAuth.displayLabel,
     assignedAreas: vAuth.assignedAreas,
+    unresolvedAssignedAreas: vAuth.unresolvedAssignedAreas || [],
     googleClientId: vAuth.googleClientId || '',
     supportsRoamingSync: true,
     supportsPhase1Monitoring: true,
@@ -2586,6 +2733,787 @@ function handleUpsertParcelDecisionAction_(ctx) {
     parcel: nextParcel,
     decision: nextDec
   });
+}
+
+function handleDismissScreenerSuggestionAction_(ctx) {
+  var env = ctx.env;
+  var ss = ctx.ss;
+  var payload = ctx.payload || {};
+  var decAuth = ctx.auth;
+  if (!decAuth || decAuth.actorType !== 'staff') {
+    return createJsonResponse_(env, {
+      ok: false,
+      authorized: false,
+      error: 'Dismissing a Screener suggestion requires verified Staff authorization.'
+    });
+  }
+  var patchObj = payload.patch || payload.decision || {};
+  var parcelId = normalizeParcelIdServer_(
+    payload.parcel_id || patchObj.parcel_id || '',
+    payload.campus_group_id || patchObj.campus_group_id || ''
+  );
+  if (!parcelId) {
+    return createJsonResponse_(env, { ok: false, error: 'Missing parcel_id for Screener suggestion dismissal.' });
+  }
+  var lookupPid = normalizeParcelIdServer_(
+    payload.lookup_parcel_id || payload.hcad_num || patchObj.hcad_num || '',
+    ''
+  ) || parcelId;
+  var foundRows = findExistingParcelAndDecision_(ss, parcelId, lookupPid);
+  var decId = foundRows.decId;
+  var curParcel = foundRows.curParcel;
+  var curDec = foundRows.curDec;
+  if (!curParcel && !curDec) {
+    return createJsonResponse_(env, { ok: false, error: 'Parcel record not found for Screener suggestion dismissal.' });
+  }
+  var expUpd = String(payload.expected_updated_at || '').trim();
+  if (expUpd && curDec && curDec.decided_at && expUpd !== String(curDec.decided_at).trim()) {
+    return createJsonResponse_(env, {
+      ok: false,
+      conflict: true,
+      error: 'Parcel decision was updated by another session; reload latest state before dismissing.',
+      currentParcel: curParcel,
+      currentDecision: curDec
+    });
+  }
+
+  var nowIso = nextMonotonicIsoServer_(env, curDec && curDec.decided_at);
+  var baseP = curParcel || { parcel_id: parcelId, added_at: nowIso };
+  var baseD = curDec || { decision_id: decId, parcel_id: parcelId };
+  var actorLabel = resolveActorDisplayLabel_(decAuth.displayLabel, decAuth.email, 'staff');
+
+  var prevRecOutcome = sanitizeDashesServer_(baseD.recommended_outcome || baseP.recommended_outcome || '').trim();
+  var prevRecSig = sanitizeDashesServer_(baseD.recommended_significance || baseP.recommended_significance || '').trim();
+  var prevReviewStatus = sanitizeDashesServer_(baseD.review_status || baseP.review_status || 'not_reviewed').trim() || 'not_reviewed';
+  var previousRecommendation = {
+    recommended_outcome: prevRecOutcome,
+    recommended_significance: prevRecSig,
+    review_status: prevReviewStatus
+  };
+
+  var existingSig = sanitizeDashesServer_(baseD.significance_level || baseP.significance_level || '').trim();
+  var existingOutcome = sanitizeDashesServer_(baseD.outcome || baseP.outcome || '').trim();
+  var existingAdv = sanitizeDashesServer_(baseD.advocacy_status || baseP.advocacy_status || '').trim().toLowerCase();
+  var existingAttnOverride = sanitizeDashesServer_(baseD.attention_override || baseP.attention_override || '').trim();
+  var hasStaffConfirmation = Boolean(
+    existingSig ||
+    existingOutcome ||
+    existingAttnOverride ||
+    (existingAdv && existingAdv !== 'monitoring')
+  );
+  var nextReviewStatus = hasStaffConfirmation ? 'assessed' : 'not_reviewed';
+
+  var nextDec = {};
+  for (var dk in baseD) {
+    if (Object.prototype.hasOwnProperty.call(baseD, dk)) nextDec[dk] = baseD[dk];
+  }
+  nextDec.decision_id = decId;
+  nextDec.parcel_id = parcelId;
+  nextDec.hcad_num = normalizeHcadKeyServer_(baseD.hcad_num || baseP.hcad_num || '');
+  nextDec.actor_role = 'staff';
+  nextDec.review_status = nextReviewStatus;
+  nextDec.recommended_outcome = '';
+  nextDec.recommended_significance = '';
+  nextDec.decided_by = actorLabel;
+  nextDec.decided_at = nowIso;
+
+  var histList = [];
+  if (baseD.history_json) {
+    try {
+      var ph = JSON.parse(baseD.history_json);
+      if (Array.isArray(ph)) histList = ph;
+      else if (ph && Array.isArray(ph.entries)) histList = ph.entries;
+    } catch (_he) {}
+  }
+  histList.push({
+    at: nowIso,
+    role: 'staff',
+    by: actorLabel,
+    action: 'dismiss_screener_suggestion',
+    dismissed_outcome: prevRecOutcome,
+    dismissed_significance: prevRecSig,
+    review_status: nextReviewStatus,
+    significance_level: existingSig,
+    advocacy_status: baseD.advocacy_status || baseP.advocacy_status || 'monitoring',
+    outcome: existingOutcome
+  });
+  nextDec.history_json = compactHistoryJsonServer_(histList, SAFE_SHEET_CELL_CHAR_LIMIT_);
+
+  var areasList = readTableObjects_(ss, TABLE_REGISTRY_.Areas);
+  var areasMap = Object.create(null);
+  for (var ai = 0; ai < areasList.length; ai++) areasMap[areasList[ai].area_id] = areasList[ai];
+
+  var nextParcel = {};
+  for (var pk in baseP) {
+    if (Object.prototype.hasOwnProperty.call(baseP, pk)) nextParcel[pk] = baseP[pk];
+  }
+  nextParcel.parcel_id = parcelId;
+  nextParcel.review_status = nextReviewStatus;
+  nextParcel.recommended_outcome = '';
+  nextParcel.recommended_significance = '';
+  nextParcel.contributing_status = computeContributingServer_(nextParcel, areasMap);
+  var asOfYmd = String(payload.as_of_date_cst || toChicagoYmdServer_(env.nowMs ? env.nowMs() : null)).trim();
+  nextParcel.attention_level = computeAttentionServer_(nextParcel, areasMap, asOfYmd, '');
+  nextParcel.added_at = baseP.added_at || nowIso;
+  nextParcel.updated_by = actorLabel;
+  nextParcel.updated_at = nowIso;
+
+  upsertTableObjectsBatch_(ss, TABLE_REGISTRY_.Parcels, [nextParcel]);
+  upsertTableObjectsBatch_(ss, TABLE_REGISTRY_.Decisions, [nextDec]);
+
+  return createJsonResponse_(env, {
+    ok: true,
+    authorized: true,
+    role: decAuth.role,
+    parcel: nextParcel,
+    decision: nextDec,
+    previousRecommendation: previousRecommendation
+  });
+}
+
+/* ---------- Human-Editable Admin Hub Sheet UX Formatter & Custom Menu (v14) ---------- */
+
+var ADMIN_HUB_HUMAN_SHEET_SPECS_ = [
+  {
+    sheetName: 'Admin_Hub_&_Quick_Filter',
+    tabColor: '#8ea96d',
+    alwaysVisible: true,
+    preserveLayout: true
+  },
+  {
+    sheetName: '_Monitoring_Roles',
+    tabColor: '#2f5d8a',
+    freezeRows: 1,
+    headerBg: '#1e2b38',
+    headerFg: '#ffffff',
+    columns: {
+      email: {
+        width: 260,
+        note: 'Authorized Google account email (lowercase). Required to sign in.'
+      },
+      role: {
+        width: 115,
+        validation: { type: 'list', values: ['staff', 'screener'], strict: true },
+        note: 'staff = full Staff access & decision confirmation; screener = area-scoped suggestions only.'
+      },
+      assigned_areas: {
+        width: 300,
+        validation: { type: 'range', formula: '=Areas!$B$2:$B', strict: false },
+        note: 'Choose readable Area Names from the Areas tab dropdown (or use Atlas Admin -> Assign Areas Picker). Leave blank for all areas.'
+      },
+      display_label: {
+        width: 175,
+        note: 'Short display name shown in history and blue suggestion banners (falls back to email prefix if blank).'
+      },
+      active: {
+        width: 85,
+        validation: { type: 'checkbox' },
+        note: 'Checked = sign-in enabled. Blank or unchecked = access blocked (fail-closed).'
+      },
+      updated_at: {
+        width: 175,
+        note: 'Auto-managed UTC timestamp (leave blank when adding a new user).'
+      }
+    },
+    conditionalFormats: [
+      { header: 'role', type: 'TEXT_EQ', value: 'staff', bg: '#e3ecf5', fg: '#1e3a5f', bold: true },
+      { header: 'role', type: 'TEXT_EQ', value: 'screener', bg: '#fef3c7', fg: '#78350f', bold: true },
+      { header: 'active', type: 'TEXT_EQ', value: 'TRUE', bg: '#e1f3e8', fg: '#1b6e3d', bold: true },
+      { header: 'active', type: 'TEXT_EQ', value: 'FALSE', bg: '#f8e4e2', fg: '#b3261e', bold: true }
+    ]
+  },
+  {
+    sheetName: 'Areas',
+    tabColor: '#3d85c6',
+    freezeRows: 1,
+    headerBg: '#1e2b38',
+    headerFg: '#ffffff',
+    columns: {
+      area_id: {
+        width: 220,
+        note: 'Stable canonical ID (e.g., area:priority:fifth_ward). Do not rename existing IDs.'
+      },
+      name: {
+        width: 220,
+        note: 'Human-readable Area Name referenced by _Monitoring_Roles.assigned_areas dropdowns.'
+      },
+      area_type: {
+        width: 165,
+        validation: { type: 'list', values: ['neighborhood', 'historic_subdivision', 'corridor'], strict: true },
+        note: 'Geographic classification: neighborhood, historic_subdivision, or corridor.'
+      },
+      priority_status: {
+        width: 135,
+        validation: { type: 'list', values: ['priority', 'candidate', 'standard'], strict: true },
+        note: 'priority = elevated screening attention; candidate = tracked emerging area; standard = baseline.'
+      },
+      age_rule_cutoff_year: {
+        width: 145,
+        note: 'Standing building age cutoff year for screening alerts (default 1976).'
+      },
+      dev_period_start: { width: 125, note: 'Historical development period start year (optional).' },
+      dev_period_end: { width: 125, note: 'Historical development period end year (optional).' },
+      dev_period_confidence: {
+        width: 155,
+        validation: { type: 'list', values: ['high', 'moderate', 'low'], strict: true },
+        note: 'Confidence in the recorded development period dates.'
+      },
+      assigned_screeners: {
+        width: 260,
+        validation: { type: 'range', formula: '=_Monitoring_Roles!$A$2:$A', strict: false },
+        note: 'Optional screener emails assigned to this area (references _Monitoring_Roles!A2:A).'
+      },
+      local_partners: { width: 220, note: 'Neighborhood associations or local preservation contacts.' },
+      notes: { width: 320, note: 'Context notes for Staff and Screeners.' },
+      updated_at: { width: 170, note: 'Auto-managed UTC timestamp.' }
+    },
+    conditionalFormats: [
+      { header: 'priority_status', type: 'TEXT_EQ', value: 'priority', bg: '#fef3c7', fg: '#78350f', bold: true },
+      { header: 'priority_status', type: 'TEXT_EQ', value: 'candidate', bg: '#e3ecf5', fg: '#1e3a5f', bold: true },
+      { header: 'priority_status', type: 'TEXT_EQ', value: 'standard', bg: '#edf1f3', fg: '#4c5760', bold: false }
+    ]
+  },
+  {
+    sheetName: 'Pending_Submissions',
+    tabColor: '#f1c232',
+    preserveLayout: true,
+    columns: {
+      Status: {
+        validation: { type: 'list', values: ['Pending', 'Approved', 'Needs Info', 'On Hold', 'Duplicate', 'Rejected'], strict: false },
+        note: 'Moderation status. Set to Approved to publish into Approved_Edits.'
+      },
+      status: {
+        validation: { type: 'list', values: ['Pending', 'Approved', 'Needs Info', 'On Hold', 'Duplicate', 'Rejected'], strict: false },
+        note: 'Moderation status. Set to Approved to publish into Approved_Edits.'
+      },
+      District_Status: {
+        validation: { type: 'list', values: ['Contributing', 'Non-Contributing', 'Protected Landmark', 'Landmark', 'Outside Historic District'], strict: false },
+        note: 'Historic designation status for the submitted parcel.'
+      },
+      contributing: {
+        validation: { type: 'list', values: ['Contributing', 'Non-Contributing', 'Protected Landmark', 'Landmark', 'Outside Historic District'], strict: false },
+        note: 'Historic designation status for the submitted parcel.'
+      }
+    }
+  },
+  {
+    sheetName: 'Field_Surveys',
+    tabColor: '#e69138',
+    preserveLayout: true,
+    columns: {
+      Status: {
+        validation: { type: 'list', values: ['Pending', 'Approved', 'Needs Info', 'On Hold', 'Duplicate', 'Rejected'], strict: false },
+        note: 'Review status for Walk-the-Block field survey observations.'
+      },
+      status: {
+        validation: { type: 'list', values: ['Pending', 'Approved', 'Needs Info', 'On Hold', 'Duplicate', 'Rejected'], strict: false },
+        note: 'Review status for Walk-the-Block field survey observations.'
+      }
+    }
+  },
+  {
+    sheetName: 'Missing_Landmark_PDFs_TPIA',
+    tabColor: '#cc4125',
+    preserveLayout: true,
+    columns: {
+      Status: {
+        validation: { type: 'list', values: ['Needs TPIA Request', 'Requested from HPO', 'PDF Received', 'Ingested into Atlas', 'On Hold'], strict: false },
+        note: 'TPIA request progress for missing City of Houston landmark designation PDFs.'
+      },
+      status: {
+        validation: { type: 'list', values: ['Needs TPIA Request', 'Requested from HPO', 'PDF Received', 'Ingested into Atlas', 'On Hold'], strict: false },
+        note: 'TPIA request progress for missing City of Houston landmark designation PDFs.'
+      }
+    }
+  },
+  {
+    sheetName: '1927_Cutoff_Triage',
+    tabColor: '#d97706',
+    preserveLayout: true
+  },
+  {
+    sheetName: 'Historical_Audit_Queue',
+    tabColor: '#b45309',
+    preserveLayout: true
+  },
+  {
+    sheetName: 'HAHC_Landmark_Candidates',
+    tabColor: '#0f766e',
+    preserveLayout: true
+  },
+  {
+    sheetName: 'Good_Brick_Awards',
+    tabColor: '#b45f06',
+    preserveLayout: true,
+    columns: {
+      award_year: { note: 'Calendar year the Good Brick Award was presented.' },
+      project_name: { note: 'Official Good Brick Award project or building name.' },
+      address: { note: 'Street address in Houston.' }
+    }
+  },
+  {
+    sheetName: 'Building_Photos',
+    tabColor: '#8e7cc3',
+    preserveLayout: true,
+    columns: {
+      hcad_num: { note: '13-digit Harris County Appraisal District account number.' },
+      photo_year: { note: 'Approximate or exact year the photograph was taken.' },
+      image_url: { note: 'Direct HTTPS image URL (leave formula column L untouched).' }
+    }
+  },
+  {
+    sheetName: 'Lost_Houston_Catalog',
+    tabColor: '#674ea7',
+    preserveLayout: true
+  }
+];
+
+var ADMIN_HUB_MACHINE_TABS_ = [
+  'Parcels',
+  'Decisions',
+  'Events',
+  'Watchlist_Dossiers',
+  'Plat_&_Watchlist_Sync',
+  'PC_Agenda_Current_Cycle',
+  '_Staff_User_State',
+  '_CityDir_Batch_Archive',
+  'Backup_Snapshots',
+  'Instructions_&_Apps_Script',
+  'Approved_Edits'
+];
+
+function trySheetOp_(report, contextLabel, fn) {
+  try {
+    fn();
+    return true;
+  } catch (err) {
+    if (report && Array.isArray(report.warnings)) {
+      report.warnings.push(contextLabel + ': ' + String(err));
+    }
+    return false;
+  }
+}
+
+function coerceCheckboxColumnBooleans_(sheetCtx, colPos, colName) {
+  var sh = sheetCtx.sh;
+  var vals = sheetCtx.vals;
+  if (!vals || vals.length <= 1 || typeof sh.getRange !== 'function') return;
+  var coerced = [];
+  var anyCoerced = false;
+  for (var rIdx = 1; rIdx < vals.length; rIdx++) {
+    var rawCell = vals[rIdx][colPos - 1];
+    if ((typeof rawCell === 'string' && rawCell.trim() !== '') || typeof rawCell === 'number') {
+      var parsedBool = parseSheetBooleanCell_(rawCell);
+      if (parsedBool !== null) {
+        coerced.push([parsedBool]);
+        anyCoerced = true;
+      } else {
+        coerced.push([rawCell]);
+      }
+    } else {
+      coerced.push([rawCell]);
+    }
+  }
+  if (anyCoerced) {
+    trySheetOp_(sheetCtx.report, sheetCtx.sheetName + '.' + colName + ' coerceBooleans', function() {
+      sh.getRange(2, colPos, coerced.length, 1).setValues(coerced);
+    });
+  }
+}
+
+function applyColumnUxSpec_(sheetCtx, colPos, colName, cSpec) {
+  var sh = sheetCtx.sh;
+  if (cSpec.width && typeof sh.setColumnWidth === 'function') {
+    trySheetOp_(sheetCtx.report, sheetCtx.sheetName + '.' + colName + ' setColumnWidth', function() {
+      sh.setColumnWidth(colPos, cSpec.width);
+    });
+  }
+  if (cSpec.note && typeof sh.getRange === 'function') {
+    trySheetOp_(sheetCtx.report, sheetCtx.sheetName + '.' + colName + ' setNote', function() {
+      var hdrCell = sh.getRange(1, colPos);
+      if (typeof hdrCell.setNote === 'function') {
+        hdrCell.setNote(cSpec.note);
+        sheetCtx.report.notesApplied++;
+      }
+    });
+  }
+  if (sheetCtx.dataRowCount < 1 || !cSpec.validation || !sheetCtx.newDvFn || typeof sh.getRange !== 'function') return;
+  var valSpec = cSpec.validation;
+  if (valSpec.type === 'checkbox') {
+    coerceCheckboxColumnBooleans_(sheetCtx, colPos, colName);
+  }
+  trySheetOp_(sheetCtx.report, sheetCtx.sheetName + '.' + colName, function() {
+    var targetRange = sh.getRange(2, colPos, sheetCtx.dataRowCount, 1);
+    var dvBuilder = sheetCtx.newDvFn();
+    var ruleBuilt = null;
+    if (valSpec.type === 'checkbox' && typeof dvBuilder.requireCheckbox === 'function') {
+      ruleBuilt = dvBuilder.requireCheckbox().setAllowInvalid(false).build();
+    } else if (valSpec.type === 'list' && typeof dvBuilder.requireValueInList === 'function') {
+      ruleBuilt = dvBuilder
+        .requireValueInList(valSpec.values, true)
+        .setAllowInvalid(!valSpec.strict)
+        .build();
+    } else if (valSpec.type === 'range' && typeof dvBuilder.requireValueInRange === 'function') {
+      var rangeRef = resolveA1SheetRange_(sheetCtx.ss, valSpec.formula);
+      if (rangeRef) {
+        ruleBuilt = dvBuilder
+          .requireValueInRange(rangeRef, true)
+          .setAllowInvalid(!valSpec.strict)
+          .build();
+      }
+    }
+    if (ruleBuilt && typeof targetRange.setDataValidation === 'function') {
+      targetRange.setDataValidation(ruleBuilt);
+      sheetCtx.report.validationsApplied++;
+    }
+  });
+}
+
+function applySheetConditionalFormats_(sheetCtx, spec, colIndexByName) {
+  var sh = sheetCtx.sh;
+  if (
+    sheetCtx.dataRowCount < 1 ||
+    !Array.isArray(spec.conditionalFormats) ||
+    !spec.conditionalFormats.length ||
+    !sheetCtx.newCfFn ||
+    typeof sh.setConditionalFormatRules !== 'function'
+  ) {
+    return;
+  }
+  var nextRules = [];
+  for (var fi = 0; fi < spec.conditionalFormats.length; fi++) {
+    var cf = spec.conditionalFormats[fi];
+    var cfCol = colIndexByName[cf.header];
+    if (!cfCol) continue;
+    trySheetOp_(sheetCtx.report, spec.sheetName + ' CF(' + cf.header + ')', function() {
+      var cfRange = sh.getRange(2, cfCol, sheetCtx.dataRowCount, 1);
+      var builder = sheetCtx.newCfFn().setRanges([cfRange]);
+      if (cf.type === 'TEXT_EQ' && typeof builder.whenTextEqualTo === 'function') {
+        builder = builder.whenTextEqualTo(cf.value);
+      } else if (cf.type === 'TEXT_CONTAINS' && typeof builder.whenTextContains === 'function') {
+        builder = builder.whenTextContains(cf.value);
+      }
+      if (cf.bg && typeof builder.setBackground === 'function') builder = builder.setBackground(cf.bg);
+      if (cf.fg && typeof builder.setFontColor === 'function') builder = builder.setFontColor(cf.fg);
+      if (cf.bold !== undefined && typeof builder.setBold === 'function') builder = builder.setBold(Boolean(cf.bold));
+      nextRules.push(builder.build());
+    });
+  }
+  if (nextRules.length) {
+    trySheetOp_(sheetCtx.report, spec.sheetName + ' setConditionalFormatRules', function() {
+      sh.setConditionalFormatRules(nextRules);
+      sheetCtx.report.conditionalRulesApplied += nextRules.length;
+    });
+  }
+}
+
+function applyHumanSheetUxFormatting_(ss, env) {
+  var report = {
+    ok: true,
+    revealedTabs: [],
+    hiddenTabs: [],
+    formattedTabs: [],
+    validationsApplied: 0,
+    notesApplied: 0,
+    conditionalRulesApplied: 0,
+    warnings: []
+  };
+  if (!ss || typeof ss.getSheetByName !== 'function') {
+    report.ok = false;
+    report.warnings.push('No active spreadsheet available.');
+    return report;
+  }
+
+  var spApp = (env && env.spreadsheetApp) || (typeof SpreadsheetApp !== 'undefined' ? SpreadsheetApp : null);
+  var newDvFn = spApp && typeof spApp.newDataValidation === 'function' ? function() { return spApp.newDataValidation(); } : null;
+  var newCfFn = spApp && typeof spApp.newConditionalFormatRule === 'function' ? function() { return spApp.newConditionalFormatRule(); } : null;
+
+  // Phase 1: Reveal and color all human-editable tabs FIRST so hiding machine tabs can never fail on last-visible-sheet.
+  var visibleHumanCount = 0;
+  for (var hi = 0; hi < ADMIN_HUB_HUMAN_SHEET_SPECS_.length; hi++) {
+    var spec = ADMIN_HUB_HUMAN_SHEET_SPECS_[hi];
+    var sh = ss.getSheetByName(spec.sheetName);
+    if (!sh) continue;
+    var showOk = true;
+    if (typeof sh.showSheet === 'function') {
+      showOk = trySheetOp_(report, spec.sheetName + ' showSheet', function() {
+        sh.showSheet();
+      });
+    }
+    var isConfirmedVisible = typeof sh.isSheetHidden === 'function'
+      ? !sh.isSheetHidden()
+      : showOk;
+    if (isConfirmedVisible) {
+      report.revealedTabs.push(spec.sheetName);
+      visibleHumanCount++;
+    }
+    if (spec.tabColor && typeof sh.setTabColor === 'function') {
+      trySheetOp_(report, spec.sheetName + ' setTabColor', function() {
+        sh.setTabColor(spec.tabColor);
+      });
+    }
+    var vals = typeof sh.getDataRange === 'function' ? sh.getDataRange().getValues() : [];
+    var headerRow = (vals && vals.length && Array.isArray(vals[0])) ? vals[0] : [];
+    var maxRows = typeof sh.getMaxRows === 'function' ? sh.getMaxRows() : Math.max(vals.length, 200);
+    var dataRowCount = maxRows >= 2 ? Math.max(1, Math.min(Math.max(vals.length - 1, 200), maxRows - 1)) : 0;
+
+    if (!spec.preserveLayout && spec.freezeRows && spec.freezeRows < maxRows && typeof sh.setFrozenRows === 'function') {
+      trySheetOp_(report, spec.sheetName + ' setFrozenRows', function() {
+        sh.setFrozenRows(spec.freezeRows);
+      });
+    }
+
+    var colIndexByName = Object.create(null);
+    for (var c = 0; c < headerRow.length; c++) {
+      var hName = String(headerRow[c] || '').trim();
+      if (hName && colIndexByName[hName] === undefined) {
+        colIndexByName[hName] = c + 1;
+      }
+    }
+
+    if (!spec.preserveLayout && headerRow.length && spec.headerBg && typeof sh.getRange === 'function') {
+      trySheetOp_(report, spec.sheetName + ' headerStyle', function() {
+        var hdrRange = sh.getRange(1, 1, 1, headerRow.length);
+        if (typeof hdrRange.setBackground === 'function') hdrRange.setBackground(spec.headerBg);
+        if (spec.headerFg && typeof hdrRange.setFontColor === 'function') hdrRange.setFontColor(spec.headerFg);
+        if (typeof hdrRange.setFontWeight === 'function') hdrRange.setFontWeight('bold');
+      });
+    }
+
+    var sheetCtx = {
+      ss: ss,
+      sh: sh,
+      vals: vals,
+      sheetName: spec.sheetName,
+      dataRowCount: dataRowCount,
+      newDvFn: newDvFn,
+      newCfFn: newCfFn,
+      report: report
+    };
+    var colSpecs = spec.columns || {};
+    var colKeys = Object.keys(colSpecs);
+    for (var ki = 0; ki < colKeys.length; ki++) {
+      var colName = colKeys[ki];
+      var colPos = colIndexByName[colName];
+      if (!colPos) continue;
+      applyColumnUxSpec_(sheetCtx, colPos, colName, colSpecs[colName]);
+    }
+
+    applySheetConditionalFormats_(sheetCtx, spec, colIndexByName);
+    report.formattedTabs.push(spec.sheetName);
+  }
+
+  // Phase 2: Color and hide machine-managed system tabs ONLY if at least 1 human tab is confirmed visible.
+  if (visibleHumanCount > 0) {
+    for (var mi = 0; mi < ADMIN_HUB_MACHINE_TABS_.length; mi++) {
+      var mName = ADMIN_HUB_MACHINE_TABS_[mi];
+      if (mName === 'Admin_Hub_&_Quick_Filter') continue;
+      var mSh = ss.getSheetByName(mName);
+      if (!mSh) continue;
+      if (typeof mSh.setTabColor === 'function') {
+        trySheetOp_(report, mName + ' setTabColor', function() {
+          mSh.setTabColor('#434343');
+        });
+      }
+      if (typeof mSh.hideSheet === 'function') {
+        if (trySheetOp_(report, 'Could not hide ' + mName, function() { mSh.hideSheet(); })) {
+          report.hiddenTabs.push(mName);
+        }
+      }
+    }
+  }
+
+  return report;
+}
+
+function resolveA1SheetRange_(ss, formulaRef) {
+  var clean = String(formulaRef || '').trim().replace(/^=/, '');
+  var bangIdx = clean.indexOf('!');
+  if (bangIdx <= 0) return null;
+  var sheetName = clean.slice(0, bangIdx).replace(/^'+|'+$/g, '');
+  var a1Part = clean.slice(bangIdx + 1);
+  var targetSh = ss && typeof ss.getSheetByName === 'function' ? ss.getSheetByName(sheetName) : null;
+  if (!targetSh || typeof targetSh.getRange !== 'function') return null;
+  try {
+    return targetSh.getRange(a1Part);
+  } catch (_e) {
+    return null;
+  }
+}
+
+function handleFormatHumanSheetsAction_(ctx) {
+  var env = ctx.env;
+  var ss = ctx.ss;
+  var report = applyHumanSheetUxFormatting_(ss, env);
+  return createJsonResponse_(env, {
+    ok: report.ok,
+    authorized: true,
+    role: ctx.auth.role,
+    version: APPS_SCRIPT_VERSION_,
+    report: report
+  });
+}
+
+function escapeHtmlServer_(val) {
+  return String(val === null || val === undefined ? '' : val)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(new RegExp(DQUOTE_, 'g'), '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildAssignedAreasSidebarHtml_(opts) {
+  var Q = DQUOTE_;
+  var rowNum = Number(opts && opts.rowNum) || 2;
+  var userEmail = String((opts && opts.userEmail) || '').trim();
+  var allAreas = Array.isArray(opts && opts.areas) ? opts.areas : [];
+  var selectedSet = Object.create(null);
+  var selList = Array.isArray(opts && opts.selectedAreaIds) ? opts.selectedAreaIds : [];
+  for (var i = 0; i < selList.length; i++) selectedSet[String(selList[i])] = true;
+
+  var itemsHtml = '';
+  for (var ai = 0; ai < allAreas.length; ai++) {
+    var a = allAreas[ai];
+    var checked = selectedSet[a.area_id] ? ' checked' : '';
+    var badge = a.priority_status === 'priority' ? ' [Priority]' : (a.priority_status === 'candidate' ? ' [Candidate]' : '');
+    itemsHtml += '<label class=' + Q + 'area-row' + Q + ' data-search=' + Q + escapeHtmlServer_((a.name + ' ' + a.area_id).toLowerCase()) + Q + '>' +
+      '<input type=' + Q + 'checkbox' + Q + ' name=' + Q + 'area' + Q + ' value=' + Q + escapeHtmlServer_(a.name) + Q + checked + '> ' +
+      '<span>' + escapeHtmlServer_(a.name) + '<small>' + escapeHtmlServer_(badge) + '</small></span>' +
+      '</label>';
+  }
+
+  return '<!DOCTYPE html><html><head><style>' +
+    'body{font-family:Arial,sans-serif;font-size:13px;color:#1e2b38;margin:12px}' +
+    'h3{margin:0 0 6px;font-size:15px}' +
+    '.sub{color:#5c6b78;font-size:12px;margin-bottom:10px}' +
+    'input[type=search]{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #c9d3da;border-radius:4px;margin-bottom:8px}' +
+    '.list{max-height:360px;overflow:auto;border:1px solid #e1e7eb;border-radius:4px;padding:6px}' +
+    '.area-row{display:flex;align-items:flex-start;gap:7px;padding:4px 2px;cursor:pointer}' +
+    '.area-row small{color:#2f5d8a;font-weight:bold}' +
+    '.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}' +
+    'button{padding:6px 11px;border-radius:4px;border:1px solid #c9d3da;background:#fff;cursor:pointer;font-size:12.5px}' +
+    'button.primary{background:#2f5d8a;border-color:#2f5d8a;color:#fff;font-weight:bold}' +
+    '#msg{margin-top:8px;font-size:12px;color:#1b6e3d}' +
+    '</style></head><body>' +
+    '<h3>Assign Areas (Row ' + rowNum + ')</h3>' +
+    '<div class=' + Q + 'sub' + Q + '>' + (userEmail ? 'User: ' + escapeHtmlServer_(userEmail) + ' · ' : '') + 'Leave all unchecked for unrestricted (all areas) access.</div>' +
+    '<input id=' + Q + 'q' + Q + ' type=' + Q + 'search' + Q + ' placeholder=' + Q + 'Filter areas...' + Q + '>' +
+    '<div class=' + Q + 'list' + Q + ' id=' + Q + 'areaList' + Q + '>' + itemsHtml + '</div>' +
+    '<div class=' + Q + 'btns' + Q + '>' +
+      '<button type=' + Q + 'button' + Q + ' id=' + Q + 'clearBtn' + Q + '>Clear All (All Areas)</button>' +
+      '<button type=' + Q + 'button' + Q + ' class=' + Q + 'primary' + Q + ' id=' + Q + 'saveBtn' + Q + '>Save to Row ' + rowNum + '</button>' +
+    '</div>' +
+    '<div id=' + Q + 'msg' + Q + '></div>' +
+    '<script>' +
+    'var qEl=document.getElementById(\'q\');' +
+    'qEl.addEventListener(\'input\',function(){var t=qEl.value.trim().toLowerCase();document.querySelectorAll(\'.area-row\').forEach(function(el){el.style.display=!t||el.dataset.search.indexOf(t)!==-1?\'flex\':\'none\';});});' +
+    'document.getElementById(\'clearBtn\').addEventListener(\'click\',function(){document.querySelectorAll(\'input[name=area]\').forEach(function(cb){cb.checked=false;});});' +
+    'document.getElementById(\'saveBtn\').addEventListener(\'click\',function(){' +
+      'var btn=this;btn.disabled=true;btn.textContent=\'Saving...\';' +
+      'var chosen=[];document.querySelectorAll(\'input[name=area]:checked\').forEach(function(cb){chosen.push(cb.value);});' +
+      'google.script.run.withSuccessHandler(function(r){document.getElementById(\'msg\').textContent=\'Saved (\'+(r&&r.count?r.count+\' area(s)\':\'All Areas\')+\').\';btn.disabled=false;btn.textContent=\'Save to Row ' + rowNum + '\';})' +
+      '.withFailureHandler(function(err){document.getElementById(\'msg\').style.color=\'#b3261e\';document.getElementById(\'msg\').textContent=String(err);btn.disabled=false;btn.textContent=\'Save to Row ' + rowNum + '\';})' +
+      '.saveAssignedAreasFromSidebar(' + rowNum + ', chosen);' +
+    '});' +
+    '</script></body></html>';
+}
+
+function onOpen() {
+  if (typeof SpreadsheetApp === 'undefined') return;
+  try {
+    SpreadsheetApp.getUi()
+      .createMenu('Atlas Admin')
+      .addItem('Assign Areas Picker (Selected Row)', 'openAssignedAreasSidebar')
+      .addItem('Format Human-Editable Tabs & Dropdowns', 'runFormatHumanSheetsFromMenu')
+      .addToUi();
+  } catch (_e) {}
+}
+
+function runFormatHumanSheetsFromMenu() {
+  if (typeof SpreadsheetApp === 'undefined') return;
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var report = applyHumanSheetUxFormatting_(ss, defaultHostEnv_());
+  try {
+    SpreadsheetApp.getUi().alert(
+      'Atlas Admin Sheet Formatting Complete\n\n' +
+      'Visible human tabs: ' + report.revealedTabs.length + '\n' +
+      'Hidden system tabs: ' + report.hiddenTabs.length + '\n' +
+      'Dropdown/checkbox rules applied: ' + report.validationsApplied + '\n' +
+      'Header hover notes applied: ' + report.notesApplied
+    );
+  } catch (_e) {}
+}
+
+function openAssignedAreasSidebar() {
+  if (typeof SpreadsheetApp === 'undefined' || typeof HtmlService === 'undefined') return;
+  var ui = SpreadsheetApp.getUi();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getActiveSheet();
+  if (!sheet || sheet.getName() !== '_Monitoring_Roles') {
+    ui.alert('Please select a user row (Row 2 or below) on the _Monitoring_Roles tab first.');
+    return;
+  }
+  var range = sheet.getActiveRange();
+  var rowNum = range ? range.getRow() : 0;
+  if (rowNum < 2) {
+    ui.alert('Please select Row 2 or below (a user row, not the header row) in _Monitoring_Roles.');
+    return;
+  }
+  var hdr = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function(h) { return String(h || '').trim(); });
+  var emailIdx = hdr.indexOf('email');
+  var areasIdx = hdr.indexOf('assigned_areas');
+  if (areasIdx === -1) {
+    ui.alert('Could not find the assigned_areas column header in _Monitoring_Roles.');
+    return;
+  }
+  var rowVals = sheet.getRange(rowNum, 1, 1, hdr.length).getValues()[0];
+  var userEmail = emailIdx !== -1 ? String(rowVals[emailIdx] || '').trim() : '';
+  var curAreasVal = String(rowVals[areasIdx] || '').trim();
+
+  var areasRows = readTableObjects_(ss, TABLE_REGISTRY_.Areas);
+  var areaIndex = buildAreaLookupIndex_(areasRows);
+  var resolved = resolveAssignedAreaTokens_(curAreasVal, areaIndex);
+  var displayAreas = areasRows.length ? areasRows : PRIORITY_AREA_SEEDS_;
+  var sortedAreas = displayAreas.slice().sort(function(a, b) {
+    var pa = a.priority_status === 'priority' ? 0 : (a.priority_status === 'candidate' ? 1 : 2);
+    var pb = b.priority_status === 'priority' ? 0 : (b.priority_status === 'candidate' ? 1 : 2);
+    if (pa !== pb) return pa - pb;
+    return String(a.name || '').localeCompare(String(b.name || ''));
+  });
+  var html = HtmlService.createHtmlOutput(
+    buildAssignedAreasSidebarHtml_({
+      rowNum: rowNum,
+      userEmail: userEmail,
+      areas: sortedAreas,
+      selectedAreaIds: resolved.areaIds
+    })
+  ).setTitle('Assign Areas Picker');
+  ui.showSidebar(html);
+}
+
+function saveAssignedAreasFromSidebar(rowNum, selectedAreaNames) {
+  if (typeof SpreadsheetApp === 'undefined') return { ok: false, count: 0 };
+  var rNum = Math.floor(Number(rowNum) || 0);
+  if (rNum < 2) throw new Error('Invalid target row (must be Row 2 or below).');
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName('_Monitoring_Roles');
+  if (!sheet) throw new Error('_Monitoring_Roles sheet not found.');
+  var hdr = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(function(h) { return String(h || '').trim(); });
+  var areasIdx = hdr.indexOf('assigned_areas');
+  if (areasIdx === -1) throw new Error('assigned_areas column not found.');
+  var list = Array.isArray(selectedAreaNames) ? selectedAreaNames : [];
+  var cleanNames = [];
+  var seen = Object.create(null);
+  for (var i = 0; i < list.length; i++) {
+    var safe = sanitizeSheetFormulaPrefix_(list[i], false);
+    if (safe && !seen[safe]) {
+      seen[safe] = true;
+      cleanNames.push(safe);
+    }
+  }
+  sheet.getRange(rNum, areasIdx + 1).setValue(cleanNames.join(', '));
+  return { ok: true, count: cleanNames.length };
 }
 
 function handleBootstrapPhase1VaultsAction_(ctx) {
@@ -3325,6 +4253,18 @@ var POST_ACTION_HANDLERS_ = {
   pull_monitoring_state: { cap: 'pull_monitoring_state', run: handlePullMonitoringStateAction_ },
   pipeline_pull_monitoring: { cap: 'pipeline_pull_monitoring', run: handlePullMonitoringStateAction_ },
   upsert_parcel_decision: { cap: 'upsert_parcel_decision', run: handleUpsertParcelDecisionAction_ },
+  dismiss_screener_suggestion: {
+    cap: 'dismiss_screener_suggestion',
+    staffOnly: true,
+    denyMsg: 'Dismissing a Screener suggestion requires verified Staff authorization.',
+    run: handleDismissScreenerSuggestionAction_
+  },
+  format_human_sheets: {
+    cap: 'format_human_sheets',
+    staffOnly: true,
+    denyMsg: 'Formatting Admin Hub sheets requires verified Staff authorization.',
+    run: handleFormatHumanSheetsAction_
+  },
   bootstrap_phase1_vaults: {
     cap: 'bootstrap_phase1_vaults',
     staffOnly: true,
@@ -3476,6 +4416,16 @@ if (typeof module !== 'undefined' && module.exports) {
     PRIORITY_AREA_SEEDS: PRIORITY_AREA_SEEDS_,
     CLEARED_AREA_IDS_SENTINEL: CLEARED_AREA_IDS_SENTINEL_,
     POST_ACTION_HANDLERS: POST_ACTION_HANDLERS_,
+    ADMIN_HUB_HUMAN_SHEET_SPECS: ADMIN_HUB_HUMAN_SHEET_SPECS_,
+    ADMIN_HUB_MACHINE_TABS: ADMIN_HUB_MACHINE_TABS_,
+    CHECKBOX_BOOLEAN_HEADERS: CHECKBOX_BOOLEAN_HEADERS_,
+    resolveActorDisplayLabel_: resolveActorDisplayLabel_,
+    buildAreaLookupIndex_: buildAreaLookupIndex_,
+    resolveAssignedAreaTokens_: resolveAssignedAreaTokens_,
+    isRoleRowExplicitlyActive_: isRoleRowExplicitlyActive_,
+    applyHumanSheetUxFormatting_: applyHumanSheetUxFormatting_,
+    buildAssignedAreasSidebarHtml_: buildAssignedAreasSidebarHtml_,
+    formatCellForHeader_: formatCellForHeader_,
     classifyProtectionServer_: classifyProtectionServer_,
     computeAttentionServer_: computeAttentionServer_,
     inferTrackedAreaIdsServer_: inferTrackedAreaIdsServer_,

@@ -11640,6 +11640,104 @@ body {
   box-sizing: border-box;
 }
 
+details.hahc-district-precedents-card {
+  display: block;
+}
+
+.hahc-precedents-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  user-select: none;
+}
+
+.hahc-precedents-summary::-webkit-details-marker {
+  display: none;
+}
+
+.hahc-precedents-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hahc-precedents-chev {
+  display: inline-block;
+  font-size: 11px;
+  color: #5eead4;
+  transition: transform 0.16s ease;
+  flex-shrink: 0;
+}
+
+details.hahc-district-precedents-card[open] .hahc-precedents-chev {
+  transform: rotate(90deg);
+}
+
+.hahc-precedents-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #5eead4;
+}
+
+.hahc-precedents-summary-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.hahc-precedents-meta {
+  font-size: 10.5px;
+  color: #99f6e4;
+}
+
+.hahc-precedents-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.2px;
+  font-weight: 700;
+  color: #ccfbf1;
+  background: rgba(20, 184, 166, 0.2);
+  border: 1px solid rgba(45, 212, 191, 0.45);
+}
+
+details.hahc-district-precedents-card .toggle-when-open {
+  display: none;
+}
+
+details.hahc-district-precedents-card[open] .toggle-when-closed {
+  display: none;
+}
+
+details.hahc-district-precedents-card[open] .toggle-when-open {
+  display: inline;
+}
+
+.hahc-precedents-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(45, 212, 191, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hahc-precedents-chev {
+    transition: none;
+  }
+}
+
 .hahc-docket-card.has-active-agenda {
   border-color: rgba(251, 113, 133, 0.52);
   border-left-color: #f43f5e;

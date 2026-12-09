@@ -692,8 +692,8 @@ test("UT-4, MOD-3 & MOD-4: compact curated_overrides.json schema, shard-primary 
   const expectedVer = String(manifest.cache_bust || "").trim();
   assert.equal(
     expectedVer,
-    "20261208b",
-    `Expected active pmtiles_manifest.json cache_bust '20261208b', got '${expectedVer}'`
+    "20261209a",
+    `Expected active pmtiles_manifest.json cache_bust '20261209a', got '${expectedVer}'`
   );
   assert.equal(
     ORGANIZER_CACHE_BUST,

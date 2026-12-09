@@ -656,11 +656,11 @@ def test_preservationist_gate_unauthenticated_read_only_lock(
     assert lock_state["staffOnlyCards"] == 0
     assert lock_state["hasSignInPrompt"] is True
 
-    # Also verify Pass 1 Screen-Out override button is disabled when signed out
+    # F5: Pass 1 Screen-Out override button is strictly hidden when signed out
     page.locator('#tabs [data-g="out"]').click()
     page.wait_for_selector("#list .row[data-occ='2026-10-15::2026-9640']", timeout=10000)
     page.locator("#list .row[data-occ='2026-10-15::2026-9640']").click()
-    expect(page.locator("#overrideScreenOutBtn")).to_be_disabled(timeout=10000)
+    expect(page.locator("#overrideScreenOutBtn")).to_have_count(0, timeout=10000)
 
     # Signing in via the inline prompt unlocks #overrideScreenOutBtn, Decision Panel, and Corrections HCAD Lookup
     page.locator('#parcelSignificanceCard [data-open-staff-auth="1"]').click()

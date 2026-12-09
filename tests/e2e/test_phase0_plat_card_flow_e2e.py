@@ -235,12 +235,20 @@ def test_phase0_e2e2_screener_suggestion_to_staff_confirm_and_adjust_flow(
     )
     assert page.locator("#screenerRecBanner").count() == 0
 
-    # Adjust & Confirm on second item (Staff upgrades to Watch + Moderate) -> dismisses banner cleanly
+    # F12 Adjusted Decision on second item (Staff upgrades to Watch + Moderate):
+    # #adjustScreenerRecBtn is retired; unadjusted Confirm is disabled while Approve is enabled,
+    # and changing controls disables Approve while enabling #confirmUnifiedDecisionBtn ("✓ Save Adjusted Decision").
     page.locator("#list .row[data-occ='2026-10-15::2026-1803']").click()
     page.wait_for_selector("#screenerRecBanner", timeout=10000)
-    page.click("#adjustScreenerRecBtn")
+    assert page.locator("#adjustScreenerRecBtn").count() == 0
+    assert page.locator("#approveScreenerSigBtn").is_enabled()
+    assert page.locator("#dismissScreenerRecBtn").is_enabled()
+    assert page.locator("#confirmUnifiedDecisionBtn").is_disabled()
     select_agenda_unified_decision(page, "watch")
     page.locator('[data-parcel-conf-sig="moderate"]').click()
+    assert page.locator("#approveScreenerSigBtn").is_disabled()
+    assert page.locator("#confirmUnifiedDecisionBtn").is_enabled()
+    assert "Save Adjusted Decision" in page.locator("#confirmUnifiedDecisionBtn").inner_text()
     page.click("#confirmUnifiedDecisionBtn")
     wait_until(
         page,

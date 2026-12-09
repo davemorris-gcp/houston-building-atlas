@@ -777,6 +777,8 @@ export function renderSpatialContextThumbnailHtml({
       <img
         class="atlas-spatial-map-img"
         src="${escHtml(proj.streetMapUrl)}"
+        width="${width}"
+        height="${height}"
         alt=""
         loading="lazy"
         decoding="async"
@@ -812,7 +814,83 @@ export function renderSpatialContextThumbnailHtml({
   </div>`;
 }
 
+/**
+ * Lightweight, strictly non-interactive spatial location thumbnail for dense list rows
+ * (Agenda queue, Watchlist rows, and What's New & Daily Log cards).
+ *
+ * Why separate from `renderSpatialContextThumbnailHtml`:
+ * Queue rows are clickable `<button class="row">` containers scrolled inside `overflow-y: auto`
+ * panes; embedding nested `<button data-spatial-pip-toggle>` controls, dual 610-Loop popover SVGs,
+ * or per-row overlay point-in-polygon scans across hundreds of rows causes invalid nested HTML,
+ * popover clipping, and main-thread jank. This helper shares `buildBlockViewportProjection` for
+ * identical geographic orientation at minimal DOM/CPU cost.
+ */
+export function renderCompactSpatialThumbnailHtml({
+  lat,
+  lng,
+  polygonRings = [],
+  tone = "survey",
+  width = 64,
+  height = 46,
+  ariaLabel = "Property block location preview",
+} = {}) {
+  const proj = buildBlockViewportProjection({
+    lat,
+    lng,
+    polygonRings,
+    width,
+    height,
+  });
+  if (!proj) return "";
+
+  const strokeByTone = {
+    survey: { fill: "rgba(30,77,123,0.28)", stroke: "#1e4d7b", dot: "#c43d2f", dash: "" },
+    critical: { fill: "rgba(225,29,72,0.28)", stroke: "#be123c", dot: "#e11d48", dash: "" },
+    watch: { fill: "rgba(217,119,6,0.28)", stroke: "#b45309", dot: "#d97706", dash: "" },
+    demolished: { fill: "rgba(100,116,139,0.24)", stroke: "#475569", dot: "#475569", dash: "3,2" },
+  };
+  const pal = strokeByTone[tone] || strokeByTone.survey;
+  const shapeSvg = proj.hasPolygon
+    ? `<path d="${proj.svgPathData}" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.8" fill-rule="evenodd"${pal.dash ? ` stroke-dasharray="${pal.dash}"` : ""}/>`
+    : `<circle cx="${proj.dotX}" cy="${proj.dotY}" r="7" fill="${pal.fill}" stroke="${pal.stroke}" stroke-width="1.3"${pal.dash ? ` stroke-dasharray="${pal.dash}"` : ""}/>`;
+
+  return `<span class="atlas-spatial-thumb-compact" style="width:${width}px;height:${height}px" data-spatial-thumb-compact="1" aria-hidden="true" title="${escHtml(ariaLabel)}">
+    <svg class="atlas-spatial-fallback-grid" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+      <rect width="${width}" height="${height}" fill="#f1efe9"/>
+      <g stroke="#e2ddd2" stroke-width="0.7">
+        <line x1="0" y1="${(height * 0.5).toFixed(1)}" x2="${width}" y2="${(height * 0.5).toFixed(1)}"/>
+        <line x1="${(width * 0.5).toFixed(1)}" y1="0" x2="${(width * 0.5).toFixed(1)}" y2="${height}"/>
+      </g>
+    </svg>
+    <img
+      class="atlas-spatial-map-img"
+      src="${escHtml(proj.streetMapUrl)}"
+      width="${width}"
+      height="${height}"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      onerror="this.style.display='none'"
+    />
+    <svg class="atlas-spatial-overlay-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+      ${shapeSvg}
+      <circle cx="${proj.dotX}" cy="${proj.dotY}" r="2.6" fill="${pal.dot}" stroke="#ffffff" stroke-width="1"/>
+    </svg>
+  </span>`;
+}
+
 const SPATIAL_THUMB_CSS = `
+.atlas-spatial-thumb-compact {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f1efe9;
+  overflow: hidden;
+  vertical-align: top;
+}
 .atlas-spatial-thumb {
   position: relative;
   flex-shrink: 0;

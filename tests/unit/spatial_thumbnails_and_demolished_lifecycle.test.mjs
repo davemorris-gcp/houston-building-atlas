@@ -63,6 +63,7 @@ test("UT-SCT-1 (SA-1 / UT-12): spatialContextThumbnails.js imports cleanly in ba
     "lngLatToMercatorMeters",
     "mercatorMetersToLngLat",
     "normalizePolygonRingsInput",
+    "renderCompactSpatialThumbnailHtml",
     "renderSpatialContextThumbnailHtml",
   ]);
 

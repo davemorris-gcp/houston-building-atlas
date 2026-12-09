@@ -110,6 +110,224 @@ HUB_TRIAGE_DROPDOWN_VALUES = [
     "🚫 Rejected / Duplicate",
 ]
 
+# Canonical 23-tab Human-Editable vs. Machine-Managed Tab UX Specifications (v14 parity with Code.cjs).
+# Loaded from contracts/admin_hub_sheet_ux_contract.json so Python provisioning and Apps Script share one contract.
+ADMIN_HUB_SHEET_UX_CONTRACT_PATH = Path(__file__).resolve().parent / "contracts" / "admin_hub_sheet_ux_contract.json"
+_ADMIN_HUB_SHEET_UX_CONTRACT: dict[str, Any] = json.loads(
+    ADMIN_HUB_SHEET_UX_CONTRACT_PATH.read_text(encoding="utf-8")
+)
+HUMAN_SHEET_UX_SPECS: list[dict[str, Any]] = list(_ADMIN_HUB_SHEET_UX_CONTRACT.get("human_sheet_ux_specs") or [])
+MACHINE_SYSTEM_TABS: list[str] = list(_ADMIN_HUB_SHEET_UX_CONTRACT.get("machine_system_tabs") or [])
+
+
+def build_human_sheet_ux_requests(
+    sheet_id_by_name: dict[str, int],
+    headers_by_name: dict[str, list[str]],
+    *,
+    max_rows_by_name: dict[str, int] | None = None,
+    existing_cf_count_by_name: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
+    """Build Sheets API v4 batchUpdate requests mirroring Apps Script v14 `applyHumanSheetUxFormatting_`.
+
+    Phase 1 reveals and styles all existing human-editable tabs; Phase 2 hides machine-managed
+    tabs only when at least one human tab is visible (never hiding `Admin_Hub_&_Quick_Filter`).
+    When `existing_cf_count_by_name` is supplied, existing conditional format rules on managed
+    tabs are deleted before re-adding rules whenever applicable replacement rules exist,
+    keeping repeated runs strictly idempotent.
+    """
+    requests: list[dict[str, Any]] = []
+    max_rows_map = max_rows_by_name or {}
+    existing_cf_map = existing_cf_count_by_name or {}
+    visible_human_count = 0
+
+    for spec in HUMAN_SHEET_UX_SPECS:
+        name = spec["sheetName"]
+        sid = sheet_id_by_name.get(name)
+        if sid is None:
+            continue
+        raw_max_rows = int(max_rows_map.get(name, 201))
+        has_data_rows = raw_max_rows >= 2
+        end_row = max(2, raw_max_rows)
+
+        visible_human_count += 1
+        props: dict[str, Any] = {"sheetId": sid, "hidden": False}
+        fields = ["hidden"]
+        if spec.get("tabColor"):
+            props["tabColor"] = rgb(spec["tabColor"])
+            fields.append("tabColor")
+        if not spec.get("preserveLayout") and spec.get("freezeRows") and int(spec["freezeRows"]) < raw_max_rows:
+            props["gridProperties"] = {"frozenRowCount": int(spec["freezeRows"])}
+            fields.append("gridProperties.frozenRowCount")
+        requests.append({"updateSheetProperties": {"properties": props, "fields": ",".join(fields)}})
+
+        hdrs = [str(h or "").strip() for h in (headers_by_name.get(name) or [])]
+        col_idx_by_name = {h: idx for idx, h in enumerate(hdrs) if h}
+
+        # Match Code.cjs v14 header styling for non-preserveLayout human tabs (_Monitoring_Roles, Areas)
+        if not spec.get("preserveLayout") and hdrs and spec.get("headerBg"):
+            hdr_text_fmt: dict[str, Any] = {"bold": True}
+            if spec.get("headerFg"):
+                hdr_text_fmt["foregroundColor"] = rgb(spec["headerFg"])
+            requests.append(
+                {
+                    "repeatCell": {
+                        "range": {
+                            "sheetId": sid,
+                            "startRowIndex": 0,
+                            "endRowIndex": 1,
+                            "startColumnIndex": 0,
+                            "endColumnIndex": len(hdrs),
+                        },
+                        "cell": {
+                            "userEnteredFormat": {
+                                "backgroundColor": rgb(spec["headerBg"]),
+                                "textFormat": hdr_text_fmt,
+                            }
+                        },
+                        "fields": "userEnteredFormat(backgroundColor,textFormat)",
+                    }
+                }
+            )
+
+        for col_name, c_spec in (spec.get("columns") or {}).items():
+            c_idx = col_idx_by_name.get(col_name)
+            if c_idx is None:
+                continue
+            if c_spec.get("width"):
+                requests.append(
+                    {
+                        "updateDimensionProperties": {
+                            "range": {
+                                "sheetId": sid,
+                                "dimension": "COLUMNS",
+                                "startIndex": c_idx,
+                                "endIndex": c_idx + 1,
+                            },
+                            "properties": {"pixelSize": int(c_spec["width"])},
+                            "fields": "pixelSize",
+                        }
+                    }
+                )
+            if c_spec.get("note"):
+                requests.append(
+                    {
+                        "updateCells": {
+                            "range": {
+                                "sheetId": sid,
+                                "startRowIndex": 0,
+                                "endRowIndex": 1,
+                                "startColumnIndex": c_idx,
+                                "endColumnIndex": c_idx + 1,
+                            },
+                            "rows": [{"values": [{"note": str(c_spec["note"])}]}],
+                            "fields": "note",
+                        }
+                    }
+                )
+            val_spec = c_spec.get("validation")
+            if has_data_rows and isinstance(val_spec, dict):
+                vtype = val_spec.get("type")
+                rule: dict[str, Any] | None = None
+                if vtype == "checkbox":
+                    rule = {"condition": {"type": "BOOLEAN"}, "strict": True, "showCustomUi": True}
+                elif vtype == "list":
+                    rule = {
+                        "condition": {
+                            "type": "ONE_OF_LIST",
+                            "values": [{"userEnteredValue": str(v)} for v in (val_spec.get("values") or [])],
+                        },
+                        "strict": bool(val_spec.get("strict", False)),
+                        "showCustomUi": True,
+                    }
+                elif vtype == "range" and val_spec.get("formula"):
+                    rule = {
+                        "condition": {
+                            "type": "ONE_OF_RANGE",
+                            "values": [{"userEnteredValue": str(val_spec["formula"])}],
+                        },
+                        "strict": bool(val_spec.get("strict", False)),
+                        "showCustomUi": True,
+                    }
+                if rule:
+                    requests.append(
+                        {
+                            "setDataValidation": {
+                                "range": {
+                                    "sheetId": sid,
+                                    "startRowIndex": 1,
+                                    "endRowIndex": end_row,
+                                    "startColumnIndex": c_idx,
+                                    "endColumnIndex": c_idx + 1,
+                                },
+                                "rule": rule,
+                            }
+                        }
+                    )
+
+        cf_specs = spec.get("conditionalFormats") or []
+        applicable_cfs = [
+            (col_idx_by_name[cf["header"]], cf)
+            for cf in cf_specs
+            if cf.get("header") in col_idx_by_name
+        ]
+        if has_data_rows and applicable_cfs:
+            for _ in range(max(0, int(existing_cf_map.get(name, 0)))):
+                requests.append({"deleteConditionalFormatRule": {"sheetId": sid, "index": 0}})
+            for added_cf_idx, (cf_col, cf) in enumerate(applicable_cfs):
+                requests.append(
+                    {
+                        "addConditionalFormatRule": {
+                            "rule": {
+                                "ranges": [
+                                    {
+                                        "sheetId": sid,
+                                        "startRowIndex": 1,
+                                        "endRowIndex": end_row,
+                                        "startColumnIndex": cf_col,
+                                        "endColumnIndex": cf_col + 1,
+                                    }
+                                ],
+                                "booleanRule": {
+                                    "condition": {
+                                        "type": str(cf["type"]),
+                                        "values": [{"userEnteredValue": str(cf["value"])}],
+                                    },
+                                    "format": {
+                                        "backgroundColor": rgb(cf["bg"]),
+                                        "textFormat": {
+                                            "bold": bool(cf.get("bold", False)),
+                                            "foregroundColor": rgb(cf["fg"]),
+                                        },
+                                    },
+                                },
+                            },
+                            "index": added_cf_idx,
+                        }
+                    }
+                )
+
+    if visible_human_count > 0:
+        for m_name in MACHINE_SYSTEM_TABS:
+            if m_name == "Admin_Hub_&_Quick_Filter":
+                continue
+            m_sid = sheet_id_by_name.get(m_name)
+            if m_sid is None:
+                continue
+            requests.append(
+                {
+                    "updateSheetProperties": {
+                        "properties": {
+                            "sheetId": m_sid,
+                            "hidden": True,
+                            "tabColor": rgb("#434343"),
+                        },
+                        "fields": "hidden,tabColor",
+                    }
+                }
+            )
+
+    return requests
+
 
 def build_hub_filter_count_formula(input_row: int = HUB_FILTER_INPUT_ROW) -> str:
     r = int(input_row)
@@ -945,6 +1163,16 @@ def main(argv: list[str] | None = None) -> None:
         default=Path("/tmp"),
         help="Directory where admin_values_batch.json and admin_raw_batch.json will be written",
     )
+    parser.add_argument(
+        "--spreadsheet-metadata",
+        type=Path,
+        default=None,
+        help=(
+            "Optional JSON file containing live spreadsheet tab metadata "
+            "(sheet_id_by_name, headers_by_name, max_rows_by_name, existing_cf_count_by_name) "
+            "for all 23 Admin Hub tabs."
+        ),
+    )
     args = parser.parse_args(argv)
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1104,17 +1332,15 @@ def main(argv: list[str] | None = None) -> None:
     results_hdr_idx = HUB_RESULTS_HEADER_ROW - 1
 
     raw_requests = [
-        # 1. Core tab ordering, dimensions & calm 3-visible-tab defaults (Admin_Hub, Pending_Submissions, Field_Surveys visible)
+        # 1. Core tab ordering and grid dimensions (visibility, colors, validations & notes come from build_human_sheet_ux_requests below)
         {
             "updateSheetProperties": {
                 "properties": {
                     "sheetId": SID_HUB,
                     "index": 0,
-                    "hidden": False,
                     "gridProperties": {"rowCount": 220, "columnCount": 14, "frozenRowCount": 2},
-                    "tabColor": c_sage,
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount),tabColor",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount)",
             }
         },
         {
@@ -1122,11 +1348,9 @@ def main(argv: list[str] | None = None) -> None:
                 "properties": {
                     "sheetId": SID_PENDING,
                     "index": 1,
-                    "hidden": False,
                     "gridProperties": {"rowCount": 5000, "columnCount": 25, "frozenRowCount": 1, "frozenColumnCount": 3},
-                    "tabColor": rgb("#f1c232"),
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount),tabColor",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
             }
         },
         {
@@ -1134,11 +1358,9 @@ def main(argv: list[str] | None = None) -> None:
                 "properties": {
                     "sheetId": SID_APPROVED,
                     "index": 2,
-                    "hidden": True,
                     "gridProperties": {"rowCount": 2500, "columnCount": 18, "frozenRowCount": 1, "frozenColumnCount": 3},
-                    "tabColor": rgb("#6aa84f"),
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount),tabColor",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
             }
         },
         {
@@ -1146,11 +1368,9 @@ def main(argv: list[str] | None = None) -> None:
                 "properties": {
                     "sheetId": SID_INSTR,
                     "index": 3,
-                    "hidden": True,
                     "gridProperties": {"rowCount": 60, "columnCount": 6, "frozenRowCount": 1, "frozenColumnCount": 1},
-                    "tabColor": rgb("#4894d5"),
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount),tabColor",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
             }
         },
         {
@@ -1158,10 +1378,9 @@ def main(argv: list[str] | None = None) -> None:
                 "properties": {
                     "sheetId": SID_GB,
                     "index": 4,
-                    "hidden": True,
                     "gridProperties": {"rowCount": 600, "columnCount": 18, "frozenRowCount": 1, "frozenColumnCount": 2},
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
             }
         },
         {
@@ -1169,10 +1388,9 @@ def main(argv: list[str] | None = None) -> None:
                 "properties": {
                     "sheetId": SID_PHOTOS,
                     "index": 5,
-                    "hidden": True,
                     "gridProperties": {"rowCount": 500, "columnCount": 15, "frozenRowCount": 1, "frozenColumnCount": 2},
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
             }
         },
         {
@@ -1180,46 +1398,9 @@ def main(argv: list[str] | None = None) -> None:
                 "properties": {
                     "sheetId": SID_TPIA,
                     "index": 6,
-                    "hidden": True,
                     "gridProperties": {"rowCount": 200, "columnCount": 12, "frozenRowCount": 1, "frozenColumnCount": 3},
                 },
-                "fields": "index,hidden,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
-            }
-        },
-        {
-            "updateSheetProperties": {
-                "properties": {"sheetId": SID_PLAT_SYNC, "hidden": True},
-                "fields": "hidden",
-            }
-        },
-        {
-            "updateSheetProperties": {
-                "properties": {"sheetId": SID_PC_AGENDA, "hidden": True},
-                "fields": "hidden",
-            }
-        },
-        {
-            "updateSheetProperties": {
-                "properties": {"sheetId": SID_AUDIT, "hidden": True},
-                "fields": "hidden",
-            }
-        },
-        {
-            "updateSheetProperties": {
-                "properties": {"sheetId": SID_LOST, "hidden": True},
-                "fields": "hidden",
-            }
-        },
-        {
-            "updateSheetProperties": {
-                "properties": {"sheetId": SID_SURVEYS, "hidden": False},
-                "fields": "hidden",
-            }
-        },
-        {
-            "updateSheetProperties": {
-                "properties": {"sheetId": SID_TRIAGE_1927, "hidden": True},
-                "fields": "hidden",
+                "fields": "index,gridProperties(rowCount,columnCount,frozenRowCount,frozenColumnCount)",
             }
         },
         # 2. Style Admin_Hub_&_Quick_Filter
@@ -1681,6 +1862,74 @@ def main(argv: list[str] | None = None) -> None:
             }
         },
     ]
+
+    sheet_id_by_name: dict[str, int] = {
+        "Admin_Hub_&_Quick_Filter": SID_HUB,
+        "Pending_Submissions": SID_PENDING,
+        "Approved_Edits": SID_APPROVED,
+        "Instructions_&_Apps_Script": SID_INSTR,
+        "Good_Brick_Awards": SID_GB,
+        "Building_Photos": SID_PHOTOS,
+        "Missing_Landmark_PDFs_TPIA": SID_TPIA,
+        "Plat_&_Watchlist_Sync": SID_PLAT_SYNC,
+        "PC_Agenda_Current_Cycle": SID_PC_AGENDA,
+        "Historical_Audit_Queue": SID_AUDIT,
+        "Lost_Houston_Catalog": SID_LOST,
+        "Field_Surveys": SID_SURVEYS,
+        "1927_Cutoff_Triage": SID_TRIAGE_1927,
+    }
+    headers_by_name: dict[str, list[str]] = {
+        "Pending_Submissions": [
+            "status",
+            "hcad_num",
+            "address",
+            "year_built",
+            "original_hcad_year",
+            "historic_district",
+            "contributing",
+        ],
+        "Good_Brick_Awards": ["award_year", "project_name", "address"],
+        "Building_Photos": ["hcad_num", "building_id", "landmark_name", "address", "photo_year", "era_label", "caption", "image_url"],
+        "Missing_Landmark_PDFs_TPIA": [
+            "landmark_name",
+            "designation_type",
+            "address",
+            "year_built",
+            "hcad_num",
+            "pdf_url",
+            "status",
+        ],
+    }
+    max_rows_by_name: dict[str, int] = {
+        "Admin_Hub_&_Quick_Filter": 220,
+        "Pending_Submissions": 5000,
+        "Approved_Edits": 2500,
+        "Instructions_&_Apps_Script": 60,
+        "Good_Brick_Awards": 600,
+        "Building_Photos": 500,
+        "Missing_Landmark_PDFs_TPIA": 200,
+    }
+    existing_cf_count_by_name: dict[str, int] = {}
+
+    if args.spreadsheet_metadata:
+        meta = json.loads(args.spreadsheet_metadata.read_text(encoding="utf-8"))
+        for k, v in (meta.get("sheet_id_by_name") or {}).items():
+            sheet_id_by_name[str(k)] = int(v)
+        for k, v in (meta.get("headers_by_name") or {}).items():
+            headers_by_name[str(k)] = [str(x) for x in (v or [])]
+        for k, v in (meta.get("max_rows_by_name") or {}).items():
+            max_rows_by_name[str(k)] = int(v)
+        for k, v in (meta.get("existing_cf_count_by_name") or {}).items():
+            existing_cf_count_by_name[str(k)] = int(v)
+
+    raw_requests.extend(
+        build_human_sheet_ux_requests(
+            sheet_id_by_name,
+            headers_by_name,
+            max_rows_by_name=max_rows_by_name,
+            existing_cf_count_by_name=existing_cf_count_by_name,
+        )
+    )
 
     raw_path = args.output_dir / "admin_raw_batch.json"
     raw_path.write_text(json.dumps({"requests": raw_requests}, indent=2), encoding="utf-8")

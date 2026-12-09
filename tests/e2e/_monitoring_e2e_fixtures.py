@@ -196,7 +196,8 @@ def make_smoke_monitoring_webhook(
         email = str(payload.get("admin_email") or payload.get("email") or "staff@preservation.example.org").strip().lower()
         passkey = str(payload.get("admin_passkey") or "").strip().lower()
         if "screener" in email or "screener" in passkey:
-            return "screener", email or "screener@preservation.example.org", "Screener"
+            local_part = email.split("@", 1)[0] if "@" in email else "Screener"
+            return "screener", email or "screener@preservation.example.org", local_part or "Screener"
         return "staff", email or "staff@preservation.example.org", "Preservation Staff"
 
     def _handler(route: Any) -> None:
@@ -215,6 +216,7 @@ def make_smoke_monitoring_webhook(
             resp = {
                 "ok": True,
                 "authorized": True,
+                "version": "14",
                 "role": actor_role,
                 "email": actor_email,
                 "displayLabel": actor_label,
@@ -307,6 +309,106 @@ def make_smoke_monitoring_webhook(
                 "decision": decisions_by_id.get(pid, {}),
                 "updated_at": ts,
             }
+        elif act == "dismiss_screener_suggestion":
+            if actor_role != "staff":
+                resp = {
+                    "ok": False,
+                    "authorized": False,
+                    "error": "Dismissing a Screener suggestion requires verified Staff authorization.",
+                }
+            else:
+                pid = str(payload.get("parcel_id") or "").strip()
+                existing_parcel = parcels_by_id.get(pid)
+                existing_decision = decisions_by_id.get(pid)
+                exp_ts = str(payload.get("expected_updated_at") or "").strip()
+                if not existing_parcel and not existing_decision:
+                    resp = {"ok": False, "authorized": True, "error": "Parcel record not found."}
+                elif exp_ts and existing_decision and existing_decision.get("decided_at") and exp_ts != str(existing_decision.get("decided_at")).strip():
+                    resp = {
+                        "ok": False,
+                        "authorized": True,
+                        "conflict": True,
+                        "error": "Conflict dismissing Screener suggestion.",
+                        "currentParcel": existing_parcel or {},
+                        "currentDecision": existing_decision or {},
+                    }
+                else:
+                    ts = clock()
+                    base_p = dict(existing_parcel or {"parcel_id": pid})
+                    base_d = dict(existing_decision or {"decision_id": f"DEC:{pid}", "parcel_id": pid})
+                    prev_rec = {
+                        "recommended_outcome": str(base_d.get("recommended_outcome") or base_p.get("recommended_outcome") or ""),
+                        "recommended_significance": str(base_d.get("recommended_significance") or base_p.get("recommended_significance") or ""),
+                        "review_status": str(base_d.get("review_status") or base_p.get("review_status") or "not_reviewed"),
+                    }
+                    has_staff_conf = bool(
+                        str(base_d.get("significance_level") or base_p.get("significance_level") or "").strip()
+                        or str(base_d.get("outcome") or base_p.get("outcome") or "").strip()
+                        or str(base_d.get("attention_override") or base_p.get("attention_override") or "").strip()
+                        or (
+                            str(base_d.get("advocacy_status") or base_p.get("advocacy_status") or "").strip().lower()
+                            not in ("", "monitoring")
+                        )
+                    )
+                    next_status = "assessed" if has_staff_conf else "not_reviewed"
+                    hist_raw = base_d.get("history_json") or ""
+                    hist_entries: list[dict[str, Any]] = []
+                    if hist_raw:
+                        try:
+                            parsed_h = json.loads(hist_raw) if isinstance(hist_raw, str) else hist_raw
+                            if isinstance(parsed_h, list):
+                                hist_entries = parsed_h
+                            elif isinstance(parsed_h, dict) and isinstance(parsed_h.get("entries"), list):
+                                hist_entries = parsed_h["entries"]
+                        except Exception:
+                            pass
+                    hist_entries.append(
+                        {
+                            "at": ts,
+                            "role": "staff",
+                            "by": actor_label,
+                            "action": "dismiss_screener_suggestion",
+                            "dismissed_outcome": prev_rec["recommended_outcome"],
+                            "dismissed_significance": prev_rec["recommended_significance"],
+                            "review_status": next_status,
+                        }
+                    )
+                    base_d.update(
+                        {
+                            "actor_role": "staff",
+                            "review_status": next_status,
+                            "recommended_outcome": "",
+                            "recommended_significance": "",
+                            "decided_by": actor_label,
+                            "decided_at": ts,
+                            "history_json": json.dumps({"entries": hist_entries}),
+                        }
+                    )
+                    base_p.update(
+                        {
+                            "review_status": next_status,
+                            "recommended_outcome": "",
+                            "recommended_significance": "",
+                            "updated_by": actor_label,
+                            "updated_at": ts,
+                        }
+                    )
+                    parcels_by_id[pid] = base_p
+                    decisions_by_id[pid] = base_d
+                    saved_parcel_patches.append(payload)
+                    resp = {
+                        "ok": True,
+                        "authorized": True,
+                        "role": actor_role,
+                        "parcel": base_p,
+                        "decision": base_d,
+                        "previousRecommendation": prev_rec,
+                    }
+        elif act == "format_human_sheets":
+            if actor_role != "staff":
+                resp = {"ok": False, "authorized": False, "error": "Staff role required."}
+            else:
+                resp = {"ok": True, "authorized": True, "version": "14", "report": {"ok": True}}
         elif act == "upsert_watchlist_dossier":
             dossier = payload.get("dossier")
             wl_ts = clock()

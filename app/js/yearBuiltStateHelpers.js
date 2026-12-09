@@ -14,7 +14,7 @@ import {
   normalizeHcad13,
   parseRelatedHcads,
   parseStandingYear,
-} from "./parcelMonitoringModel.js?v=20261208b";
+} from "./parcelMonitoringModel.js?v=20261209a";
 import {
   doesCloudParcelCoverSiteHcads,
   getCloudParcelMemberHcads,
@@ -26,7 +26,7 @@ import {
   isIsoTimestampStrictlyNewer,
   mutateReviewFieldTag,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261208b";
+} from "./parcelIdentityPolicy.js?v=20261209a";
 
 const CORE_YEAR_TRANSITION_MODES = new Set(["clear", "set", "unset"]);
 const VALID_REVIEW_YEAR_MODES = new Set([...CORE_YEAR_TRANSITION_MODES, "clear_cloud_flag"]);

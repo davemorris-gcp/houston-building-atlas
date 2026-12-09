@@ -166,3 +166,49 @@ uv run --directory pipeline python -m atlas_pipeline.build_1927_cutoff_triage \
   --existing-triage-csv /tmp/1927_Cutoff_Triage.csv \
   --sheet-batches-dir /tmp/sheet_m7_sync
 ```
+
+---
+
+## 8. User Management & Onboarding (Staff & Screeners)
+
+Access to `app/plat-monitor.html` cloud sync and editing is governed by Apps Script **Version 14** (`pipeline/atlas_pipeline/apps_script/Code.cjs`) and the human-editable **`_Monitoring_Roles`** and **`Areas`** tabs in the Admin Hub Google Sheet. Unauthenticated visitors browse strictly read-only with zero `localStorage` writes and all mutation, import/export, and read-tracking buttons hidden.
+
+### 8.1 Roles & Capabilities
+
+| Role | Where Managed | Allowed Actions | Restricted From |
+| :--- | :--- | :--- | :--- |
+| **Preservation Staff (`staff`)** | `_Monitoring_Roles` (`role = staff`) or Google Sheet Editors list | Confirm decisions (`Act`, `Watch`, `Record`, `Closed`), **`Approve Suggestion`**, **`Dismiss Suggestion`**, **`Save Adjusted Decision`**, manage 15-Point Property Watchlist dossiers, publish live `Approved_Edits` overrides, access `Staff-Only` notes, moderate Community Queue, run `Atlas Admin` sheet tools | None (full monitoring access) |
+| **Screener (`screener`)** | `_Monitoring_Roles` (`role = screener`) | Select recommended outcomes and significance, edit parcel notes/corrections/story checks, click **`Send Suggestion`** / **`Update Suggestion`** (flushes immediately to cloud), view assigned areas | Cannot confirm final tiers, cannot dismiss suggestions, cannot publish `Approved_Edits`, cannot view `Staff-Only` vault or Community Moderation Queue |
+| **Anonymous Public Visitor** | No account required | Read-only browsing across Atlas map, Plat Review, What's New, and Demolition Stats | Zero `localStorage` writes; all Sign-In, Reviewer, Open, Save & Export, Mark Caught Up, Mark Read, Promote, and decision controls hidden |
+
+### 8.2 Onboarding a New Staff Member or Screener
+
+1. Open the Admin Hub Google Sheet and click the **`_Monitoring_Roles`** tab (navy blue tab in the bottom bar).
+2. Add a new row at the bottom with the following columns:
+   - **`email`:** Enter the user's lowercase email address (for example, `screener@houston-building-atlas.local` or an organizational Google account).
+   - **`role`:** Pick **`staff`** or **`screener`** from the strict single-select dropdown.
+   - **`assigned_areas`:** Leave blank for all areas, or pick one or more human-readable Area Names from the dropdown backed by `Areas!B2:B` (multi-select chips, such as `Fifth Ward, Third Ward, Independence Heights`), or select the row and click **`Atlas Admin -> Assign Areas Picker (Selected Row)`** in the top Google Sheets menu for a searchable checkbox sidebar. Legacy canonical (`area:priority:fifth_ward`) and uppercase (`AREA:FIFTH_WARD`) tokens also continue to resolve automatically; unrecognized typos fail closed (`UNRESOLVED:<token>`) rather than granting all-area access.
+   - **`display_label`:** Enter a short display label shown in decision history and the blue Screener suggestion banner (for example, `Screener A` or `Preservation Staff`). If left blank, Apps Script v14 automatically falls back to the user's email local-part before `@`.
+   - **`active`:** Check the native checkbox (`TRUE`). Blank or unchecked rows fail closed (`active: false`) so half-filled rows never accidentally grant access.
+   - **`updated_at`:** Leave blank (auto-managed).
+3. **Share the Matching Sign-In Credentials:**
+   - **Staff** sign in with their email + the **Staff Sync Passkey** (`STAFF_SYNC_PASSKEY` script property or `Instructions_&_Apps_Script!B6`) or 1-Click Google Sign-In.
+   - **Screeners** sign in with their email + the dedicated **Screener Sync Passkey** (`SCREENER_SYNC_PASSKEY` script property; must be distinct from the Staff passkey) or 1-Click Google Sign-In.
+   - Do not give Screeners Google Sheet Editor access if they should remain Screener-only; `_Monitoring_Roles` always takes precedence and prevents escalation.
+
+### 8.3 Revoking Access
+
+1. Open **`_Monitoring_Roles`**, locate the user's row, and **uncheck the `active` checkbox** (`FALSE`).
+2. Revocation takes effect immediately on the next API call, even if that email is still listed as a Google Sheet Editor. For Staff departures, also remove their email from Google Sheet **Share** permissions.
+
+### 8.4 Troubleshooting Sign-In Errors
+
+| Error Message | Cause | Fix |
+| :--- | :--- | :--- |
+| `Account email is not authorized on the Monitoring Roster or Sheet Editors list.` | The email is missing from `_Monitoring_Roles`, misspelled, or its **`active`** checkbox is unchecked/blank. | Add or fix the email in `_Monitoring_Roles` and check **`active`**. |
+| `Invalid Staff Sync Passkey.` | A Staff email was paired with the Screener passkey (or a mistyped Staff passkey). | Use a Screener email (such as `screener@houston-building-atlas.local`) when testing the Screener passkey, or enter the Staff passkey for a Staff email. |
+| `Screener sign-in requires Sign in with Google or a dedicated Screener passkey.` | A Screener email was paired with the Staff passkey or an incorrect Screener passkey. | Enter the dedicated Screener Sync Passkey (`SCREENER_SYNC_PASSKEY`) or use Google Sign-In. |
+
+### 8.5 Human-Editable Tabs vs. Hidden Machine Tabs (`Atlas Admin` Menu)
+
+Apps Script v14 (`format_human_sheets` RPC and **`Atlas Admin -> Format Human-Editable Tabs & Dropdowns`**) keeps all 12 human-facing admin and curation tabs visible, color-coded, and protected with strict single-select dropdowns, range-backed dropdowns, native checkboxes, and column header hover notes (`Admin_Hub_&_Quick_Filter`, `_Monitoring_Roles`, `Areas`, `Pending_Submissions`, `Field_Surveys`, `Missing_Landmark_PDFs_TPIA`, `1927_Cutoff_Triage`, `Historical_Audit_Queue`, `HAHC_Landmark_Candidates`, `Good_Brick_Awards`, `Building_Photos`, `Lost_Houston_Catalog`), while keeping all 11 machine-managed sync, formula-feed, and backup tabs (`Parcels`, `Decisions`, `Events`, `Watchlist_Dossiers`, `Plat_&_Watchlist_Sync`, `PC_Agenda_Current_Cycle`, `_Staff_User_State`, `_CityDir_Batch_Archive`, `Backup_Snapshots`, `Instructions_&_Apps_Script`, `Approved_Edits`) colored dark slate and hidden under `View -> Hidden sheets` (in exact 1:1 parity with `setup_admin_sheet.py`). Formula columns (`Good_Brick_Awards` O:P, `Building_Photos` L, `Admin_Hub_&_Quick_Filter` dashboards) are never altered.

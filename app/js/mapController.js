@@ -14,7 +14,7 @@ import {
   resolveSanbornMaterialColors,
   SANBORN_MATERIAL_ITEMS,
   USE_CATEGORY_ITEMS,
-} from "./palettes.js?v=20261208b";
+} from "./palettes.js?v=20261209a";
 import {
   buildAnnexationFilterExpression,
   buildFeatureFilterExpression,
@@ -33,8 +33,8 @@ import {
   resolveActiveAnnexationDecade,
   resolveActiveWardEra,
   toOverlayDataKey,
-} from "./filterStore.js?v=20261208b";
-import { formatHahcOverlayTooltipBadge } from "./hahcHelpers.js?v=20261208b";
+} from "./filterStore.js?v=20261209a";
+import { formatHahcOverlayTooltipBadge } from "./hahcHelpers.js?v=20261209a";
 import {
   METERS_PER_DEGREE_LAT,
   OVERRIDE_MODE_ADDITIVE_POLYGON,
@@ -54,8 +54,8 @@ import {
   isSingleShardReplaceOverride,
   isEntitySuppressedByOverrides,
   loadCuratedOverrides,
-} from "./curatedEdits.js?v=20261208b";
-import { fetchHcadLiveRecord } from "./hcadLink.js?v=20261208b";
+} from "./curatedEdits.js?v=20261209a";
+import { fetchHcadLiveRecord } from "./hcadLink.js?v=20261209a";
 import {
   buildUnifiedParcelCollection,
   collectMinBuildingYearsByHcad,
@@ -64,11 +64,11 @@ import {
   mapHcadStateClassToUseCategory,
   matchHcadParcelFeaturesByAddressQuery,
   normalizeHcad13,
-} from "./hcadViewportParcels.js?v=20261208b";
+} from "./hcadViewportParcels.js?v=20261209a";
 import {
   CH42_BLOCKFACE_ROLE_PROP,
   PINNED_ROLLUP_CONFIG_BY_LAYER,
-} from "./preservationOrganizer.js?v=20261208b";
+} from "./preservationOrganizer.js?v=20261209a";
 
 /**
  * Convert Esri JSON polygon rings (clockwise exterior rings with signed shoelace area <= 0
@@ -737,14 +737,14 @@ export class AtlasMapController {
       platWatchRes,
       hahcTrackerRes,
     ] = await Promise.all([
-      fetch("public/data/buildings.geojson?v=20261208b"),
-      fetch("public/data/parcels.geojson?v=20261208b"),
-      fetch("public/data/overlays.json?v=20261208b"),
-      fetch("public/data/pmtiles_manifest.json?v=20261208b").catch(() => null),
+      fetch("public/data/buildings.geojson?v=20261209a"),
+      fetch("public/data/parcels.geojson?v=20261209a"),
+      fetch("public/data/overlays.json?v=20261209a"),
+      fetch("public/data/pmtiles_manifest.json?v=20261209a").catch(() => null),
       loadCuratedOverrides(),
-      fetch("public/data/active_permit_alerts.json?v=20261208b").catch(() => null),
-      fetch("public/data/plat_agenda_monitor.json?v=20261208b").catch(() => null),
-      fetch("public/data/hahc_coa_tracker.json?v=20261208b").catch(() => null),
+      fetch("public/data/active_permit_alerts.json?v=20261209a").catch(() => null),
+      fetch("public/data/plat_agenda_monitor.json?v=20261209a").catch(() => null),
+      fetch("public/data/hahc_coa_tracker.json?v=20261209a").catch(() => null),
     ]);
 
     const buildingsFC = await buildingsRes.json();
@@ -1937,7 +1937,7 @@ export class AtlasMapController {
   _addMapLibreSourcesAndLayers() {
     const overlays = this.overlaysData;
     const cacheBust =
-      (this.pmtilesManifest && this.pmtilesManifest.cache_bust) || "20261208b";
+      (this.pmtilesManifest && this.pmtilesManifest.cache_bust) || "20261209a";
     const pmtilesUrl = new URL(
       `public/data/houston_atlas.pmtiles?v=${encodeURIComponent(cacheBust)}`,
       window.location.href

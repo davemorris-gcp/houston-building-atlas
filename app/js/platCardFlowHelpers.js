@@ -13,6 +13,7 @@
 
 import {
   MONITORING_SCHEMA_CONTRACT,
+  hasPendingScreenerRecommendation,
   isClosedOutcomeCompatibleWithDecision,
   legacyTierToUnifiedDecision,
   mapUnifiedDecisionToParcelFields,
@@ -24,8 +25,8 @@ import {
   resolveConfirmedUnifiedOutcome,
   sanitizeMonitoringText,
   toChicagoCalendarDate,
-} from "./parcelMonitoringModel.js?v=20261208b";
-import { isReviewYearCleared } from "./yearBuiltStateHelpers.js?v=20261208b";
+} from "./parcelMonitoringModel.js?v=20261209a";
+import { isReviewYearCleared } from "./yearBuiltStateHelpers.js?v=20261209a";
 
 export const AGENDA_NOTE_DRAFT_KEYS = Object.freeze([
   "buildingSummaryDraft",
@@ -35,6 +36,8 @@ export const AGENDA_NOTE_DRAFT_KEYS = Object.freeze([
 export const AGENDA_DECISION_DRAFT_KEYS = Object.freeze([
   "decision",
   "significance",
+  "basis",
+  "integrity",
   "closedOutcome",
   "threatCategories",
   "noHistoricImpact",
@@ -783,9 +786,12 @@ export function resolveActiveDecisionSelection({ parcel = null, review = null, r
   if (normRole === "screener") {
     return sanitizeMonitoringText(parcel?.recommended_outcome || "").toLowerCase();
   }
+  const pendingRec = sanitizeMonitoringText(parcel?.recommended_outcome || "").toLowerCase();
+  if (pendingRec && hasPendingScreenerRecommendation(parcel)) {
+    return pendingRec;
+  }
   const conf = resolveConfirmedUnifiedOutcome(parcel);
   if (conf) return conf;
-  const pendingRec = sanitizeMonitoringText(parcel?.recommended_outcome || "").toLowerCase();
   if (pendingRec) return pendingRec;
   if (review?.tierConfirmed && review?.tier) {
     return legacyTierToUnifiedDecision(review.tier);
@@ -876,9 +882,689 @@ export function buildStaffConfirmRecommendationPatch({
   });
   return {
     ...mapped,
-    // Clear/supersede pending Screener recommendation cleanly in both Confirm and Adjust & Confirm flows
+    // Clear/supersede pending Screener recommendation cleanly in Approve and Save Adjusted Decision flows
     recommended_significance: "",
     recommended_outcome: "",
     waiting_state_json: "",
+  };
+}
+
+/* ---------- 8. Post-Walkthrough Pure Helpers (F3, F5, F6, F10, F12, F13) ---------- */
+
+/**
+ * Format multi-parcel plat addresses into a concise headline (max `maxShown` inline) while
+ * returning the complete deduplicated address array for collapsible Evidence display.
+ * Sorts numeric house numbers numerically (800 before 1000) and uses ASCII "to" (never dashes).
+ */
+export function formatPlatHeadlineAddress(rawAddress = "", maxShown = 3) {
+  const limit = Math.max(1, Number(maxShown) || 3);
+  const rawParts = Array.isArray(rawAddress)
+    ? rawAddress
+    : String(rawAddress || "").split(/[;\r\n]+/);
+  const seen = new Set();
+  const allAddresses = [];
+  for (const part of rawParts) {
+    const clean = sanitizeMonitoringText(part).replace(/\s+/g, " ").trim();
+    if (!clean) continue;
+    const key = clean.toUpperCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    allAddresses.push(clean);
+  }
+  const totalCount = allAddresses.length;
+  if (totalCount === 0) {
+    return { headline: "", totalCount: 0, overflowCount: 0, allAddresses: [] };
+  }
+  if (totalCount <= limit) {
+    return {
+      headline: allAddresses.join("; "),
+      totalCount,
+      overflowCount: 0,
+      allAddresses,
+    };
+  }
+  // Check if all addresses share a single street name with leading numeric house numbers
+  const parsedNumeric = allAddresses.map((addr) => {
+    const m = addr.match(/^(\d+)\s+(.+)$/);
+    if (!m) return null;
+    return { num: parseInt(m[1], 10), street: m[2].trim(), streetKey: m[2].trim().toUpperCase(), raw: addr };
+  });
+  const allSingleStreetNumeric =
+    parsedNumeric.every(Boolean) &&
+    new Set(parsedNumeric.map((p) => p.streetKey)).size === 1;
+  if (allSingleStreetNumeric) {
+    const sortedNums = parsedNumeric.slice().sort((a, b) => a.num - b.num);
+    const minNum = sortedNums[0].num;
+    const maxNum = sortedNums[sortedNums.length - 1].num;
+    const streetLabel = sortedNums[0].street;
+    const headline =
+      minNum !== maxNum
+        ? `${minNum} to ${maxNum} ${streetLabel} (${totalCount} lots)`
+        : `${sortedNums[0].raw} (${totalCount} lots)`;
+    return {
+      headline,
+      totalCount,
+      overflowCount: totalCount - 1,
+      allAddresses,
+    };
+  }
+  const overflowCount = totalCount - 1;
+  return {
+    headline: `${allAddresses[0]} (+${overflowCount} more ${overflowCount === 1 ? "address" : "addresses"})`,
+    totalCount,
+    overflowCount,
+    allAddresses,
+  };
+}
+
+function normalizeHcadDigits13(rawVal = "") {
+  const digits = String(rawVal || "").replace(/\D/g, "");
+  if (digits.length >= 10 && digits.length <= 13) return digits.padStart(13, "0");
+  return "";
+}
+
+function extractItemAppSet(item) {
+  const apps = new Set();
+  const pushApp = (v) => {
+    const c = sanitizeMonitoringText(v).toUpperCase();
+    if (c) apps.add(c);
+  };
+  if (!item || typeof item !== "object") return apps;
+  pushApp(item.app);
+  pushApp(item.linkedAppNo);
+  for (const a of item.allApps || []) pushApp(a);
+  for (const a of item._mergedApps || []) pushApp(a);
+  for (const a of item._consolidatedApps || []) pushApp(a);
+  for (const pc of item.priorCycles || []) pushApp(pc?.app);
+  return apps;
+}
+
+function extractItemHcadSet(item) {
+  const hcads = new Set();
+  const pushH = (v) => {
+    for (const tok of String(v || "").split(/[;,|\s]+/)) {
+      const h = normalizeHcadDigits13(tok);
+      if (h) hcads.add(h);
+    }
+  };
+  if (!item || typeof item !== "object") return hcads;
+  pushH(item.hcad);
+  pushH(item._parcelAssessment?.parcel?.hcad_num);
+  pushH(item._parcelAssessment?.parcel?.related_hcads);
+  for (const pb of item.atlas?.parcelBreakdown || []) pushH(pb?.hcad);
+  return hcads;
+}
+
+/**
+ * Preserve the currently selected property when toggling Agenda View Mode
+ * (`single` <-> `merged` <-> `unmerged`).
+ * Priority: exact `_occKey` -> overlapping application ID -> canonical `parcelId` -> 13-digit HCAD.
+ * For `merged` -> `unmerged` where multiple cycles match, deterministically picks the latest cycle.
+ */
+export function resolvePreservedSelectionAcrossViewMode({
+  prevSelection = null,
+  visibleItems = [],
+} = {}) {
+  const list = Array.isArray(visibleItems) ? visibleItems.filter((it) => it && it._occKey) : [];
+  if (!list.length) return null;
+  if (!prevSelection || typeof prevSelection !== "object") return list[0]._occKey;
+
+  const prevOcc = sanitizeMonitoringText(prevSelection.occKey || prevSelection._occKey || "");
+  if (prevOcc) {
+    const exact = list.find((it) => it._occKey === prevOcc);
+    if (exact) return exact._occKey;
+  }
+
+  const prevApps = new Set(
+    [
+      prevSelection.app,
+      prevSelection.linkedAppNo,
+      ...(Array.isArray(prevSelection.allApps) ? prevSelection.allApps : []),
+      ...(Array.isArray(prevSelection._mergedApps) ? prevSelection._mergedApps : []),
+      ...(Array.isArray(prevSelection._consolidatedApps) ? prevSelection._consolidatedApps : []),
+    ]
+      .map((a) => sanitizeMonitoringText(a).toUpperCase())
+      .filter(Boolean)
+  );
+  const prevParcelId = sanitizeMonitoringText(prevSelection.parcelId || "");
+  const prevHcads = new Set(
+    (Array.isArray(prevSelection.hcads) ? prevSelection.hcads : [prevSelection.hcad || ""])
+      .flatMap((v) => String(v || "").split(/[;,|\s]+/))
+      .map(normalizeHcadDigits13)
+      .filter(Boolean)
+  );
+
+  const pickBestMatch = (matches) => {
+    if (!matches.length) return null;
+    if (matches.length === 1) return matches[0]._occKey;
+    // Deterministically pick the latest cycleKey when multiple rows match (e.g. merged -> unmerged)
+    const sorted = matches.slice().sort((a, b) =>
+      String(b._cycleKey || "").localeCompare(String(a._cycleKey || ""))
+    );
+    return sorted[0]._occKey;
+  };
+
+  if (prevApps.size > 0) {
+    const byApp = list.filter((it) => {
+      const itApps = extractItemAppSet(it);
+      for (const a of prevApps) {
+        if (itApps.has(a)) return true;
+      }
+      return false;
+    });
+    const hit = pickBestMatch(byApp);
+    if (hit) return hit;
+  }
+
+  if (prevParcelId) {
+    const byPid = list.filter(
+      (it) => sanitizeMonitoringText(it._parcelAssessment?.parcelId || it.parcelId || "") === prevParcelId
+    );
+    const hit = pickBestMatch(byPid);
+    if (hit) return hit;
+  }
+
+  if (prevHcads.size > 0) {
+    const byHcad = list.filter((it) => {
+      const itHcads = extractItemHcadSet(it);
+      for (const h of prevHcads) {
+        if (itHcads.has(h)) return true;
+      }
+      return false;
+    });
+    const hit = pickBestMatch(byHcad);
+    if (hit) return hit;
+  }
+
+  return list[0]._occKey;
+}
+
+/**
+ * Single centralized UI capability descriptor enforcing strict anonymous read-only boundaries (F5)
+ * and Staff vs. Screener Watchlist lifecycle separation.
+ * When unauthenticated, every mutation, localStorage persistence, import/export, and reviewer-name
+ * control is strictly disabled/hidden so anonymous visitors browse strictly read-only.
+ */
+export function deriveMonitoringUiCapabilities(session = null) {
+  const isSignedIn = Boolean(session && session.authorized === true);
+  const role = isSignedIn
+    ? sanitizeMonitoringText(session.role || "staff").toLowerCase() === "screener"
+      ? "screener"
+      : "staff"
+    : "public";
+  const isStaff = role === "staff";
+  const isScreener = role === "screener";
+  return Object.freeze({
+    isSignedIn,
+    role,
+    isStaff,
+    isScreener,
+    canMutateWorkspace: isSignedIn,
+    canPersistLocalState: isSignedIn,
+    canMarkActivityRead: isSignedIn,
+    canEditParcelCorrections: isSignedIn,
+    canManageWatchlist: isStaff,
+    canUseLocalImportExport: isSignedIn,
+    canUseModeration: isStaff,
+    canShowReviewerInput: isSignedIn,
+    canShowSyncRefresh: isSignedIn,
+  });
+}
+
+function normalizeStringListSorted(val) {
+  const arr = Array.isArray(val)
+    ? val
+    : String(val || "")
+        .split(/[;|,]+/)
+        .map((s) => s.trim());
+  return Array.from(
+    new Set(arr.map((s) => sanitizeMonitoringText(s).toLowerCase()).filter(Boolean))
+  ).sort();
+}
+
+function normalizeStoryCheckForFingerprint(rawStoryCheck) {
+  let obj = rawStoryCheck;
+  if (typeof obj === "string" && obj.trim()) {
+    try {
+      obj = JSON.parse(obj);
+    } catch (_e) {
+      obj = {};
+    }
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return {};
+  const out = {};
+  for (const k of Object.keys(obj).sort()) {
+    const v = obj[k];
+    if (v && typeof v === "object") {
+      const note = sanitizeMonitoringText(v.note || "");
+      const checked = Boolean((v.checked ?? v.done) || note);
+      if (!checked && !note) continue;
+      out[k] = { checked, note };
+    } else if (typeof v === "string") {
+      const note = sanitizeMonitoringText(v);
+      if (!note) continue;
+      out[k] = { checked: true, note };
+    } else if (v) {
+      out[k] = { checked: true, note: "" };
+    }
+  }
+  return out;
+}
+
+/**
+ * Deterministic fingerprint covering EVERY Screener-editable decision field (including
+ * storyCheck, sources, and followup) so `Send Suggestion` stays disabled once sent and
+ * re-enables cleanly as `Update Suggestion` if and only if a field changes.
+ */
+export function buildScreenerSuggestionFingerprint({
+  decision = "",
+  significance = "",
+  basis = [],
+  integrity = "",
+  threatCategories = [],
+  noHistoricImpact = false,
+  storyCheck = null,
+  buildingSummary = "",
+  screeningNotes = "",
+  sources = "",
+  followup = "",
+} = {}) {
+  const noImpact = parseMonitoringBool(noHistoricImpact);
+  return JSON.stringify({
+    decision: sanitizeMonitoringText(decision).toLowerCase(),
+    significance: sanitizeMonitoringText(significance).toLowerCase(),
+    basis: normalizeStringListSorted(basis),
+    integrity: sanitizeMonitoringText(integrity).toLowerCase(),
+    threatCategories: noImpact ? [] : normalizeThreatCategoryKeys(threatCategories).slice().sort(),
+    noHistoricImpact: noImpact,
+    storyCheck: normalizeStoryCheckForFingerprint(storyCheck),
+    buildingSummary: sanitizeMonitoringText(buildingSummary),
+    screeningNotes: sanitizeMonitoringText(screeningNotes),
+    sources: sanitizeMonitoringText(sources),
+    followup: sanitizeMonitoringText(followup),
+  });
+}
+
+/**
+ * Pure 4-state Screener submission CTA controller (`idle` | `sending` | `sent` | `error`).
+ */
+export function deriveScreenerSendState({
+  submissionState = null,
+  currentFingerprint = "",
+  hasRecommendationChoice = false,
+} = {}) {
+  const st = submissionState && typeof submissionState === "object" ? submissionState : {};
+  const status = sanitizeMonitoringText(st.status || "idle").toLowerCase();
+  const submittedFp = String(st.submittedFingerprint || "");
+  const isDirty = Boolean(submittedFp && currentFingerprint && submittedFp !== currentFingerprint);
+
+  if (status === "sending") {
+    return {
+      status: "sending",
+      disabled: true,
+      label: "Sending...",
+      cssModifier: "is-sending",
+      errorMessage: "",
+      isDirty: false,
+    };
+  }
+  if (status === "sent" && !isDirty && submittedFp) {
+    return {
+      status: "sent",
+      disabled: true,
+      label: "✓ Suggestion Sent",
+      cssModifier: "is-sent",
+      errorMessage: "",
+      isDirty: false,
+    };
+  }
+  if (status === "sent" && isDirty) {
+    return {
+      status: "dirty",
+      disabled: !hasRecommendationChoice,
+      label: "Update Suggestion",
+      cssModifier: "is-update",
+      errorMessage: "",
+      isDirty: true,
+    };
+  }
+  if (status === "error") {
+    return {
+      status: "error",
+      disabled: !hasRecommendationChoice,
+      label: submittedFp ? "Retry Update Suggestion" : "Retry Send Suggestion",
+      cssModifier: "is-error",
+      errorMessage: sanitizeMonitoringText(st.errorMessage || "Could not sync suggestion; retry."),
+      isDirty: true,
+    };
+  }
+  return {
+    status: "idle",
+    disabled: !hasRecommendationChoice,
+    label: submittedFp ? "Update Suggestion" : "✓ Send Suggestion",
+    cssModifier: "",
+    errorMessage: "",
+    isDirty: Boolean(submittedFp && isDirty),
+  };
+}
+
+/**
+ * Resolve Screener attribution from the latest `role === "screener"` entry in
+ * `Decisions.history_json` first so Staff metadata edits or Dismiss -> Undo never
+ * overwrite who originally authored the Screener recommendation.
+ */
+export function resolveScreenerAttributionLabel({ parcel = null, decision = null } = {}) {
+  const rawHist = decision?.history_json || "";
+  if (rawHist) {
+    let list = rawHist;
+    if (typeof rawHist === "string") {
+      try {
+        list = JSON.parse(rawHist);
+      } catch (_e) {
+        list = [];
+      }
+    }
+    const entries = Array.isArray(list)
+      ? list
+      : list && typeof list === "object" && Array.isArray(list.entries)
+        ? list.entries
+        : [];
+    if (entries.length) {
+      for (let i = entries.length - 1; i >= 0; i -= 1) {
+        const entry = entries[i];
+        if (!entry || typeof entry !== "object") continue;
+        if (sanitizeMonitoringText(entry.role || "").toLowerCase() === "screener") {
+          const by = sanitizeMonitoringText(entry.by || "");
+          if (by) return by;
+        }
+      }
+    }
+  }
+  const actorRole = sanitizeMonitoringText(decision?.actor_role || "").toLowerCase();
+  if (actorRole === "screener") {
+    const by = sanitizeMonitoringText(decision?.decided_by || "");
+    if (by) return by;
+  }
+  return sanitizeMonitoringText(parcel?.updated_by || decision?.decided_by || "Screener");
+}
+
+/**
+ * Pure mutual-exclusion action state for Staff reviewing a parcel (with or without a pending
+ * Screener recommendation) across Agenda and Watchlist contexts (F12).
+ * Computed BEFORE rendering either `#screenerRecBanner` or the bottom action bar.
+ */
+export function computeStaffScreenerActionState({
+  parcel = null,
+  decision = null,
+  draft = null,
+  contextMode = "agenda",
+  linkedActiveWatch = false,
+  hasPendingRec = false,
+  activeDecisionVal = "",
+  activeSigVal = "",
+  activeThreats = [],
+  activeNoImpact = false,
+  baselineDecision = null,
+  baselineThreats = null,
+  baselineNoImpact = null,
+  baselineScreeningNotes = null,
+  activeBasis = [],
+  activeIntegrity = "",
+  activeSummary = "",
+  activeNotes = "",
+} = {}) {
+  const p = parcel && typeof parcel === "object" ? parcel : {};
+  const d = decision && typeof decision === "object" ? decision : {};
+  const dr = draft && typeof draft === "object" ? draft : {};
+  const normMode = contextMode === "watchlist" ? "watchlist" : "agenda";
+
+  if (!hasPendingRec) {
+    const isActOrWatch = activeDecisionVal === "act" || activeDecisionVal === "watch";
+    return {
+      hasPendingRec: false,
+      isAdjusted: false,
+      canApproveAsIs: false,
+      approveTitle: "",
+      canDismiss: false,
+      confirmDisabled: false,
+      confirmLabel: "✓ Confirm",
+      confirmHelperText: "",
+      watchlistBtnMode:
+        normMode === "agenda" && isActOrWatch
+          ? linkedActiveWatch
+            ? "confirm_and_sync"
+            : "confirm_and_add"
+          : "hidden",
+      watchlistBtnLabel: linkedActiveWatch ? "✓ Confirm & Sync Watchlist" : "+ Confirm & Add to Watchlist",
+    };
+  }
+
+  // Watchlist mode renders only the top #screenerRecBanner (Approve + Dismiss) with no Agenda
+  // draft decision form or bottom Save Adjusted Decision bar, so Approve must remain actionable.
+  if (normMode === "watchlist") {
+    return {
+      hasPendingRec: true,
+      isAdjusted: false,
+      canApproveAsIs: true,
+      approveTitle: "Accept this Screener suggestion as-is",
+      canDismiss: true,
+      confirmDisabled: false,
+      confirmLabel: "✓ Confirm",
+      confirmHelperText: "",
+      watchlistBtnMode: "hidden",
+      watchlistBtnLabel: "",
+    };
+  }
+
+  const baseRecOutcome = sanitizeMonitoringText(
+    baselineDecision !== null && baselineDecision !== undefined
+      ? baselineDecision
+      : p.recommended_outcome || resolveConfirmedUnifiedOutcome(p) || ""
+  ).toLowerCase();
+  const baseRecSig = sanitizeMonitoringText(
+    p.review_status === "needs_research" && !p.recommended_significance
+      ? "needs_research"
+      : p.recommended_significance || p.significance_level || ""
+  ).toLowerCase();
+  const baseNoImpact =
+    baselineNoImpact !== null && baselineNoImpact !== undefined
+      ? parseMonitoringBool(baselineNoImpact)
+      : parseMonitoringBool(p.no_historic_impact);
+  const baseThreats = baseNoImpact
+    ? []
+    : normalizeThreatCategoryKeys(
+        baselineThreats !== null && baselineThreats !== undefined
+          ? baselineThreats
+          : p.threat_categories || []
+      )
+        .slice()
+        .sort();
+  const baseBasis = normalizeStringListSorted(p.significance_basis || d.significance_basis || "");
+  const baseIntegrity = sanitizeMonitoringText(p.integrity || d.integrity || "").toLowerCase();
+  const baseSummary = sanitizeMonitoringText(p.building_summary || d.building_summary || "");
+  const baseNotes =
+    baselineScreeningNotes !== null && baselineScreeningNotes !== undefined
+      ? sanitizeMonitoringText(baselineScreeningNotes)
+      : stripTrailingNoteMetadata(d.screening_notes || "");
+
+  const curDecision = sanitizeMonitoringText(activeDecisionVal || "").toLowerCase();
+  const curSig = sanitizeMonitoringText(activeSigVal || "").toLowerCase();
+  const curNoImpact = parseMonitoringBool(activeNoImpact);
+  const curThreats = curNoImpact ? [] : normalizeThreatCategoryKeys(activeThreats || []).slice().sort();
+  const curBasis = normalizeStringListSorted(activeBasis || []);
+  const curIntegrity = sanitizeMonitoringText(activeIntegrity || "").toLowerCase();
+  const curSummary = sanitizeMonitoringText(activeSummary || "");
+  const curNotes = sanitizeMonitoringText(activeNotes || "");
+
+  const decisionChanged = Boolean(curDecision !== baseRecOutcome);
+  const sigChanged = Boolean(curSig !== baseRecSig);
+  const threatChanged =
+    curNoImpact !== baseNoImpact || JSON.stringify(curThreats) !== JSON.stringify(baseThreats);
+  const basisChanged = JSON.stringify(curBasis) !== JSON.stringify(baseBasis);
+  const integrityChanged = curIntegrity !== baseIntegrity;
+  const summaryChanged = dr.buildingSummaryDraft !== undefined && curSummary !== baseSummary;
+  const notesChanged = dr.screeningNotesDraft !== undefined && curNotes !== baseNotes;
+
+  const isAdjusted = Boolean(
+    decisionChanged ||
+      sigChanged ||
+      threatChanged ||
+      basisChanged ||
+      integrityChanged ||
+      summaryChanged ||
+      notesChanged
+  );
+
+  const effectiveOutcomeForWatchlist = curDecision || baseRecOutcome;
+  const showWatchlistBtn =
+    normMode === "agenda" &&
+    (effectiveOutcomeForWatchlist === "act" || effectiveOutcomeForWatchlist === "watch");
+
+  return {
+    hasPendingRec: true,
+    isAdjusted,
+    canApproveAsIs: !isAdjusted,
+    approveTitle: !isAdjusted
+      ? "Accept this Screener suggestion as-is"
+      : "You edited a field below; click Save Adjusted Decision below or revert edits to approve as-is",
+    canDismiss: true,
+    confirmDisabled: !isAdjusted,
+    confirmLabel: "✓ Save Adjusted Decision",
+    confirmHelperText: !isAdjusted
+      ? "Click Approve Suggestion above, or change any option here to adjust."
+      : "",
+    watchlistBtnMode: showWatchlistBtn
+      ? isAdjusted
+        ? linkedActiveWatch
+          ? "save_adjusted_and_sync"
+          : "save_adjusted_and_add"
+        : linkedActiveWatch
+          ? "approve_and_sync"
+          : "approve_and_add"
+      : "hidden",
+    watchlistBtnLabel: isAdjusted
+      ? linkedActiveWatch
+        ? "✓ Save Adjusted & Sync Watchlist"
+        : "+ Save Adjusted & Add to Watchlist"
+      : linkedActiveWatch
+        ? "✓ Approve & Sync Watchlist"
+        : "+ Approve & Add to Watchlist",
+  };
+}
+
+/**
+ * Single source of truth for resolving active Agenda card form state across
+ * rendering (`monitoringWorkbenchUi.js`), live button dirty-checking, and Screener submission (`plat-monitor.html`).
+ * Prevents drift on `basis`, `integrity`, `threatCategories`, `storyCheck`, and notes drafts.
+ */
+export function resolveAgendaFormSnapshot({
+  assessment = null,
+  platItem = null,
+  review = null,
+  role = "public",
+  draft = null,
+  domValues = null,
+} = {}) {
+  const p = assessment?.parcel || {};
+  const dr = draft && typeof draft === "object" ? draft : {};
+  const dom = domValues && typeof domValues === "object" ? domValues : null;
+  const normRole = sanitizeMonitoringText(role || "public").toLowerCase();
+  const hasPendingRec = hasPendingScreenerRecommendation(p);
+
+  const baselineDecision = resolveActiveDecisionSelection({ parcel: p, review, role: normRole });
+  const decision = dr.decision || baselineDecision;
+
+  const significance =
+    dr.significance ||
+    (normRole === "screener"
+      ? p.review_status === "needs_research" && !p.recommended_significance
+        ? "needs_research"
+        : p.recommended_significance || ""
+      : hasPendingRec
+        ? p.review_status === "needs_research" && !p.recommended_significance
+          ? "needs_research"
+          : p.recommended_significance || p.significance_level || ""
+        : p.review_status === "needs_research" && !p.significance_level
+          ? "needs_research"
+          : p.significance_level || "");
+
+  const basis =
+    dom && Array.isArray(dom.basis)
+      ? dom.basis.filter(Boolean)
+      : Array.isArray(dr.basis)
+        ? dr.basis.filter(Boolean)
+        : String(p.significance_basis || "")
+            .split(/[;,|]+/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+
+  const integrity =
+    dom && dom.integrity !== undefined && dom.integrity !== null
+      ? String(dom.integrity)
+      : dr.integrity !== undefined && dr.integrity !== null
+        ? String(dr.integrity)
+        : String(p.integrity || "");
+
+  const effThreats = resolveEffectiveThreatCategories({
+    parcel: p,
+    platItem,
+    review,
+    draft: dr,
+  });
+  const baseThreats = resolveEffectiveThreatCategories({
+    parcel: p,
+    platItem,
+    review,
+    draft: {},
+  });
+
+  const storyCheck =
+    dom && dom.storyCheck && typeof dom.storyCheck === "object"
+      ? dom.storyCheck
+      : assessment?.storyCheck || {};
+
+  const buildingSummary =
+    dom && dom.buildingSummary !== undefined
+      ? String(dom.buildingSummary)
+      : dr.buildingSummaryDraft !== undefined
+        ? String(dr.buildingSummaryDraft)
+        : String(p.building_summary || "");
+
+  const baselineScreeningNotes = stripTrailingNoteMetadata(assessment?.screeningNotes || "");
+  const screeningNotes =
+    dom && dom.screeningNotes !== undefined
+      ? String(dom.screeningNotes)
+      : dr.screeningNotesDraft !== undefined
+        ? String(dr.screeningNotesDraft)
+        : baselineScreeningNotes;
+
+  const sources =
+    dom && dom.sources !== undefined
+      ? String(dom.sources)
+      : String(review?.sources || "");
+
+  const followup =
+    dom && dom.followup !== undefined
+      ? String(dom.followup)
+      : String(review?.followup || "");
+
+  return {
+    decision,
+    baselineDecision,
+    significance,
+    basis,
+    integrity,
+    threatCategories: effThreats.threatCategories,
+    noHistoricImpact: effThreats.noHistoricImpact,
+    baselineThreatCategories: baseThreats.threatCategories,
+    baselineNoImpact: baseThreats.noHistoricImpact,
+    storyCheck,
+    buildingSummary,
+    screeningNotes,
+    baselineScreeningNotes,
+    sources,
+    followup,
+    hasPendingRec,
+    hasRecommendationChoice: Boolean(decision || significance),
   };
 }

@@ -35,3 +35,4 @@ import "./cross_cycle_and_watchlist_sync.test.mjs";
 import "./hahc_badges.test.mjs";
 import "./plat_card_flow_helpers.test.mjs";
 import "./phase0_apps_script_v13_and_rbac.test.mjs";
+import "./post_walkthrough_ux_and_v14.test.mjs";

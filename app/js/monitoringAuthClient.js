@@ -14,8 +14,8 @@ import {
   hydrateRoamingStateFromVerifyResponse,
   normalizeStaffEmail,
   pushCloudUserRoamingState,
-} from "./userRoamingState.js?v=20261208b";
-import { sanitizeMonitoringText } from "./parcelMonitoringModel.js?v=20261208b";
+} from "./userRoamingState.js?v=20261209a";
+import { sanitizeMonitoringText } from "./parcelMonitoringModel.js?v=20261209a";
 
 export const LS_ADMIN_SESSION_KEY = "ph_atlas_admin_session";
 export const LS_AUTH_CACHE_PREFIX = "phpam:auth_cache:";
@@ -3115,8 +3115,94 @@ export function createParcelSyncCoordinator({
     syncClearHookRegistration();
   }
 
+  function cancelPendingDebounce(rawParcelId) {
+    const pid = String(rawParcelId || "").trim();
+    if (!pid) return null;
+    const rec = recordsByParcelId.get(pid);
+    if (!rec) return null;
+    if (rec.timerId !== null) {
+      cancelTimer(rec.timerId);
+      rec.timerId = null;
+    }
+    const dropped = rec.pendingBatch ? { ...rec.pendingBatch.patchPayload } : null;
+    if (rec.pendingBatch) {
+      evictBatchUncommittedEdges(rec.pendingBatch);
+      rec.pendingBatch = null;
+    }
+    syncClearHookRegistration();
+    return dropped;
+  }
+
+  async function runSerializedImmediate(rawParcelId, asyncFn, { aliasParcelIds = [] } = {}) {
+    const pid = String(rawParcelId || "").trim();
+    const capturedGen = generation;
+    const capturedEpoch = _authSessionEpoch;
+    let cancelled = false;
+    const isCancelled = () =>
+      cancelled || capturedGen !== generation || capturedEpoch !== _authSessionEpoch;
+    const commitServerTimestamp = (srvPid, srvTs) => {
+      if (isCancelled()) return;
+      const cleanPid = String(srvPid || pid || "").trim();
+      const cleanTs = String(srvTs || "").trim();
+      if (!cleanPid || !cleanTs) return;
+      advanceRecordServerTs(cleanPid, cleanTs, { confirmed: true, force: true });
+      syncClearHookRegistration();
+    };
+    if (!pid || typeof asyncFn !== "function") {
+      if (typeof asyncFn !== "function") return undefined;
+      const out = await asyncFn({ commitServerTimestamp, isCancelled });
+      return isCancelled() ? { ok: false, cancelled: true } : out;
+    }
+    const touchedPids = new Set([pid]);
+    if (Array.isArray(aliasParcelIds)) {
+      for (const alias of aliasParcelIds) {
+        const cleanAlias = String(alias || "").trim();
+        if (cleanAlias) touchedPids.add(cleanAlias);
+      }
+    }
+    let settleImmediate;
+    const ticket = {
+      seq: _nextCausalSeq++,
+      pid,
+      batch: null,
+      touchedPids,
+      promise: new Promise((resolve) => {
+        settleImmediate = resolve;
+      }),
+      resolve: () => settleImmediate(),
+      markCancelled: () => {
+        cancelled = true;
+      },
+      finish: () => {
+        if (activeBatchTickets.delete(ticket)) {
+          syncClearHookRegistration();
+          ticket.resolve();
+        }
+      },
+    };
+    activeBatchTickets.add(ticket);
+    syncClearHookRegistration();
+    try {
+      while (true) {
+        if (isCancelled()) return { ok: false, cancelled: true };
+        const blocking = getBlockingTicketPromise(pid, ticket.seq, ticket.touchedPids);
+        if (!blocking) break;
+        try {
+          await blocking;
+        } catch (_e) {}
+      }
+      if (isCancelled()) return { ok: false, cancelled: true };
+      const out = await asyncFn({ commitServerTimestamp, isCancelled });
+      return isCancelled() ? { ok: false, cancelled: true } : out;
+    } finally {
+      ticket.finish();
+    }
+  }
+
   return {
     clearAll,
+    cancelPendingDebounce,
+    runSerializedImmediate,
     getPromotedTarget,
     hasPendingOrInFlight,
     getServerTimestamp,

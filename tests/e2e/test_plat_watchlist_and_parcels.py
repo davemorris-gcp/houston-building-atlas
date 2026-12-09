@@ -1075,10 +1075,11 @@ def test_annual_demolition_benchmarks_option_a_and_option_b_e2e(
     assert "1,755 / 2,187" in demo_stage.inner_text()
     assert demo_stage.get_attribute("aria-expanded") == "false"
 
-    # Toggle drawer open via #toggleDemoBenchmarksBtn
-    page.locator("#toggleDemoBenchmarksBtn").click()
+    # Toggle drawer open via #toggleDemoBenchmarksBtn (F4: .is-open + aria-hidden + inert)
     drawer = page.locator("#demoBenchmarksDrawer")
-    assert not drawer.evaluate("el => el.classList.contains('hidden')")
+    assert drawer.evaluate("el => !el.classList.contains('is-open') && el.getAttribute('aria-hidden') === 'true' && el.inert === true")
+    page.locator("#toggleDemoBenchmarksBtn").click()
+    assert drawer.evaluate("el => el.classList.contains('is-open') && el.getAttribute('aria-hidden') === 'false' && el.inert === false")
     assert page.locator("#toggleDemoBenchmarksBtn").get_attribute("aria-expanded") == "true"
     assert demo_stage.get_attribute("aria-expanded") == "true"
 
@@ -1089,10 +1090,10 @@ def test_annual_demolition_benchmarks_option_a_and_option_b_e2e(
     # Keyboard Enter/Space toggle and Escape close on .stage.demo-stage
     demo_stage.focus()
     page.keyboard.press("Enter")
-    assert drawer.evaluate("el => el.classList.contains('hidden')")
+    assert drawer.evaluate("el => !el.classList.contains('is-open') && el.getAttribute('aria-hidden') === 'true' && el.inert === true")
     assert demo_stage.get_attribute("aria-expanded") == "false"
     page.keyboard.press(" ")
-    assert not drawer.evaluate("el => el.classList.contains('hidden')")
+    assert drawer.evaluate("el => el.classList.contains('is-open') && el.getAttribute('aria-hidden') === 'false' && el.inert === false")
 
     # Copy grant summary from drawer button
     page.locator("#copyDemoBenchmarksBtn").click()
@@ -1103,7 +1104,7 @@ def test_annual_demolition_benchmarks_option_a_and_option_b_e2e(
 
     # Close with Escape key
     page.keyboard.press("Escape")
-    assert drawer.evaluate("el => el.classList.contains('hidden')")
+    assert drawer.evaluate("el => !el.classList.contains('is-open') && el.getAttribute('aria-hidden') === 'true' && el.inert === true")
 
     # Switch to Watchlist mode and verify .stage.demo-stage remains in #funnel
     page.locator("#modeWatchlistBtn").click()
@@ -1674,10 +1675,25 @@ def test_activity_it3_permit_watchlist_deduplication_auth_gate_and_cloud_sync_pr
     page.click("#activityRangeTabs [data-act-range='all']")
     page.select_option("#actStreamFilter", "permits")
 
-    # 1. Before sign-in, private Watchlist membership is NOT exposed to unauthenticated public visitors
+    # 1. Before sign-in (F5 strict anonymous boundary): private Watchlist membership is NOT exposed
+    #    and + Promote to Watchlist mutation buttons are completely hidden while signed out.
     assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == 0
+    assert page.locator("#detail button[data-act-promote-event]").count() == 0
 
-    # 2. Pick an unwatched historic COH demolition/sewer card with an 8-digit project # + historic designation
+    # 2. Sign in via header #staffAuthBtn -> hydrates cloud Watchlist & deduplicates 2000 Smith St
+    page.click("#staffAuthBtn")
+    assert page.locator(".modal-back .modal[role='dialog'] #sa-email").is_visible()
+    page.fill("#sa-email", "staff@preservation.example.org")
+    page.fill("#sa-passkey", "test-passkey-2026")
+    page.click("#saVerify")
+    page.wait_for_selector(".modal-back", state="detached", timeout=10000)
+    page.wait_for_function(
+        "() => Number(document.querySelector('#modeWatchlistCount')?.textContent || '0') >= 2",
+        timeout=10000,
+    )
+    initial_wl_cnt = int(page.locator("#modeWatchlistCount").inner_text().strip())
+
+    # 3. Pick an unwatched historic COH demolition/sewer card with an 8-digit project # + historic designation
     coh_target = page.evaluate(
         """() => {
             const cards = Array.from(document.querySelectorAll('#detail .act-card[data-event-id^="permit:coh:"]'));
@@ -1692,22 +1708,6 @@ def test_activity_it3_permit_watchlist_deduplication_auth_gate_and_cloud_sync_pr
         }"""
     )
     assert coh_target is not None, "Expected at least one unwatched designated COH permit alert card"
-
-    # Signed-out click MUST open staff auth modal without creating a Watchlist entry
-    page.locator(f"#detail button[data-act-promote-event='{coh_target['eventId']}']").click()
-    assert page.locator(".modal-back .modal[role='dialog'] #sa-email").is_visible()
-    assert int(page.locator("#modeWatchlistCount").inner_text().strip()) == 0
-
-    # 3. Sign in directly through the staff verification modal -> hydrates cloud Watchlist & deduplicates 2000 Smith St
-    page.fill("#sa-email", "staff@preservation.example.org")
-    page.fill("#sa-passkey", "test-passkey-2026")
-    page.click("#saVerify")
-    page.wait_for_selector(".modal-back", state="detached", timeout=10000)
-    page.wait_for_function(
-        "() => Number(document.querySelector('#modeWatchlistCount')?.textContent || '0') >= 2",
-        timeout=10000,
-    )
-    initial_wl_cnt = int(page.locator("#modeWatchlistCount").inner_text().strip())
 
     smith_dedup = page.evaluate(
         """() => {
@@ -1831,7 +1831,24 @@ def test_activity_it4_boot_routing_precedence_deeplinks_and_delayed_sheet_race(
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
     assert page.locator("#modeAgendaBtn").get_attribute("aria-selected") == "true"
 
-    # 2. Switching to 'activity' saves phpam:lastMode and restores 'activity' on clean reload
+    # 2. F5 strict anonymous boundary: signed-out mode switching MUST NOT write phpam:lastMode to localStorage;
+    #    and signed-out ?watch= routes to Watchlist mode and renders the calm privacy gate.
+    page.click("#modeActivityBtn")
+    assert page.locator("#modeActivityBtn").get_attribute("aria-selected") == "true"
+    assert page.evaluate("() => localStorage.getItem('phpam:lastMode')") is None
+
+    page.goto(
+        f"{atlas_base_url}/plat-monitor.html?watch=prop-kirby-mansion",
+        wait_until="domcontentloaded",
+    )
+    page.wait_for_selector("#watchlistSignedOutGate", state="visible", timeout=15000)
+    assert page.locator("#modeWatchlistBtn").get_attribute("aria-selected") == "true"
+
+    # 3. Once signed in, switching to 'activity' saves phpam:lastMode and restores 'activity' on clean reload,
+    #    and every explicit URL query pattern overrides stored phpam:lastMode.
+    _seed_staff_admin_session(page)
+    page.goto(f"{atlas_base_url}/plat-monitor.html", wait_until="domcontentloaded")
+    page.wait_for_selector("#app:not(.hidden)", timeout=15000)
     page.click("#modeActivityBtn")
     assert page.locator("#modeActivityBtn").get_attribute("aria-selected") == "true"
     assert page.evaluate("() => JSON.parse(localStorage.getItem('phpam:lastMode') || '\"\"')") == "activity"
@@ -1840,7 +1857,6 @@ def test_activity_it4_boot_routing_precedence_deeplinks_and_delayed_sheet_race(
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
     assert page.locator("#modeActivityBtn").get_attribute("aria-selected") == "true"
 
-    # 3. Every explicit URL query pattern overrides stored phpam:lastMode === 'activity'
     page.goto(f"{atlas_base_url}/plat-monitor.html?mode=watchlist", wait_until="domcontentloaded")
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
     assert page.locator("#modeWatchlistBtn").get_attribute("aria-selected") == "true"
@@ -1855,17 +1871,7 @@ def test_activity_it4_boot_routing_precedence_deeplinks_and_delayed_sheet_race(
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
     assert page.locator("#modeActivityBtn").get_attribute("aria-selected") == "true"
 
-    # Signed-out ?watch= / ?hcad= routes to Watchlist mode and renders the calm privacy gate
-    page.evaluate("() => localStorage.setItem('phpam:lastMode', JSON.stringify('activity'))")
-    page.goto(
-        f"{atlas_base_url}/plat-monitor.html?watch=prop-kirby-mansion",
-        wait_until="domcontentloaded",
-    )
-    page.wait_for_selector("#watchlistSignedOutGate", state="visible", timeout=15000)
-    assert page.locator("#modeWatchlistBtn").get_attribute("aria-selected") == "true"
-
-    # Once signed in, ?watch=prop-kirby-mansion and ?hcad=0152300000001 select Kirby Mansion directly
-    _seed_staff_admin_session(page)
+    # Signed-in ?watch=prop-kirby-mansion and ?hcad=0152300000001 select Kirby Mansion directly
     page.evaluate("() => localStorage.setItem('phpam:lastMode', JSON.stringify('activity'))")
     page.goto(
         f"{atlas_base_url}/plat-monitor.html?watch=prop-kirby-mansion",

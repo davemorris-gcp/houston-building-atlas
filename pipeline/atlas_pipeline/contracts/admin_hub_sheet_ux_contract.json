@@ -1,0 +1,411 @@
+{
+  "version": "14",
+  "human_sheet_ux_specs": [
+    {
+      "sheetName": "Admin_Hub_&_Quick_Filter",
+      "tabColor": "#8ea96d",
+      "alwaysVisible": true,
+      "preserveLayout": true
+    },
+    {
+      "sheetName": "_Monitoring_Roles",
+      "tabColor": "#2f5d8a",
+      "freezeRows": 1,
+      "headerBg": "#1e2b38",
+      "headerFg": "#ffffff",
+      "columns": {
+        "email": {
+          "width": 260,
+          "note": "Authorized Google account email (lowercase). Required to sign in."
+        },
+        "role": {
+          "width": 115,
+          "validation": {
+            "type": "list",
+            "values": [
+              "staff",
+              "screener"
+            ],
+            "strict": true
+          },
+          "note": "staff = full Staff access & decision confirmation; screener = area-scoped suggestions only."
+        },
+        "assigned_areas": {
+          "width": 300,
+          "validation": {
+            "type": "range",
+            "formula": "=Areas!$B$2:$B",
+            "strict": false
+          },
+          "note": "Choose readable Area Names from the Areas tab dropdown (or use Atlas Admin -> Assign Areas Picker). Leave blank for all areas."
+        },
+        "display_label": {
+          "width": 175,
+          "note": "Short display name shown in history and blue suggestion banners (falls back to email prefix if blank)."
+        },
+        "active": {
+          "width": 85,
+          "validation": {
+            "type": "checkbox"
+          },
+          "note": "Checked = sign-in enabled. Blank or unchecked = access blocked (fail-closed)."
+        },
+        "updated_at": {
+          "width": 175,
+          "note": "Auto-managed UTC timestamp (leave blank when adding a new user)."
+        }
+      },
+      "conditionalFormats": [
+        {
+          "header": "role",
+          "type": "TEXT_EQ",
+          "value": "staff",
+          "bg": "#e3ecf5",
+          "fg": "#1e3a5f",
+          "bold": true
+        },
+        {
+          "header": "role",
+          "type": "TEXT_EQ",
+          "value": "screener",
+          "bg": "#fef3c7",
+          "fg": "#78350f",
+          "bold": true
+        },
+        {
+          "header": "active",
+          "type": "TEXT_EQ",
+          "value": "TRUE",
+          "bg": "#e1f3e8",
+          "fg": "#1b6e3d",
+          "bold": true
+        },
+        {
+          "header": "active",
+          "type": "TEXT_EQ",
+          "value": "FALSE",
+          "bg": "#f8e4e2",
+          "fg": "#b3261e",
+          "bold": true
+        }
+      ]
+    },
+    {
+      "sheetName": "Areas",
+      "tabColor": "#3d85c6",
+      "freezeRows": 1,
+      "headerBg": "#1e2b38",
+      "headerFg": "#ffffff",
+      "columns": {
+        "area_id": {
+          "width": 220,
+          "note": "Stable canonical ID (e.g., area:priority:fifth_ward). Do not rename existing IDs."
+        },
+        "name": {
+          "width": 220,
+          "note": "Human-readable Area Name referenced by _Monitoring_Roles.assigned_areas dropdowns."
+        },
+        "area_type": {
+          "width": 165,
+          "validation": {
+            "type": "list",
+            "values": [
+              "neighborhood",
+              "historic_subdivision",
+              "corridor"
+            ],
+            "strict": true
+          },
+          "note": "Geographic classification: neighborhood, historic_subdivision, or corridor."
+        },
+        "priority_status": {
+          "width": 135,
+          "validation": {
+            "type": "list",
+            "values": [
+              "priority",
+              "candidate",
+              "standard"
+            ],
+            "strict": true
+          },
+          "note": "priority = elevated screening attention; candidate = tracked emerging area; standard = baseline."
+        },
+        "age_rule_cutoff_year": {
+          "width": 145,
+          "note": "Standing building age cutoff year for screening alerts (default 1976)."
+        },
+        "dev_period_start": {
+          "width": 125,
+          "note": "Historical development period start year (optional)."
+        },
+        "dev_period_end": {
+          "width": 125,
+          "note": "Historical development period end year (optional)."
+        },
+        "dev_period_confidence": {
+          "width": 155,
+          "validation": {
+            "type": "list",
+            "values": [
+              "high",
+              "moderate",
+              "low"
+            ],
+            "strict": true
+          },
+          "note": "Confidence in the recorded development period dates."
+        },
+        "assigned_screeners": {
+          "width": 260,
+          "validation": {
+            "type": "range",
+            "formula": "=_Monitoring_Roles!$A$2:$A",
+            "strict": false
+          },
+          "note": "Optional screener emails assigned to this area (references _Monitoring_Roles!A2:A)."
+        },
+        "local_partners": {
+          "width": 220,
+          "note": "Neighborhood associations or local preservation contacts."
+        },
+        "notes": {
+          "width": 320,
+          "note": "Context notes for Staff and Screeners."
+        },
+        "updated_at": {
+          "width": 170,
+          "note": "Auto-managed UTC timestamp."
+        }
+      },
+      "conditionalFormats": [
+        {
+          "header": "priority_status",
+          "type": "TEXT_EQ",
+          "value": "priority",
+          "bg": "#fef3c7",
+          "fg": "#78350f",
+          "bold": true
+        },
+        {
+          "header": "priority_status",
+          "type": "TEXT_EQ",
+          "value": "candidate",
+          "bg": "#e3ecf5",
+          "fg": "#1e3a5f",
+          "bold": true
+        },
+        {
+          "header": "priority_status",
+          "type": "TEXT_EQ",
+          "value": "standard",
+          "bg": "#edf1f3",
+          "fg": "#4c5760",
+          "bold": false
+        }
+      ]
+    },
+    {
+      "sheetName": "Pending_Submissions",
+      "tabColor": "#f1c232",
+      "preserveLayout": true,
+      "columns": {
+        "Status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Pending",
+              "Approved",
+              "Needs Info",
+              "On Hold",
+              "Duplicate",
+              "Rejected"
+            ],
+            "strict": false
+          },
+          "note": "Moderation status. Set to Approved to publish into Approved_Edits."
+        },
+        "status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Pending",
+              "Approved",
+              "Needs Info",
+              "On Hold",
+              "Duplicate",
+              "Rejected"
+            ],
+            "strict": false
+          },
+          "note": "Moderation status. Set to Approved to publish into Approved_Edits."
+        },
+        "District_Status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Contributing",
+              "Non-Contributing",
+              "Protected Landmark",
+              "Landmark",
+              "Outside Historic District"
+            ],
+            "strict": false
+          },
+          "note": "Historic designation status for the submitted parcel."
+        },
+        "contributing": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Contributing",
+              "Non-Contributing",
+              "Protected Landmark",
+              "Landmark",
+              "Outside Historic District"
+            ],
+            "strict": false
+          },
+          "note": "Historic designation status for the submitted parcel."
+        }
+      }
+    },
+    {
+      "sheetName": "Field_Surveys",
+      "tabColor": "#e69138",
+      "preserveLayout": true,
+      "columns": {
+        "Status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Pending",
+              "Approved",
+              "Needs Info",
+              "On Hold",
+              "Duplicate",
+              "Rejected"
+            ],
+            "strict": false
+          },
+          "note": "Review status for Walk-the-Block field survey observations."
+        },
+        "status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Pending",
+              "Approved",
+              "Needs Info",
+              "On Hold",
+              "Duplicate",
+              "Rejected"
+            ],
+            "strict": false
+          },
+          "note": "Review status for Walk-the-Block field survey observations."
+        }
+      }
+    },
+    {
+      "sheetName": "Missing_Landmark_PDFs_TPIA",
+      "tabColor": "#cc4125",
+      "preserveLayout": true,
+      "columns": {
+        "Status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Needs TPIA Request",
+              "Requested from HPO",
+              "PDF Received",
+              "Ingested into Atlas",
+              "On Hold"
+            ],
+            "strict": false
+          },
+          "note": "TPIA request progress for missing City of Houston landmark designation PDFs."
+        },
+        "status": {
+          "validation": {
+            "type": "list",
+            "values": [
+              "Needs TPIA Request",
+              "Requested from HPO",
+              "PDF Received",
+              "Ingested into Atlas",
+              "On Hold"
+            ],
+            "strict": false
+          },
+          "note": "TPIA request progress for missing City of Houston landmark designation PDFs."
+        }
+      }
+    },
+    {
+      "sheetName": "1927_Cutoff_Triage",
+      "tabColor": "#d97706",
+      "preserveLayout": true
+    },
+    {
+      "sheetName": "Historical_Audit_Queue",
+      "tabColor": "#b45309",
+      "preserveLayout": true
+    },
+    {
+      "sheetName": "HAHC_Landmark_Candidates",
+      "tabColor": "#0f766e",
+      "preserveLayout": true
+    },
+    {
+      "sheetName": "Good_Brick_Awards",
+      "tabColor": "#b45f06",
+      "preserveLayout": true,
+      "columns": {
+        "award_year": {
+          "note": "Calendar year the Good Brick Award was presented."
+        },
+        "project_name": {
+          "note": "Official Good Brick Award project or building name."
+        },
+        "address": {
+          "note": "Street address in Houston."
+        }
+      }
+    },
+    {
+      "sheetName": "Building_Photos",
+      "tabColor": "#8e7cc3",
+      "preserveLayout": true,
+      "columns": {
+        "hcad_num": {
+          "note": "13-digit Harris County Appraisal District account number."
+        },
+        "photo_year": {
+          "note": "Approximate or exact year the photograph was taken."
+        },
+        "image_url": {
+          "note": "Direct HTTPS image URL (leave formula column L untouched)."
+        }
+      }
+    },
+    {
+      "sheetName": "Lost_Houston_Catalog",
+      "tabColor": "#674ea7",
+      "preserveLayout": true
+    }
+  ],
+  "machine_system_tabs": [
+    "Parcels",
+    "Decisions",
+    "Events",
+    "Watchlist_Dossiers",
+    "Plat_&_Watchlist_Sync",
+    "PC_Agenda_Current_Cycle",
+    "_Staff_User_State",
+    "_CityDir_Batch_Archive",
+    "Backup_Snapshots",
+    "Instructions_&_Apps_Script",
+    "Approved_Edits"
+  ]
+}

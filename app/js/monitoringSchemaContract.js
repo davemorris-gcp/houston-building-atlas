@@ -6,7 +6,7 @@
 
 export const MONITORING_SCHEMA_CONTRACT = Object.freeze({
   schemaVersion: "1.0",
-  appsScriptVersion: "13",
+  appsScriptVersion: "14",
   defaultAgeCutoffYear: 1976,
   minStandingYear: 1836,
   maxStandingYear: 2035,

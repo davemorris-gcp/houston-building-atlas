@@ -1,7 +1,7 @@
 /**
  * Preservation Houston Staff & Field Workbench (Milestone 3).
  *
- * Lazy-loaded via dynamic `import("./staffWorkbench.js?v=20261208b")` strictly when
+ * Lazy-loaded via dynamic `import("./staffWorkbench.js?v=20261209a")` strictly when
  * staff or field volunteers open:
  *   - Component A (`#4`): Split-Screen Historian Rapid Audit Mode (`#audit=1`)
  *   - Component B (`#5a`): In-Browser Staff Polygon Editor (`#polyedit=<id>`)
@@ -44,13 +44,13 @@ import {
   getSurveyPhotoBlob,
   listSurveyPhotoSummaries,
   deleteSurveyPhotoBlob,
-} from "./curatedEdits.js?v=20261208b";
+} from "./curatedEdits.js?v=20261209a";
 import {
   VALID_AUDIT_SORT_MODES,
   getAtlasMaxYear,
   normalizeAuditSort,
   normalizeComparableAddress,
-} from "./filterStore.js?v=20261208b";
+} from "./filterStore.js?v=20261209a";
 import {
   DEFAULT_SHEET_WEBHOOK_URL,
   applyRoamingAuditDecision,
@@ -58,7 +58,7 @@ import {
   pushCloudUserRoamingState,
   saveLocalUserRoamingState,
   syncUserRoamingStateWithCloud,
-} from "./userRoamingState.js?v=20261208b";
+} from "./userRoamingState.js?v=20261209a";
 export { VALID_AUDIT_SORT_MODES, normalizeAuditSort };
 
 export const BORDEN_DOWNTOWN_GRID_DEG = -34.65;
@@ -2521,7 +2521,7 @@ export class StaffWorkbenchController {
     }
     if (this._auditLoadingPromise) return this._auditLoadingPromise;
     this._auditLoadingPromise = (async () => {
-      const resp = await fetch("public/data/historical_audit_queue.json?v=20261208b");
+      const resp = await fetch("public/data/historical_audit_queue.json?v=20261209a");
       if (!resp.ok) {
         throw new Error(`HTTP ${resp.status} loading historical_audit_queue.json`);
       }

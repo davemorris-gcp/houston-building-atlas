@@ -16,12 +16,12 @@ import {
   readActiveMonitoringSession,
   signOutMonitoringSession,
   verifyAndSignInMonitoring,
-} from "./monitoringAuthClient.js?v=20261208b";
+} from "./monitoringAuthClient.js?v=20261209a";
 import {
   findTaggedJsonSpans,
   stripEmbeddedGeometryTag,
   stripTaggedJsonSpans,
-} from "./parcelMonitoringModel.js?v=20261208b";
+} from "./parcelMonitoringModel.js?v=20261209a";
 
 export { stripEmbeddedGeometryTag };
 
@@ -1336,7 +1336,7 @@ export async function loadCuratedOverrides(customSheetCsvUrl = null) {
   };
 
   try {
-    const res = await fetch("public/data/curated_overrides.json?v=20261208b", { cache: "no-store" });
+    const res = await fetch("public/data/curated_overrides.json?v=20261209a", { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
       baseConfig = {

@@ -168,8 +168,10 @@ test("Option A (app/plat-monitor.html): includes #toggleDemoBenchmarksBtn, .stag
   assert.match(html, /data-act=["']copy-demo-benchmarks["']/);
   assert.match(html, /if\s*\(\s*a\s*===\s*["']copy-demo-benchmarks["']\s*\)\s*return\s+copyDemoBenchmarksSummary\(\)/);
 
-  // Collapsible drawer and funnel stage
-  assert.match(html, /<section\s+class=["']demo-benchmarks-drawer hidden["']\s+id=["']demoBenchmarksDrawer["']/);
+  // Collapsible drawer (F4: smooth grid transition via .is-open, aria-hidden, and inert) and funnel stage
+  assert.ok(html.includes('id="demoBenchmarksDrawer"'), "Missing #demoBenchmarksDrawer");
+  assert.ok(html.includes('id="demoBenchmarksInner"'), "Missing #demoBenchmarksInner");
+  assert.ok(html.includes(".demo-benchmarks-drawer.is-open"), "Missing .demo-benchmarks-drawer.is-open rule");
   assert.match(html, /class=["']stage demo-stage["']\s+data-toggle-demo-benchmarks=["']1["']/);
   assert.match(html, /id=["']copyDemoBenchmarksBtn["']/);
   assert.match(html, /id=["']closeDemoBenchmarksBtn["']/);

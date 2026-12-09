@@ -21,7 +21,6 @@ import {
   isCampusParcelId,
   migrateLegacyTierToParcelFields,
   normalizeParcelRecord,
-  parseDelimitedList,
   parseRelatedHcads,
   pickMergedBoolValue,
   pickMergedDecisionValue,
@@ -33,8 +32,8 @@ import {
   resolveNextHearingDateCst,
   sanitizeMonitoringText,
   toChicagoCalendarDate,
-} from "./parcelMonitoringModel.js?v=20261208b";
-import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261208b";
+} from "./parcelMonitoringModel.js?v=20261209a";
+import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261209a";
 import {
   canReuseWatchlistMetadataForAgenda,
   classifyWatchlistAgendaParcelRelation,
@@ -43,14 +42,17 @@ import {
   resolveAgendaEffectiveHcads,
   resolveWatchlistSpatialAreaInputs,
   selectEffectiveExplicitParcelId,
-} from "./parcelIdentityPolicy.js?v=20261208b";
-import { resolveAssessmentYearBuilt } from "./yearBuiltStateHelpers.js?v=20261208b";
-import { isArchivedWatchlistStatus } from "./watchlistSyncHelpers.js?v=20261208b";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261208b";
-import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261208b";
+} from "./parcelIdentityPolicy.js?v=20261209a";
+import { resolveAssessmentYearBuilt } from "./yearBuiltStateHelpers.js?v=20261209a";
+import { isArchivedWatchlistStatus } from "./watchlistSyncHelpers.js?v=20261209a";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261209a";
+import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261209a";
 import {
   PHASE0_THREAT_CATEGORY_OPTIONS,
   UNIFIED_DECISION_OPTIONS,
+  buildScreenerSuggestionFingerprint,
+  computeStaffScreenerActionState,
+  deriveScreenerSendState,
   formatFoldedDecisionSummaryLine,
   formatRecommendedOutcomeLabel,
   isAgendaDecisionConfirmed,
@@ -59,9 +61,10 @@ import {
   isOccKeyPinned,
   parseDatedScreeningNotes,
   resolveActiveDecisionSelection,
+  resolveAgendaFormSnapshot,
   resolveEffectiveThreatCategories,
-  stripTrailingNoteMetadata,
-} from "./platCardFlowHelpers.js?v=20261208b";
+  resolveScreenerAttributionLabel,
+} from "./platCardFlowHelpers.js?v=20261209a";
 
 function renderConflictDiffPillsHtml(field) {
   const grouped =
@@ -674,10 +677,12 @@ function renderSignificanceControlsHtml({
   contribLabel,
   activeStaffSigVal,
   activeScreenerSigVal,
+  activeIntegrityVal = null,
   basesSelected,
   sigLabelHtml,
   gridMarginBottom = "10px",
 }) {
+  const integrityVal = activeIntegrityVal !== null ? activeIntegrityVal : (p.integrity || "");
   return `
     <div class="field" style="margin-bottom:10px">
       <label>${sigLabelHtml}</label>
@@ -712,7 +717,7 @@ function renderSignificanceControlsHtml({
           ${Object.entries(INTEGRITY_LABELS)
             .map(
               ([ik, ilbl]) =>
-                `<option value="${ik}" ${p.integrity === ik ? "selected" : ""}>${esc(ilbl)}</option>`
+                `<option value="${ik}" ${integrityVal === ik ? "selected" : ""}>${esc(ilbl)}</option>`
             )
             .join("")}
         </select>
@@ -739,8 +744,14 @@ function renderStoryCheckDrawerHtml({ storySteps, storyCompletedCount, extraStyl
   return `
     <details class="psc-story-drawer" id="storyCheckDrawer" data-drawer-key="story-check"${styleAttr} ${storyCompletedCount > 0 ? "open" : ""}>
       <summary>
-        <span>⏱ 10-Minute Story Check (${storyCompletedCount}/4 steps checked)</span>
-        <span style="font-size:12px;color:var(--muted);font-weight:400">Sanborn · City Directories · Architect/Permit · Blockface</span>
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <span class="drawer-chev" aria-hidden="true">&#9656;</span>
+          <span>⏱ 10-Minute Story Check (${storyCompletedCount}/4 steps checked)</span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;color:var(--muted);font-weight:400">Sanborn · City Directories · Architect/Permit · Blockface</span>
+          <span class="drawer-toggle-pill"><span class="toggle-when-closed">Open</span><span class="toggle-when-open">Hide</span></span>
+        </span>
       </summary>
       <div class="psc-story-grid">
         ${storySteps
@@ -881,7 +892,14 @@ function renderWatchlistParcelAssessmentCardHtml(vm) {
 function renderAgendaDecisionHeaderHtml(vm) {
   const { assessment, parcel: p, areaMeta, agenda } = vm;
   const { areaPill, isTrackedArea, contribLabel } = areaMeta;
-  const { isConfirmed, isWaitingForDocs, hasPendingScreenerRec, linkedActiveWatch, linkedWatch } = agenda;
+  const {
+    isConfirmed,
+    isWaitingForDocs,
+    hasPendingScreenerRec,
+    linkedActiveWatch,
+    linkedWatch,
+    canCollapseFoldedCard,
+  } = agenda;
   return `
       <div class="psc-head">
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -898,7 +916,7 @@ function renderAgendaDecisionHeaderHtml(vm) {
               : isWaitingForDocs
               ? "Paused in Waiting for Docs until Plat or Notice PDF posts"
               : hasPendingScreenerRec
-              ? "Screener suggestion ready for Staff confirmation"
+              ? "Screener suggestion ready for Staff review"
               : "Choose a decision below"
           )}</span>
         </div>
@@ -909,6 +927,11 @@ function renderAgendaDecisionHeaderHtml(vm) {
           ${
             linkedActiveWatch
               ? `<button type="button" class="assist-pill ok" id="viewLinkedWatchBtn" data-watch-id="${esc(linkedWatch.id)}">✓ On Watchlist · Open Dossier -></button>`
+              : ""
+          }
+          ${
+            canCollapseFoldedCard
+              ? `<button type="button" class="btn sm" id="collapseFoldedCardBtn">&#9652; Collapse card</button>`
               : ""
           }
         </div>
@@ -966,6 +989,7 @@ function renderAgendaDecisionControlsHtml(vm) {
                 contribLabel,
                 activeStaffSigVal,
                 activeScreenerSigVal,
+                activeIntegrityVal: roleState.activeIntegrityVal ?? p.integrity ?? "",
                 basesSelected,
                 sigLabelHtml,
                 gridMarginBottom: "10px",
@@ -1000,19 +1024,29 @@ function renderAgendaNotesAndActionsHtml(vm) {
     isWaitingForDocs,
     preferWatchlistPrimary,
     showAddWatchlistBtn,
-    linkedActiveWatch,
     isSavedSyncedText,
+    staffActionState,
+    screenerSendState,
+    buildingSummaryValue,
+    screeningNotesValue,
   } = agenda;
-  const buildingSummaryValue =
-    agenda.buildingSummaryDraft !== undefined
-      ? agenda.buildingSummaryDraft
-      : p.building_summary || "";
-  const screeningNotesValue =
-    agenda.screeningNotesDraft !== undefined
-      ? agenda.screeningNotesDraft
-      : stripTrailingNoteMetadata(assessment.screeningNotes || "");
   const buildingSummaryStamp =
     p.building_summary && p.updated_at ? `Last updated ${toChicagoCalendarDate(p.updated_at)}` : "";
+  const confirmDisabledAttr = staffActionState?.confirmDisabled ? " disabled" : "";
+  const confirmLabel = staffActionState?.confirmLabel || "✓ Confirm";
+  const confirmHelperText = staffActionState?.confirmHelperText || "";
+  const watchlistBtnVisible = staffActionState
+    ? staffActionState.watchlistBtnMode !== "hidden"
+    : showAddWatchlistBtn;
+  const watchlistBtnLabel =
+    staffActionState?.watchlistBtnLabel || "+ Confirm & Add to Watchlist";
+  const scrBtnState = screenerSendState || {
+    status: "idle",
+    disabled: false,
+    label: "✓ Send Suggestion",
+    cssModifier: "",
+    errorMessage: "",
+  };
   return `
               ${renderStoryCheckDrawerHtml({
                 storySteps,
@@ -1064,24 +1098,26 @@ function renderAgendaNotesAndActionsHtml(vm) {
                     ${isWaitingForDocs ? "↩ Return from Waiting for Docs" : "⏳ Waiting for documents"}
                   </button>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:flex-end">
                   ${
                     isStaff
                       ? `
-                        <button type="button" class="btn sm ${preferWatchlistPrimary ? "" : "primary"}" id="confirmUnifiedDecisionBtn" data-occ="${esc(platItem?._occKey || "")}">
-                          ✓ Confirm
+                        ${confirmHelperText ? `<span class="p0-confirm-hint" data-staff-adjust-hint="1">${esc(confirmHelperText)}</span>` : ""}
+                        <button type="button" class="btn sm ${preferWatchlistPrimary || staffActionState?.confirmDisabled ? "" : "primary"}" id="confirmUnifiedDecisionBtn" data-occ="${esc(platItem?._occKey || "")}" data-staff-adjusted="${staffActionState?.isAdjusted ? "1" : "0"}"${confirmDisabledAttr}>
+                          ${esc(confirmLabel)}
                         </button>
                         ${
-                          showAddWatchlistBtn
+                          watchlistBtnVisible
                             ? `<button type="button" class="btn sm ${preferWatchlistPrimary ? "primary" : ""}" id="confirmAddWatchlistBtn" data-occ="${esc(platItem?._occKey || "")}">
-                                ${linkedActiveWatch ? "✓ Confirm & Sync Watchlist" : "+ Confirm & Add to Watchlist"}
+                                ${esc(watchlistBtnLabel)}
                               </button>`
                             : ""
                         }
                       `
                       : `
-                        <button type="button" class="btn sm primary" id="sendScreenerSuggestionBtn" data-occ="${esc(platItem?._occKey || "")}">
-                          ✓ Send Suggestion
+                        ${scrBtnState.errorMessage ? `<span class="p0-send-error" role="alert" data-screener-send-error="1">${esc(scrBtnState.errorMessage)}</span>` : ""}
+                        <button type="button" class="btn sm ${scrBtnState.status === "sent" ? "ok" : "primary"} ${esc(scrBtnState.cssModifier)}" id="sendScreenerSuggestionBtn" data-occ="${esc(platItem?._occKey || "")}" data-send-state="${esc(scrBtnState.status)}"${scrBtnState.disabled ? " disabled" : ""}>
+                          ${esc(scrBtnState.label)}
                         </button>
                       `
                   }
@@ -1265,6 +1301,8 @@ export function renderParcelSignificanceCardHtml({
   const resolvedDraft = {
     decision: draftState?.decision || "",
     significance: draftState?.significance || "",
+    basis: Array.isArray(draftState?.basis) ? draftState.basis : null,
+    integrity: draftState?.integrity !== undefined ? draftState.integrity : null,
     closedOutcome: draftState?.closedOutcome || "",
     threatCategories: draftState?.threatCategories ?? null,
     noHistoricImpact: draftState?.noHistoricImpact ?? null,
@@ -1274,7 +1312,15 @@ export function renderParcelSignificanceCardHtml({
     buildingSummaryDraft: draftState?.buildingSummaryDraft,
   };
 
-  const basesSelected = new Set(parseDelimitedList(p.significance_basis));
+  const formSnap = resolveAgendaFormSnapshot({
+    assessment,
+    platItem,
+    review,
+    role,
+    draft: resolvedDraft,
+  });
+  const basesSelected = new Set(formSnap.basis);
+  const activeIntegrityVal = formSnap.integrity;
   const storySteps = STORY_CHECK_STEPS.map((st) => ({
     ...st,
     ...(assessment.storyCheck?.[st.key] || { checked: false, note: "" }),
@@ -1311,45 +1357,129 @@ export function renderParcelSignificanceCardHtml({
   const isPinned = Boolean(isAgenda && isOccKeyPinned(pinState, platItem?._occKey));
   const hasUnconfirmedMaterialChanges =
     review?.tierConfirmed !== true && Array.isArray(materialChanges) && materialChanges.length > 0;
-  const isFolded =
+  const isFoldableRecordOrClosed =
     isAgenda &&
     !hasUnconfirmedMaterialChanges &&
     isConfirmedRecordOrClosedFoldable({
       parcel: p,
       review,
       isPinned,
-      isExpanded: isFoldedExpanded,
+      isExpanded: false,
     });
+  const isFolded = Boolean(isFoldableRecordOrClosed && !isFoldedExpanded);
 
   if (isFolded) {
     return renderFoldedPlatDecisionCardHtml({ assessment, p, review });
   }
 
-  const activeScreenerSigVal =
-    resolvedDraft.significance ||
-    (p.review_status === "needs_research" && !p.recommended_significance
-      ? "needs_research"
-      : p.recommended_significance || "");
-  const activeStaffSigVal =
-    resolvedDraft.significance ||
-    (p.review_status === "needs_research" && !p.significance_level
-      ? "needs_research"
-      : p.significance_level || "");
+  const activeScreenerSigVal = isScreener
+    ? formSnap.significance
+    : resolvedDraft.significance ||
+      (p.review_status === "needs_research" && !p.recommended_significance
+        ? "needs_research"
+        : p.recommended_significance || "");
+  const activeStaffSigVal = isStaff
+    ? formSnap.significance
+    : resolvedDraft.significance ||
+      (p.review_status === "needs_research" && !p.significance_level && !p.recommended_significance
+        ? "needs_research"
+        : p.significance_level || (hasPendingScreenerRec ? p.recommended_significance || "" : ""));
+
+  const agendaVm = isAgenda
+    ? buildAgendaDecisionViewModel({
+        assessment,
+        parcel: p,
+        role,
+        isStaff,
+        platItem,
+        review,
+        linkedWatch,
+        pinState,
+        isPinned,
+        hasNextUnscreened,
+        hasPendingScreenerRec,
+        unscreenedSuggestion,
+        isSavedSyncedText,
+        resolvedDraft,
+        hasUnconfirmedMaterialChanges,
+      })
+    : null;
+
+  if (agendaVm) {
+    agendaVm.canCollapseFoldedCard = Boolean(isFoldableRecordOrClosed && isFoldedExpanded);
+    agendaVm.buildingSummaryValue = formSnap.buildingSummary;
+    agendaVm.screeningNotesValue = formSnap.screeningNotes;
+  }
+
+  const staffActionState = isStaff
+    ? computeStaffScreenerActionState({
+        parcel: p,
+        decision: assessment.decision,
+        draft: resolvedDraft,
+        contextMode: isAgenda ? "agenda" : "watchlist",
+        linkedActiveWatch: Boolean(agendaVm?.linkedActiveWatch),
+        hasPendingRec: hasPendingScreenerRec,
+        activeDecisionVal: agendaVm ? formSnap.decision : "",
+        activeSigVal: activeStaffSigVal,
+        activeThreats: agendaVm ? formSnap.threatCategories : [],
+        activeNoImpact: Boolean(agendaVm && formSnap.noHistoricImpact),
+        baselineDecision: isAgenda ? formSnap.baselineDecision : null,
+        baselineThreats: isAgenda ? formSnap.baselineThreatCategories : null,
+        baselineNoImpact: isAgenda ? formSnap.baselineNoImpact : null,
+        baselineScreeningNotes: isAgenda ? formSnap.baselineScreeningNotes : null,
+        activeBasis: formSnap.basis,
+        activeIntegrity: activeIntegrityVal,
+        activeSummary: formSnap.buildingSummary,
+        activeNotes: formSnap.screeningNotes,
+      })
+    : null;
+
+  if (agendaVm) {
+    agendaVm.staffActionState = staffActionState;
+    if (isScreener) {
+      const currentFp = buildScreenerSuggestionFingerprint({
+        decision: formSnap.decision,
+        significance: activeScreenerSigVal,
+        basis: formSnap.basis,
+        integrity: activeIntegrityVal,
+        threatCategories: formSnap.threatCategories,
+        noHistoricImpact: formSnap.noHistoricImpact,
+        storyCheck: formSnap.storyCheck,
+        buildingSummary: formSnap.buildingSummary,
+        screeningNotes: formSnap.screeningNotes,
+        sources: formSnap.sources,
+        followup: formSnap.followup,
+      });
+      agendaVm.screenerSendState = deriveScreenerSendState({
+        submissionState: agenda?.screenerSubmissionState || null,
+        currentFingerprint: currentFp,
+        hasRecommendationChoice: formSnap.hasRecommendationChoice,
+      });
+    }
+  }
+
+  const screenerAuthorLabel = resolveScreenerAttributionLabel({
+    parcel: p,
+    decision: assessment.decision,
+  });
+
+  const approveDisabledAttr = staffActionState && !staffActionState.canApproveAsIs ? " disabled" : "";
+  const approveTitleAttr = ` title="${esc(staffActionState?.approveTitle || "Accept this Screener suggestion as-is")}"`;
 
   const screenerBannerHtml =
     isStaff && hasPendingScreenerRec
       ? `<div class="psc-screener-rec-banner" id="screenerRecBanner" data-pending-screener-rec="1">
           <div style="flex:1;min-width:220px">
-            <b>Screener Recommendation Pending Confirmation:</b>
+            <b>Screener Suggestion Pending Review:</b>
             ${recOutText ? `Decision <b>${esc(recOutText)}</b>` : ""}
             ${recOutText && recSigText ? " · " : ""}
             ${recSigText ? `Significance <b>${esc(recSigText)}</b>` : ""}
-            ${p.updated_by ? ` <span style="color:#3B5998">(${esc(p.updated_by)})</span>` : ""}
+            ${screenerAuthorLabel ? ` <span style="color:#3B5998">(${esc(screenerAuthorLabel)})</span>` : ""}
             ${latestNotePreview ? `<div style="margin-top:3px;font-size:12px;color:#1E3A8A">Note: ${esc(latestNotePreview.length > 140 ? latestNotePreview.slice(0, 137) + "..." : latestNotePreview)}</div>` : ""}
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <button type="button" class="btn sm ok" id="approveScreenerSigBtn" data-approve-rec-sig="${esc(p.recommended_significance || "")}" data-approve-rec-outcome="${esc(p.recommended_outcome || "")}">✓ Confirm Recommendation</button>
-            <button type="button" class="btn sm" id="adjustScreenerRecBtn">Adjust &amp; Confirm</button>
+            <button type="button" class="btn sm ok" id="approveScreenerSigBtn" data-approve-rec-sig="${esc(p.recommended_significance || "")}" data-approve-rec-outcome="${esc(p.recommended_outcome || "")}"${approveDisabledAttr}${approveTitleAttr}>✓ Approve Suggestion</button>
+            <button type="button" class="btn sm" id="dismissScreenerRecBtn" data-parcel-id="${esc(assessment.parcelId)}" title="Clear this Screener suggestion without locking in a tier">✕ Dismiss Suggestion</button>
           </div>
         </div>`
       : "";
@@ -1369,6 +1499,7 @@ export function renderParcelSignificanceCardHtml({
       isSignedIn,
       activeStaffSigVal,
       activeScreenerSigVal,
+      activeIntegrityVal,
     },
     areaMeta: {
       areaPill,
@@ -1390,24 +1521,7 @@ export function renderParcelSignificanceCardHtml({
     return renderWatchlistParcelAssessmentCardHtml(viewModel);
   }
 
-  viewModel.agenda = buildAgendaDecisionViewModel({
-    assessment,
-    parcel: p,
-    role,
-    isStaff,
-    platItem,
-    review,
-    linkedWatch,
-    pinState,
-    isPinned,
-    hasNextUnscreened,
-    hasPendingScreenerRec,
-    unscreenedSuggestion,
-    isSavedSyncedText,
-    resolvedDraft,
-    hasUnconfirmedMaterialChanges,
-  });
-
+  viewModel.agenda = agendaVm;
   return renderAgendaUnifiedDecisionPanelHtml(viewModel);
 }
 
@@ -1539,6 +1653,32 @@ export function renderSourceConflictWritebackCardHtml({
   const drawerSub = isStaff
     ? "Public Atlas & parcel data updates"
     : "Update parcel address, HCAD account numbers, building name, or year";
+
+  // F5 strict anonymous read-only boundary: never emit editable inputs/buttons when signed out
+  if (role === "public") {
+    if (!hasActionable) return "";
+    return `
+    <section class="conflict-card has-conflict" id="sourceConflictWritebackCard" data-has-actionable-conflict="1" data-readonly-conflict="1">
+      <details data-drawer-key="corrections" open>
+        <summary class="cc-summary">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="drawer-chev" aria-hidden="true">&#9656;</span>
+            <b>Data Discrepancies Across Public Records</b>
+            <span style="font-size:12px;color:var(--muted);font-weight:400">Read-only comparison · Sign in as Staff or Screener to submit corrections</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="chip strong" data-conflict-count="${actionableFields.length}">⚠ ${actionableFields.length} discrepanc${actionableFields.length === 1 ? "y" : "ies"}</span>
+            <span class="drawer-toggle-pill"><span class="toggle-when-closed">Show</span><span class="toggle-when-open">Hide</span></span>
+          </div>
+        </summary>
+        <div class="cc-drawer-body" style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+          ${actionableFields.map((f) => renderInlineConflictBoxHtml(f)).join("")}
+        </div>
+      </details>
+    </section>
+  `;
+  }
+
   const roDisabled = caps.canEditParcelCorrections ? "" : " disabled";
 
   return `
@@ -1546,6 +1686,7 @@ export function renderSourceConflictWritebackCardHtml({
       <details data-drawer-key="corrections" ${hasActionable ? "open" : ""}>
         <summary class="cc-summary">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="drawer-chev" aria-hidden="true">&#9656;</span>
             <b>${esc(drawerTitle)}</b>
             <span style="font-size:12px;color:var(--muted);font-weight:400">${esc(drawerSub)}</span>
           </div>
@@ -1555,6 +1696,7 @@ export function renderSourceConflictWritebackCardHtml({
                 ? `<span class="chip strong" data-conflict-count="${actionableFields.length}">⚠ ${actionableFields.length} discrepanc${actionableFields.length === 1 ? "y" : "ies"}</span>`
                 : `<span class="chip">No data conflicts</span>`
             }
+            <span class="drawer-toggle-pill"><span class="toggle-when-closed">Open</span><span class="toggle-when-open">Hide</span></span>
           </div>
         </summary>
 
@@ -1683,11 +1825,15 @@ export function renderStaffOnlyStrategyCardHtml({
     <section class="staff-strategy-card" id="staffOnlyStrategyCard" data-staff-only-card="1" data-parcel-id="${esc(parcelId)}">
       <details data-drawer-key="staff-notes" ${hasExistingNotes ? "open" : ""}>
         <summary class="ssc-head">
-          <div>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="drawer-chev" aria-hidden="true">&#9656;</span>
             <b>🔒 Staff-Only Notes &amp; Watched Entities</b>
-            <span class="chip" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;margin-left:6px">Staff Restricted Vault</span>
+            <span class="chip" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;margin-left:4px">Staff Restricted Vault</span>
           </div>
-          <span style="font-size:11.5px;color:var(--muted)">${hasExistingNotes ? "Notes recorded · " : ""}Isolated Staff_Only workbook · Hidden from Screeners</span>
+          <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span style="font-size:11.5px;color:var(--muted)">${hasExistingNotes ? "Notes recorded · " : ""}Isolated Staff_Only workbook · Hidden from Screeners</span>
+            <span class="drawer-toggle-pill"><span class="toggle-when-closed">Show</span><span class="toggle-when-open">Hide</span></span>
+          </div>
         </summary>
         <div class="grid2" style="margin-top:8px">
           <div class="field" style="margin-bottom:6px">
