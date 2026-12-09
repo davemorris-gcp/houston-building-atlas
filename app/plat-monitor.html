@@ -8674,9 +8674,19 @@ function syncSavedWatchlistPropertyToMonitoringStores({
   detachedSingleHcad = false,
   designationChanged = false,
   neighborhoodChanged = false,
+  editDecisionParcelPatch = null,
   reviewerId = "",
   nowIso = "",
 }){
+  const normalizedDecisionPatch =
+    editDecisionParcelPatch && typeof editDecisionParcelPatch === "object"
+      ? {
+          ...editDecisionParcelPatch,
+          recommended_significance: "",
+          recommended_outcome: "",
+          waiting_state_json: "",
+        }
+      : null;
   const preWatchParcelAssess =
     parcelAssess || resolveMonitoringAssessment({ watchProp: saved });
   const preCloudParcel = preWatchParcelAssess?.parcelId
@@ -8734,6 +8744,7 @@ function syncSavedWatchlistPropertyToMonitoringStores({
           : [],
       replaceAreaIds: neighborhoodChanged,
       designationEdited: designationChanged,
+      primaryExtraParcelPatch: normalizedDecisionPatch,
     });
   }
 
@@ -8758,15 +8769,50 @@ function syncSavedWatchlistPropertyToMonitoringStores({
     neighborhoodChanged,
   });
   if (watchOnlyPlan) {
-    updateCachedParcelMetadataAndYear(watchOnlyPlan.parcelId, watchOnlyPlan.patch, {
+    const mergedWatchOnlyPatch = normalizedDecisionPatch
+      ? { ...watchOnlyPlan.patch, ...normalizedDecisionPatch }
+      : watchOnlyPlan.patch;
+    updateCachedParcelMetadataAndYear(watchOnlyPlan.parcelId, mergedWatchOnlyPatch, {
       updateYear: watchOnlyPlan.shouldUpdateYearCache,
       updatedAt: watchOnlyPlan.shouldUpdateYearCache ? nowIso : "",
     });
     queueCloudSyncParcelDecision(
       watchOnlyPlan.parcelId,
-      watchOnlyPlan.patch,
+      mergedWatchOnlyPatch,
       watchOnlyPlan.decidedAt
     );
+  } else if (
+    normalizedDecisionPatch &&
+    watchParcelAssess?.parcelId &&
+    !syncedParcelIds.has(watchParcelAssess.parcelId) &&
+    (!isCampusParcelId(watchParcelAssess.parcelId) || isExplicitCampusIdentity(saved))
+  ) {
+    applyParcelAssessmentPatch(normalizedDecisionPatch, {
+      watchProp: saved,
+      precomputedAssessment: watchParcelAssess,
+      reRender: false,
+      skipPrepare: true,
+      trustPatchYear: true,
+    });
+  }
+  const optimisticDecisionPid = watchOnlyPlan?.parcelId || watchParcelAssess?.parcelId || "";
+  if (
+    normalizedDecisionPatch &&
+    optimisticDecisionPid &&
+    (watchOnlyPlan || syncedParcelIds.has(optimisticDecisionPid))
+  ) {
+    const curP = monitoringParcelsById.get(optimisticDecisionPid);
+    if (curP) {
+      monitoringParcelsById.set(optimisticDecisionPid, { ...curP, ...normalizedDecisionPatch });
+    }
+    const curD = monitoringDecisionsByParcelId.get(optimisticDecisionPid);
+    if (curD) {
+      monitoringDecisionsByParcelId.set(optimisticDecisionPid, {
+        ...curD,
+        ...normalizedDecisionPatch,
+        decided_at: nowIso || curD.decided_at || "",
+      });
+    }
   }
   if (S && S.cycles) {
     prepareAllCycles();
@@ -10802,30 +10848,10 @@ document.addEventListener("click", async e => {
       detachedSingleHcad,
       designationChanged,
       neighborhoodChanged,
+      editDecisionParcelPatch,
       reviewerId,
       nowIso,
     });
-    if (
-      editDecisionParcelPatch &&
-      preEditParcelAssess?.parcelId &&
-      (!isCampusParcelId(preEditParcelAssess.parcelId) || isExplicitCampusIdentity(saved))
-    ) {
-      applyParcelAssessmentPatch(
-        {
-          ...editDecisionParcelPatch,
-          recommended_significance: "",
-          recommended_outcome: "",
-          waiting_state_json: "",
-        },
-        {
-          watchProp: saved,
-          precomputedAssessment: preEditParcelAssess,
-          reRender: false,
-          skipPrepare: true,
-          trustPatchYear: true,
-        }
-      );
-    }
 
     view.editingWatchId = null;
     if (isArchivedWatchlistStatus(saved.trackerStatus) && (view.wlStatus === "ALL_ACTIVE" || view.wlStatus === "ONLY_ACTIVE" || view.wlStatus.startsWith("TIER_"))) {

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from _monitoring_e2e_fixtures import open_evidence_details
 from conftest import (
     APP_DIR,
     DEFAULT_E2E_VIEWPORT,
@@ -285,6 +286,7 @@ def test_e2e_plat_monitor_and_watchlist_spatial_thumbnails_desktop_and_mobile(
         f"{atlas_base_url}/plat-monitor.html?mode=agenda&cycle=2026-12-03&app=2026-1883",
         wait_until="domcontentloaded",
     )
+    open_evidence_details(page)
     gis_box = page.locator('[data-plattracker-gis-box="1"]')
     gis_box.wait_for(state="visible", timeout=20000)
     gis_thumb = gis_box.locator('[data-spatial-thumb="1"]')
