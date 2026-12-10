@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T01:36:53Z",
-  "lastSweepAt": "2026-12-09T00:50:03Z",
+  "generatedAt": "2026-12-10T02:10:51Z",
+  "lastSweepAt": "2026-12-10T02:03:27Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-10",
+  "retentionFloorDate": "2026-09-11",
   "lastSweepHealth": {
-    "timestamp": "2026-12-09T00:50:03Z",
+    "timestamp": "2026-12-10T02:03:27Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 7,
     "failedAgencies": [
-      "chk-10"
+      "chk-15"
     ],
     "skippedAgencies": [],
     "allOk": false,
@@ -41,10 +41,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": "TDLR TABS (407 ELEANOR): HTTP request failed or timed out; TDLR TABS (2101 TRAVIS): HTTP request failed or timed out; TDLR TABS (3827 BROADWAY): HTTP request failed or timed out"
+        "error": ""
       },
       "chk-13": {
         "status": "ok",
@@ -59,28 +59,48 @@
         "error": ""
       },
       "chk-15": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": ""
+        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
       }
     }
   },
   "summary": {
-    "totalEvents": 1119,
-    "criticalCount": 502,
-    "warningCount": 245,
-    "infoCount": 372,
+    "totalEvents": 1110,
+    "criticalCount": 509,
+    "warningCount": 242,
+    "infoCount": 359,
     "byStream": {
       "watchlist": 0,
       "agenda": 526,
       "staff": 0,
-      "permits": 593
+      "permits": 584
     },
-    "operationalNoticeCount": 26,
+    "operationalNoticeCount": 27,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-09",
+      "lastRunAt": "2026-12-10T02:10:51Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 8,
+      "adverseEventCount": 8,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 8
+      }
+    },
     {
       "date": "2026-12-08",
       "lastRunAt": "2026-12-09T01:36:53Z",
@@ -1777,28 +1797,545 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-10",
-      "lastRunAt": "2026-09-10T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 17,
-      "adverseEventCount": 1,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 17
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0965310000022:26104054",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104054): 14454 WATERLOO DR",
+      "summary": "14454 WATERLOO DR (Built 1965): COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR issued 2026-12-08 to CARDENAS JAIME.",
+      "address": "14454 WATERLOO DR",
+      "hcad": "0965310000022",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0965310000022",
+      "lat": 29.61641,
+      "lng": -95.42445,
+      "yearBuilt": 1965,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "14454 WATERLOO DR",
+        "address": "14454 WATERLOO DR",
+        "hcad_num": "0965310000022",
+        "related_hcads": [
+          "0965310000022"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0965310000022",
+        "year_built": 1965,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.61641,
+        "lng": -95.42445,
+        "record": {
+          "project_no": "26104054",
+          "date": "2026-12-08",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "CARDENAS JAIME",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0731790000187:26108093",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108093): 5118 FIRNAT ST",
+      "summary": "5118 FIRNAT ST (Built 1953): RES DEMO/SEWER DISC issued 2026-12-08 to MCPHERSON JOHN.",
+      "address": "5118 FIRNAT ST",
+      "hcad": "0731790000187",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731790000187",
+      "lat": 29.8446,
+      "lng": -95.31653,
+      "yearBuilt": 1953,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5118 FIRNAT ST",
+        "address": "5118 FIRNAT ST",
+        "hcad_num": "0731790000187",
+        "related_hcads": [
+          "0731790000187"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731790000187",
+        "year_built": 1953,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.8446,
+        "lng": -95.31653,
+        "record": {
+          "project_no": "26108093",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "BRAXTON C H",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0680490060006:26104075",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104075): 6222 IRON ROCK ST",
+      "summary": "6222 IRON ROCK ST (Built 1952): COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR issued 2026-12-08 to CARDENAS JAIME.",
+      "address": "6222 IRON ROCK ST",
+      "hcad": "0680490060006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0680490060006",
+      "lat": 29.68747,
+      "lng": -95.31835,
+      "yearBuilt": 1952,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6222 IRON ROCK ST",
+        "address": "6222 IRON ROCK ST",
+        "hcad_num": "0680490060006",
+        "related_hcads": [
+          "0680490060006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0680490060006",
+        "year_built": 1952,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68747,
+        "lng": -95.31835,
+        "record": {
+          "project_no": "26104075",
+          "date": "2026-12-08",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "CARDENAS JAIME",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0660460400005:26107846",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107846): 1310 SUE BARNETT DR",
+      "summary": "1310 SUE BARNETT DR (Built 1950): DEMO RES/SEWER DISC issued 2026-12-08 to VILLALOBOS JOSE.",
+      "address": "1310 SUE BARNETT DR",
+      "hcad": "0660460400005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0660460400005",
+      "lat": 29.8289,
+      "lng": -95.41531,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1310 SUE BARNETT DR",
+        "address": "1310 SUE BARNETT DR",
+        "hcad_num": "0660460400005",
+        "related_hcads": [
+          "0660460400005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0660460400005",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.8289,
+        "lng": -95.41531,
+        "record": {
+          "project_no": "26107846",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "SHIPLEY LAWRENC",
+          "buyer": "VILLALOBOS JOSE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0601500300012:26108162",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108162): 2900 CHEVY CHASE DR",
+      "summary": "2900 CHEVY CHASE DR (Built 1930): DEMO RES/SEWER DISC issued 2026-12-08 to ANDRION ALBERTO.",
+      "address": "2900 CHEVY CHASE DR",
+      "hcad": "0601500300012",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0601500300012",
+      "lat": 29.74951,
+      "lng": -95.41927,
+      "yearBuilt": 1930,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2900 CHEVY CHASE DR",
+        "address": "2900 CHEVY CHASE DR",
+        "hcad_num": "0601500300012",
+        "related_hcads": [
+          "0601500300012"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0601500300012",
+        "year_built": 1930,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74951,
+        "lng": -95.41927,
+        "record": {
+          "project_no": "26108162",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "SANCHEZ MANUEL",
+          "buyer": "ANDRION ALBERTO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0581380000015:26107596",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107596): 6527 LONDON ST",
+      "summary": "6527 LONDON ST (Built 1954): DEMO RES/SEWER DISC issued 2026-12-08 to *RODRIGUEZ FELIX.",
+      "address": "6527 LONDON ST",
+      "hcad": "0581380000015",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0581380000015",
+      "lat": 29.69269,
+      "lng": -95.35114,
+      "yearBuilt": 1954,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6527 LONDON ST",
+        "address": "6527 LONDON ST",
+        "hcad_num": "0581380000015",
+        "related_hcads": [
+          "0581380000015"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0581380000015",
+        "year_built": 1954,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69269,
+        "lng": -95.35114,
+        "record": {
+          "project_no": "26107596",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "HANNAH WILLIE J",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0572830220001:26107591",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107591): 4722 WARD ST",
+      "summary": "4722 WARD ST (Built 1960): DEMO RES/SEWER DISC issued 2026-12-08 to *RODRIGUEZ FELIX.",
+      "address": "4722 WARD ST",
+      "hcad": "0572830220001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0572830220001",
+      "lat": 29.68798,
+      "lng": -95.3497,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4722 WARD ST",
+        "address": "4722 WARD ST",
+        "hcad_num": "0572830220001",
+        "related_hcads": [
+          "0572830220001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0572830220001",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68798,
+        "lng": -95.3497,
+        "record": {
+          "project_no": "26107591",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "STRANGE MARIE A",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0042340000006:26104059",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-08",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:10:51Z",
+      "discoveredAt": "2026-12-10T02:10:51Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104059): 3216 JEWEL ST",
+      "summary": "3216 JEWEL ST (Built 1939): COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR issued 2026-12-08 to CARDENAS JAIME.",
+      "address": "3216 JEWEL ST",
+      "hcad": "0042340000006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0042340000006",
+      "lat": 29.78982,
+      "lng": -95.33663,
+      "yearBuilt": 1939,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3216 JEWEL ST",
+        "address": "3216 JEWEL ST",
+        "hcad_num": "0042340000006",
+        "related_hcads": [
+          "0042340000006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0042340000006",
+        "year_built": 1939,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78982,
+        "lng": -95.33663,
+        "record": {
+          "project_no": "26104059",
+          "date": "2026-12-08",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "CARDENAS JAIME",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-09:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-09",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-10T02:03:27Z",
+      "discoveredAt": "2026-12-10T02:03:27Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:dshs:1407710010001:2026006770",
       "stream": "permits",
@@ -53498,569 +54035,6 @@
         {
           "label": "Plat PDF",
           "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1120/OriginalFiles/Plat-24x36_rev.pdf?sv=2021-08-06&se=2051-08-11T16%3A40%3A05Z&sr=b&sp=r&sig=WimGekwiRuEgyo%2BaRuuTIJtrUD8Bk1zvsL%2FiXIhGVO8%3D"
-        }
-      ]
-    },
-    {
-      "id": "permit:dshs:1490600010001:2026005266",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005266): 2000 POST OAK BLVD",
-      "summary": "2000 POST OAK BLVD (Built 1974): DSHS Notification #2026005266 filed 2026-09-10 (scheduled 2026-10-07 to 2026-10-13) by AMX ENVIRONMENTAL SERVICES INC.",
-      "address": "2000 POST OAK BLVD",
-      "hcad": "1490600010001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_1490600010001",
-      "lat": 29.74456,
-      "lng": -95.46406,
-      "yearBuilt": 1974,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005266",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2441533"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233708"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "2000 POST OAK BLVD",
-        "address": "2000 POST OAK BLVD",
-        "hcad_num": "1490600010001",
-        "related_hcads": [
-          "1490600010001"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_1490600010001",
-        "year_built": 1974,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.74456,
-        "lng": -95.46406,
-        "record": {
-          "notification_number": "2026005266",
-          "start_date": "2026-10-07",
-          "end_date": "2026-10-13",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2441533",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233708",
-          "filing_date": "2026-09-10",
-          "work_type": "Abatement",
-          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC"
-        }
-      }
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0030:denied-or-cor",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Denied / Certificate of Remediation): 303 Hawthorne St (Garage Apartment)",
-      "summary": "HAHC Meeting 2026-09-10 Item #16: Garage Apartment at 303 Hawthorne St (Historic District: Westmoreland) - Denied / Certificate of Remediation (Approval Partial Approval: Denial of).",
-      "address": "303 Hawthorne St",
-      "hcad": "0370290000003",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.742241,
-      "lng": -95.38318,
-      "yearBuilt": 1905,
-      "designation": "Historic District: Westmoreland",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0029:deferred",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Deferred): 1139 W Melwood Dr (Alteration - Windows Alteration - Addition,)",
-      "summary": "HAHC Meeting 2026-09-10 Item #15: Alteration - Windows Alteration - Addition, at 1139 W Melwood Dr (Historic District: Norhill) - Deferred (Deferred by Staff).",
-      "address": "1139 W Melwood Dr",
-      "hcad": "0621010000012",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.79448,
-      "lng": -95.38756,
-      "yearBuilt": 1920,
-      "designation": "Historic District: Norhill",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0022:denied-or-cor",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Denied / Certificate of Remediation): 1102 Winston St (Alteration - Foundation)",
-      "summary": "HAHC Meeting 2026-09-10 Item #8: Alteration - Foundation at 1102 Winston St (Historic District: Norhill) - Denied / Certificate of Remediation (Approval Denial of COA, Issuance of).",
-      "address": "1102 Winston St",
-      "hcad": "0620820000001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.800994,
-      "lng": -95.386406,
-      "yearBuilt": 1925,
-      "designation": "Historic District: Norhill",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0031:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 515 Arlington St (Alteration - Windows)",
-      "summary": "HAHC Meeting 2026-09-10 Item #17: Alteration - Windows at 515 Arlington St (Historic District: Houston Heights South) - Approved (window replacement, allowance of front porch and railing).",
-      "address": "515 Arlington St",
-      "hcad": "0210200000009",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.780246,
-      "lng": -95.394491,
-      "yearBuilt": 1920,
-      "designation": "Historic District: Houston Heights South",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0028:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 932 W Temple St (Alteration - Addition)",
-      "summary": "HAHC Meeting 2026-09-10 Item #14: Alteration - Addition at 932 W Temple St (Historic District: Norhill) - Approved (Approval).",
-      "address": "932 W Temple St",
-      "hcad": "0621330190002",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.792605,
-      "lng": -95.383938,
-      "yearBuilt": 1920,
-      "designation": "Historic District: Norhill",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0027:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 816 W Melwood Dr (Alteration - Addition)",
-      "summary": "HAHC Meeting 2026-09-10 Item #13: Alteration - Addition at 816 W Melwood Dr (Historic District: Norhill) - Approved (Approval).",
-      "address": "816 W Melwood Dr",
-      "hcad": "0621230000006",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.79405,
-      "lng": -95.38168,
-      "yearBuilt": 1930,
-      "designation": "Historic District: Norhill",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0026:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 1650 Cortlandt St (Garage/Garage Apt.)",
-      "summary": "HAHC Meeting 2026-09-10 Item #12: Garage/Garage Apt. at 1650 Cortlandt St (Historic District: Houston Heights East) - Approved (Approval).",
-      "address": "1650 Cortlandt St",
-      "hcad": "0201110000026",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.801795,
-      "lng": -95.395273,
-      "yearBuilt": 1937,
-      "designation": "Historic District: Houston Heights East",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0024:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 941 Oxford St (Alteration - Doors, Windows)",
-      "summary": "HAHC Meeting 2026-09-10 Item #10: Alteration - Doors, Windows at 941 Oxford St (Historic District: Houston Heights South) - Approved (Approval).",
-      "address": "941 Oxford St",
-      "hcad": "0202220000002",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.788634,
-      "lng": -95.392267,
-      "yearBuilt": 1920,
-      "designation": "Historic District: Houston Heights South",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0023:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 1040 W Cottage St (Alteration - Addition)",
-      "summary": "HAHC Meeting 2026-09-10 Item #9: Alteration - Addition at 1040 W Cottage St (Historic District: Norhill) - Approved (COR for work performed without a COA and permit.).",
-      "address": "1040 W Cottage St",
-      "hcad": "0621090000010",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.792074,
-      "lng": -95.385888,
-      "yearBuilt": 1930,
-      "designation": "Historic District: Norhill",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0021:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 3963 Del Monte Dr (New Construction - Pool House)",
-      "summary": "HAHC Meeting 2026-09-10 Item #7: New Construction - Pool House at 3963 Del Monte Dr (Landmark: Baldwin-Riddell House) - Approved (Approval).",
-      "address": "3963 Del Monte Dr",
-      "hcad": "0601620890016",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.748996,
-      "lng": -95.444361,
-      "yearBuilt": 1940,
-      "designation": "Landmark: Baldwin-Riddell House",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0020:approved-conditions",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved with Conditions): 3963 Del Monte Dr (Alteration - Addition)",
-      "summary": "HAHC Meeting 2026-09-10 Item #6: Alteration - Addition at 3963 Del Monte Dr (Landmark: Baldwin-Riddell House) - Approved with Conditions (Approval w/ Conditions: that the existing ridge height remains at the existing height.).",
-      "address": "3963 Del Monte Dr",
-      "hcad": "0601620890016",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.748996,
-      "lng": -95.444361,
-      "yearBuilt": 1940,
-      "designation": "Landmark: Baldwin-Riddell House",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0019:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 3023 Del Monte Dr (Alteration - Addition, Windows)",
-      "summary": "HAHC Meeting 2026-09-10 Item #5: Alteration - Addition, Windows at 3023 Del Monte Dr (Landmark: Mr. & Mrs. John P. Bullington House) - Approved (the rear windows may be replaced. All original windows visible from the public right-of- way on the front and side).",
-      "address": "3023 Del Monte Dr",
-      "hcad": "0601520310001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.750027,
-      "lng": -95.422119,
-      "yearBuilt": 1934,
-      "designation": "Landmark: Mr. & Mrs. John P. Bullington House",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0018:approved-conditions",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved with Conditions): 611 W 12th St (New Construction - Garage & Garage Apartment)",
-      "summary": "HAHC Meeting 2026-09-10 Item #4: New Construction - Garage & Garage Apartment at 611 W 12th St (Historic District: Houston Heights West) - Approved with Conditions (Approval Approval w/ Conditions: only).",
-      "address": "611 W 12th St",
-      "hcad": "0201770000038",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.792674,
-      "lng": -95.403856,
-      "yearBuilt": 1940,
-      "designation": "Historic District: Houston Heights West",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0017:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 611 W 12th St (New Construction - Single Family Residential)",
-      "summary": "HAHC Meeting 2026-09-10 Item #3: New Construction - Single Family Residential at 611 W 12th St (Historic District: Houston Heights West) - Approved (Approval).",
-      "address": "611 W 12th St",
-      "hcad": "0201770000038",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.792674,
-      "lng": -95.403856,
-      "yearBuilt": 1940,
-      "designation": "Historic District: Houston Heights West",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0016:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 1505 Tulane St (Garage)",
-      "summary": "HAHC Meeting 2026-09-10 Item #2: Garage at 1505 Tulane St (Historic District: Houston Heights West) - Approved (Approval).",
-      "address": "1505 Tulane St",
-      "hcad": "0201410000016",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.798196,
-      "lng": -95.402913,
-      "yearBuilt": 1930,
-      "designation": "Historic District: Houston Heights West",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
-        }
-      ]
-    },
-    {
-      "id": "hahc:filing:hahc_20260910_0015:approved",
-      "stream": "permits",
-      "kind": "hahc_filing_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-10",
-      "localDate": "2026-09-10",
-      "timestamp": "2026-09-10T12:00:00Z",
-      "discoveredAt": "2026-09-10T12:00:00Z",
-      "loggedAt": "",
-      "title": "HAHC COA Docket (Approved): 1505 Tulane St (Alteration - Addition New Construction -)",
-      "summary": "HAHC Meeting 2026-09-10 Item #1: Alteration - Addition New Construction - at 1505 Tulane St (Historic District: Houston Heights West) - Approved ((S UBJECT TO COMMISSION ACTION) Approval).",
-      "address": "1505 Tulane St",
-      "hcad": "0201410000016",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": 29.798196,
-      "lng": -95.402913,
-      "yearBuilt": 1930,
-      "designation": "Historic District: Houston Heights West",
-      "links": [
-        {
-          "label": "HAHC Agenda / Action Minutes PDF",
-          "url": "https://www.houstontx.gov/planning/Commissions/hahc_100826/09.10.2026-HAHC-Minutes-DRAFT-REV.pdf"
         }
       ]
     }

@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "description": "Public Approved_Edits historical map overrides backup (private monitoring and Staff-Only snapshots are stored separately in the restricted Google Drive Atlas_Monitoring_Backups vault).",
   "counts": {
-    "approvedOverrides": 165
+    "approvedOverrides": 166
   },
   "approvedOverrides": {
     "0011150000020": {
@@ -208,6 +208,22 @@
       "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
       "source_url": "",
       "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": ""
+    },
+    "0230990000001": {
+      "hcad_num": "0230990000001",
+      "address": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
+      "year_built": "1938",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "",
+      "source_type": "Preservation Houston Archival Review",
+      "source_citation": "[BUILDING NAME / HISTORICAL ALIAS]: Olshan Lumber Company | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "Olshan Lumber Company",
       "alt_names": "",
       "bld_style": "",
       "architect": "",

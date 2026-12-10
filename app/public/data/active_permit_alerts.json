@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-09T00:48:23Z",
-  "generated_at": "2026-12-09T00:48:23Z",
+  "updated_at": "2026-12-10T02:01:51Z",
+  "generated_at": "2026-12-10T02:01:51Z",
   "lookback_days": 45,
   "coh_fetch_failed": false,
-  "dshs_fetch_failed": false,
+  "dshs_fetch_failed": true,
   "coh_fetch_error": "",
-  "dshs_fetch_error": "",
+  "dshs_fetch_error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)",
   "summary": {
-    "total_flagged_buildings": 353,
-    "standing_count": 352,
-    "standing_critical_count": 326,
-    "standing_watch_count": 26,
+    "total_flagged_buildings": 361,
+    "standing_count": 360,
+    "standing_critical_count": 335,
+    "standing_watch_count": 25,
     "demolished_count": 1,
-    "critical_count": 327,
-    "watch_count": 26,
-    "coh_permits_matched": 423,
-    "dshs_notifications_matched": 48
+    "critical_count": 336,
+    "watch_count": 25,
+    "coh_permits_matched": 434,
+    "dshs_notifications_matched": 43
   },
   "annual_benchmarks": {
     "updated_through": "2026-10-28",
@@ -1752,6 +1752,68 @@
       ]
     },
     {
+      "hcad_num": "0101990000985",
+      "building_id": "bld_0101990000985",
+      "title": "5227 KIAM ST",
+      "building_name": "",
+      "address": "5227 KIAM ST",
+      "year_built": 1900,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.41497,
+      "lon": -95.41497,
+      "lat": 29.78101,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26105434, issued 2026-12-02: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-02",
+      "coh_permits": [
+        {
+          "project_no": "26105434",
+          "date": "2026-12-02",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*VACANT",
+          "buyer": "MONREAL CELESTINO",
+          "buyer_address": "2603 KELLY ST 77026",
+          "valuation": "$ 0",
+          "job_address": "5227 KIAM ST 77007",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0101990000985"
+      ],
+      "related_building_ids": [
+        "bld_0101990000985"
+      ]
+    },
+    {
       "hcad_num": "0180250000014",
       "building_id": "bld_0180250000014",
       "title": "1525 WELCH ST",
@@ -3360,6 +3422,68 @@
       ]
     },
     {
+      "hcad_num": "0601500300012",
+      "building_id": "bld_0601500300012",
+      "title": "2900 CHEVY CHASE DR",
+      "building_name": "",
+      "address": "2900 CHEVY CHASE DR",
+      "year_built": 1930,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.41927,
+      "lon": -95.41927,
+      "lat": 29.74951,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26108162, issued 2026-12-08: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26108162",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "SANCHEZ MANUEL",
+          "buyer": "ANDRION ALBERTO",
+          "buyer_address": "PO BOX 726 DR 77402",
+          "valuation": "$ 0",
+          "job_address": "2900 CHEVY CHASE DR 77019",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0601500300012"
+      ],
+      "related_building_ids": [
+        "bld_0601500300012"
+      ]
+    },
+    {
       "hcad_num": "0570760770018",
       "building_id": "bld_0570760770018",
       "title": "1301 MELBOURNE ST",
@@ -4450,6 +4574,68 @@
       ]
     },
     {
+      "hcad_num": "0042340000006",
+      "building_id": "bld_0042340000006",
+      "title": "3216 JEWEL ST",
+      "building_name": "",
+      "address": "3216 JEWEL ST",
+      "year_built": 1939,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.33663,
+      "lon": -95.33663,
+      "lat": 29.78982,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26104059, issued 2026-12-08: COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26104059",
+          "date": "2026-12-08",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "MDI Plumbing",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "CARDENAS JAIME",
+          "buyer_address": "4725 STEFFANI LN 77041",
+          "valuation": "$ 0",
+          "job_address": "3216 JEWEL ST 77026",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0042340000006"
+      ],
+      "related_building_ids": [
+        "bld_0042340000006"
+      ]
+    },
+    {
       "hcad_num": "0092610000009",
       "building_id": "bld_0092610000009",
       "title": "5614 MULVEY ST",
@@ -4817,6 +5003,68 @@
       ],
       "related_building_ids": [
         "bld_0660460380012"
+      ]
+    },
+    {
+      "hcad_num": "0012330000010",
+      "building_id": "bld_0012330000010",
+      "title": "1103 CHARTRES ST",
+      "building_name": "",
+      "address": "1103 CHARTRES ST",
+      "year_built": 1940,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.35689,
+      "lon": -95.35689,
+      "lat": 29.75069,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26104898, issued 2026-11-30: DEMO BLD/ SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-11-30",
+      "coh_permits": [
+        {
+          "project_no": "26104898",
+          "date": "2026-11-30",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO BLD/ SEWER DISC",
+          "fcc_group": "Demo; Other Building(s)",
+          "owner_occupant": "*NATIONAL ADVERTISING CO",
+          "buyer": "MURILLO MARCELINO",
+          "buyer_address": "10506 WOODMOSS 77037",
+          "valuation": "$ 0",
+          "job_address": "1103 CHARTRES ST 77003",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0012330000010"
+      ],
+      "related_building_ids": [
+        "bld_0012330000010"
       ]
     },
     {
@@ -7680,11 +7928,11 @@
       "lon": -95.29163,
       "lat": 29.66443,
       "severity": "critical",
-      "severity_label": "Critical Alert: Both Permits Pulled (1/2 Plumbing Sewer Disc + 2/2 Building Demolition)",
-      "badge": "2 of 2 Permits: Sewer + Demo",
-      "headline": "Both required City of Houston demolition permits issued (#26100200, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-11-18: RES DEMO/SEWER DISC).",
-      "demo_permit_stage": "stage_2_both",
-      "has_sewer_disc_plumbing": true,
+      "severity_label": "Critical Alert: Stage 2 Building Demolition Permit Issued (2 of 2)",
+      "badge": "Stage 2: Demo Permit Issued",
+      "headline": "City of Houston Stage 2 building demolition permit (#26100200, issued 2026-11-18: RES DEMO/SEWER DISC).",
+      "demo_permit_stage": "stage_2_demo_issued",
+      "has_sewer_disc_plumbing": false,
       "has_demo_permit": true,
       "demolition_status": "active_watch",
       "is_demolished": false,
@@ -7710,26 +7958,6 @@
           "job_address": "7439 BRACE ST 77061",
           "is_sewer_disconnect": false,
           "is_demo_permit_issued": true,
-          "is_garage_only": false,
-          "is_structural_demo": true,
-          "is_interior_only": false
-        },
-        {
-          "project_no": "26100200",
-          "date": "2026-11-16",
-          "permit_type": "12",
-          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
-          "permit_stage": "stage_1_sewer_plumbing",
-          "permit_desc": "Plumbing Pmt",
-          "use_desc": "RES DEMO/SEWER DISC",
-          "fcc_group": "Demo; Single Familty Dwelling",
-          "owner_occupant": "PEREZ CARLA",
-          "buyer": "RIVERA JOSE",
-          "buyer_address": "20330 SAVANNAH BAY RD 77433",
-          "valuation": "$ 0",
-          "job_address": "7439 BRACE ST 77061",
-          "is_sewer_disconnect": true,
-          "is_demo_permit_issued": false,
           "is_garage_only": false,
           "is_structural_demo": true,
           "is_interior_only": false
@@ -8379,68 +8607,6 @@
       ],
       "related_building_ids": [
         "bld_0731000010019"
-      ]
-    },
-    {
-      "hcad_num": "0731800030587",
-      "building_id": "bld_0731800030587",
-      "title": "4619 BOICEWOOD ST",
-      "building_name": "",
-      "address": "4619 BOICEWOOD ST",
-      "year_built": 1948,
-      "yr_remodel": 0,
-      "style": "",
-      "architect": "",
-      "neighborhood": "",
-      "historic_district": "",
-      "landmark_name": "",
-      "good_brick_summary": "",
-      "owner": "",
-      "lng": -95.32178,
-      "lon": -95.32178,
-      "lat": 29.84302,
-      "severity": "critical",
-      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
-      "badge": "1 of 2 Permits: Sewer Disc Only",
-      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26097546, issued 2026-11-06: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
-      "demo_permit_stage": "stage_1_sewer_only",
-      "has_sewer_disc_plumbing": true,
-      "has_demo_permit": false,
-      "demolition_status": "active_watch",
-      "is_demolished": false,
-      "demolished_date": "",
-      "year_demolished": null,
-      "lost_houston_id": "",
-      "preservation_note": "",
-      "latest_filing_date": "2026-11-06",
-      "coh_permits": [
-        {
-          "project_no": "26097546",
-          "date": "2026-11-06",
-          "permit_type": "12",
-          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
-          "permit_stage": "stage_1_sewer_plumbing",
-          "permit_desc": "Plumbing Pmt",
-          "use_desc": "DEMO RES/SEWER DISC",
-          "fcc_group": "Demo; Single Familty Dwelling",
-          "owner_occupant": "*ISLA HOMES, LLC.",
-          "buyer": "SERNA JOSE",
-          "buyer_address": "1604 BELLE TERRE DR 77336",
-          "valuation": "$ 0",
-          "job_address": "4619 BOICEWOOD ST 77016",
-          "is_sewer_disconnect": true,
-          "is_demo_permit_issued": false,
-          "is_garage_only": false,
-          "is_structural_demo": true,
-          "is_interior_only": false
-        }
-      ],
-      "dshs_notifications": [],
-      "related_hcads": [
-        "0731800030587"
-      ],
-      "related_building_ids": [
-        "bld_0731800030587"
       ]
     },
     {
@@ -9164,6 +9330,68 @@
       ]
     },
     {
+      "hcad_num": "0752190170016",
+      "building_id": "bld_0752190170016",
+      "title": "1404 ALDRICH ST",
+      "building_name": "",
+      "address": "1404 ALDRICH ST",
+      "year_built": 1949,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.46413,
+      "lon": -95.46413,
+      "lat": 29.79496,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26099329, issued 2026-12-04: DEMO RES/ SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-04",
+      "coh_permits": [
+        {
+          "project_no": "26099329",
+          "date": "2026-12-04",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*MARTINEZ ACQUISITIONS LLC",
+          "buyer": "PACHECO JORGE",
+          "buyer_address": "13171 PEBBLEWALK 77041",
+          "valuation": "$ 0",
+          "job_address": "1404 ALDRICH ST 77055",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0752190170016"
+      ],
+      "related_building_ids": [
+        "bld_0752190170016"
+      ]
+    },
+    {
       "hcad_num": "0761330080049",
       "building_id": "bld_0761330080049",
       "title": "5541 JESSAMINE ST",
@@ -9683,72 +9911,6 @@
       ]
     },
     {
-      "hcad_num": "0451800000266",
-      "building_id": "bld_0451800000266",
-      "title": "15041 HOOPER RD",
-      "building_name": "",
-      "address": "15041 HOOPER RD",
-      "year_built": 1950,
-      "yr_remodel": 0,
-      "style": "",
-      "architect": "",
-      "neighborhood": "",
-      "historic_district": "",
-      "landmark_name": "",
-      "good_brick_summary": "",
-      "owner": "",
-      "lng": -95.40403,
-      "lon": -95.40403,
-      "lat": 29.58437,
-      "severity": "critical",
-      "severity_label": "Critical Alert: Texas DSHS Demolition Notification",
-      "badge": "DSHS Demolition Filing",
-      "headline": "Texas DSHS demolition notification (#2026005662) scheduled 2026-10-19 to 2026-10-28.",
-      "demo_permit_stage": "none",
-      "has_sewer_disc_plumbing": false,
-      "has_demo_permit": false,
-      "demolition_status": "active_watch",
-      "is_demolished": false,
-      "demolished_date": "",
-      "year_demolished": null,
-      "lost_houston_id": "",
-      "preservation_note": "",
-      "latest_filing_date": "2026-10-01",
-      "coh_permits": [],
-      "dshs_notifications": [
-        {
-          "notification_number": "2026005662",
-          "facility_name": "Hooper Road Project",
-          "raw_address": "15041 Hooper road HOUSTON HARRIS TX 77047",
-          "norm_address": "15041 HOOPER RD",
-          "start_date": "2026-10-19",
-          "end_date": "2026-10-28",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2448000",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234743",
-          "filing_date": "2026-10-01",
-          "work_type": "Abatement/Demolition",
-          "start_date_pretty": "Oct 15, 2026",
-          "end_date_pretty": "Oct 21, 2026",
-          "work_hours": "7:00 AM to 3:30 PM",
-          "reported_building_age": "76 years",
-          "reported_sqft": "2054 square feet",
-          "reported_floors": 1,
-          "survey_date": "Sep 08, 2026",
-          "racm_linear_ft": 0,
-          "racm_sqft": 3500,
-          "work_description": "Asbestos Abatement - Removal and disposal of ACM sheetrock joint compound on ceilings and walls. Wet methods to be used at all times and HEPA vacuums to be available to pick up any loose debris. Removal to be performed within a negative pressure containment with a three-stage decontamination unit attached. All waste is to be properly packaged, labeled, and legally transported to a certified landfill for disposal. Proper PPE to be worn at all times within regulated areas and engineering controls to be set in place. Demolition - asbestos to be abated prior to demolition. should engineering controls be needed. Should engineering controls needed, wet methods and HEPA vacuums will be used to prevent the spread of dust and debris that may contact harmful substances. if any of the debris contains asbestos, the debris will be double bagged and taped and transported by a certified transporter to be disposed of at an EPA approved landfill.",
-          "tceq_permit": "0261-B",
-          "disposal_site": "Republic Services McCarty Road Landfill"
-        }
-      ],
-      "related_hcads": [
-        "0451800000266"
-      ],
-      "related_building_ids": [
-        "bld_0451800000266"
-      ]
-    },
-    {
       "hcad_num": "0610310000131",
       "building_id": "bld_0610310000131",
       "title": "727 OAK ST",
@@ -10096,6 +10258,68 @@
       ],
       "related_building_ids": [
         "bld_0660190000032"
+      ]
+    },
+    {
+      "hcad_num": "0660460400005",
+      "building_id": "bld_0660460400005",
+      "title": "1310 SUE BARNETT DR",
+      "building_name": "",
+      "address": "1310 SUE BARNETT DR",
+      "year_built": 1950,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.41531,
+      "lon": -95.41531,
+      "lat": 29.8289,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26107846, issued 2026-12-08: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26107846",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "SHIPLEY LAWRENC",
+          "buyer": "VILLALOBOS JOSE",
+          "buyer_address": "11351 JONES RD A 77065",
+          "valuation": "$ 0",
+          "job_address": "1310 SUE BARNETT DR 77018",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0660460400005"
+      ],
+      "related_building_ids": [
+        "bld_0660460400005"
       ]
     },
     {
@@ -12179,6 +12403,130 @@
       ]
     },
     {
+      "hcad_num": "0761990010005",
+      "building_id": "bld_0761990010005",
+      "title": "7922 WESTWOOD DR",
+      "building_name": "",
+      "address": "7922 WESTWOOD DR",
+      "year_built": 1951,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.48658,
+      "lon": -95.48658,
+      "lat": 29.79947,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26104192, issued 2026-11-30: DEMO RES/ SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-11-30",
+      "coh_permits": [
+        {
+          "project_no": "26104192",
+          "date": "2026-11-30",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "COTE DANIEL",
+          "buyer": "SARLLS IZAAK",
+          "buyer_address": "4559 DUTTON LAKE DR 77523",
+          "valuation": "$ 0",
+          "job_address": "7922 WESTWOOD DR 77055",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0761990010005"
+      ],
+      "related_building_ids": [
+        "bld_0761990010005"
+      ]
+    },
+    {
+      "hcad_num": "0680490060006",
+      "building_id": "bld_0680490060006",
+      "title": "6222 IRON ROCK ST",
+      "building_name": "",
+      "address": "6222 IRON ROCK ST",
+      "year_built": 1952,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.31835,
+      "lon": -95.31835,
+      "lat": 29.68747,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26104075, issued 2026-12-08: COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26104075",
+          "date": "2026-12-08",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "MDI Plumbing",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "CARDENAS JAIME",
+          "buyer_address": "4725 STEFFANI LN 77041",
+          "valuation": "$ 0",
+          "job_address": "6222 IRON ROCK ST 77087",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0680490060006"
+      ],
+      "related_building_ids": [
+        "bld_0680490060006"
+      ]
+    },
+    {
       "hcad_num": "0710680000145",
       "building_id": "bld_0710680000145",
       "title": "3221 YORKSHIRE ST",
@@ -12320,68 +12668,6 @@
       ],
       "related_building_ids": [
         "bld_0720200040009"
-      ]
-    },
-    {
-      "hcad_num": "0731000540001",
-      "building_id": "bld_0731000540001",
-      "title": "1523 HEWITT DR",
-      "building_name": "",
-      "address": "1523 HEWITT DR",
-      "year_built": 1952,
-      "yr_remodel": 0,
-      "style": "",
-      "architect": "",
-      "neighborhood": "",
-      "historic_district": "",
-      "landmark_name": "",
-      "good_brick_summary": "",
-      "owner": "",
-      "lng": -95.43972,
-      "lon": -95.43972,
-      "lat": 29.83327,
-      "severity": "critical",
-      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
-      "badge": "1 of 2 Permits: Sewer Disc Only",
-      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26099019, issued 2026-11-17: DEMO RES/ SEWER DISC); Stage 2 demolition permit not yet pulled.",
-      "demo_permit_stage": "stage_1_sewer_only",
-      "has_sewer_disc_plumbing": true,
-      "has_demo_permit": false,
-      "demolition_status": "active_watch",
-      "is_demolished": false,
-      "demolished_date": "",
-      "year_demolished": null,
-      "lost_houston_id": "",
-      "preservation_note": "",
-      "latest_filing_date": "2026-11-17",
-      "coh_permits": [
-        {
-          "project_no": "26099019",
-          "date": "2026-11-17",
-          "permit_type": "12",
-          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
-          "permit_stage": "stage_1_sewer_plumbing",
-          "permit_desc": "Plumbing Pmt",
-          "use_desc": "DEMO RES/ SEWER DISC",
-          "fcc_group": "Demo; Single Familty Dwelling",
-          "owner_occupant": "*BB RESIDENTIAL GROUP, INC",
-          "buyer": "LOPEZ DOMINGO",
-          "buyer_address": "4505 HOPPER RD 77093",
-          "valuation": "$ 0",
-          "job_address": "1523 HEWITT DR 77018",
-          "is_sewer_disconnect": true,
-          "is_demo_permit_issued": false,
-          "is_garage_only": false,
-          "is_structural_demo": true,
-          "is_interior_only": false
-        }
-      ],
-      "dshs_notifications": [],
-      "related_hcads": [
-        "0731000540001"
-      ],
-      "related_building_ids": [
-        "bld_0731000540001"
       ]
     },
     {
@@ -12547,20 +12833,40 @@
       "lon": -95.45605,
       "lat": 29.81297,
       "severity": "critical",
-      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
-      "badge": "1 of 2 Permits: Sewer Disc Only",
-      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26105516, issued 2026-12-02: DEMO RES/ SEWER DISC); Stage 2 demolition permit not yet pulled.",
-      "demo_permit_stage": "stage_1_sewer_only",
+      "severity_label": "Critical Alert: Both Permits Pulled (1/2 Plumbing Sewer Disc + 2/2 Building Demolition)",
+      "badge": "2 of 2 Permits: Sewer + Demo",
+      "headline": "Both required City of Houston demolition permits issued (#26105516, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-12-08: DEMO RES/ SEWER DISC).",
+      "demo_permit_stage": "stage_2_both",
       "has_sewer_disc_plumbing": true,
-      "has_demo_permit": false,
+      "has_demo_permit": true,
       "demolition_status": "active_watch",
       "is_demolished": false,
       "demolished_date": "",
       "year_demolished": null,
       "lost_houston_id": "",
       "preservation_note": "",
-      "latest_filing_date": "2026-12-02",
+      "latest_filing_date": "2026-12-08",
       "coh_permits": [
+        {
+          "project_no": "26105516",
+          "date": "2026-12-08",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "permit_stage": "stage_2_demolition",
+          "permit_desc": "Demolition",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*KENNETH ADAM DESIGNS LLC",
+          "buyer": "BONILLA VERONICA",
+          "buyer_address": "9026 LAMBRIGHT RD 77075",
+          "valuation": "$ 0",
+          "job_address": "4418 BROOKWOODS DR 77092",
+          "is_sewer_disconnect": false,
+          "is_demo_permit_issued": true,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        },
         {
           "project_no": "26105516",
           "date": "2026-12-02",
@@ -13065,6 +13371,68 @@
       ]
     },
     {
+      "hcad_num": "0731790000187",
+      "building_id": "bld_0731790000187",
+      "title": "5118 FIRNAT ST",
+      "building_name": "",
+      "address": "5118 FIRNAT ST",
+      "year_built": 1953,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.31653,
+      "lon": -95.31653,
+      "lat": 29.8446,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26108093, issued 2026-12-08: RES DEMO/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26108093",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "BRAXTON C H",
+          "buyer": "MCPHERSON JOHN",
+          "buyer_address": "334 WELDON ST 77587",
+          "valuation": "$ 0",
+          "job_address": "5118 FIRNAT ST 77016",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0731790000187"
+      ],
+      "related_building_ids": [
+        "bld_0731790000187"
+      ]
+    },
+    {
       "hcad_num": "0740470080190",
       "building_id": "bld_0740470080190",
       "title": "7526 CROFTON ST",
@@ -13556,6 +13924,68 @@
       ],
       "related_building_ids": [
         "bld_0072740000002"
+      ]
+    },
+    {
+      "hcad_num": "0581380000015",
+      "building_id": "bld_0581380000015",
+      "title": "6527 LONDON ST",
+      "building_name": "",
+      "address": "6527 LONDON ST",
+      "year_built": 1954,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.35114,
+      "lon": -95.35114,
+      "lat": 29.69269,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26107596, issued 2026-12-08: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26107596",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "HANNAH WILLIE J",
+          "buyer": "*RODRIGUEZ FELIX",
+          "buyer_address": "160 COUNTY ROAD 3568 77327",
+          "valuation": "$ 0",
+          "job_address": "6527 LONDON ST 77021",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0581380000015"
+      ],
+      "related_building_ids": [
+        "bld_0581380000015"
       ]
     },
     {
@@ -14682,20 +15112,40 @@
       "lon": -95.42565,
       "lat": 29.79122,
       "severity": "critical",
-      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
-      "badge": "1 of 2 Permits: Sewer Disc Only",
-      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26105823, issued 2026-12-07: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
-      "demo_permit_stage": "stage_1_sewer_only",
+      "severity_label": "Critical Alert: Both Permits Pulled (1/2 Plumbing Sewer Disc + 2/2 Building Demolition)",
+      "badge": "2 of 2 Permits: Sewer + Demo",
+      "headline": "Both required City of Houston demolition permits issued (#26105823, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-12-08: DEMO RES/SEWER DISC).",
+      "demo_permit_stage": "stage_2_both",
       "has_sewer_disc_plumbing": true,
-      "has_demo_permit": false,
+      "has_demo_permit": true,
       "demolition_status": "active_watch",
       "is_demolished": false,
       "demolished_date": "",
       "year_demolished": null,
       "lost_houston_id": "",
       "preservation_note": "",
-      "latest_filing_date": "2026-12-07",
+      "latest_filing_date": "2026-12-08",
       "coh_permits": [
+        {
+          "project_no": "26105823",
+          "date": "2026-12-08",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "permit_stage": "stage_2_demolition",
+          "permit_desc": "Demolition",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "WILLIAM J ALFORD",
+          "buyer": "WILLIAMS DENNIS",
+          "buyer_address": "1748 OAK TREE DR 77080",
+          "valuation": "$ 0",
+          "job_address": "1127 SHIRKMERE RD 77008",
+          "is_sewer_disconnect": false,
+          "is_demo_permit_issued": true,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        },
         {
           "project_no": "26105823",
           "date": "2026-12-07",
@@ -15568,20 +16018,40 @@
       "lon": -95.44011,
       "lat": 29.81384,
       "severity": "critical",
-      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
-      "badge": "1 of 2 Permits: Sewer Disc Only",
-      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26106058, issued 2026-12-03: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
-      "demo_permit_stage": "stage_1_sewer_only",
+      "severity_label": "Critical Alert: Both Permits Pulled (1/2 Plumbing Sewer Disc + 2/2 Building Demolition)",
+      "badge": "2 of 2 Permits: Sewer + Demo",
+      "headline": "Both required City of Houston demolition permits issued (#26106058, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-12-08: DEMO RES/SEWER DISC).",
+      "demo_permit_stage": "stage_2_both",
       "has_sewer_disc_plumbing": true,
-      "has_demo_permit": false,
+      "has_demo_permit": true,
       "demolition_status": "active_watch",
       "is_demolished": false,
       "demolished_date": "",
       "year_demolished": null,
       "lost_houston_id": "",
       "preservation_note": "",
-      "latest_filing_date": "2026-12-03",
+      "latest_filing_date": "2026-12-08",
       "coh_permits": [
+        {
+          "project_no": "26106058",
+          "date": "2026-12-08",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "permit_stage": "stage_2_demolition",
+          "permit_desc": "Demolition",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*MKCH PROPERTIES LLC",
+          "buyer": "BONILLA VERONICA",
+          "buyer_address": "9026 LAMBRIGHT RD 77075",
+          "valuation": "$ 0",
+          "job_address": "2302 WILDE ROCK WAY 77018",
+          "is_sewer_disconnect": false,
+          "is_demo_permit_issued": true,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        },
         {
           "project_no": "26106058",
           "date": "2026-12-03",
@@ -16541,6 +17011,68 @@
       ]
     },
     {
+      "hcad_num": "0572830220001",
+      "building_id": "bld_0572830220001",
+      "title": "4722 WARD ST",
+      "building_name": "",
+      "address": "4722 WARD ST",
+      "year_built": 1960,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.3497,
+      "lon": -95.3497,
+      "lat": 29.68798,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26107591, issued 2026-12-08: DEMO RES/SEWER DISC); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26107591",
+          "date": "2026-12-08",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "Plumbing Pmt",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "STRANGE MARIE A",
+          "buyer": "*RODRIGUEZ FELIX",
+          "buyer_address": "160 COUNTY ROAD 3568 77327",
+          "valuation": "$ 0",
+          "job_address": "4722 WARD ST 77021",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0572830220001"
+      ],
+      "related_building_ids": [
+        "bld_0572830220001"
+      ]
+    },
+    {
       "hcad_num": "0710450080199",
       "building_id": "bld_0710450080199",
       "title": "11268 ALLWOOD ST",
@@ -16641,11 +17173,11 @@
       "lon": -95.3217,
       "lat": 29.64359,
       "severity": "critical",
-      "severity_label": "Critical Alert: Both Permits Pulled (1/2 Plumbing Sewer Disc + 2/2 Building Demolition)",
-      "badge": "2 of 2 Permits: Sewer + Demo",
-      "headline": "Both required City of Houston demolition permits issued (#26088256, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-11-12: DEMO RES/SEWER DSIC).",
-      "demo_permit_stage": "stage_2_both",
-      "has_sewer_disc_plumbing": true,
+      "severity_label": "Critical Alert: Stage 2 Building Demolition Permit Issued (2 of 2)",
+      "badge": "Stage 2: Demo Permit Issued",
+      "headline": "City of Houston Stage 2 building demolition permit (#26088256, issued 2026-11-12: DEMO RES/SEWER DSIC).",
+      "demo_permit_stage": "stage_2_demo_issued",
+      "has_sewer_disc_plumbing": false,
       "has_demo_permit": true,
       "demolition_status": "active_watch",
       "is_demolished": false,
@@ -16671,26 +17203,6 @@
           "job_address": "6111 SOUTH ACRES DR 77048",
           "is_sewer_disconnect": false,
           "is_demo_permit_issued": true,
-          "is_garage_only": false,
-          "is_structural_demo": true,
-          "is_interior_only": false
-        },
-        {
-          "project_no": "26088256",
-          "date": "2026-11-04",
-          "permit_type": "12",
-          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
-          "permit_stage": "stage_1_sewer_plumbing",
-          "permit_desc": "Plumbing Pmt",
-          "use_desc": "DEMO RES/SEWER DSIC",
-          "fcc_group": "Demo; Single Familty Dwelling",
-          "owner_occupant": "DAVIS KEITH",
-          "buyer": "CARDENAS JAIME",
-          "buyer_address": "4725 STEFFANI LN 77041",
-          "valuation": "$ 0",
-          "job_address": "6111 SOUTH ACRES DR 77048",
-          "is_sewer_disconnect": true,
-          "is_demo_permit_issued": false,
           "is_garage_only": false,
           "is_structural_demo": true,
           "is_interior_only": false
@@ -18259,6 +18771,68 @@
       ],
       "related_building_ids": [
         "bld_0960030000015"
+      ]
+    },
+    {
+      "hcad_num": "0965310000022",
+      "building_id": "bld_0965310000022",
+      "title": "14454 WATERLOO DR",
+      "building_name": "",
+      "address": "14454 WATERLOO DR",
+      "year_built": 1965,
+      "yr_remodel": 0,
+      "style": "",
+      "architect": "",
+      "neighborhood": "",
+      "historic_district": "",
+      "landmark_name": "",
+      "good_brick_summary": "",
+      "owner": "",
+      "lng": -95.42445,
+      "lon": -95.42445,
+      "lat": 29.61641,
+      "severity": "critical",
+      "severity_label": "Critical Alert: Stage 1 Prerequisite Sewer Disconnection Plumbing Permit (1 of 2)",
+      "badge": "1 of 2 Permits: Sewer Disc Only",
+      "headline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26104054, issued 2026-12-08: COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR); Stage 2 demolition permit not yet pulled.",
+      "demo_permit_stage": "stage_1_sewer_only",
+      "has_sewer_disc_plumbing": true,
+      "has_demo_permit": false,
+      "demolition_status": "active_watch",
+      "is_demolished": false,
+      "demolished_date": "",
+      "year_demolished": null,
+      "lost_houston_id": "",
+      "preservation_note": "",
+      "latest_filing_date": "2026-12-08",
+      "coh_permits": [
+        {
+          "project_no": "26104054",
+          "date": "2026-12-08",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "permit_stage": "stage_1_sewer_plumbing",
+          "permit_desc": "MDI Plumbing",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTR",
+          "fcc_group": "Demo; Single Familty Dwelling",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "CARDENAS JAIME",
+          "buyer_address": "4725 STEFFANI LN 77041",
+          "valuation": "$ 0",
+          "job_address": "14454 WATERLOO DR 77045",
+          "is_sewer_disconnect": true,
+          "is_demo_permit_issued": false,
+          "is_garage_only": false,
+          "is_structural_demo": true,
+          "is_interior_only": false
+        }
+      ],
+      "dshs_notifications": [],
+      "related_hcads": [
+        "0965310000022"
+      ],
+      "related_building_ids": [
+        "bld_0965310000022"
       ]
     },
     {
@@ -22542,9 +23116,9 @@
       "lon": -95.47715,
       "lat": 29.87176,
       "severity": "critical",
-      "severity_label": "Critical Alert: Texas DSHS Demolition Notification",
-      "badge": "DSHS Demolition Filing",
-      "headline": "Texas DSHS demolition notification (#2026005745) scheduled 2026-11-02 to 2026-11-03.",
+      "severity_label": "Critical Alert: Stage 2 Building Demolition Permit Issued (2 of 2)",
+      "badge": "Stage 2: Demo Permit Issued",
+      "headline": "City of Houston Stage 2 building demolition permit (#26088083, issued 2026-10-27: RES DEMO/SEWER DISC).",
       "demo_permit_stage": "stage_2_demo_issued",
       "has_sewer_disc_plumbing": false,
       "has_demo_permit": true,
@@ -22577,27 +23151,7 @@
           "is_interior_only": false
         }
       ],
-      "dshs_notifications": [
-        {
-          "notification_number": "2026005745",
-          "facility_name": "DARKWOOD DR 5934",
-          "raw_address": "5934 DARKWOOD DR HOUSTON HARRIS TX 77088",
-          "norm_address": "5934 DARKWOOD DR",
-          "start_date": "2026-11-02",
-          "end_date": "2026-11-03",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2449743",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234987",
-          "filing_date": "2026-10-07",
-          "work_type": "Demolition",
-          "start_date_pretty": "Oct 26, 2026",
-          "end_date_pretty": "Oct 27, 2026",
-          "work_hours": "7:00 AM to 5:00 PM",
-          "reported_building_age": "57 years",
-          "reported_sqft": "2106 square feet",
-          "reported_floors": 1,
-          "survey_date": "Sep 30, 2026"
-        }
-      ],
+      "dshs_notifications": [],
       "related_hcads": [
         "1000980000013"
       ],
@@ -23446,186 +24000,10 @@
         }
       ],
       "related_hcads": [
-        "0010160000007",
-        "1428530010001"
+        "0010160000007"
       ],
       "related_building_ids": [
-        "bld_009845",
-        "bld_011576"
-      ]
-    },
-    {
-      "hcad_num": "0011490000001",
-      "building_id": "bld_003326",
-      "title": "Houston City Hall and Hermann Square",
-      "building_name": "Houston City Hall and Hermann Square",
-      "address": "901 BAGBY ST",
-      "year_built": 1939,
-      "yr_remodel": 0,
-      "style": "Masonry Block government building",
-      "architect": "Joseph Finger",
-      "neighborhood": "Downtown",
-      "historic_district": "",
-      "landmark_name": "Houston City Hall and Hermann Square",
-      "good_brick_summary": "1997 Good Brick Award",
-      "owner": "CITY OF HOUSTON",
-      "lng": -95.369379,
-      "lon": -95.369379,
-      "lat": 29.760196,
-      "footprint_ring": [
-        [
-          -95.36939,
-          29.76053
-        ],
-        [
-          -95.36898,
-          29.76029
-        ],
-        [
-          -95.3691,
-          29.76014
-        ],
-        [
-          -95.36916,
-          29.76017
-        ],
-        [
-          -95.36919,
-          29.76013
-        ],
-        [
-          -95.36922,
-          29.76015
-        ],
-        [
-          -95.36929,
-          29.76006
-        ],
-        [
-          -95.36926,
-          29.76004
-        ],
-        [
-          -95.3693,
-          29.76
-        ],
-        [
-          -95.36925,
-          29.75997
-        ],
-        [
-          -95.36936,
-          29.75983
-        ],
-        [
-          -95.36976,
-          29.76007
-        ],
-        [
-          -95.36965,
-          29.76022
-        ],
-        [
-          -95.3696,
-          29.76019
-        ],
-        [
-          -95.36956,
-          29.76023
-        ],
-        [
-          -95.36954,
-          29.76021
-        ],
-        [
-          -95.36947,
-          29.7603
-        ],
-        [
-          -95.3695,
-          29.76032
-        ],
-        [
-          -95.36947,
-          29.76036
-        ],
-        [
-          -95.36951,
-          29.76038
-        ],
-        [
-          -95.36939,
-          29.76053
-        ]
-      ],
-      "severity": "watch",
-      "severity_label": "Active Watch: Texas DSHS Abatement Filing",
-      "badge": "DSHS Abatement",
-      "headline": "Texas DSHS abatement notification (#2026005783) scheduled 2026-10-30 to 2026-10-31.",
-      "demo_permit_stage": "none",
-      "has_sewer_disc_plumbing": false,
-      "has_demo_permit": false,
-      "demolition_status": "active_watch",
-      "is_demolished": false,
-      "demolished_date": "",
-      "year_demolished": null,
-      "lost_houston_id": "",
-      "preservation_note": "",
-      "latest_filing_date": "2026-10-09",
-      "coh_permits": [],
-      "dshs_notifications": [
-        {
-          "notification_number": "2026005783",
-          "facility_name": "City of Houston - City Hall",
-          "raw_address": "901 Bagby Street HOUSTON HARRIS TX 77002",
-          "norm_address": "901 BAGBY ST",
-          "start_date": "2026-10-30",
-          "end_date": "2026-10-31",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2450481",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=235130",
-          "filing_date": "2026-10-09",
-          "work_type": "Abatement",
-          "start_date_pretty": "Oct 23, 2026",
-          "end_date_pretty": "Oct 23, 2026",
-          "work_hours": "6:00 PM to 2:30 AM",
-          "reported_building_age": "87 years",
-          "reported_sqft": "172000 square feet",
-          "reported_floors": 11,
-          "survey_date": "Nov 24, 2025",
-          "work_description": "The proper asbestos abatement and disposal of 30 SF of Interior Category II NonFriable asbestos-containing black mastic and red floor tile. This floor tile & mastic will be removed utilizing: - RFCI removal methods. - Wet Methods. - Heat & lift minimizing breakage. - Regulated area & warning signs.",
-          "consultant_license": "100061",
-          "project_consultant": "FERCAM MANAGEMENT CORPORATION",
-          "consultant_contact": "FERCAM Group/Fernando Yepez / Haley"
-        },
-        {
-          "notification_number": "2026005783",
-          "facility_name": "City of Houston - City Hall",
-          "raw_address": "901 Bagby Street HOUSTON HARRIS TX 77002",
-          "norm_address": "901 BAGBY ST",
-          "start_date": "2026-10-30",
-          "end_date": "2026-10-31",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2450481",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=235130",
-          "filing_date": "2026-10-09",
-          "work_type": "Abatement",
-          "start_date_pretty": "Oct 23, 2026",
-          "end_date_pretty": "Oct 23, 2026",
-          "work_hours": "6:00 PM to 2:30 AM",
-          "reported_building_age": "87 years",
-          "reported_sqft": "172000 square feet",
-          "reported_floors": 11,
-          "survey_date": "Nov 24, 2025",
-          "work_description": "The proper asbestos abatement and disposal of 30 SF of Interior Category II NonFriable asbestos-containing black mastic and red floor tile. This floor tile & mastic will be removed utilizing: - RFCI removal methods. - Wet Methods. - Heat & lift minimizing breakage. - Regulated area & warning signs.",
-          "consultant_license": "100061",
-          "project_consultant": "FERCAM MANAGEMENT CORPORATION",
-          "consultant_contact": "FERCAM Group/Fernando Yepez / Haley"
-        }
-      ],
-      "related_hcads": [
-        "0011490000001"
-      ],
-      "related_building_ids": [
-        "bld_003326"
+        "bld_009845"
       ]
     },
     {
@@ -23958,12 +24336,10 @@
         }
       ],
       "related_hcads": [
-        "0401980000103",
-        "0530970000001"
+        "0401980000103"
       ],
       "related_building_ids": [
-        "0401980000103",
-        "0530970000001"
+        "0401980000103"
       ]
     },
     {
@@ -26098,46 +26474,7 @@
           "is_interior_only": false
         }
       ],
-      "dshs_notifications": [
-        {
-          "notification_number": "2026005825",
-          "facility_name": "2000 Smith 260123",
-          "raw_address": "2000 Smith Street HOUSTON HARRIS TX 77002",
-          "norm_address": "2000 SMITH ST",
-          "start_date": "2026-10-27",
-          "end_date": "2026-10-30",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2451374",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=235291",
-          "filing_date": "2026-10-13",
-          "work_type": "Abatement",
-          "start_date_pretty": "Oct 27, 2026",
-          "end_date_pretty": "Nov 06, 2026",
-          "work_hours": "7:00 AM to 5:00 PM",
-          "containment_method": "Full Containment (296.212)",
-          "reported_building_age": "57 years",
-          "reported_sqft": "5000 square feet",
-          "reported_floors": 2,
-          "survey_date": "Nov 24, 2025",
-          "racm_linear_ft": 150,
-          "racm_sqft": 5010,
-          "non_friable_int_linear_ft": 0,
-          "non_friable_int_sqft": 450,
-          "non_friable_ext_linear_ft": 0,
-          "non_friable_ext_sqft": 400,
-          "work_description": "Removal of asbestos containing white woven cloth, aircell pipe insulation, parapet, & wallboard utilizing wet methods, negative pressure, regulated area and air monitoring. Exterior window caulking removed utilizing open air methods. All ACM will be packaged and disposed of in accordance with applicable rules and regulations.",
-          "contractor_license": "800010",
-          "abatement_contractor": "AAR INCORPORATED",
-          "contractor_address": "6640 SIGNAT RD, HOUSTON, TX 77041",
-          "facility_owner": "Omair Bashir",
-          "owner_address": "6300 Richmond Avenue, Suite 300, HOUSTON, TX 77057",
-          "owner_phone": "832-276-6177",
-          "consultant_license": "100001",
-          "project_consultant": "HANSBURY ENTERPRISES INC dba",
-          "consultant_contact": "Scott Johnson",
-          "tceq_permit": "H0261B",
-          "disposal_site": "McCarty Road Landfill - Republic"
-        }
-      ],
+      "dshs_notifications": [],
       "related_hcads": [
         "0152300000001"
       ],
