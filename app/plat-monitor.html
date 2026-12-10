@@ -1242,6 +1242,70 @@ function applyParcelSyncSettlementUi(outcome, resp, meta, { skipRender = false }
   return settlement;
 }
 
+const screenerSubmissionByKey = new Map();
+let screenerSendSeqCounter = 0;
+const screenerDismissErrorByParcelId = new Map();
+const dismissOpSeqByParcelId = new Map();
+let dismissOpSeqCounter = 0;
+let cloudSyncStatus = "idle"; // "idle" | "syncing" | "synced" | "error"
+let cloudSyncLastAt = "";
+
+function transitionCloudSyncStatus(nextStatus, { requireIdle = false } = {}) {
+  if (
+    requireIdle &&
+    (parcelSyncCoordinator.hasAnyPendingOrInFlight() || monitoringPullCoordinator.isInFlight())
+  ) {
+    return false;
+  }
+  cloudSyncStatus = nextStatus;
+  if (nextStatus === "synced") {
+    cloudSyncLastAt = new Date().toISOString();
+  }
+  updateCloudSyncHeaderUI();
+  return true;
+}
+
+function invalidatePendingDismissForParcel(...parcelIds) {
+  for (const rawId of parcelIds) {
+    const pid = String(rawId || "").trim();
+    if (!pid) continue;
+    dismissOpSeqByParcelId.set(pid, ++dismissOpSeqCounter);
+    screenerDismissErrorByParcelId.delete(pid);
+  }
+}
+
+function setLocalParcelAndDecision(
+  parcelId,
+  parcel,
+  decision,
+  { invalidateDismiss = true, normalizeParcel = false, rebuildCampus = false } = {}
+) {
+  const pid = String(parcelId || "").trim();
+  if (!pid) return;
+  if (invalidateDismiss) {
+    invalidatePendingDismissForParcel(pid);
+  }
+  if (parcel) {
+    monitoringParcelsById.set(
+      pid,
+      normalizeParcel ? normalizeParcelRecord(parcel, { areasById: monitoringAreasById }) : parcel
+    );
+  }
+  if (decision) {
+    monitoringDecisionsByParcelId.set(pid, decision);
+  }
+  if (rebuildCampus) {
+    campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
+  }
+}
+
+function resetTransientMonitoringSyncState() {
+  screenerSubmissionByKey.clear();
+  screenerDismissErrorByParcelId.clear();
+  dismissOpSeqByParcelId.clear();
+  monitoringPullCoordinator.reset();
+}
+
 const parcelSyncCoordinator = createParcelSyncCoordinator({
   debounceMs: 650,
   sendDecisionRpc: ({ parcelId, expectedUpdatedAt, patch, retryFn }) =>
@@ -1274,6 +1338,10 @@ const parcelSyncCoordinator = createParcelSyncCoordinator({
     applyParcelSyncSettlementUi("error", resp, meta);
     transitionCloudSyncStatus("error", { requireIdle: true });
   },
+});
+
+const monitoringPullCoordinator = createMonitoringPullCoordinator({
+  runPull: executeAuthenticatedMonitoringPull,
 });
 
 function parseWatchRowDossier(row){
@@ -8118,70 +8186,6 @@ function getStaffSession(){
   return readActiveMonitoringSession();
 }
 
-const screenerSubmissionByKey = new Map();
-let screenerSendSeqCounter = 0;
-const screenerDismissErrorByParcelId = new Map();
-const dismissOpSeqByParcelId = new Map();
-let dismissOpSeqCounter = 0;
-let cloudSyncStatus = "idle"; // "idle" | "syncing" | "synced" | "error"
-let cloudSyncLastAt = "";
-
-function transitionCloudSyncStatus(nextStatus, { requireIdle = false } = {}) {
-  if (
-    requireIdle &&
-    (parcelSyncCoordinator.hasAnyPendingOrInFlight() || monitoringPullCoordinator.isInFlight())
-  ) {
-    return false;
-  }
-  cloudSyncStatus = nextStatus;
-  if (nextStatus === "synced") {
-    cloudSyncLastAt = new Date().toISOString();
-  }
-  updateCloudSyncHeaderUI();
-  return true;
-}
-
-function invalidatePendingDismissForParcel(...parcelIds) {
-  for (const rawId of parcelIds) {
-    const pid = String(rawId || "").trim();
-    if (!pid) continue;
-    dismissOpSeqByParcelId.set(pid, ++dismissOpSeqCounter);
-    screenerDismissErrorByParcelId.delete(pid);
-  }
-}
-
-function setLocalParcelAndDecision(
-  parcelId,
-  parcel,
-  decision,
-  { invalidateDismiss = true, normalizeParcel = false, rebuildCampus = false } = {}
-) {
-  const pid = String(parcelId || "").trim();
-  if (!pid) return;
-  if (invalidateDismiss) {
-    invalidatePendingDismissForParcel(pid);
-  }
-  if (parcel) {
-    monitoringParcelsById.set(
-      pid,
-      normalizeParcel ? normalizeParcelRecord(parcel, { areasById: monitoringAreasById }) : parcel
-    );
-  }
-  if (decision) {
-    monitoringDecisionsByParcelId.set(pid, decision);
-  }
-  if (rebuildCampus) {
-    campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
-  }
-}
-
-function resetTransientMonitoringSyncState() {
-  screenerSubmissionByKey.clear();
-  screenerDismissErrorByParcelId.clear();
-  dismissOpSeqByParcelId.clear();
-  monitoringPullCoordinator.reset();
-}
-
 function restoreParcelAndDecisionSnapshot(
   parcelId,
   prevParcel,
@@ -8452,96 +8456,94 @@ async function pullModerationQueue(){
   return moderationQueueItems;
 }
 
-const monitoringPullCoordinator = createMonitoringPullCoordinator({
-  runPull: async ({ shouldPromptOnExpired, isStale }) => {
-    const sess = getStaffSession();
-    if (!sess || !sess.authorized) return false;
-    transitionCloudSyncStatus("syncing");
-    try {
-      const resp = await pullCloudMonitoringState({
-        webhookUrl: SHEET_WEBHOOK_URL,
-        session: sess,
-        onTokenExpired: () => {
-          if (shouldPromptOnExpired()) {
-            handleTokenExpiredPrompt();
-          } else {
-            toast("Google Sign-In session expired - click Staff Sign-In to refresh private monitoring state.");
-          }
-        },
-      });
-      if (isStale()) return false;
-      if (!resp || !resp.ok) {
-        transitionCloudSyncStatus("error");
-        return false;
-      }
-      for (const [k, entry] of Array.from(screenerSubmissionByKey.entries())) {
-        if (entry && entry.status !== "sending") screenerSubmissionByKey.delete(k);
-      }
-      const { appliedWatch, appliedDecisions } = hydratePhase1MapsFromPayload(
-        resp,
-        resp.role || sess.role,
-        { fromCloud: true }
-      );
-      if (!parcelSyncCoordinator.hasAnyPendingOrInFlight()) {
-        transitionCloudSyncStatus("synced");
-      }
-      // After hydrating fresh Parcels from cloud, prune stale pending unhydrated threat stages
-      // unless a local write for that parcel is still pending or in flight.
-      for (const pendingPid of Array.from(pendingUnhydratedThreatStageByParcelId.keys())) {
-        if (!parcelSyncCoordinator.hasPendingOrInFlight(pendingPid)) {
-          pendingUnhydratedThreatStageByParcelId.delete(pendingPid);
+async function executeAuthenticatedMonitoringPull({ shouldPromptOnExpired, isStale }) {
+  const sess = getStaffSession();
+  if (!sess || !sess.authorized) return false;
+  transitionCloudSyncStatus("syncing");
+  try {
+    const resp = await pullCloudMonitoringState({
+      webhookUrl: SHEET_WEBHOOK_URL,
+      session: sess,
+      onTokenExpired: () => {
+        if (shouldPromptOnExpired()) {
+          handleTokenExpiredPrompt();
+        } else {
+          toast("Google Sign-In session expired - click Staff Sign-In to refresh private monitoring state.");
         }
-      }
-      for (const committedPid of Array.from(committedUnhydratedParcelById.keys())) {
-        if (
-          monitoringParcelsById.has(committedPid) ||
-          !parcelSyncCoordinator.hasPendingOrInFlight(committedPid)
-        ) {
-          committedUnhydratedParcelById.delete(committedPid);
-        }
-      }
-      if (canAccessStaffOnly(sess) && (view.mode === "moderation" || pendingModerationCount > 0)) {
-        pullModerationQueue().catch(() => {});
-      }
-      if (appliedWatch > 0 || cloudWatchlistById.size > 0) {
-        rebuildReconciledWatchlist();
-        if (S) reconcileWatchlistTiersOntoCycles({ persist: true, syncCloud: false });
-      }
-      if (S) {
-        prepareAllCycles();
-        persistAllCycles();
-      }
-      if (appliedWatch > 0 || appliedDecisions > 0 || monitoringParcelsById.size > 0) {
-        const activeEl = document.activeElement;
-        const isEditingInDetail = Boolean(
-          (view.mode === "watchlist" || view.mode === "agenda") &&
-          activeEl &&
-          $("#detail")?.contains(activeEl) &&
-          (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT")
-        );
-        if (isEditingInDetail && view.mode === "watchlist") {
-          captureWatchlistDraftInputs();
-          const actCtx = getActivityViewContext();
-          populateHeaderAndFilterControls();
-          updateModeButtons(actCtx);
-          renderWatchlistFunnel();
-          renderWatchlistSidebar(actCtx);
-        } else if (!isEditingInDetail) {
-          render();
-        }
-      }
-      if (typeof document !== "undefined") {
-        document.documentElement.dataset.monitoringHydrated = "1";
-      }
-      return true;
-    } catch (err) {
-      if (isStale()) return false;
+      },
+    });
+    if (isStale()) return false;
+    if (!resp || !resp.ok) {
       transitionCloudSyncStatus("error");
-      console.warn("Could not pull authenticated monitoring state:", err);
       return false;
     }
-  },
-});
+    for (const [k, entry] of Array.from(screenerSubmissionByKey.entries())) {
+      if (entry && entry.status !== "sending") screenerSubmissionByKey.delete(k);
+    }
+    const { appliedWatch, appliedDecisions } = hydratePhase1MapsFromPayload(
+      resp,
+      resp.role || sess.role,
+      { fromCloud: true }
+    );
+    if (!parcelSyncCoordinator.hasAnyPendingOrInFlight()) {
+      transitionCloudSyncStatus("synced");
+    }
+    // After hydrating fresh Parcels from cloud, prune stale pending unhydrated threat stages
+    // unless a local write for that parcel is still pending or in flight.
+    for (const pendingPid of Array.from(pendingUnhydratedThreatStageByParcelId.keys())) {
+      if (!parcelSyncCoordinator.hasPendingOrInFlight(pendingPid)) {
+        pendingUnhydratedThreatStageByParcelId.delete(pendingPid);
+      }
+    }
+    for (const committedPid of Array.from(committedUnhydratedParcelById.keys())) {
+      if (
+        monitoringParcelsById.has(committedPid) ||
+        !parcelSyncCoordinator.hasPendingOrInFlight(committedPid)
+      ) {
+        committedUnhydratedParcelById.delete(committedPid);
+      }
+    }
+    if (canAccessStaffOnly(sess) && (view.mode === "moderation" || pendingModerationCount > 0)) {
+      pullModerationQueue().catch(() => {});
+    }
+    if (appliedWatch > 0 || cloudWatchlistById.size > 0) {
+      rebuildReconciledWatchlist();
+      if (S) reconcileWatchlistTiersOntoCycles({ persist: true, syncCloud: false });
+    }
+    if (S) {
+      prepareAllCycles();
+      persistAllCycles();
+    }
+    if (appliedWatch > 0 || appliedDecisions > 0 || monitoringParcelsById.size > 0) {
+      const activeEl = document.activeElement;
+      const isEditingInDetail = Boolean(
+        (view.mode === "watchlist" || view.mode === "agenda") &&
+        activeEl &&
+        $("#detail")?.contains(activeEl) &&
+        (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT")
+      );
+      if (isEditingInDetail && view.mode === "watchlist") {
+        captureWatchlistDraftInputs();
+        const actCtx = getActivityViewContext();
+        populateHeaderAndFilterControls();
+        updateModeButtons(actCtx);
+        renderWatchlistFunnel();
+        renderWatchlistSidebar(actCtx);
+      } else if (!isEditingInDetail) {
+        render();
+      }
+    }
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.monitoringHydrated = "1";
+    }
+    return true;
+  } catch (err) {
+    if (isStale()) return false;
+    transitionCloudSyncStatus("error");
+    console.warn("Could not pull authenticated monitoring state:", err);
+    return false;
+  }
+}
 
 async function pullAuthenticatedMonitoringState({ promptOnExpired = false, forceFresh = false } = {}) {
   const sess = getStaffSession();
