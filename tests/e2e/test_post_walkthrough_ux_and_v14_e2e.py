@@ -664,6 +664,10 @@ def test_it6_screener_immediate_send_midflight_switch_storycheck_undo_and_faults
         lambda: "Suggestion Sent" in (page.locator("#sendScreenerSuggestionBtn").inner_text() or ""),
         "Expected retry after HTTP 500 to succeed without spurious 409",
     )
+    # Hovering over disabled "Suggestion Sent" keeps soft-mint background rather than dark green
+    page.locator("#sendScreenerSuggestionBtn").hover(force=True)
+    sent_hover_bg = page.locator("#sendScreenerSuggestionBtn").evaluate("el => getComputedStyle(el).backgroundColor")
+    assert sent_hover_bg == "rgb(225, 243, 232)", f"Expected calm soft-mint hover on Suggestion Sent, got {sent_hover_bg}"
 
     # 5. Fault injection: conflict:true triggers cloud reload and error recovery cleanly
     rpc_state["force_conflict"] = True
@@ -802,29 +806,55 @@ def test_it7_staff_sync_refresh_approve_dismiss_adjusted_decision_and_undo(
     assert page.locator("#confirmAddWatchlistBtn").is_enabled()
     assert "Approve & Add to Watchlist" in page.locator("#confirmAddWatchlistBtn").inner_text()
 
-    # Editing significance disables Approve and enables Save Adjusted Decision; reverting restores Approve!
+    # Editing significance disables Approve (with unmistakable muted gray styling) and enables Save Adjusted Decision; reverting restores Approve!
+    approve_enabled_bg = page.locator("#approveScreenerSigBtn").evaluate("el => getComputedStyle(el).backgroundColor")
     page.locator('[data-parcel-conf-sig="moderate"]').click()
     assert page.locator("#approveScreenerSigBtn").is_disabled()
+    approve_disabled_bg = page.locator("#approveScreenerSigBtn").evaluate("el => getComputedStyle(el).backgroundColor")
+    assert approve_disabled_bg != approve_enabled_bg, (
+        f"Disabled Approve Suggestion must visibly change background away from enabled green ({approve_enabled_bg})"
+    )
     assert page.locator("#confirmUnifiedDecisionBtn").is_enabled()
     assert "Save Adjusted Decision" in page.locator("#confirmUnifiedDecisionBtn").inner_text()
     page.locator('[data-parcel-conf-sig="high"]').click()
     assert page.locator("#approveScreenerSigBtn").is_enabled()
     assert page.locator("#confirmUnifiedDecisionBtn").is_disabled()
 
-    # Dismiss Suggestion on previously Staff-confirmed parcel 0999999000002 -> preserves review_status='assessed'
+    # Dismiss Suggestion on previously Staff-confirmed parcel 0999999000002 -> stays unfolded with Staff review header,
+    # stages Significance/Threat edits without premature cloud writes, and optimistically dismisses while preserving review_status='assessed'
     page.locator('#tabs [data-g="all"]').click()
     page.locator("#list .row[data-app='2026-9502']").click()
     page.wait_for_selector("#screenerRecBanner", timeout=10000)
+    assert page.locator("#collapseFoldedCardBtn").count() == 0
+    assert "Screener suggestion ready for Staff review" in page.locator("#parcelSignificanceCard").inner_text()
     assert "(volunteer.alpha)" in page.locator("#screenerRecBanner").inner_text()
+    # Adjust both significance AND Threat Category on previously-confirmed parcel with pending Screener suggestion ->
+    # must stage strictly in Agenda draft, disable Approve, and leave zero queued cloud writes
+    # (verified deterministically because clicking Dismiss below flushes any pending debounced patch first).
+    before_upserts = sum(1 for p in env["saved_patches"] if p.get("action") == "upsert_parcel_decision")
+    page.locator('[data-parcel-conf-sig="high"]').click()
+    first_threat_btn = page.locator("[data-threat-cat-toggle]").first
+    first_threat_btn.click()
+    assert page.locator("#approveScreenerSigBtn").is_disabled()
+    assert "Save Adjusted Decision" in page.locator("#confirmUnifiedDecisionBtn").inner_text()
+    assert "Synced" in (page.locator("#cloudSyncBadge").inner_text() or "")
+    first_threat_btn.click()
+    page.locator('[data-parcel-conf-sig="moderate"]').click()
+    assert page.locator("#approveScreenerSigBtn").is_enabled()
     page.click("#dismissScreenerRecBtn")
+    # Optimistic instant dismissal removes banner immediately
+    page.locator("#screenerRecBanner").wait_for(state="detached", timeout=2000)
+    assert page.locator("#screenerRecBanner").count() == 0
     wait_until(
         page,
         lambda: env["parcels_by_id"]["0999999000002"]["recommended_outcome"] == "",
         "Expected dismiss_screener_suggestion RPC to clear recommendation",
     )
+    after_upserts = sum(1 for p in env["saved_patches"] if p.get("action") == "upsert_parcel_decision")
+    assert after_upserts == before_upserts, (
+        "Adjusting significance or Threat Category while a Screener suggestion is pending must not enqueue upsert_parcel_decision writes"
+    )
     assert env["parcels_by_id"]["0999999000002"]["review_status"] == "assessed"
-    page.locator("#screenerRecBanner").wait_for(state="detached", timeout=5000)
-    assert page.locator("#screenerRecBanner").count() == 0
 
     # Cloud Undo restores exact Screener suggestion AND original 'volunteer.alpha' attribution!
     page.click("#undoPinnedActionBtn")
@@ -835,3 +865,253 @@ def test_it7_staff_sync_refresh_approve_dismiss_adjusted_decision_and_undo(
         lambda: env["parcels_by_id"]["0999999000002"]["recommended_outcome"] == "watch",
         "Expected Undo to restore recommended_outcome on server",
     )
+
+
+def _setup_dismiss_resilience_page(page: Any, atlas_base_url: str) -> dict[str, Any]:
+    """Shared isolated fixture for deterministic optimistic Dismiss fault, retry, and mid-flight Undo E2E tests."""
+    configure_fast_e2e_context(page.context, atlas_base_url)
+    page.set_viewport_size(DEFAULT_E2E_VIEWPORT)
+    page_errors, console_errors, _ = attach_error_monitors(page, atlas_base_url)
+    seed_staff_auth_in_browser_storage(page)
+    page.add_init_script(
+        """(() => {
+          const origFetch = window.fetch.bind(window);
+          window.__holdDismissPosts = false;
+          window.__heldDismissResolvers = [];
+          window.__dismissResponsesSettled = 0;
+          window.__releaseHeldDismissPosts = () => {
+            const list = window.__heldDismissResolvers.splice(0);
+            list.forEach((fn) => fn());
+          };
+          window.fetch = async (input, init) => {
+            const url = typeof input === 'string' ? input : (input?.url || '');
+            const bodyStr = typeof init?.body === 'string' ? init.body : '';
+            const isDismissPost =
+              url.includes('script.google.com/macros') &&
+              bodyStr.includes('"dismiss_screener_suggestion"');
+            if (isDismissPost && window.__holdDismissPosts) {
+              await new Promise((resolve) => window.__heldDismissResolvers.push(resolve));
+            }
+            const res = await origFetch(input, init);
+            if (isDismissPost) window.__dismissResponsesSettled += 1;
+            return res;
+          };
+        })();"""
+    )
+
+    t0 = past_utc_iso(180)
+    plat_doc = _build_f0_f13_plat_fixture()
+    parcels_by_id: dict[str, dict[str, Any]] = {
+        "0999999000002": {
+            "parcel_id": "0999999000002",
+            "hcad_num": "0999999000002",
+            "primary_address": "1644 SAMPLE OAKDALE ST",
+            "review_status": "assessed",
+            "significance_level": "high",
+            "advocacy_status": "active_advocacy",
+            "recommended_outcome": "watch",
+            "recommended_significance": "moderate",
+            "updated_by": "Preservation Staff",
+            "updated_at": t0,
+        }
+    }
+    decisions_by_id: dict[str, dict[str, Any]] = {
+        "0999999000002": {
+            "decision_id": "DEC:0999999000002",
+            "parcel_id": "0999999000002",
+            "review_status": "assessed",
+            "significance_level": "high",
+            "advocacy_status": "active_advocacy",
+            "recommended_outcome": "watch",
+            "recommended_significance": "moderate",
+            "screening_notes": "Screener field observation",
+            "decided_at": t0,
+            "history_json": json.dumps(
+                {
+                    "entries": [
+                        {
+                            "at": t0,
+                            "role": "screener",
+                            "by": "volunteer.alpha",
+                            "recommended_outcome": "watch",
+                            "recommended_significance": "moderate",
+                        }
+                    ]
+                }
+            ),
+        }
+    }
+    clock = make_monotonic_utc_clock()
+    rpc_state: dict[str, Any] = {
+        "force_dismiss_500": False,
+        "force_dismiss_stale_conflict": False,
+        "fail_retry_with_500": False,
+        "dismiss_calls": [],
+        "saved_patches": [],
+    }
+    page.route(
+        "**/public/data/plat_agenda_monitor.json*",
+        lambda route: route.fulfill(
+            status=200,
+            content_type="application/json; charset=utf-8",
+            body=json.dumps(plat_doc).encode("utf-8"),
+        ),
+    )
+    base_hook = make_smoke_monitoring_webhook(
+        parcels_by_id=parcels_by_id,
+        decisions_by_id=decisions_by_id,
+        watchlist_by_id={},
+        staff_strategy_by_id={},
+        saved_parcel_patches=rpc_state["saved_patches"],
+        saved_watch_dossiers=[],
+        saved_staff_records=[],
+        next_server_iso=clock,
+    )
+
+    def _dismiss_fault_webhook(route: Any) -> None:
+        if route.request.method.upper() == "POST":
+            body = json.loads(route.request.post_data or "{}")
+            if body.get("action") == "dismiss_screener_suggestion":
+                rpc_state["dismiss_calls"].append(body)
+                if rpc_state["force_dismiss_500"]:
+                    rpc_state["force_dismiss_500"] = False
+                    route.fulfill(
+                        status=500,
+                        content_type="application/json; charset=utf-8",
+                        headers={"Access-Control-Allow-Origin": "*"},
+                        body=b'{"ok":false,"error":"Simulated dismiss HTTP 500"}',
+                    )
+                    return
+                if rpc_state["force_dismiss_stale_conflict"]:
+                    rpc_state["force_dismiss_stale_conflict"] = False
+                    if rpc_state["fail_retry_with_500"]:
+                        rpc_state["fail_retry_with_500"] = False
+                        rpc_state["force_dismiss_500"] = True
+                    shifted_ts = clock()
+                    parcels_by_id["0999999000002"]["updated_at"] = shifted_ts
+                    decisions_by_id["0999999000002"]["decided_at"] = shifted_ts
+                    route.fulfill(
+                        status=200,
+                        content_type="application/json; charset=utf-8",
+                        headers={"Access-Control-Allow-Origin": "*"},
+                        body=json.dumps(
+                            {
+                                "ok": False,
+                                "authorized": True,
+                                "conflict": True,
+                                "error": "Concurrent timestamp shift",
+                                "currentParcel": parcels_by_id["0999999000002"],
+                                "currentDecision": decisions_by_id["0999999000002"],
+                            }
+                        ).encode("utf-8"),
+                    )
+                    return
+        base_hook(route)
+
+    page.route("**/script.google.com/macros/**", _dismiss_fault_webhook)
+    page.goto(f"{atlas_base_url}/plat-monitor.html", wait_until="domcontentloaded")
+    page.wait_for_selector("#cloudSyncBadge:not(.hidden)", timeout=15000)
+    page.locator('#tabs [data-g="all"]').click()
+    page.locator("#list .row[data-app='2026-9502']").click()
+    page.wait_for_selector("#screenerRecBanner", timeout=10000)
+    return {
+        "t0": t0,
+        "parcels_by_id": parcels_by_id,
+        "decisions_by_id": decisions_by_id,
+        "rpc_state": rpc_state,
+        "page_errors": page_errors,
+        "console_errors": console_errors,
+    }
+
+
+def test_it8a_optimistic_dismiss_http_500_rollback_and_inline_error(
+    page: Any,
+    atlas_base_url: str,
+) -> None:
+    """IT-8a: HTTP 500 on optimistic Dismiss rolls back #screenerRecBanner and renders inline [data-dismiss-error='1']."""
+    ctx = _setup_dismiss_resilience_page(page, atlas_base_url)
+    ctx["rpc_state"]["force_dismiss_500"] = True
+    page.click("#dismissScreenerRecBtn")
+    wait_until(
+        page,
+        lambda: page.locator('#screenerRecBanner [data-dismiss-error="1"]').is_visible(),
+        "Expected HTTP 500 dismiss failure to roll back banner and render inline [data-dismiss-error='1']",
+        timeout_ms=5000,
+    )
+    assert "(volunteer.alpha)" in page.locator("#screenerRecBanner").inner_text()
+    assert ctx["parcels_by_id"]["0999999000002"]["recommended_outcome"] == "watch"
+    assert not ctx["page_errors"]
+    assert not [e for e in ctx["console_errors"] if "status of 500" not in e]
+
+
+def test_it8b_optimistic_dismiss_conflict_retry_and_failed_retry_timestamp_safety(
+    page: Any,
+    atlas_base_url: str,
+) -> None:
+    """IT-8b: Stale-timestamp conflict retries once automatically; a failed retry does NOT prematurely advance
+    coordinator timestamp before succeeding on the subsequent attempt."""
+    ctx = _setup_dismiss_resilience_page(page, atlas_base_url)
+    # First prove failed retry rolls back cleanly without advancing local timestamp to the shifted ts
+    ctx["rpc_state"]["force_dismiss_stale_conflict"] = True
+    ctx["rpc_state"]["fail_retry_with_500"] = True
+    page.click("#dismissScreenerRecBtn")
+    wait_until(
+        page,
+        lambda: page.locator('#screenerRecBanner [data-dismiss-error="1"]').is_visible(),
+        "Expected failed retry to roll back cleanly with inline error",
+        timeout_ms=5000,
+    )
+    assert len(ctx["rpc_state"]["dismiss_calls"]) == 2
+    assert ctx["rpc_state"]["dismiss_calls"][0]["expected_updated_at"] == ctx["t0"]
+    shifted_ts = ctx["rpc_state"]["dismiss_calls"][1]["expected_updated_at"]
+    assert shifted_ts != ctx["t0"]
+
+    # Next Dismiss click still sends original t0 (proving failed retry did NOT prematurely commit shifted_ts),
+    # hits stale conflict against shifted_ts, and succeeds automatically on its 1-time retry!
+    page.click("#dismissScreenerRecBtn")
+    page.locator("#screenerRecBanner").wait_for(state="detached", timeout=2000)
+    wait_until(
+        page,
+        lambda: len(ctx["rpc_state"]["dismiss_calls"]) == 4
+        and ctx["parcels_by_id"]["0999999000002"]["recommended_outcome"] == "",
+        "Expected automatic 1-time retry with refreshed server timestamp to succeed cleanly",
+        timeout_ms=5000,
+    )
+    assert ctx["rpc_state"]["dismiss_calls"][2]["expected_updated_at"] == ctx["t0"]
+    assert ctx["rpc_state"]["dismiss_calls"][3]["expected_updated_at"] == shifted_ts
+    assert page.locator("#screenerRecBanner").count() == 0
+    assert not ctx["page_errors"]
+    assert not [e for e in ctx["console_errors"] if "status of 500" not in e]
+
+
+def test_it8c_optimistic_dismiss_midflight_undo_and_sync_badge_recovery(
+    page: Any,
+    atlas_base_url: str,
+) -> None:
+    """IT-8c: Clicking Undo while Dismiss is held in flight restores the suggestion without late-response
+    clobbering and settles #cloudSyncBadge back to Synced (never stuck on Syncing)."""
+    ctx = _setup_dismiss_resilience_page(page, atlas_base_url)
+    before_settled = page.evaluate("() => window.__dismissResponsesSettled")
+    page.evaluate("() => { window.__holdDismissPosts = true; }")
+    page.click("#dismissScreenerRecBtn")
+    page.locator("#screenerRecBanner").wait_for(state="detached", timeout=2000)
+    wait_until(
+        page,
+        lambda: page.evaluate("() => window.__heldDismissResolvers.length === 1"),
+        "Expected dismiss RPC to be held in flight",
+    )
+    page.click("#undoPinnedActionBtn")
+    page.wait_for_selector("#screenerRecBanner", timeout=5000)
+    page.evaluate("() => { window.__holdDismissPosts = false; window.__releaseHeldDismissPosts(); }")
+    wait_until(
+        page,
+        lambda: page.evaluate("() => window.__dismissResponsesSettled") > before_settled
+        and ctx["parcels_by_id"]["0999999000002"]["recommended_outcome"] == "watch"
+        and "Synced" in (page.locator("#cloudSyncBadge").inner_text() or ""),
+        "Expected late-settling dismiss + Undo to restore recommendation and settle #cloudSyncBadge to Synced",
+        timeout_ms=5000,
+    )
+    assert page.locator("#screenerRecBanner").is_visible()
+    assert "(volunteer.alpha)" in page.locator("#screenerRecBanner").inner_text()
+    assert not ctx["page_errors"]
+    assert not ctx["console_errors"]

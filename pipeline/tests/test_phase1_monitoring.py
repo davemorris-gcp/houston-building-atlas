@@ -2949,7 +2949,33 @@ console.log(JSON.stringify({{
     assert js_out["actUrgentStage0"] == act_urgent_stage0
 
 
-
-
-
+@pytest.mark.parametrize(
+    ("raw_name", "expected"),
+    [
+        ("BOULEVARD OAKS N.R.", "Boulevard Oaks N.R."),
+        ("FREEDMEN'S TOWN N.R.", "Freedmen's Town N.R."),
+        ("HOUSTON HEIGHTS MRA", "Houston Heights MRA"),
+        ("MAIN STREET/MARKET SQUARE N.R.", "Main Street / Market Square N.R."),
+        ("O'CONNOR (EAST) HD", "O'Connor (East) HD"),
+        ("MID-CENTURY N.R.", "Mid-Century N.R."),
+        ("WEST ELEVENTH PLACE N.R.", "West Eleventh Place N.R."),
+        ("Custom Mixed District", "Custom Mixed District"),
+        ("", None),
+    ],
+)
+def test_seed_priority_and_candidate_areas_formats_nrhp_names_in_title_case(
+    raw_name: str, expected: str | None
+) -> None:
+    """Seeding candidate areas formats ALL-CAPS NRHP overlay labels to Title Case while preserving acronyms."""
+    rows = mpm.seed_priority_and_candidate_areas(
+        overlays_data={
+            "historic_districts": {"features": []},
+            "nrhp_districts": {"features": [{"properties": {"name": raw_name}}]},
+        }
+    )
+    candidate_names = [r["name"] for r in rows if str(r.get("area_id") or "").startswith("area:candidate:nrhp:")]
+    if expected is None:
+        assert candidate_names == []
+    else:
+        assert candidate_names == [expected]
 

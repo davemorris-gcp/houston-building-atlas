@@ -286,6 +286,31 @@ def _slug_area(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", sanitize_monitoring_text(name).lower()).strip("_")[:48]
 
 
+_NRHP_PRESERVED_ACRONYMS: frozenset[str] = frozenset({"N.R.", "MRA", "HD"})
+_NRHP_TOKEN_RE = re.compile(r"N\.R\.|[A-Za-z0-9]+(?:'[A-Za-z0-9]+)*")
+
+
+def _format_nrhp_area_name(raw_name: str) -> str:
+    """Convert ALL-CAPS National Register overlay labels into clean Title Case while preserving acronyms."""
+    clean = sanitize_monitoring_text(raw_name)
+    if not clean or clean != clean.upper():
+        return clean
+
+    def _fmt_token(match: re.Match[str]) -> str:
+        tok = match.group(0)
+        if tok in _NRHP_PRESERVED_ACRONYMS:
+            return tok
+        if "'" in tok:
+            head, tail = tok.split("'", 1)
+            # Lowercase possessive `'S` (e.g. FREEDMEN'S -> Freedmen's); capitalize multi-letter names (O'CONNOR -> O'Connor)
+            fmt_tail = tail.lower() if len(tail) == 1 else tail.capitalize()
+            return f"{head.capitalize()}'{fmt_tail}"
+        return tok.capitalize()
+
+    parts = [p.strip() for p in clean.split("/") if p.strip()]
+    return " / ".join(_NRHP_TOKEN_RE.sub(_fmt_token, part) for part in parts)
+
+
 def seed_priority_and_candidate_areas(
     *,
     overlays_data: dict[str, Any] | None = None,
@@ -326,7 +351,7 @@ def seed_priority_and_candidate_areas(
         if not isinstance(feat, dict):
             continue
         props = feat.get("properties") or {}
-        nm = sanitize_monitoring_text(props.get("name") or props.get("resname") or "")
+        nm = _format_nrhp_area_name(props.get("name") or props.get("resname") or "")
         slug = _slug_area(nm)
         if not slug or slug in local_hd_names:
             continue

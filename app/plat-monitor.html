@@ -39,15 +39,19 @@ header.top input{width:136px}
 header.top select.dark-sel{font-size:13px;font-weight:600;max-width:255px}
 .hdr-meta-badge{display:inline-flex;align-items:center;gap:6px;background:#182430;border:1px solid #35495C;border-radius:4px;padding:4px 9px;font-size:12px;color:#CFE0EE;white-space:nowrap}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:4px;padding:7px 12px;cursor:pointer;font-weight:500;font-size:13.5px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:var(--survey)}
+.btn:not(:disabled):hover{border-color:var(--survey)}
 .btn.primary{background:var(--survey);border-color:var(--survey);color:#fff}
-.btn.primary:hover{background:#244B72}
+.btn.primary:not(:disabled):hover{background:#244B72}
 .btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.btn.ok:hover{background:#14552E}
+.btn.ok:not(:disabled):hover{background:#14552E}
 .btn.dark{background:#2A3B4C;border-color:#3D5163;color:#fff}
-.btn.dark:hover{border-color:#7EA6CE}
+.btn.dark:not(:disabled):hover{border-color:#7EA6CE}
 .btn.danger{background:var(--t1);border-color:var(--t1);color:#fff}
 .btn.sm{padding:4px 9px;font-size:12.5px}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn.primary:disabled,.btn.ok:disabled{background:#D8E1E8;border-color:#C5D1DC;color:#5C6B78;opacity:0.88;cursor:not-allowed}
+.btn.is-sent,.btn.ok.is-sent,.btn.ok.is-sent:disabled,.btn.ok.is-sent:hover{background:var(--ok-soft);border-color:#95D5B2;color:var(--ok);opacity:1;cursor:default}
+.btn.is-sending{opacity:0.75}
 .menu{position:relative}
 .menu-list{position:absolute;right:0;top:calc(100% + 4px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(30,43,56,.18);min-width:305px;z-index:30;padding:6px}
 .menu-list button,.menu-list a{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:4px;cursor:pointer;text-decoration:none;color:var(--ink);font-size:14px}
@@ -414,8 +418,7 @@ details[open] > summary .toggle-when-closed{display:none}
 .p0-address-list-items{margin:8px 0 0;padding-left:18px;columns:2;column-gap:18px;font-size:12px;line-height:1.45;color:var(--ink)}
 .p0-confirm-hint{font-size:12px;color:var(--muted);font-style:italic}
 .p0-send-error{font-size:12px;color:var(--t1);font-weight:600}
-.btn.is-sent{background:var(--ok-soft);border-color:#95D5B2;color:var(--ok);opacity:1 !important}
-.btn.is-sending{opacity:0.75}
+.psc-screener-rec-banner .p0-send-error{flex-basis:100%;margin-top:4px}
 .hdr-sync-badge{display:inline-flex;align-items:center;gap:5px;background:#182430;border:1px solid #35495C;border-radius:4px;padding:4px 9px;font-size:12px;color:#CFE0EE;white-space:nowrap}
 .hdr-sync-badge.syncing{border-color:#60A5FA;color:#DBEAFE}
 .hdr-sync-badge.synced{border-color:#40916C;color:#D8F3DC}
@@ -686,7 +689,7 @@ import {
   formatDemolitionPolicyBriefText,
   formatDemolitionPolicyBriefRichHtml,
   buildDemolitionBenchmarksTablesHtml,
-} from "./js/platMonitorHelpers.js?v=20261209a";
+} from "./js/platMonitorHelpers.js?v=20261210a";
 
 import {
   TRACKER_STATUSES,
@@ -730,7 +733,7 @@ import {
   parseCsvRfc4180,
   parseAndMatchDangerousBuildingsCsv,
   buildDangerousBuildingsNotificationText,
-} from "./js/watchlistSyncHelpers.js?v=20261209a";
+} from "./js/watchlistSyncHelpers.js?v=20261210a";
 
 import {
   ACTIVITY_STREAM_META,
@@ -751,18 +754,18 @@ import {
   sanitizeActivityEventForRender,
   formatActivityBriefingText,
   formatExternalAgencySweepError,
-} from "./js/activityLogHelpers.js?v=20261209a";
+} from "./js/activityLogHelpers.js?v=20261210a";
 
 import {
   buildAddressShardUrl,
   decodeGzipJsonResponse,
   decompressAddressShardBytes,
   normalizeAddressShardPrefix,
-} from "./js/clerkSearchHelpers.js?v=20261209a";
+} from "./js/clerkSearchHelpers.js?v=20261210a";
 
 import {
   explainWatchlistCheckText,
-} from "./js/permitPlainEnglish.js?v=20261209a";
+} from "./js/permitPlainEnglish.js?v=20261210a";
 
 import {
   DEFAULT_SHEET_WEBHOOK_URL,
@@ -782,14 +785,14 @@ import {
   saveLocalUserRoamingState,
   pushCloudUserRoamingState,
   syncUserRoamingStateWithCloud,
-} from "./js/userRoamingState.js?v=20261209a";
+} from "./js/userRoamingState.js?v=20261210a";
 
 import {
   computeHoustonDowntownContext,
   ensureSpatialContextThumbnailsInitialized,
   renderCompactSpatialThumbnailHtml,
   renderSpatialContextThumbnailHtml,
-} from "./js/spatialContextThumbnails.js?v=20261209a";
+} from "./js/spatialContextThumbnails.js?v=20261210a";
 
 import {
   buildCampusParcelIndex,
@@ -815,13 +818,13 @@ import {
   resolveDefaultClosedOutcome,
   resolveNextHearingDateCst,
   sanitizeMonitoringText,
-} from "./js/parcelMonitoringModel.js?v=20261209a";
+} from "./js/parcelMonitoringModel.js?v=20261210a";
 
 import {
   DESIGNATION_OPTIONS,
   isUncheckedDesignation,
   resolveParcelDesignationState,
-} from "./js/parcelDesignationPolicy.js?v=20261209a";
+} from "./js/parcelDesignationPolicy.js?v=20261210a";
 
 import {
   classifyWatchlistAgendaParcelRelation,
@@ -841,7 +844,7 @@ import {
   resolveWatchPropParcelId,
   unwrapCuratedOverridesMap,
   canReuseWatchlistMetadataForAgenda,
-} from "./js/parcelIdentityPolicy.js?v=20261209a";
+} from "./js/parcelIdentityPolicy.js?v=20261210a";
 
 import {
   collectOptimisticPeerDesignationUpdates,
@@ -852,7 +855,7 @@ import {
   resolveSafeAgendaCloudPatchYear,
   resolveSafeParcelCloudWriteFields,
   resolveSharedParcelHcadGuard,
-} from "./js/parcelCloudWritePolicy.js?v=20261209a";
+} from "./js/parcelCloudWritePolicy.js?v=20261210a";
 
 import {
   applyHumanYearInputToReview,
@@ -869,11 +872,12 @@ import {
   resolveAssessmentFallbackYear,
   resolveEffectiveParcelYearLabel,
   resolveFetchedWatchlistYearAutofill,
-} from "./js/yearBuiltStateHelpers.js?v=20261209a";
+} from "./js/yearBuiltStateHelpers.js?v=20261210a";
 
 import {
   callMonitoringRpc,
   canAccessStaffOnly,
+  createMonitoringPullCoordinator,
   createParcelSyncCoordinator,
   ensureCleanUnauthenticatedStorageOnBoot,
   getActiveMonitoringRole,
@@ -887,21 +891,21 @@ import {
   signOutMonitoringSession,
   subscribeCrossTabAuthChanges,
   verifyAndSignInMonitoring,
-} from "./js/monitoringAuthClient.js?v=20261209a";
+} from "./js/monitoringAuthClient.js?v=20261210a";
 
 import {
   buildApprovedOverrideWritebackPayload,
   buildCuratedOverrideCacheEntry,
   detectParcelSourceConflicts,
   resolveDefaultWritebackBuildingName,
-} from "./js/sourceConflictResolver.js?v=20261209a";
+} from "./js/sourceConflictResolver.js?v=20261210a";
 
 import {
   MODERATION_CATEGORIES,
   buildModerationDecisionPayload,
   classifyModerationQueueItem,
   filterModerationQueueItems,
-} from "./js/communityModerationQueue.js?v=20261209a";
+} from "./js/communityModerationQueue.js?v=20261210a";
 
 import {
   STORY_CHECK_STEPS,
@@ -916,15 +920,17 @@ import {
   renderStaffOnlyStrategyCardHtml,
   resolveEffectiveParcelAssessment,
   serializeStoryCheck,
-} from "./js/monitoringWorkbenchUi.js?v=20261209a";
+} from "./js/monitoringWorkbenchUi.js?v=20261210a";
 
 import {
   AGENDA_DECISION_DRAFT_KEYS,
   AGENDA_NOTE_DRAFT_KEYS,
+  buildOptimisticDismissedParcelDecision,
   buildRoleScopedUndoPatch,
   buildScreenerSendSuggestionPatch,
   buildScreenerSuggestionFingerprint,
   buildStaffConfirmRecommendationPatch,
+  classifyDismissConflictResponse,
   clearPostActionPinState,
   cloneSnapshot,
   comparePlatItemsByNextActionDate,
@@ -949,7 +955,7 @@ import {
   stripTrailingNoteMetadata,
   toggleNoHistoricImpact,
   toggleThreatCategorySelection,
-} from "./js/platCardFlowHelpers.js?v=20261209a";
+} from "./js/platCardFlowHelpers.js?v=20261210a";
 
 import {
   applyAgendaConfirmToReviewAndWatchProperty,
@@ -968,9 +974,9 @@ import {
   resolveOverridePublishWatchContext,
   syncWatchlistPropertySaveToCycles,
   syncWatchlistTierOnlyToCycles,
-} from "./js/monitoringSyncOrchestrator.js?v=20261209a";
+} from "./js/monitoringSyncOrchestrator.js?v=20261210a";
 
-import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261209a";
+import { submitAdminApprovedOverride } from "./js/curatedEdits.js?v=20261210a";
 
 ensureSpatialContextThumbnailsInitialized();
 
@@ -1252,6 +1258,7 @@ const parcelSyncCoordinator = createParcelSyncCoordinator({
     }),
   onSuccess: (resp, meta = {}) => {
     applyParcelSyncSettlementUi("success", resp, meta);
+    transitionCloudSyncStatus("synced", { requireIdle: true });
     const noteEl = $("#savedNote");
     if (noteEl) {
       noteEl.textContent =
@@ -1261,10 +1268,11 @@ const parcelSyncCoordinator = createParcelSyncCoordinator({
   onConflict: (resp, meta = {}) => {
     applyParcelSyncSettlementUi("conflict", resp, meta);
     toast("Another reviewer updated this parcel concurrently; pulling latest cloud state.");
-    pullAuthenticatedMonitoringState();
+    pullAuthenticatedMonitoringState({ forceFresh: true });
   },
   onError: (resp, meta = {}) => {
     applyParcelSyncSettlementUi("error", resp, meta);
+    transitionCloudSyncStatus("error", { requireIdle: true });
   },
 });
 
@@ -1300,6 +1308,16 @@ function hydratePhase1MapsFromPayload(payload, activeRole = "public", { fromClou
   });
   campusParcelIndex = hydratedCore.campusIndex;
   const appliedDecisions = hydratedCore.appliedDecisions;
+  for (const pid of Array.from(screenerDismissErrorByParcelId.keys())) {
+    const refreshedP = monitoringParcelsById.get(pid);
+    if (
+      refreshedP &&
+      !hasPendingScreenerRecommendation(refreshedP) &&
+      !parcelSyncCoordinator.hasPendingOrInFlight(pid)
+    ) {
+      screenerDismissErrorByParcelId.delete(pid);
+    }
+  }
   if (Array.isArray(payload.events)) {
     monitoringEvents = payload.events.slice();
   }
@@ -1534,7 +1552,7 @@ function requestAtlasLookupHydration(){
 
 function ensureMonitorManifest(){
   if (!monitorManifestPromise) {
-    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261209a")
+    monitorManifestPromise = fetch("public/data/pmtiles_manifest.json?v=20261210a")
       .then(r => r.ok ? r.json() : null)
       .catch(() => null);
   }
@@ -1546,10 +1564,10 @@ async function ensureLocalAtlasLookupContext(){
   if (!atlasLookupCachePromise) {
     atlasLookupCachePromise = (async () => {
       const [ovRes, bldRes, pclRes, ovlRes] = await Promise.all([
-        fetch("public/data/curated_overrides.json?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/buildings.geojson?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/parcels.geojson?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
-        fetch("public/data/overlays.json?v=20261209a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/curated_overrides.json?v=20261210a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/buildings.geojson?v=20261210a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/parcels.geojson?v=20261210a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
+        fetch("public/data/overlays.json?v=20261210a").then(r => r.ok ? r.json() : {}).catch(() => ({})),
       ]);
       const localHcadMap = new Map();
       const ingestFc = (fc) => {
@@ -3125,7 +3143,7 @@ async function copyCurrentActivityBriefing(){
 function ensureLazyHahcTrackerLoaded(){
   if (hahcFetchStarted) return;
   hahcFetchStarted = true;
-  fetch("public/data/hahc_coa_tracker.json?v=20261209a")
+  fetch("public/data/hahc_coa_tracker.json?v=20261210a")
     .then(r => (r.ok ? r.json() : null))
     .then(data => {
       if (data && typeof data === "object") {
@@ -4623,6 +4641,7 @@ function renderDetail(){
       role: activeRole,
       materialChanges: matChanges,
       contextMode: "agenda",
+      dismissError: screenerDismissErrorByParcelId.get(parcelAssessment?.parcelId || "") || "",
       agenda: {
         platItem: it,
         review: r,
@@ -6586,6 +6605,7 @@ function renderWatchlistDetail(precomputedActCtx = null){
           assessment: wlAssessment,
           role: wlRole,
           contextMode: "watchlist",
+          dismissError: screenerDismissErrorByParcelId.get(wlAssessment?.parcelId || "") || "",
         }) +
         renderSourceConflictWritebackCardHtml({
           conflictReport: wlConflict,
@@ -8100,8 +8120,85 @@ function getStaffSession(){
 
 const screenerSubmissionByKey = new Map();
 let screenerSendSeqCounter = 0;
+const screenerDismissErrorByParcelId = new Map();
+const dismissOpSeqByParcelId = new Map();
+let dismissOpSeqCounter = 0;
 let cloudSyncStatus = "idle"; // "idle" | "syncing" | "synced" | "error"
 let cloudSyncLastAt = "";
+
+function transitionCloudSyncStatus(nextStatus, { requireIdle = false } = {}) {
+  if (
+    requireIdle &&
+    (parcelSyncCoordinator.hasAnyPendingOrInFlight() || monitoringPullCoordinator.isInFlight())
+  ) {
+    return false;
+  }
+  cloudSyncStatus = nextStatus;
+  if (nextStatus === "synced") {
+    cloudSyncLastAt = new Date().toISOString();
+  }
+  updateCloudSyncHeaderUI();
+  return true;
+}
+
+function invalidatePendingDismissForParcel(...parcelIds) {
+  for (const rawId of parcelIds) {
+    const pid = String(rawId || "").trim();
+    if (!pid) continue;
+    dismissOpSeqByParcelId.set(pid, ++dismissOpSeqCounter);
+    screenerDismissErrorByParcelId.delete(pid);
+  }
+}
+
+function setLocalParcelAndDecision(
+  parcelId,
+  parcel,
+  decision,
+  { invalidateDismiss = true, normalizeParcel = false, rebuildCampus = false } = {}
+) {
+  const pid = String(parcelId || "").trim();
+  if (!pid) return;
+  if (invalidateDismiss) {
+    invalidatePendingDismissForParcel(pid);
+  }
+  if (parcel) {
+    monitoringParcelsById.set(
+      pid,
+      normalizeParcel ? normalizeParcelRecord(parcel, { areasById: monitoringAreasById }) : parcel
+    );
+  }
+  if (decision) {
+    monitoringDecisionsByParcelId.set(pid, decision);
+  }
+  if (rebuildCampus) {
+    campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
+  }
+}
+
+function resetTransientMonitoringSyncState() {
+  screenerSubmissionByKey.clear();
+  screenerDismissErrorByParcelId.clear();
+  dismissOpSeqByParcelId.clear();
+  monitoringPullCoordinator.reset();
+}
+
+function restoreParcelAndDecisionSnapshot(
+  parcelId,
+  prevParcel,
+  prevDecision,
+  { rebuildCampus = true } = {}
+) {
+  const pid = String(parcelId || "").trim();
+  if (!pid) return false;
+  if (prevParcel) monitoringParcelsById.set(pid, cloneSnapshot(prevParcel));
+  else monitoringParcelsById.delete(pid);
+  if (prevDecision) monitoringDecisionsByParcelId.set(pid, cloneSnapshot(prevDecision));
+  else monitoringDecisionsByParcelId.delete(pid);
+  if (rebuildCampus) {
+    campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
+  }
+  return true;
+}
 
 function updateCloudSyncHeaderUI(){
   const badge = $("#cloudSyncBadge");
@@ -8138,7 +8235,7 @@ function wipeInMemoryPrivateStateOnSignOut(){
     clearTimeout(cloudSyncTimers[k]);
     delete cloudSyncTimers[k];
   }
-  screenerSubmissionByKey.clear();
+  resetTransientMonitoringSyncState();
   cloudSyncStatus = "idle";
   cloudSyncLastAt = "";
   resetAllWatchlistDraftState();
@@ -8355,90 +8452,101 @@ async function pullModerationQueue(){
   return moderationQueueItems;
 }
 
-async function pullAuthenticatedMonitoringState({ promptOnExpired = false } = {}){
-  const sess = getStaffSession();
-  if (!sess || !sess.authorized) return false;
-  cloudSyncStatus = "syncing";
-  updateCloudSyncHeaderUI();
-  try {
-    const resp = await pullCloudMonitoringState({
-      webhookUrl: SHEET_WEBHOOK_URL,
-      session: sess,
-      onTokenExpired: promptOnExpired
-        ? handleTokenExpiredPrompt
-        : () => toast("Google Sign-In session expired - click Staff Sign-In to refresh private monitoring state."),
-    });
-    if (!resp || !resp.ok) {
-      cloudSyncStatus = "error";
-      updateCloudSyncHeaderUI();
+const monitoringPullCoordinator = createMonitoringPullCoordinator({
+  runPull: async ({ shouldPromptOnExpired, isStale }) => {
+    const sess = getStaffSession();
+    if (!sess || !sess.authorized) return false;
+    transitionCloudSyncStatus("syncing");
+    try {
+      const resp = await pullCloudMonitoringState({
+        webhookUrl: SHEET_WEBHOOK_URL,
+        session: sess,
+        onTokenExpired: () => {
+          if (shouldPromptOnExpired()) {
+            handleTokenExpiredPrompt();
+          } else {
+            toast("Google Sign-In session expired - click Staff Sign-In to refresh private monitoring state.");
+          }
+        },
+      });
+      if (isStale()) return false;
+      if (!resp || !resp.ok) {
+        transitionCloudSyncStatus("error");
+        return false;
+      }
+      for (const [k, entry] of Array.from(screenerSubmissionByKey.entries())) {
+        if (entry && entry.status !== "sending") screenerSubmissionByKey.delete(k);
+      }
+      const { appliedWatch, appliedDecisions } = hydratePhase1MapsFromPayload(
+        resp,
+        resp.role || sess.role,
+        { fromCloud: true }
+      );
+      if (!parcelSyncCoordinator.hasAnyPendingOrInFlight()) {
+        transitionCloudSyncStatus("synced");
+      }
+      // After hydrating fresh Parcels from cloud, prune stale pending unhydrated threat stages
+      // unless a local write for that parcel is still pending or in flight.
+      for (const pendingPid of Array.from(pendingUnhydratedThreatStageByParcelId.keys())) {
+        if (!parcelSyncCoordinator.hasPendingOrInFlight(pendingPid)) {
+          pendingUnhydratedThreatStageByParcelId.delete(pendingPid);
+        }
+      }
+      for (const committedPid of Array.from(committedUnhydratedParcelById.keys())) {
+        if (
+          monitoringParcelsById.has(committedPid) ||
+          !parcelSyncCoordinator.hasPendingOrInFlight(committedPid)
+        ) {
+          committedUnhydratedParcelById.delete(committedPid);
+        }
+      }
+      if (canAccessStaffOnly(sess) && (view.mode === "moderation" || pendingModerationCount > 0)) {
+        pullModerationQueue().catch(() => {});
+      }
+      if (appliedWatch > 0 || cloudWatchlistById.size > 0) {
+        rebuildReconciledWatchlist();
+        if (S) reconcileWatchlistTiersOntoCycles({ persist: true, syncCloud: false });
+      }
+      if (S) {
+        prepareAllCycles();
+        persistAllCycles();
+      }
+      if (appliedWatch > 0 || appliedDecisions > 0 || monitoringParcelsById.size > 0) {
+        const activeEl = document.activeElement;
+        const isEditingInDetail = Boolean(
+          (view.mode === "watchlist" || view.mode === "agenda") &&
+          activeEl &&
+          $("#detail")?.contains(activeEl) &&
+          (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT")
+        );
+        if (isEditingInDetail && view.mode === "watchlist") {
+          captureWatchlistDraftInputs();
+          const actCtx = getActivityViewContext();
+          populateHeaderAndFilterControls();
+          updateModeButtons(actCtx);
+          renderWatchlistFunnel();
+          renderWatchlistSidebar(actCtx);
+        } else if (!isEditingInDetail) {
+          render();
+        }
+      }
+      if (typeof document !== "undefined") {
+        document.documentElement.dataset.monitoringHydrated = "1";
+      }
+      return true;
+    } catch (err) {
+      if (isStale()) return false;
+      transitionCloudSyncStatus("error");
+      console.warn("Could not pull authenticated monitoring state:", err);
       return false;
     }
-    for (const [k, entry] of Array.from(screenerSubmissionByKey.entries())) {
-      if (entry && entry.status !== "sending") screenerSubmissionByKey.delete(k);
-    }
-    const { appliedWatch, appliedDecisions } = hydratePhase1MapsFromPayload(
-      resp,
-      resp.role || sess.role,
-      { fromCloud: true }
-    );
-    cloudSyncStatus = "synced";
-    cloudSyncLastAt = new Date().toISOString();
-    updateCloudSyncHeaderUI();
-    // After hydrating fresh Parcels from cloud, prune stale pending unhydrated threat stages
-    // unless a local write for that parcel is still pending or in flight.
-    for (const pendingPid of Array.from(pendingUnhydratedThreatStageByParcelId.keys())) {
-      if (!parcelSyncCoordinator.hasPendingOrInFlight(pendingPid)) {
-        pendingUnhydratedThreatStageByParcelId.delete(pendingPid);
-      }
-    }
-    for (const committedPid of Array.from(committedUnhydratedParcelById.keys())) {
-      if (
-        monitoringParcelsById.has(committedPid) ||
-        !parcelSyncCoordinator.hasPendingOrInFlight(committedPid)
-      ) {
-        committedUnhydratedParcelById.delete(committedPid);
-      }
-    }
-    if (canAccessStaffOnly(sess) && (view.mode === "moderation" || pendingModerationCount > 0)) {
-      pullModerationQueue().catch(() => {});
-    }
-    if (appliedWatch > 0 || cloudWatchlistById.size > 0) {
-      rebuildReconciledWatchlist();
-      if (S) reconcileWatchlistTiersOntoCycles({ persist: true, syncCloud: false });
-    }
-    if (S) {
-      prepareAllCycles();
-      persistAllCycles();
-    }
-    if (appliedWatch > 0 || appliedDecisions > 0 || monitoringParcelsById.size > 0) {
-      const activeEl = document.activeElement;
-      const isEditingInDetail = Boolean(
-        (view.mode === "watchlist" || view.mode === "agenda") &&
-        activeEl &&
-        $("#detail")?.contains(activeEl) &&
-        (activeEl.tagName === "INPUT" || activeEl.tagName === "TEXTAREA" || activeEl.tagName === "SELECT")
-      );
-      if (isEditingInDetail && view.mode === "watchlist") {
-        captureWatchlistDraftInputs();
-        const actCtx = getActivityViewContext();
-        populateHeaderAndFilterControls();
-        updateModeButtons(actCtx);
-        renderWatchlistFunnel();
-        renderWatchlistSidebar(actCtx);
-      } else if (!isEditingInDetail) {
-        render();
-      }
-    }
-    if (typeof document !== "undefined") {
-      document.documentElement.dataset.monitoringHydrated = "1";
-    }
-    return true;
-  } catch (err) {
-    cloudSyncStatus = "error";
-    updateCloudSyncHeaderUI();
-    console.warn("Could not pull authenticated monitoring state:", err);
-    return false;
-  }
+  },
+});
+
+async function pullAuthenticatedMonitoringState({ promptOnExpired = false, forceFresh = false } = {}) {
+  const sess = getStaffSession();
+  if (!sess || !sess.authorized) return false;
+  return monitoringPullCoordinator.pull({ promptOnExpired, forceFresh });
 }
 
 function openStaffAuthModal({ isExpiredReauth = false } = {}){
@@ -8787,6 +8895,8 @@ function applyParcelAssessmentPatch(
       prevDecidedAt: dryPrevDecidedAt,
     };
   }
+
+  invalidatePendingDismissForParcel(sourceParcelId, merged.parcel.parcel_id);
 
   let prevDecidedAt = "";
   if (sourceParcelId && merged.parcel.parcel_id !== sourceParcelId) {
@@ -9228,17 +9338,13 @@ function syncSavedWatchlistPropertyToMonitoringStores({
     (watchOnlyPlan || syncedParcelIds.has(optimisticDecisionPid))
   ) {
     const curP = monitoringParcelsById.get(optimisticDecisionPid);
-    if (curP) {
-      monitoringParcelsById.set(optimisticDecisionPid, { ...curP, ...normalizedDecisionPatch });
-    }
     const curD = monitoringDecisionsByParcelId.get(optimisticDecisionPid);
-    if (curD) {
-      monitoringDecisionsByParcelId.set(optimisticDecisionPid, {
-        ...curD,
-        ...normalizedDecisionPatch,
-        decided_at: nowIso || curD.decided_at || "",
-      });
-    }
+    setLocalParcelAndDecision(
+      optimisticDecisionPid,
+      curP ? { ...curP, ...normalizedDecisionPatch } : null,
+      curD ? { ...curD, ...normalizedDecisionPatch, decided_at: nowIso || curD.decided_at || "" } : null,
+      { invalidateDismiss: true }
+    );
   }
   if (S && S.cycles) {
     prepareAllCycles();
@@ -9634,7 +9740,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
     try {
       let alData = getPermitAlertsPayloadCache();
       if (!alData) {
-        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261209a");
+        const alResp = await fetch("public/data/active_permit_alerts.json?v=20261210a");
         if (alResp.ok) {
           alData = await alResp.json();
           setPermitAlertsPayloadCache(alData);
@@ -9693,7 +9799,7 @@ async function resolveWatchlistDeepLink({ allowModeSwitch = true } = {}){
 async function loadLiveAtlasCycle(forceReload){
   updateStaffAuthButtonUI();
   try {
-    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261209a";
+    const cacheQ = forceReload ? ("?t=" + Date.now()) : "?v=20261210a";
     const [platResp, wlResp, alResp, actResp, bpResp] = await Promise.all([
       fetch("public/data/plat_agenda_monitor.json" + cacheQ, { cache: "no-cache" }),
       fetch("public/data/property_watchlist.json" + cacheQ, { cache: "no-cache" }),
@@ -9823,7 +9929,12 @@ async function loadLiveAtlasCycle(forceReload){
 function applyAgendaThreatToggle(activeIt, computeNextFn) {
   if (!activeIt || typeof computeNextFn !== "function") return;
   const r = revFor(activeIt, true);
-  const p = activeIt._parcelAssessment?.parcel || {};
+  const assessNow = resolveMonitoringAssessment({
+    platItem: activeIt,
+    review: r,
+    watchProp: findLinkedWatchProp(activeIt, r),
+  });
+  const p = assessNow?.parcel || activeIt._parcelAssessment?.parcel || {};
   const draft = getAgendaCardDraft(activeIt._occKey);
   const effThreats = resolveEffectiveThreatCategories({
     parcel: p,
@@ -9836,6 +9947,11 @@ function applyAgendaThreatToggle(activeIt, computeNextFn) {
     threatCategories: nextRes.threatCategories,
     noHistoricImpact: nextRes.noHistoricImpact,
   });
+  const roleNow = getActiveMonitoringRole();
+  if (roleNow === "screener" || (roleNow === "staff" && hasPendingScreenerRecommendation(p))) {
+    renderDetail();
+    return;
+  }
   markHumanEditedField(r, "threatCategories");
   applyParcelAssessmentPatch(
     {
@@ -10014,6 +10130,8 @@ function collectAgendaNoteCommitFields({
 
 function handleApproveScreenerRecommendationClick() {
   if (!canAccessStaffOnly(getStaffSession())) return;
+  const approveBtn = $("#approveScreenerSigBtn");
+  if (approveBtn && approveBtn.disabled) return;
   const activeIt = view.mode === "agenda" ? findItemBySelection(view.selected) : null;
   const activeWp = view.mode === "watchlist" ? getSelectedWatchProp() : null;
   if (activeIt) {
@@ -10354,6 +10472,239 @@ function cancelPendingDebouncesWithAliases(primaryParcelId, initialAliasId = "")
   };
 }
 
+function createDismissTargetTransaction({
+  parcelId,
+  activeIt = null,
+  activeWp = null,
+  undoCtx = null,
+  targetAssess = null,
+}) {
+  const prevParcelSnapshot = cloneSnapshot(
+    monitoringParcelsById.get(parcelId) || targetAssess.rawCloudParcel || targetAssess.parcel
+  );
+  const prevDecisionSnapshot = cloneSnapshot(
+    monitoringDecisionsByParcelId.get(parcelId) || targetAssess.decision
+  );
+  const prevWlProp = !activeIt ? cloneSnapshot(activeWp) : null;
+  const targetOccKey = activeIt ? activeIt._occKey : "";
+  const myDismissSeq = ++dismissOpSeqCounter;
+  dismissOpSeqByParcelId.set(parcelId, myDismissSeq);
+  screenerDismissErrorByParcelId.delete(parcelId);
+
+  const optimisticNowIso = new Date().toISOString();
+  const optimistic = buildOptimisticDismissedParcelDecision({
+    parcelId,
+    previousParcel: prevParcelSnapshot,
+    previousDecision: prevDecisionSnapshot,
+    nowIso: optimisticNowIso,
+  });
+
+  const isLatest = () => dismissOpSeqByParcelId.get(parcelId) === myDismissSeq;
+
+  return {
+    optimistic,
+    isLatest,
+    applyOptimistic() {
+      setLocalParcelAndDecision(parcelId, optimistic.parcel, optimistic.decision, {
+        invalidateDismiss: false,
+        normalizeParcel: true,
+        rebuildCampus: true,
+      });
+      if (activeIt) {
+        const r = revFor(activeIt, true);
+        r.recommendedOutcome = "";
+        r.updated = optimisticNowIso;
+        if (undoCtx.linkedWp) {
+          undoCtx.linkedWp.recommendedOutcome = "";
+          undoCtx.linkedWp.recommendedSignificance = "";
+          persistWatchlistPropertyEdit(undoCtx.linkedWp);
+        }
+        clearAgendaCardDraftKeys(targetOccKey, AGENDA_DECISION_DRAFT_KEYS);
+        if (S) {
+          prepareAllCycles();
+          persistAllCycles();
+        }
+        persistMonitoringSnapshotToRoleCache();
+        pinPostActionFromUndoContext(targetOccKey, undoCtx, {
+          actionLabel: "Dismissed Screener suggestion",
+          role: "staff",
+        });
+      } else if (activeWp) {
+        activeWp.recommendedOutcome = "";
+        activeWp.recommendedSignificance = "";
+        activeWp.updatedAt = optimisticNowIso;
+        persistWatchlistPropertyEdit(activeWp);
+        persistMonitoringSnapshotToRoleCache();
+      }
+      transitionCloudSyncStatus("syncing");
+      render();
+      if (activeWp && !activeIt) {
+        toast("Dismissed Screener suggestion.", {
+          actionLabel: "Undo",
+          onAction: () => {
+            invalidatePendingDismissForParcel(parcelId);
+            const undoPatch = buildRoleScopedUndoPatch({
+              role: "staff",
+              previousParcel: prevParcelSnapshot,
+              previousDecision: prevDecisionSnapshot,
+              parcelId,
+            });
+            restoreParcelAndDecisionSnapshot(parcelId, prevParcelSnapshot, prevDecisionSnapshot);
+            if (prevWlProp) persistWatchlistPropertyEdit(cloneSnapshot(prevWlProp));
+            transitionCloudSyncStatus("syncing");
+            parcelSyncCoordinator.enqueue(
+              parcelId,
+              undoPatch,
+              parcelSyncCoordinator.getServerTimestamp(parcelId) || ""
+            );
+            persistMonitoringSnapshotToRoleCache();
+            render();
+            toast("Restored Screener suggestion.");
+          },
+        });
+      }
+    },
+    reconcileAuthoritative(resp) {
+      if (!isLatest()) return;
+      setLocalParcelAndDecision(
+        resp.parcel?.parcel_id || resp.decision?.parcel_id || parcelId,
+        resp.parcel && resp.parcel.parcel_id ? resp.parcel : null,
+        resp.decision && resp.decision.parcel_id ? resp.decision : null,
+        { invalidateDismiss: false, normalizeParcel: true, rebuildCampus: true }
+      );
+      const serverTs = resp.decision?.decided_at || resp.parcel?.updated_at || "";
+      if (activeIt) {
+        const r = revFor(activeIt, true);
+        r.recommendedOutcome = "";
+        if (serverTs) r.updated = serverTs;
+        if (S) {
+          prepareAllCycles();
+          persistAllCycles();
+        }
+      } else if (activeWp) {
+        activeWp.recommendedOutcome = "";
+        activeWp.recommendedSignificance = "";
+        if (serverTs) activeWp.updatedAt = serverTs;
+        persistWatchlistPropertyEdit(activeWp);
+      }
+      persistMonitoringSnapshotToRoleCache();
+      render();
+    },
+    rollback(errMsg) {
+      if (!isLatest()) return;
+      restoreParcelAndDecisionSnapshot(parcelId, prevParcelSnapshot, prevDecisionSnapshot);
+      if (activeIt && undoCtx) {
+        const r = revFor(activeIt, true);
+        if (undoCtx.previousReviewSnapshot) {
+          Object.assign(r, cloneSnapshot(undoCtx.previousReviewSnapshot));
+        }
+        if (undoCtx.previousWatchPropertySnapshot && undoCtx.previousWatchPropertySnapshot.id) {
+          persistWatchlistPropertyEdit(cloneSnapshot(undoCtx.previousWatchPropertySnapshot));
+        }
+        if (view.postActionPin && view.postActionPin.pinnedOccKey === targetOccKey) {
+          view.postActionPin = clearPostActionPinState();
+        }
+        if (S) {
+          prepareAllCycles();
+          persistAllCycles();
+        }
+      } else if (prevWlProp) {
+        persistWatchlistPropertyEdit(cloneSnapshot(prevWlProp));
+      }
+      persistMonitoringSnapshotToRoleCache();
+      screenerDismissErrorByParcelId.set(
+        parcelId,
+        errMsg || "Could not dismiss Screener suggestion. Please try again."
+      );
+      transitionCloudSyncStatus("error");
+      render();
+      toast(errMsg || "Could not dismiss Screener suggestion. Please try again.");
+    },
+  };
+}
+
+async function executeDismissScreenerRpcWithRetry({
+  parcelId,
+  pendingDebounces,
+  targetAssess,
+  optimistic,
+  commitServerTimestamp,
+  isCancelled,
+  onPendingPatchFlushed,
+}) {
+  let expectedTs = pendingDebounces.resolveExpectedTs(targetAssess.decidedAt);
+  if (pendingDebounces.hasPending) {
+    const flushOut = await callMonitoringRpc({
+      webhookUrl: SHEET_WEBHOOK_URL,
+      action: "upsert_parcel_decision",
+      body: {
+        parcel_id: parcelId,
+        expected_updated_at: expectedTs,
+        patch: pendingDebounces.mergedPatch,
+      },
+      onTokenExpired: handleTokenExpiredPrompt,
+    });
+    if (isCancelled()) return { ok: false, cancelled: true };
+    if (!flushOut || !flushOut.ok) {
+      return flushOut;
+    }
+    onPendingPatchFlushed();
+    const flushedTs = flushOut.decision?.decided_at || flushOut.parcel?.updated_at || "";
+    if (flushedTs) {
+      commitServerTimestamp(flushOut.decision?.parcel_id || parcelId, flushedTs);
+      expectedTs = flushedTs;
+    }
+  }
+  if (isCancelled()) return { ok: false, cancelled: true };
+  const sendDismissOnce = (tsVal) =>
+    callMonitoringRpc({
+      webhookUrl: SHEET_WEBHOOK_URL,
+      action: "dismiss_screener_suggestion",
+      body: {
+        parcel_id: parcelId,
+        expected_updated_at: tsVal,
+      },
+      onTokenExpired: handleTokenExpiredPrompt,
+    });
+  let out = await sendDismissOnce(expectedTs);
+  if (isCancelled()) return { ok: false, cancelled: true };
+  if (out && out.conflict && out.currentDecision) {
+    const cls = classifyDismissConflictResponse({
+      currentParcel: out.currentParcel || null,
+      currentDecision: out.currentDecision,
+      expectedDismissedOutcome: optimistic.expectedDismissedOutcome,
+      expectedDismissedSig: optimistic.expectedDismissedSig,
+      expectedPreviousReviewStatus: optimistic.expectedPreviousReviewStatus,
+      expectedStaffFields: optimistic.expectedStaffFields,
+      sentExpectedTs: expectedTs,
+    });
+    if (cls.action === "idempotent_dismissed") {
+      if (cls.serverTs) {
+        commitServerTimestamp(out.currentDecision.parcel_id || parcelId, cls.serverTs);
+      }
+      return {
+        ok: true,
+        authorized: true,
+        parcel: out.currentParcel || null,
+        decision: out.currentDecision,
+      };
+    }
+    if (cls.action === "retry" && cls.serverTs) {
+      // Pass cls.serverTs directly without mutating coordinator timestamp prematurely;
+      // only commit the authoritative timestamp below after the retry succeeds.
+      out = await sendDismissOnce(cls.serverTs);
+      if (isCancelled()) return { ok: false, cancelled: true };
+    }
+  }
+  if (out && out.ok && out.decision && out.decision.parcel_id) {
+    commitServerTimestamp(
+      out.decision.parcel_id,
+      out.decision.decided_at || out.parcel?.updated_at || ""
+    );
+  }
+  return out;
+}
+
 async function handleDismissScreenerRecommendationClick() {
   if (!canAccessStaffOnly(getStaffSession())) return;
   const dismissBtn = $("#dismissScreenerRecBtn");
@@ -10368,14 +10719,15 @@ async function handleDismissScreenerRecommendationClick() {
   const parcelId = targetAssess?.parcelId || "";
   if (!parcelId) return;
 
-  const prevWlParcel = !activeIt ? cloneSnapshot(monitoringParcelsById.get(parcelId) || targetAssess.rawCloudParcel || targetAssess.parcel) : null;
-  const prevWlDecision = !activeIt ? cloneSnapshot(monitoringDecisionsByParcelId.get(parcelId) || targetAssess.decision) : null;
-  const prevWlProp = !activeIt ? cloneSnapshot(activeWp) : null;
+  const tx = createDismissTargetTransaction({
+    parcelId,
+    activeIt,
+    activeWp,
+    undoCtx,
+    targetAssess,
+  });
+  tx.applyOptimistic();
 
-  if (dismissBtn) {
-    dismissBtn.disabled = true;
-    dismissBtn.textContent = "Dismissing...";
-  }
   // Capture any queued debounced autosave (including promoted replace_parcel_id aliases) so it flushes
   // cleanly before dismissal rather than being dropped or racing an in-flight source-key RPC.
   const pendingDebounces = cancelPendingDebouncesWithAliases(parcelId);
@@ -10383,134 +10735,40 @@ async function handleDismissScreenerRecommendationClick() {
   try {
     const resp = await parcelSyncCoordinator.runSerializedImmediate(
       parcelId,
-      async ({ commitServerTimestamp, isCancelled }) => {
-        let expectedTs = pendingDebounces.resolveExpectedTs(targetAssess.decidedAt);
-        if (pendingDebounces.hasPending) {
-          const flushOut = await callMonitoringRpc({
-            webhookUrl: SHEET_WEBHOOK_URL,
-            action: "upsert_parcel_decision",
-            body: {
-              parcel_id: parcelId,
-              expected_updated_at: expectedTs,
-              patch: pendingDebounces.mergedPatch,
-            },
-            onTokenExpired: handleTokenExpiredPrompt,
-          });
-          if (isCancelled()) return { ok: false, cancelled: true };
-          if (!flushOut || !flushOut.ok) {
-            return flushOut;
-          }
-          pendingPatchFlushed = true;
-          const flushedTs = flushOut.decision?.decided_at || flushOut.parcel?.updated_at || "";
-          if (flushedTs) {
-            commitServerTimestamp(flushOut.decision?.parcel_id || parcelId, flushedTs);
-            expectedTs = flushedTs;
-          }
-        }
-        if (isCancelled()) return { ok: false, cancelled: true };
-        const out = await callMonitoringRpc({
-          webhookUrl: SHEET_WEBHOOK_URL,
-          action: "dismiss_screener_suggestion",
-          body: {
-            parcel_id: parcelId,
-            expected_updated_at: expectedTs,
+      ({ commitServerTimestamp, isCancelled }) =>
+        executeDismissScreenerRpcWithRetry({
+          parcelId,
+          pendingDebounces,
+          targetAssess,
+          optimistic: tx.optimistic,
+          commitServerTimestamp,
+          isCancelled,
+          onPendingPatchFlushed: () => {
+            pendingPatchFlushed = true;
           },
-          onTokenExpired: handleTokenExpiredPrompt,
-        });
-        if (out && out.ok && out.decision && out.decision.parcel_id) {
-          commitServerTimestamp(
-            out.decision.parcel_id,
-            out.decision.decided_at || out.parcel?.updated_at || ""
-          );
-        }
-        return out;
-      },
+        }),
       { aliasParcelIds: pendingDebounces.aliasParcelIds }
     );
     if (resp?.cancelled || !canAccessStaffOnly(getStaffSession())) return;
     if (!resp || !resp.ok) {
-      if (!pendingPatchFlushed && !resp?.conflict) {
+      if (tx.isLatest() && !pendingPatchFlushed && !resp?.conflict) {
         pendingDebounces.restoreAll(targetAssess.decidedAt);
       }
       if (resp && resp.conflict) {
-        toast("Another reviewer updated this parcel concurrently; pulling latest cloud state.");
-        await pullAuthenticatedMonitoringState({ promptOnExpired: false });
+        tx.rollback("Another reviewer updated this parcel concurrently. Refreshed latest cloud state.");
+        await pullAuthenticatedMonitoringState({ promptOnExpired: false, forceFresh: true });
       } else {
-        toast(resp?.error || "Could not dismiss Screener suggestion. Please try again.");
+        tx.rollback(resp?.error || "Could not dismiss Screener suggestion. Please try again.");
       }
-      render();
       return;
     }
-    if (resp.parcel && resp.parcel.parcel_id) {
-      monitoringParcelsById.set(resp.parcel.parcel_id, normalizeParcelRecord(resp.parcel, { areasById: monitoringAreasById }));
-    }
-    if (resp.decision && resp.decision.parcel_id) {
-      monitoringDecisionsByParcelId.set(resp.decision.parcel_id, resp.decision);
-    }
-    campusParcelIndex = buildCampusParcelIndex(Array.from(monitoringParcelsById.values()));
-    cloudSyncStatus = "synced";
-    cloudSyncLastAt = new Date().toISOString();
-    updateCloudSyncHeaderUI();
-
-    if (activeIt) {
-      const r = revFor(activeIt, true);
-      r.recommendedOutcome = "";
-      r.updated = resp.decision?.decided_at || new Date().toISOString();
-      if (undoCtx.linkedWp) {
-        undoCtx.linkedWp.recommendedOutcome = "";
-        undoCtx.linkedWp.recommendedSignificance = "";
-        persistWatchlistPropertyEdit(undoCtx.linkedWp);
-      }
-      clearAgendaCardDraftKeys(activeIt._occKey, AGENDA_DECISION_DRAFT_KEYS);
-      if (S) {
-        prepareAllCycles();
-        persistAllCycles();
-      }
-      persistMonitoringSnapshotToRoleCache();
-      pinPostActionFromUndoContext(activeIt._occKey, undoCtx, {
-        actionLabel: "Dismissed Screener suggestion",
-        role: "staff",
-      });
-      render();
-      return;
-    }
-
-    if (activeWp) {
-      activeWp.recommendedOutcome = "";
-      activeWp.recommendedSignificance = "";
-      activeWp.updatedAt = resp.decision?.decided_at || new Date().toISOString();
-      persistWatchlistPropertyEdit(activeWp);
-      persistMonitoringSnapshotToRoleCache();
-      render();
-      toast("Dismissed Screener suggestion.", {
-        actionLabel: "Undo",
-        onAction: () => {
-          const undoPatch = buildRoleScopedUndoPatch({
-            role: "staff",
-            previousParcel: prevWlParcel,
-            previousDecision: prevWlDecision,
-            parcelId,
-          });
-          if (prevWlParcel) monitoringParcelsById.set(parcelId, cloneSnapshot(prevWlParcel));
-          if (prevWlDecision) monitoringDecisionsByParcelId.set(parcelId, cloneSnapshot(prevWlDecision));
-          if (prevWlProp) persistWatchlistPropertyEdit(cloneSnapshot(prevWlProp));
-          parcelSyncCoordinator.enqueue(
-            parcelId,
-            undoPatch,
-            parcelSyncCoordinator.getServerTimestamp(parcelId) || ""
-          );
-          persistMonitoringSnapshotToRoleCache();
-          render();
-          toast("Restored Screener suggestion.");
-        },
-      });
-    }
+    tx.reconcileAuthoritative(resp);
+    transitionCloudSyncStatus("synced", { requireIdle: true });
   } catch (err) {
-    if (!pendingPatchFlushed && canAccessStaffOnly(getStaffSession())) {
+    if (tx.isLatest() && !pendingPatchFlushed && canAccessStaffOnly(getStaffSession())) {
       pendingDebounces.restoreAll(targetAssess.decidedAt);
     }
-    toast(err?.message || "Could not dismiss Screener suggestion.");
-    render();
+    tx.rollback(err?.message || "Could not dismiss Screener suggestion.");
   }
 }
 
@@ -10616,8 +10874,7 @@ async function handleSendScreenerSuggestionClick() {
     ...prepared.fullPatch,
   };
 
-  cloudSyncStatus = "syncing";
-  updateCloudSyncHeaderUI();
+  transitionCloudSyncStatus("syncing");
   try {
     const resp = await parcelSyncCoordinator.runSerializedImmediate(
       targetParcelId,
@@ -10663,9 +10920,7 @@ async function handleSendScreenerSuggestionClick() {
         skipCloudEnqueue: true,
       });
       applyParcelSyncSettlementUi("success", resp, { parcelId: targetParcelId }, { skipRender: true });
-      cloudSyncStatus = "synced";
-      cloudSyncLastAt = new Date().toISOString();
-      updateCloudSyncHeaderUI();
+      transitionCloudSyncStatus("synced", { requireIdle: true });
       screenerSubmissionByKey.set(targetOccKey, {
         status: "sent",
         submittedFingerprint: savedFp,
@@ -10690,11 +10945,10 @@ async function handleSendScreenerSuggestionClick() {
     }
 
     if (resp && resp.conflict) {
-      cloudSyncStatus = "error";
-      updateCloudSyncHeaderUI();
+      transitionCloudSyncStatus("error");
       applyParcelSyncSettlementUi("conflict", resp, { parcelId: targetParcelId });
       toast("Another reviewer updated this parcel concurrently; pulling latest cloud state.");
-      await pullAuthenticatedMonitoringState({ promptOnExpired: false });
+      await pullAuthenticatedMonitoringState({ promptOnExpired: false, forceFresh: true });
       const postPullEntry = screenerSubmissionByKey.get(targetOccKey);
       if (getActiveMonitoringRole() === "screener" && postPullEntry && postPullEntry.requestSeq === reqSeq) {
         screenerSubmissionByKey.set(targetOccKey, {
@@ -10709,8 +10963,7 @@ async function handleSendScreenerSuggestionClick() {
     }
 
     pendingDebounces.restoreAll(prepared.prevDecidedAt);
-    cloudSyncStatus = "error";
-    updateCloudSyncHeaderUI();
+    transitionCloudSyncStatus("error");
     applyParcelSyncSettlementUi("error", resp || { ok: false }, { parcelId: targetParcelId });
     screenerSubmissionByKey.set(targetOccKey, {
       status: "error",
@@ -10725,8 +10978,7 @@ async function handleSendScreenerSuggestionClick() {
     if (getActiveMonitoringRole() === "screener") {
       pendingDebounces.restoreAll(prepared.prevDecidedAt);
     }
-    cloudSyncStatus = "error";
-    updateCloudSyncHeaderUI();
+    transitionCloudSyncStatus("error");
     screenerSubmissionByKey.set(targetOccKey, {
       status: "error",
       submittedFingerprint: existingEntry?.submittedFingerprint || "",
@@ -10923,25 +11175,19 @@ function restoreAgendaReviewsFromPin(pin) {
 }
 
 function restoreParcelSnapshotsFromPin(pin) {
-  const applySnapshot = (pid, prevParcel, prevDecision) => {
-    if (!pid) return false;
-    if (prevParcel) monitoringParcelsById.set(pid, cloneSnapshot(prevParcel));
-    else monitoringParcelsById.delete(pid);
-    if (prevDecision) monitoringDecisionsByParcelId.set(pid, cloneSnapshot(prevDecision));
-    else monitoringDecisionsByParcelId.delete(pid);
-    return true;
-  };
-  let mutated = applySnapshot(
+  let mutated = restoreParcelAndDecisionSnapshot(
     pin.parcelId,
     pin.previousParcelSnapshot,
-    pin.previousDecisionSnapshot
+    pin.previousDecisionSnapshot,
+    { rebuildCampus: false }
   );
   for (const sibUndo of pin.previousSiblingParcelUndos || []) {
     if (
-      applySnapshot(
+      restoreParcelAndDecisionSnapshot(
         sibUndo?.parcelId,
         sibUndo?.previousParcelSnapshot,
-        sibUndo?.previousDecisionSnapshot
+        sibUndo?.previousDecisionSnapshot,
+        { rebuildCampus: false }
       )
     ) {
       mutated = true;
@@ -10983,11 +11229,11 @@ function rollbackWatchlistFromPin(pin) {
           });
           if (!rbResp || !rbResp.ok || rbResp.conflict) {
             toast("Undo reverted local view, but cloud Watchlist rollback could not complete; refreshing from cloud.");
-            pullAuthenticatedMonitoringState({ promptOnExpired: false });
+            pullAuthenticatedMonitoringState({ promptOnExpired: false, forceFresh: true });
           }
         } catch (_rbErr) {
           toast("Undo reverted local view, but cloud Watchlist rollback failed; refreshing from cloud.");
-          pullAuthenticatedMonitoringState({ promptOnExpired: false });
+          pullAuthenticatedMonitoringState({ promptOnExpired: false, forceFresh: true });
         }
       }
     };
@@ -11018,6 +11264,9 @@ function rollbackWatchlistFromPin(pin) {
 
 function enqueueCloudUndoFromPin(pin) {
   if (!getStaffSession()?.authorized) return;
+  if (pin.parcelId) {
+    invalidatePendingDismissForParcel(pin.parcelId);
+  }
   if (pin.parcelId && pin.roleScopedUndoPatch) {
     parcelSyncCoordinator.enqueue(
       pin.parcelId,
@@ -11026,6 +11275,9 @@ function enqueueCloudUndoFromPin(pin) {
     );
   }
   for (const sibUndo of pin.previousSiblingParcelUndos || []) {
+    if (sibUndo?.parcelId) {
+      invalidatePendingDismissForParcel(sibUndo.parcelId);
+    }
     if (sibUndo?.parcelId && sibUndo.roleScopedUndoPatch) {
       parcelSyncCoordinator.enqueue(
         sibUndo.parcelId,
@@ -11154,12 +11406,23 @@ function handleSignificanceButtonClick(val, { isStaff }) {
   }
   const activeIt = view.mode === "agenda" ? findItemBySelection(view.selected) : null;
   const activeWp = view.mode === "watchlist" ? getSelectedWatchProp() : null;
-  if (activeIt && val !== "needs_research" && (!isStaff || !isConfirmedDecision(activeIt))) {
+  const pendingRecNow = activeIt
+    ? hasPendingScreenerRecommendation(
+        resolveMonitoringAssessment({
+          platItem: activeIt,
+          review: revFor(activeIt),
+          watchProp: findLinkedWatchProp(activeIt, revFor(activeIt)),
+        })?.parcel
+      )
+    : false;
+  if (activeIt && val !== "needs_research" && (!isStaff || pendingRecNow || !isConfirmedDecision(activeIt))) {
     patchAgendaCardDraft(activeIt._occKey, { significance: val });
     renderDetail();
     toast(
       isStaff
-        ? `Selected draft significance: ${val.replace(/_/g, " ")} (stays in Needs Screening until confirmed).`
+        ? pendingRecNow
+          ? `Adjusted significance to ${val.replace(/_/g, " ")} (click Save Adjusted Decision below).`
+          : `Selected draft significance: ${val.replace(/_/g, " ")} (stays in Needs Screening until confirmed).`
         : `Selected significance suggestion: ${val.replace(/_/g, " ")} (click Send Suggestion to sync).`
     );
     return;
@@ -11209,7 +11472,7 @@ document.addEventListener("click", async e => {
   if (e.target.closest("#refreshCloudSyncBtn")) {
     if (!getStaffSession()) return;
     const [pullOk] = await Promise.all([
-      pullAuthenticatedMonitoringState({ promptOnExpired: true }),
+      pullAuthenticatedMonitoringState({ promptOnExpired: true, forceFresh: true }),
       syncRoamingUserProfile({ includeAnonState: false }),
     ]);
     if (pullOk) {
@@ -13689,6 +13952,7 @@ document.addEventListener("drop", async e => {
     syncDraftSessionIdentity(session);
     const nextEmail = normalizeStaffEmail(session.email || "");
     if (roamingStateOwnerEmail !== nextEmail) {
+      resetTransientMonitoringSyncState();
       const userDiskState = loadLocalUserRoamingState({ email: nextEmail });
       applyRoamingStateToView(userDiskState, { ownerEmail: nextEmail, resetMissingPrefs: true });
       markActivityDirty();
@@ -13711,6 +13975,8 @@ document.addEventListener("drop", async e => {
   let lastFocusSync = Date.now();
   const syncOnFocus = () => {
     if (document.visibilityState === "hidden") return;
+    if (monitoringPullCoordinator.isInFlight()) return;
+    if (parcelSyncCoordinator.hasAnyPendingOrInFlight()) return;
     if (Object.keys(cloudSyncTimers).some(k => cloudSyncTimers[k])) return;
     if (Date.now() - lastFocusSync < 12000) return;
     lastFocusSync = Date.now();

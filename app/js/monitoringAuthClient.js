@@ -14,8 +14,8 @@ import {
   hydrateRoamingStateFromVerifyResponse,
   normalizeStaffEmail,
   pushCloudUserRoamingState,
-} from "./userRoamingState.js?v=20261209a";
-import { sanitizeMonitoringText } from "./parcelMonitoringModel.js?v=20261209a";
+} from "./userRoamingState.js?v=20261210a";
+import { sanitizeMonitoringText } from "./parcelMonitoringModel.js?v=20261210a";
 
 export const LS_ADMIN_SESSION_KEY = "ph_atlas_admin_session";
 export const LS_AUTH_CACHE_PREFIX = "phpam:auth_cache:";
@@ -1741,6 +1741,62 @@ export function createParcelSyncCoordinator({
     return false;
   }
 
+  function hasAnyPendingOrInFlight() {
+    if (activeBatchTickets.size > 0) return true;
+    for (const candRec of recordsByParcelId.values()) {
+      if (candRec && (candRec.pendingBatch || candRec.timerId !== null)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function registerActiveTicket({ pid, batch = null, touchedPids, onCancel }) {
+    let settleTicket;
+    const ticket = {
+      seq: _nextCausalSeq++,
+      pid,
+      batch,
+      touchedPids,
+      promise: new Promise((resolve) => {
+        settleTicket = resolve;
+      }),
+      resolve: () => settleTicket(),
+      markCancelled: () => {
+        if (typeof onCancel === "function") onCancel();
+      },
+      finish: () => {
+        if (activeBatchTickets.delete(ticket)) {
+          syncClearHookRegistration();
+          ticket.resolve();
+        }
+      },
+    };
+    activeBatchTickets.add(ticket);
+    syncClearHookRegistration();
+    return ticket;
+  }
+
+  // Intentional non-inverting synchronous fast-path: returns `null` synchronously when no
+  // earlier overlapping ticket blocks `ticket` (avoiding an extra microtask yield before
+  // invoking `sendDecisionRpc`/`asyncFn`), or a `Promise<boolean>` (`false` if cancelled).
+  function waitForBlockingTickets(ticket, isCancelledFn) {
+    if (isCancelledFn()) return Promise.resolve(false);
+    const firstBlocking = getBlockingTicketPromise(ticket.pid, ticket.seq, ticket.touchedPids);
+    if (!firstBlocking) return null;
+    return (async () => {
+      let blocking = firstBlocking;
+      while (blocking) {
+        try {
+          await blocking;
+        } catch (_e) {}
+        if (isCancelledFn()) return false;
+        blocking = getBlockingTicketPromise(ticket.pid, ticket.seq, ticket.touchedPids);
+      }
+      return true;
+    })();
+  }
+
   function getBlockingTicketPromise(pid, maxSeq = Infinity, candidatePids = null) {
     const targetPid = resolveLatestTargetPid(pid) || pid;
     for (const t of activeBatchTickets) {
@@ -2925,28 +2981,14 @@ export function createParcelSyncCoordinator({
       let retryCancelled = false;
       const isBatchCancelled = () =>
         capturedGen !== generation || retryCancelled || batch.sessionEpoch !== _authSessionEpoch;
-      let settleBatchTicket;
-      const batchTicket = {
-        seq: _nextCausalSeq++,
+      const batchTicket = registerActiveTicket({
         pid,
         batch,
         touchedPids: batch.touchedPids,
-        promise: new Promise((resolve) => {
-          settleBatchTicket = resolve;
-        }),
-        resolve: () => settleBatchTicket(),
-        markCancelled: () => {
+        onCancel: () => {
           retryCancelled = true;
         },
-        finish: () => {
-          if (activeBatchTickets.delete(batchTicket)) {
-            syncClearHookRegistration();
-            batchTicket.resolve();
-          }
-        },
-      };
-      activeBatchTickets.add(batchTicket);
-      syncClearHookRegistration();
+      });
       let batchSettled = false;
       const settleCompletedBatch = (committedOk) => {
         if (batchSettled) return;
@@ -2991,22 +3033,9 @@ export function createParcelSyncCoordinator({
       const sendRpc = async () => {
         let res;
         try {
-          if (isBatchCancelled()) {
+          const blockerWait = waitForBlockingTickets(batchTicket, isBatchCancelled);
+          if (blockerWait !== null && !(await blockerWait)) {
             return { ok: false, cancelled: true };
-          }
-          while (true) {
-            const blocking = getBlockingTicketPromise(
-              pid,
-              batchTicket.seq,
-              batchTicket.touchedPids
-            );
-            if (!blocking) break;
-            try {
-              await blocking;
-            } catch (_e) {}
-            if (isBatchCancelled()) {
-              return { ok: false, cancelled: true };
-            }
           }
           const lookupReplacePid = getBatchReplaceParcelId(batch);
           const omitReplacePid = isReplacePidSuperseded(batch, pid, lookupReplacePid);
@@ -3160,38 +3189,19 @@ export function createParcelSyncCoordinator({
         if (cleanAlias) touchedPids.add(cleanAlias);
       }
     }
-    let settleImmediate;
-    const ticket = {
-      seq: _nextCausalSeq++,
+    const ticket = registerActiveTicket({
       pid,
       batch: null,
       touchedPids,
-      promise: new Promise((resolve) => {
-        settleImmediate = resolve;
-      }),
-      resolve: () => settleImmediate(),
-      markCancelled: () => {
+      onCancel: () => {
         cancelled = true;
       },
-      finish: () => {
-        if (activeBatchTickets.delete(ticket)) {
-          syncClearHookRegistration();
-          ticket.resolve();
-        }
-      },
-    };
-    activeBatchTickets.add(ticket);
-    syncClearHookRegistration();
+    });
     try {
-      while (true) {
-        if (isCancelled()) return { ok: false, cancelled: true };
-        const blocking = getBlockingTicketPromise(pid, ticket.seq, ticket.touchedPids);
-        if (!blocking) break;
-        try {
-          await blocking;
-        } catch (_e) {}
+      const blockerWait = waitForBlockingTickets(ticket, isCancelled);
+      if (blockerWait !== null && !(await blockerWait)) {
+        return { ok: false, cancelled: true };
       }
-      if (isCancelled()) return { ok: false, cancelled: true };
       const out = await asyncFn({ commitServerTimestamp, isCancelled });
       return isCancelled() ? { ok: false, cancelled: true } : out;
     } finally {
@@ -3205,10 +3215,99 @@ export function createParcelSyncCoordinator({
     runSerializedImmediate,
     getPromotedTarget,
     hasPendingOrInFlight,
+    hasAnyPendingOrInFlight,
     getServerTimestamp,
     recordHydratedTimestamp,
     captureBaselineExpectedTs,
     promoteParcelKey,
     enqueue,
+  };
+}
+
+/**
+ * Single-owner pull coordinator for authenticated cloud monitoring state.
+ * - Deduplicates concurrent non-fresh pulls onto the active in-flight promise.
+ * - Upgrades `promptOnExpired` if any joining caller requires interactive re-auth.
+ * - Atomically promotes any queued `forceFresh: true` trailing pull inside `startPull`'s
+ *   `finally` block with zero microtask gap so concurrent callers can never spawn two
+ *   overlapping `runPull()` executions or clobber a newer generation after `reset()`.
+ */
+export function createMonitoringPullCoordinator({ runPull } = {}) {
+  let inFlightPromise = null;
+  let inFlightPromptOnExpired = false;
+  let trailingDeferred = null;
+  let generation = 0;
+
+  function startPull(promptOnExpired) {
+    const capturedGen = generation;
+    inFlightPromptOnExpired = Boolean(promptOnExpired);
+    const activePromise = (async () => {
+      try {
+        return await runPull({
+          shouldPromptOnExpired: () => inFlightPromptOnExpired,
+          isStale: () => capturedGen !== generation,
+        });
+      } finally {
+        if (inFlightPromise === activePromise) {
+          if (capturedGen === generation && trailingDeferred) {
+            const nextDef = trailingDeferred;
+            trailingDeferred = null;
+            const nextPromise = startPull(nextDef.promptOnExpired);
+            nextPromise.then(nextDef.resolve, nextDef.reject);
+          } else {
+            inFlightPromise = null;
+            inFlightPromptOnExpired = false;
+          }
+        }
+      }
+    })();
+    inFlightPromise = activePromise;
+    return activePromise;
+  }
+
+  function pull({ promptOnExpired = false, forceFresh = false } = {}) {
+    if (typeof runPull !== "function") return Promise.resolve(false);
+    if (!inFlightPromise) {
+      return startPull(promptOnExpired);
+    }
+    if (promptOnExpired) {
+      inFlightPromptOnExpired = true;
+    }
+    if (!forceFresh) {
+      return inFlightPromise;
+    }
+    if (!trailingDeferred) {
+      let resolve;
+      let reject;
+      const promise = new Promise((res, rej) => {
+        resolve = res;
+        reject = rej;
+      });
+      trailingDeferred = { promise, resolve, reject, promptOnExpired: Boolean(promptOnExpired) };
+    } else if (promptOnExpired) {
+      trailingDeferred.promptOnExpired = true;
+    }
+    return trailingDeferred.promise;
+  }
+
+  function isInFlight() {
+    return Boolean(inFlightPromise || trailingDeferred);
+  }
+
+  function reset() {
+    generation += 1;
+    inFlightPromise = null;
+    inFlightPromptOnExpired = false;
+    if (trailingDeferred) {
+      const pending = trailingDeferred;
+      trailingDeferred = null;
+      pending.resolve(false);
+    }
+  }
+
+  return {
+    pull,
+    isInFlight,
+    reset,
   };
 }

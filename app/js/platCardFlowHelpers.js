@@ -25,8 +25,8 @@ import {
   resolveConfirmedUnifiedOutcome,
   sanitizeMonitoringText,
   toChicagoCalendarDate,
-} from "./parcelMonitoringModel.js?v=20261209a";
-import { isReviewYearCleared } from "./yearBuiltStateHelpers.js?v=20261209a";
+} from "./parcelMonitoringModel.js?v=20261210a";
+import { isReviewYearCleared } from "./yearBuiltStateHelpers.js?v=20261210a";
 
 export const AGENDA_NOTE_DRAFT_KEYS = Object.freeze([
   "buildingSummaryDraft",
@@ -1567,4 +1567,148 @@ export function resolveAgendaFormSnapshot({
     hasPendingRec,
     hasRecommendationChoice: Boolean(decision || significance),
   };
+}
+
+/**
+ * Pure optimistic post-dismissal parcel/decision computation mirroring Code.cjs
+ * `handleDismissScreenerSuggestionAction_` (preserves confirmed Staff review_status
+ * and confirmation fields while clearing `recommended_outcome` and `recommended_significance`).
+ */
+function normalizeStaffDecisionFields(decision = null, parcel = null) {
+  const d = decision && typeof decision === "object" ? decision : {};
+  const p = parcel && typeof parcel === "object" ? parcel : {};
+  const reviewStatus = sanitizeMonitoringText(d.review_status || p.review_status || "");
+  const significanceLevel = sanitizeMonitoringText(d.significance_level || p.significance_level || "");
+  const outcome = sanitizeMonitoringText(d.outcome || p.outcome || "");
+  const advocacyStatus =
+    sanitizeMonitoringText(d.advocacy_status || p.advocacy_status || "").toLowerCase() || "monitoring";
+  const attentionOverride = sanitizeMonitoringText(d.attention_override || p.attention_override || "");
+  const recommendedOutcome = sanitizeMonitoringText(d.recommended_outcome || p.recommended_outcome || "");
+  const recommendedSignificance = sanitizeMonitoringText(
+    d.recommended_significance || p.recommended_significance || ""
+  );
+  return {
+    review_status: reviewStatus,
+    significance_level: significanceLevel,
+    outcome,
+    advocacy_status: advocacyStatus,
+    attention_override: attentionOverride,
+    recommended_outcome: recommendedOutcome,
+    recommended_significance: recommendedSignificance,
+  };
+}
+
+export function buildOptimisticDismissedParcelDecision({
+  parcelId = "",
+  previousParcel = null,
+  previousDecision = null,
+  nowIso = "",
+} = {}) {
+  const pid = sanitizeMonitoringText(parcelId);
+  const baseP = previousParcel && typeof previousParcel === "object" ? previousParcel : { parcel_id: pid };
+  const baseD =
+    previousDecision && typeof previousDecision === "object"
+      ? previousDecision
+      : { decision_id: pid ? `DEC:${pid}` : "", parcel_id: pid };
+  const ts = sanitizeMonitoringText(nowIso) || new Date().toISOString();
+
+  const norm = normalizeStaffDecisionFields(baseD, baseP);
+  const hasStaffConfirmation = Boolean(
+    norm.significance_level ||
+      norm.outcome ||
+      norm.attention_override ||
+      (norm.advocacy_status && norm.advocacy_status !== "monitoring")
+  );
+  const nextReviewStatus = hasStaffConfirmation ? "assessed" : "not_reviewed";
+
+  const expectedStaffFields = {
+    review_status: nextReviewStatus,
+    significance_level: norm.significance_level,
+    outcome: norm.outcome,
+    advocacy_status: norm.advocacy_status,
+    attention_override: norm.attention_override,
+  };
+
+  return {
+    hasStaffConfirmation,
+    nextReviewStatus,
+    expectedPreviousReviewStatus: norm.review_status,
+    expectedDismissedOutcome: norm.recommended_outcome,
+    expectedDismissedSig: norm.recommended_significance,
+    expectedStaffFields,
+    parcel: {
+      ...baseP,
+      parcel_id: pid,
+      review_status: nextReviewStatus,
+      recommended_outcome: "",
+      recommended_significance: "",
+      updated_at: ts,
+    },
+    decision: {
+      ...baseD,
+      parcel_id: pid,
+      review_status: nextReviewStatus,
+      recommended_outcome: "",
+      recommended_significance: "",
+      decided_at: ts,
+    },
+  };
+}
+
+/**
+ * Classifies a `conflict: true` response from `dismiss_screener_suggestion`:
+ * - `"idempotent_dismissed"`: another Staff session concurrently dismissed the suggestion
+ *   WITHOUT changing the underlying Staff confirmation fields.
+ * - `"retry"`: the exact same Screener suggestion is still pending AND the underlying Staff
+ *   confirmation fields and prior `review_status` are unchanged, and only the server timestamp
+ *   shifted (safe for 1-time automatic retry with `serverTs`).
+ * - `"conflict"`: another Staff session confirmed or mutated the parcel decision concurrently
+ *   (must NOT advance local timestamp or treat as dismissed; roll back and pull fresh cloud state).
+ */
+export function classifyDismissConflictResponse({
+  currentParcel = null,
+  currentDecision = null,
+  expectedDismissedOutcome = "",
+  expectedDismissedSig = "",
+  expectedPreviousReviewStatus = "",
+  expectedStaffFields = null,
+  sentExpectedTs = "",
+} = {}) {
+  const srvD = currentDecision && typeof currentDecision === "object" ? currentDecision : null;
+  const srvP = currentParcel && typeof currentParcel === "object" ? currentParcel : null;
+  if (!srvD) return { action: "conflict", serverTs: "" };
+
+  const srvNorm = normalizeStaffDecisionFields(srvD, srvP);
+  const expNorm = normalizeStaffDecisionFields(expectedStaffFields, null);
+  const serverTs = sanitizeMonitoringText(srvD.decided_at || srvP?.updated_at || "");
+
+  const sameCoreStaffFields =
+    srvNorm.significance_level === expNorm.significance_level &&
+    srvNorm.outcome === expNorm.outcome &&
+    srvNorm.advocacy_status === expNorm.advocacy_status &&
+    srvNorm.attention_override === expNorm.attention_override;
+
+  if (!srvNorm.recommended_outcome && !srvNorm.recommended_significance) {
+    if (sameCoreStaffFields && srvNorm.review_status === expNorm.review_status) {
+      return { action: "idempotent_dismissed", serverTs };
+    }
+    return { action: "conflict", serverTs: "" };
+  }
+
+  const cleanPrevReviewStatus = sanitizeMonitoringText(expectedPreviousReviewStatus);
+  const samePriorReviewStatus = cleanPrevReviewStatus
+    ? srvNorm.review_status === cleanPrevReviewStatus
+    : srvNorm.review_status !== "needs_research";
+
+  if (
+    sameCoreStaffFields &&
+    samePriorReviewStatus &&
+    srvNorm.recommended_outcome === sanitizeMonitoringText(expectedDismissedOutcome) &&
+    srvNorm.recommended_significance === sanitizeMonitoringText(expectedDismissedSig) &&
+    serverTs &&
+    serverTs !== sanitizeMonitoringText(sentExpectedTs)
+  ) {
+    return { action: "retry", serverTs };
+  }
+  return { action: "conflict", serverTs: "" };
 }

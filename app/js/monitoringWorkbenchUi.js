@@ -32,8 +32,8 @@ import {
   resolveNextHearingDateCst,
   sanitizeMonitoringText,
   toChicagoCalendarDate,
-} from "./parcelMonitoringModel.js?v=20261209a";
-import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261209a";
+} from "./parcelMonitoringModel.js?v=20261210a";
+import { resolveParcelDesignationState } from "./parcelDesignationPolicy.js?v=20261210a";
 import {
   canReuseWatchlistMetadataForAgenda,
   classifyWatchlistAgendaParcelRelation,
@@ -42,11 +42,11 @@ import {
   resolveAgendaEffectiveHcads,
   resolveWatchlistSpatialAreaInputs,
   selectEffectiveExplicitParcelId,
-} from "./parcelIdentityPolicy.js?v=20261209a";
-import { resolveAssessmentYearBuilt } from "./yearBuiltStateHelpers.js?v=20261209a";
-import { isArchivedWatchlistStatus } from "./watchlistSyncHelpers.js?v=20261209a";
-import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261209a";
-import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261209a";
+} from "./parcelIdentityPolicy.js?v=20261210a";
+import { resolveAssessmentYearBuilt } from "./yearBuiltStateHelpers.js?v=20261210a";
+import { isArchivedWatchlistStatus } from "./watchlistSyncHelpers.js?v=20261210a";
+import { MODERATION_CATEGORIES, classifyModerationQueueItem } from "./communityModerationQueue.js?v=20261210a";
+import { groupConflictValuesByDistinct } from "./sourceConflictResolver.js?v=20261210a";
 import {
   PHASE0_THREAT_CATEGORY_OPTIONS,
   UNIFIED_DECISION_OPTIONS,
@@ -64,7 +64,7 @@ import {
   resolveAgendaFormSnapshot,
   resolveEffectiveThreatCategories,
   resolveScreenerAttributionLabel,
-} from "./platCardFlowHelpers.js?v=20261209a";
+} from "./platCardFlowHelpers.js?v=20261210a";
 
 function renderConflictDiffPillsHtml(field) {
   const grouped =
@@ -911,12 +911,12 @@ function renderAgendaDecisionHeaderHtml(vm) {
               : `<span class="chip">Unscreened</span>`
           }
           <span class="psc-explain">${esc(
-            isConfirmed
+            hasPendingScreenerRec
+              ? "Screener suggestion ready for Staff review"
+              : isConfirmed
               ? assessment.attentionExplanation
               : isWaitingForDocs
               ? "Paused in Waiting for Docs until Plat or Notice PDF posts"
-              : hasPendingScreenerRec
-              ? "Screener suggestion ready for Staff review"
               : "Choose a decision below"
           )}</span>
         </div>
@@ -1280,6 +1280,7 @@ export function renderParcelSignificanceCardHtml({
   materialChanges = [],
   contextMode = "agenda",
   agenda = {},
+  dismissError = "",
 } = {}) {
   if (!assessment || !assessment.parcel) return "";
   const {
@@ -1360,6 +1361,7 @@ export function renderParcelSignificanceCardHtml({
   const isFoldableRecordOrClosed =
     isAgenda &&
     !hasUnconfirmedMaterialChanges &&
+    !hasPendingScreenerRec &&
     isConfirmedRecordOrClosedFoldable({
       parcel: p,
       review,
@@ -1481,6 +1483,7 @@ export function renderParcelSignificanceCardHtml({
             <button type="button" class="btn sm ok" id="approveScreenerSigBtn" data-approve-rec-sig="${esc(p.recommended_significance || "")}" data-approve-rec-outcome="${esc(p.recommended_outcome || "")}"${approveDisabledAttr}${approveTitleAttr}>✓ Approve Suggestion</button>
             <button type="button" class="btn sm" id="dismissScreenerRecBtn" data-parcel-id="${esc(assessment.parcelId)}" title="Clear this Screener suggestion without locking in a tier">✕ Dismiss Suggestion</button>
           </div>
+          ${dismissError ? `<div class="p0-send-error" data-dismiss-error="1" role="alert">${esc(dismissError)}</div>` : ""}
         </div>`
       : "";
 

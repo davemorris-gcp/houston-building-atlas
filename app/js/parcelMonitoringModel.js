@@ -12,7 +12,7 @@
  *   recalculate automatically as filings arrive.
  */
 
-import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261209a";
+import { MONITORING_SCHEMA_CONTRACT } from "./monitoringSchemaContract.js?v=20261210a";
 
 export { MONITORING_SCHEMA_CONTRACT };
 

@@ -37,7 +37,7 @@
             "formula": "=Areas!$B$2:$B",
             "strict": false
           },
-          "note": "Choose readable Area Names from the Areas tab dropdown (or use Atlas Admin -> Assign Areas Picker). Leave blank for all areas."
+          "note": "Choose readable Area Names from the Areas tab dropdown (or use Atlas Admin -> Open Area Checkboxes Sidebar (Optional)). Leave blank for all areas."
         },
         "display_label": {
           "width": 175,

@@ -5,7 +5,9 @@ import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import {
+  buildOptimisticDismissedParcelDecision,
   buildScreenerSuggestionFingerprint,
+  classifyDismissConflictResponse,
   computeStaffScreenerActionState,
   deriveMonitoringUiCapabilities,
   deriveScreenerSendState,
@@ -14,7 +16,10 @@ import {
   resolvePreservedSelectionAcrossViewMode,
   resolveScreenerAttributionLabel,
 } from "../../app/js/platCardFlowHelpers.js";
-import { createParcelSyncCoordinator } from "../../app/js/monitoringAuthClient.js";
+import {
+  createMonitoringPullCoordinator,
+  createParcelSyncCoordinator,
+} from "../../app/js/monitoringAuthClient.js";
 import {
   renderParcelSignificanceCardHtml,
   renderSourceConflictWritebackCardHtml,
@@ -1316,4 +1321,458 @@ test("UT-15: Apps Script applyHumanSheetUxFormatting_ surfaces showSheet errors,
   const numReport = exp.applyHumanSheetUxFormatting_(fakeSsNum, fakeDvEnv);
   assert.deepEqual(numReport.warnings, []);
   assert.deepEqual(coercedWritten, [[true], [false]]);
+});
+
+test("UT-16: Pending Screener suggestion card rendering, optimistic dismiss state, and conflict classification", async (t) => {
+  const confirmedWithPendingRec = resolveEffectiveParcelAssessment({
+    platItem: { app: "2026-1776", hcad: "0731320000507", name: "Sample Lot", atlas: { earliestYearBuilt: 1948 } },
+    review: { tier: "3", tierConfirmed: true },
+    parcelsById: new Map([
+      [
+        "0731320000507",
+        {
+          parcel_id: "0731320000507",
+          review_status: "assessed",
+          advocacy_status: "recording_only",
+          significance_level: "not_significant",
+          recommended_outcome: "closed_not_relevant",
+          recommended_significance: "",
+        },
+      ],
+    ]),
+    decisionsByParcelId: new Map([
+      [
+        "0731320000507",
+        {
+          parcel_id: "0731320000507",
+          review_status: "assessed",
+          advocacy_status: "recording_only",
+          significance_level: "not_significant",
+          recommended_outcome: "closed_not_relevant",
+          recommended_significance: "",
+          decided_by: "Screener Sample",
+        },
+      ],
+    ]),
+  });
+
+  await t.test("unfolds previously confirmed Record card and renders inline dismissError", () => {
+    const pendingHtml = renderParcelSignificanceCardHtml({
+      assessment: confirmedWithPendingRec,
+      role: "staff",
+      contextMode: "agenda",
+      dismissError: "Simulated cloud dismiss retry error",
+      agenda: {
+        platItem: { app: "2026-1776", _occKey: "2026-12-03::2026-1776" },
+        review: { tier: "3", tierConfirmed: true },
+        isFoldedExpanded: true,
+      },
+    });
+    assert.equal(pendingHtml.includes("expandFoldedCardBtn"), false);
+    assert.equal(pendingHtml.includes("collapseFoldedCardBtn"), false);
+    assert.match(pendingHtml, /Screener suggestion ready for Staff review/);
+    assert.match(pendingHtml, /data-dismiss-error="1"[^>]*>Simulated cloud dismiss retry error</);
+    assert.equal(pendingHtml.includes('style="flex-basis:100%'), false);
+  });
+
+  const optConfirmed = buildOptimisticDismissedParcelDecision({
+    parcelId: "0731320000507",
+    previousParcel: confirmedWithPendingRec.parcel,
+    previousDecision: confirmedWithPendingRec.decision,
+    nowIso: "2026-12-10T04:10:00Z",
+  });
+
+  await t.test("optimistic dismiss preserves assessed on confirmed parcels and resets unconfirmed parcels", () => {
+    assert.equal(optConfirmed.hasStaffConfirmation, true);
+    assert.equal(optConfirmed.nextReviewStatus, "assessed");
+    assert.equal(optConfirmed.parcel.review_status, "assessed");
+    assert.equal(optConfirmed.parcel.recommended_outcome, "");
+    assert.equal(optConfirmed.decision.recommended_significance, "");
+
+    const optUnconfirmed = buildOptimisticDismissedParcelDecision({
+      parcelId: "0731320000999",
+      previousParcel: {
+        parcel_id: "0731320000999",
+        review_status: "screener_recommended",
+        recommended_outcome: "act",
+        recommended_significance: "high",
+        advocacy_status: "monitoring",
+      },
+      previousDecision: {
+        parcel_id: "0731320000999",
+        review_status: "screener_recommended",
+        recommended_outcome: "act",
+        recommended_significance: "high",
+        advocacy_status: "monitoring",
+        decided_at: "2026-12-10T04:00:00Z",
+      },
+      nowIso: "2026-12-10T04:10:00Z",
+    });
+    assert.equal(optUnconfirmed.hasStaffConfirmation, false);
+    assert.equal(optUnconfirmed.nextReviewStatus, "not_reviewed");
+  });
+
+  await t.test("conflict classifier distinguishes idempotent dismiss, peer Staff edit, and safe retry", () => {
+    const idempRes = classifyDismissConflictResponse({
+      currentParcel: { ...optConfirmed.parcel, updated_at: "2026-12-10T04:05:00Z" },
+      currentDecision: { ...optConfirmed.decision, decided_at: "2026-12-10T04:05:00Z" },
+      expectedDismissedOutcome: optConfirmed.expectedDismissedOutcome,
+      expectedDismissedSig: optConfirmed.expectedDismissedSig,
+      expectedStaffFields: optConfirmed.expectedStaffFields,
+      sentExpectedTs: "2026-12-10T04:00:00Z",
+    });
+    assert.deepEqual(idempRes, { action: "idempotent_dismissed", serverTs: "2026-12-10T04:05:00Z" });
+
+    // Peer Staff Confirmation that clears recommendation while mutating Staff fields -> conflict
+    const peerConfirmRes = classifyDismissConflictResponse({
+      currentParcel: {
+        parcel_id: "0731320000507",
+        review_status: "assessed",
+        significance_level: "high",
+        advocacy_status: "active_advocacy",
+        recommended_outcome: "",
+        recommended_significance: "",
+        updated_at: "2026-12-10T04:06:00Z",
+      },
+      currentDecision: {
+        parcel_id: "0731320000507",
+        review_status: "assessed",
+        significance_level: "high",
+        advocacy_status: "active_advocacy",
+        recommended_outcome: "",
+        recommended_significance: "",
+        decided_at: "2026-12-10T04:06:00Z",
+      },
+      expectedDismissedOutcome: optConfirmed.expectedDismissedOutcome,
+      expectedDismissedSig: optConfirmed.expectedDismissedSig,
+      expectedStaffFields: optConfirmed.expectedStaffFields,
+      sentExpectedTs: "2026-12-10T04:00:00Z",
+    });
+    assert.deepEqual(peerConfirmRes, { action: "conflict", serverTs: "" });
+
+    // Peer Staff edit that changes significance_level while leaving recommended_outcome intact -> MUST conflict (never retry!)
+    const peerEditKeepingRecRes = classifyDismissConflictResponse({
+      currentParcel: {
+        ...confirmedWithPendingRec.parcel,
+        significance_level: "high",
+        updated_at: "2026-12-10T04:06:30Z",
+      },
+      currentDecision: {
+        ...confirmedWithPendingRec.decision,
+        significance_level: "high",
+        decided_at: "2026-12-10T04:06:30Z",
+      },
+      expectedDismissedOutcome: optConfirmed.expectedDismissedOutcome,
+      expectedDismissedSig: optConfirmed.expectedDismissedSig,
+      expectedStaffFields: optConfirmed.expectedStaffFields,
+      sentExpectedTs: "2026-12-10T04:00:00Z",
+    });
+    assert.deepEqual(peerEditKeepingRecRes, { action: "conflict", serverTs: "" });
+
+    // Peer Staff edit setting review_status='needs_research' while keeping rec intact -> MUST conflict (never retry!)
+    const peerNeedsResearchRes = classifyDismissConflictResponse({
+      currentParcel: {
+        ...confirmedWithPendingRec.parcel,
+        review_status: "needs_research",
+        updated_at: "2026-12-10T04:06:45Z",
+      },
+      currentDecision: {
+        ...confirmedWithPendingRec.decision,
+        review_status: "needs_research",
+        decided_at: "2026-12-10T04:06:45Z",
+      },
+      expectedDismissedOutcome: optConfirmed.expectedDismissedOutcome,
+      expectedDismissedSig: optConfirmed.expectedDismissedSig,
+      expectedPreviousReviewStatus: optConfirmed.expectedPreviousReviewStatus,
+      expectedStaffFields: optConfirmed.expectedStaffFields,
+      sentExpectedTs: "2026-12-10T04:00:00Z",
+    });
+    assert.deepEqual(peerNeedsResearchRes, { action: "conflict", serverTs: "" });
+
+    // Identical pending suggestion + unchanged Staff fields + unchanged prior review_status + shifted timestamp -> safe 1-time retry
+    const retryRes = classifyDismissConflictResponse({
+      currentParcel: { ...confirmedWithPendingRec.parcel, updated_at: "2026-12-10T04:07:00Z" },
+      currentDecision: { ...confirmedWithPendingRec.decision, decided_at: "2026-12-10T04:07:00Z" },
+      expectedDismissedOutcome: optConfirmed.expectedDismissedOutcome,
+      expectedDismissedSig: optConfirmed.expectedDismissedSig,
+      expectedPreviousReviewStatus: optConfirmed.expectedPreviousReviewStatus,
+      expectedStaffFields: optConfirmed.expectedStaffFields,
+      sentExpectedTs: "2026-12-10T04:00:00Z",
+    });
+    assert.deepEqual(retryRes, { action: "retry", serverTs: "2026-12-10T04:07:00Z" });
+  });
+});
+
+test("UT-17: createParcelSyncCoordinator.hasAnyPendingOrInFlight tracks immediate, pending debounced, cancelled, and in-flight debounced RPCs", async () => {
+  let scheduledCallback = null;
+  let releaseDebouncedRpc = null;
+  const coord = createParcelSyncCoordinator({
+    debounceMs: 60000,
+    scheduleTimer: (fn) => {
+      scheduledCallback = fn;
+      return 101;
+    },
+    cancelTimer: () => {
+      scheduledCallback = null;
+    },
+    sendDecisionRpc: ({ parcelId }) =>
+      new Promise((resolve) => {
+        releaseDebouncedRpc = () =>
+          resolve({
+            ok: true,
+            parcel: { parcel_id: parcelId },
+            decision: { parcel_id: parcelId, decided_at: "2026-12-10T04:00:00Z" },
+          });
+      }),
+  });
+  assert.equal(coord.hasAnyPendingOrInFlight(), false);
+
+  // Immediate serialized RPC tracking (verifies synchronous fast-path invocation)
+  let releaseImmediate = null;
+  const immPromise = coord.runSerializedImmediate(
+    "0990000000001",
+    () =>
+      new Promise((resolve) => {
+        releaseImmediate = () => resolve({ ok: true });
+      })
+  );
+  assert.equal(coord.hasAnyPendingOrInFlight(), true);
+  releaseImmediate();
+  await immPromise;
+  assert.equal(coord.hasAnyPendingOrInFlight(), false);
+
+  // Pending debounced write + explicit cancel cleanup
+  coord.enqueue("0990000000001", { screening_notes: "draft note" }, "");
+  assert.equal(coord.hasAnyPendingOrInFlight(), true);
+  coord.cancelPendingDebounce("0990000000001");
+  assert.equal(coord.hasAnyPendingOrInFlight(), false);
+  assert.equal(releaseDebouncedRpc, null);
+
+  // Real in-flight debounced RPC stays tracked until network call resolves
+  coord.enqueue("0990000000001", { screening_notes: "flushed note" }, "");
+  assert.equal(coord.hasAnyPendingOrInFlight(), true);
+  assert.equal(typeof scheduledCallback, "function");
+  const flushPromise = scheduledCallback();
+  assert.equal(coord.hasAnyPendingOrInFlight(), true);
+  assert.equal(typeof releaseDebouncedRpc, "function");
+  releaseDebouncedRpc();
+  await flushPromise;
+  assert.equal(coord.hasAnyPendingOrInFlight(), false);
+});
+
+test("UT-18: Apps Script applyHumanSheetUxFormatting_ repairs range dropdowns per row while preserving intact multi-select chips", async (t) => {
+  const exp = loadPhase1AppsScriptExports();
+  const makeRangeRule = (sheetName = "Areas", a1 = "B2:B", sheetMaxRows = 1000) => ({
+    getCriteriaType: () => "VALUE_IN_RANGE",
+    getCriteriaValues: () => [
+      {
+        getSheet: () => ({ getName: () => sheetName, getMaxRows: () => sheetMaxRows }),
+        getA1Notation: () => a1,
+      },
+    ],
+  });
+  const makeFixture = (rowValidations, { singleCellFallback = false, totalRows = null } = {}) => {
+    const setValidationCalls = [];
+    const copyToCalls = [];
+    const dataRows = totalRows ?? rowValidations.length;
+    const sheet = {
+      isSheetHidden: () => false,
+      showSheet: () => {},
+      setTabColor: () => {},
+      setFrozenRows: () => {},
+      getDataRange: () => ({
+        getValues: () => [
+          ["email", "role", "assigned_areas", "active"],
+          ["screener@example.org", "screener", "Fifth Ward, Third Ward", true],
+        ],
+      }),
+      getMaxRows: () => dataRows + 1,
+      getRange: (r1, c1, numRows = 1, numCols = 1) => {
+        const rangeObj = {
+          _r1: r1,
+          _c1: c1,
+          _numRows: numRows,
+          _numCols: numCols,
+          setBackground: () => {},
+          setFontColor: () => {},
+          setFontWeight: () => {},
+          setNote: () => {},
+          copyTo: (destRange, copyPasteType, transposed) => {
+            copyToCalls.push({
+              fromRow: r1,
+              fromCol: c1,
+              destRow: destRange._r1,
+              destCol: destRange._c1,
+              destNumRows: destRange._numRows,
+              copyPasteType,
+              transposed,
+            });
+          },
+          setDataValidation: (rule) => {
+            setValidationCalls.push({ r1, c1, numRows, rule });
+          },
+        };
+        if (singleCellFallback) {
+          rangeObj.getDataValidation = () => (c1 === 3 ? rowValidations[0] || null : null);
+        } else {
+          rangeObj.getDataValidations = () =>
+            c1 === 3
+              ? rowValidations.slice(r1 - 2, r1 - 2 + numRows).map((dv) => [dv])
+              : Array.from({ length: numRows }, () => [null]);
+        }
+        return rangeObj;
+      },
+    };
+    return { sheet, setValidationCalls, copyToCalls };
+  };
+  const areasRefSheet = { getRange: () => ({ a1: "Areas!$B$2:$B" }) };
+  const dvEnv = {
+    spreadsheetApp: {
+      CopyPasteType: { PASTE_DATA_VALIDATION: "PASTE_DATA_VALIDATION" },
+      newDataValidation: () => ({
+        requireCheckbox: () => ({ setAllowInvalid: () => ({ build: () => ({ type: "CHECKBOX" }) }) }),
+        requireValueInList: () => ({ setAllowInvalid: () => ({ build: () => ({ type: "LIST" }) }) }),
+        requireValueInRange: () => ({ setAllowInvalid: () => ({ build: () => ({ type: "RANGE" }) }) }),
+      }),
+    },
+  };
+
+  const cases = [
+    {
+      name: "all rows intact preserves chips without copyTo or setDataValidation",
+      rows: [makeRangeRule(), makeRangeRule(), makeRangeRule()],
+      expectedRangeSetVal: false,
+      expectedCopyTo: [],
+    },
+    {
+      name: "rows added past existing validation copy PASTE_DATA_VALIDATION onto trailing span only",
+      rows: [makeRangeRule(), makeRangeRule(), makeRangeRule(), makeRangeRule(), null, null, null],
+      expectedRangeSetVal: false,
+      expectedCopyTo: [
+        { fromRow: 2, fromCol: 3, destRow: 6, destCol: 3, destNumRows: 3, copyPasteType: "PASTE_DATA_VALIDATION", transposed: false },
+      ],
+    },
+    {
+      name: "cleared Row 2 and Row 6 repair from intact Row 3 without touching Rows 3..5",
+      rows: [null, makeRangeRule(), makeRangeRule(), makeRangeRule(), null],
+      expectedRangeSetVal: false,
+      expectedCopyTo: [
+        { fromRow: 3, fromCol: 3, destRow: 2, destCol: 3, destNumRows: 1, copyPasteType: "PASTE_DATA_VALIDATION", transposed: false },
+        { fromRow: 3, fromCol: 3, destRow: 6, destCol: 3, destNumRows: 1, copyPasteType: "PASTE_DATA_VALIDATION", transposed: false },
+      ],
+    },
+    {
+      name: "brand-new tab with empty column builds standard requireValueInRange rule",
+      rows: [null, null, null],
+      expectedRangeSetVal: true,
+      expectedCopyTo: [],
+    },
+    {
+      name: "live Apps Script bounded B2:B1000 notation matching sheet.getMaxRows() preserves native chips",
+      rows: [makeRangeRule("Areas", "B2:B1000", 1000), makeRangeRule("Areas", "B2:B1000", 1000)],
+      expectedRangeSetVal: false,
+      expectedCopyTo: [],
+    },
+    {
+      name: "truncated B2:B5 notation below sheet.getMaxRows() is repaired rather than preserved",
+      rows: [makeRangeRule("Areas", "B2:B5", 1000), makeRangeRule("Areas", "B2:B5", 1000)],
+      expectedRangeSetVal: true,
+      expectedCopyTo: [],
+    },
+    {
+      name: "mis-targeted legacy VALUE_IN_RANGE formula is replaced rather than preserved",
+      rows: [makeRangeRule("LegacyTab", "A2:A"), makeRangeRule("LegacyTab", "A2:A")],
+      expectedRangeSetVal: true,
+      expectedCopyTo: [],
+    },
+    {
+      name: "single-cell getDataValidation fallback repairs trailing rows beyond Row 2",
+      rows: [makeRangeRule()],
+      opts: { singleCellFallback: true, totalRows: 4 },
+      expectedRangeSetVal: false,
+      expectedCopyTo: [
+        { fromRow: 2, fromCol: 3, destRow: 3, destCol: 3, destNumRows: 3, copyPasteType: "PASTE_DATA_VALIDATION", transposed: false },
+      ],
+    },
+  ];
+
+  for (const tc of cases) {
+    await t.test(tc.name, () => {
+      const fx = makeFixture(tc.rows, tc.opts);
+      const rep = exp.applyHumanSheetUxFormatting_(
+        { getSheetByName: (n) => (n === "_Monitoring_Roles" ? fx.sheet : n === "Areas" ? areasRefSheet : null) },
+        dvEnv
+      );
+      assert.deepEqual(rep.warnings, []);
+      assert.equal(fx.setValidationCalls.some((c) => c.c1 === 3 && c.rule.type === "RANGE"), tc.expectedRangeSetVal);
+      assert.deepEqual(fx.copyToCalls, tc.expectedCopyTo);
+      assert.equal(fx.setValidationCalls.some((c) => c.c1 === 2 && c.rule.type === "LIST"), true);
+    });
+  }
+});
+
+test("UT-19: createMonitoringPullCoordinator deduplicates pulls, upgrades promptOnExpired, coalesces forceFresh, and cancels on reset", async () => {
+  const calls = [];
+  const coord = createMonitoringPullCoordinator({
+    runPull: ({ shouldPromptOnExpired, isStale }) =>
+      new Promise((resolve) => {
+        calls.push({ shouldPromptOnExpired, isStale, resolve });
+      }),
+  });
+  assert.equal(coord.isInFlight(), false);
+
+  // Concurrent non-fresh pull deduplicates onto active promise and upgrades promptOnExpired
+  const p1 = coord.pull({ promptOnExpired: false });
+  const p2 = coord.pull({ promptOnExpired: true });
+  assert.equal(p1, p2);
+  assert.equal(calls.length, 1);
+  assert.equal(coord.isInFlight(), true);
+  assert.equal(calls[0].shouldPromptOnExpired(), true);
+
+  // Multiple forceFresh callers during in-flight pull coalesce into ONE trailing pull
+  const f1 = coord.pull({ forceFresh: true, promptOnExpired: false });
+  const f2 = coord.pull({ forceFresh: true, promptOnExpired: true });
+  assert.equal(f1, f2);
+  assert.equal(calls.length, 1);
+
+  // Calling coord.pull() immediately inside p1.then(...) must deduplicate onto the single
+  // atomically-promoted trailing pull (zero microtask gap, calls.length stays 2).
+  let joinedInThen = null;
+  const p1Then = p1.then((val) => {
+    joinedInThen = coord.pull({ promptOnExpired: false });
+    return val;
+  });
+  calls[0].resolve("pull-1");
+  assert.equal(await p1Then, "pull-1");
+  assert.equal(calls.length, 2);
+  assert.equal(calls[1].shouldPromptOnExpired(), true);
+  calls[1].resolve("pull-2");
+  assert.equal(await f1, "pull-2");
+  assert.equal(await joinedInThen, "pull-2");
+  assert.equal(coord.isInFlight(), false);
+
+  // Reset invalidates pre-reset pulls AND resolving the pre-reset pull AFTER a new post-reset
+  // pull + forceFresh is queued MUST NOT clobber the new generation's trailing pull state.
+  const p3 = coord.pull({ promptOnExpired: false });
+  const f3 = coord.pull({ forceFresh: true });
+  assert.equal(calls.length, 3);
+  coord.reset();
+  assert.equal(coord.isInFlight(), false);
+  assert.equal(calls[2].isStale(), true);
+  assert.equal(await f3, false);
+
+  const p4 = coord.pull({ promptOnExpired: false });
+  const f4 = coord.pull({ forceFresh: true, promptOnExpired: true });
+  assert.equal(calls.length, 4);
+  // Settle pre-reset pull p3 AFTER post-reset p4 + f4 have been queued
+  calls[2].resolve(false);
+  assert.equal(await p3, false);
+  // Settle p4 -> must promote f4 cleanly with promptOnExpired=true
+  calls[3].resolve("pull-4");
+  assert.equal(await p4, "pull-4");
+  assert.equal(calls.length, 5);
+  assert.equal(calls[4].shouldPromptOnExpired(), true);
+  calls[4].resolve("pull-5");
+  assert.equal(await f4, "pull-5");
+  assert.equal(coord.isInFlight(), false);
 });

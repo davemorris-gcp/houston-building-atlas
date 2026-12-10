@@ -2899,7 +2899,7 @@ var ADMIN_HUB_HUMAN_SHEET_SPECS_ = [
       assigned_areas: {
         width: 300,
         validation: { type: 'range', formula: '=Areas!$B$2:$B', strict: false },
-        note: 'Choose readable Area Names from the Areas tab dropdown (or use Atlas Admin -> Assign Areas Picker). Leave blank for all areas.'
+        note: 'Choose readable Area Names from the Areas tab dropdown (or use Atlas Admin -> Open Area Checkboxes Sidebar (Optional)). Leave blank for all areas.'
       },
       display_label: {
         width: 175,
@@ -3121,6 +3121,140 @@ function coerceCheckboxColumnBooleans_(sheetCtx, colPos, colName) {
   }
 }
 
+var FIRST_DATA_ROW_ = 2;
+
+function normalizeRangeFormulaTarget_(formulaRef) {
+  var clean = String(formulaRef || '').trim().replace(/^=/, '');
+  var bangIdx = clean.indexOf('!');
+  if (bangIdx <= 0) return null;
+  var sheetName = clean.slice(0, bangIdx).replace(/^'+|'+$/g, '').trim().toLowerCase();
+  var a1Part = clean.slice(bangIdx + 1).replace(/\$/g, '').trim().toUpperCase();
+  if (!sheetName || !a1Part) return null;
+  var openColMatch = /^([A-Z]+)(\d+):([A-Z]+)$/.exec(a1Part);
+  return {
+    sheetName: sheetName,
+    a1: a1Part,
+    openCol: openColMatch
+      ? { startCol: openColMatch[1], startRow: Number(openColMatch[2]), endCol: openColMatch[3] }
+      : null
+  };
+}
+
+function isMatchingA1RangeNotation_(actualA1, expectedTarget, rangeSheet) {
+  if (actualA1 === expectedTarget.a1) return true;
+  if (!expectedTarget.openCol) return false;
+  // In live Google Apps Script, Range.getA1Notation() on an open-ended column validation
+  // such as Areas!$B$2:$B returns bounded row notation (e.g. B2:B1000 matching sheet.getMaxRows()).
+  var bounded = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(actualA1);
+  if (!bounded) return false;
+  var oc = expectedTarget.openCol;
+  if (bounded[1] !== oc.startCol || Number(bounded[2]) !== oc.startRow || bounded[3] !== oc.endCol) {
+    return false;
+  }
+  var endRow = Number(bounded[4]);
+  var minEndRow = (rangeSheet && typeof rangeSheet.getMaxRows === 'function')
+    ? Number(rangeSheet.getMaxRows() || 0)
+    : oc.startRow;
+  return endRow >= Math.max(oc.startRow, minEndRow);
+}
+
+function isMatchingValueInRangeDv_(cellDv, expectedTarget) {
+  if (!cellDv || typeof cellDv.getCriteriaType !== 'function') return false;
+  if (String(cellDv.getCriteriaType() || '') !== 'VALUE_IN_RANGE') return false;
+  // Minimal unit mocks without getCriteriaValues() still preserve VALUE_IN_RANGE semantics;
+  // live Google Apps Script always exposes getCriteriaValues() -> [Range].
+  if (!expectedTarget || typeof cellDv.getCriteriaValues !== 'function') return true;
+  try {
+    var critVals = cellDv.getCriteriaValues();
+    var critRange = Array.isArray(critVals) && critVals.length > 0 ? critVals[0] : null;
+    if (!critRange) return false;
+    var rSheet = typeof critRange.getSheet === 'function' ? critRange.getSheet() : null;
+    var rSheetName = rSheet && typeof rSheet.getName === 'function'
+      ? String(rSheet.getName() || '').trim().toLowerCase()
+      : '';
+    var rA1 = typeof critRange.getA1Notation === 'function'
+      ? String(critRange.getA1Notation() || '').replace(/\$/g, '').trim().toUpperCase()
+      : '';
+    if (!rSheetName && !rA1) return true;
+    return rSheetName === expectedTarget.sheetName && isMatchingA1RangeNotation_(rA1, expectedTarget, rSheet);
+  } catch (_e) {
+    return false;
+  }
+}
+
+function groupContiguousOffsets_(offsets) {
+  var spans = [];
+  if (!Array.isArray(offsets) || offsets.length === 0) return spans;
+  var start = offsets[0];
+  var end = offsets[0];
+  for (var i = 1; i < offsets.length; i++) {
+    if (offsets[i] === end + 1) {
+      end = offsets[i];
+    } else {
+      spans.push({ start: start, end: end });
+      start = offsets[i];
+      end = offsets[i];
+    }
+  }
+  spans.push({ start: start, end: end });
+  return spans;
+}
+
+function repairRangeValidationPreservingMultiSelect_(sheetCtx, colPos, targetRange, valSpec) {
+  var sh = sheetCtx.sh;
+  var expectedTarget = normalizeRangeFormulaTarget_(valSpec.formula);
+  var rawMatrix = null;
+  if (typeof targetRange.getDataValidations === 'function') {
+    rawMatrix = targetRange.getDataValidations();
+  } else if (typeof targetRange.getDataValidation === 'function') {
+    var singleDv = targetRange.getDataValidation();
+    rawMatrix = singleDv ? [[singleDv]] : [];
+  }
+  var totalRows = sheetCtx.dataRowCount;
+  var templateOffset = -1;
+  var templateDv = null;
+  var missingOffsets = [];
+  if (Array.isArray(rawMatrix) && rawMatrix.length > 0) {
+    for (var rIdx = 0; rIdx < totalRows; rIdx++) {
+      var rowEntry = rIdx < rawMatrix.length ? rawMatrix[rIdx] : null;
+      var cellDv = Array.isArray(rowEntry) ? rowEntry[0] : rowEntry;
+      if (isMatchingValueInRangeDv_(cellDv, expectedTarget)) {
+        if (templateOffset === -1) {
+          templateOffset = rIdx;
+          templateDv = cellDv;
+        }
+      } else {
+        missingOffsets.push(rIdx);
+      }
+    }
+  }
+  if (templateOffset === -1) {
+    return false;
+  }
+  if (missingOffsets.length === 0) {
+    return true;
+  }
+  var copyPasteType = sheetCtx.spApp && sheetCtx.spApp.CopyPasteType ? sheetCtx.spApp.CopyPasteType : null;
+  var templateCell = sh.getRange(FIRST_DATA_ROW_ + templateOffset, colPos, 1, 1);
+  var spans = groupContiguousOffsets_(missingOffsets);
+  for (var sIdx = 0; sIdx < spans.length; sIdx++) {
+    var sp = spans[sIdx];
+    var missRange = sh.getRange(FIRST_DATA_ROW_ + sp.start, colPos, sp.end - sp.start + 1, 1);
+    if (
+      copyPasteType &&
+      copyPasteType.PASTE_DATA_VALIDATION &&
+      templateCell &&
+      typeof templateCell.copyTo === 'function'
+    ) {
+      templateCell.copyTo(missRange, copyPasteType.PASTE_DATA_VALIDATION, false);
+    } else if (templateDv && typeof missRange.setDataValidation === 'function') {
+      missRange.setDataValidation(templateDv);
+    }
+  }
+  sheetCtx.report.validationsApplied++;
+  return true;
+}
+
 function applyColumnUxSpec_(sheetCtx, colPos, colName, cSpec) {
   var sh = sheetCtx.sh;
   if (cSpec.width && typeof sh.setColumnWidth === 'function') {
@@ -3143,7 +3277,7 @@ function applyColumnUxSpec_(sheetCtx, colPos, colName, cSpec) {
     coerceCheckboxColumnBooleans_(sheetCtx, colPos, colName);
   }
   trySheetOp_(sheetCtx.report, sheetCtx.sheetName + '.' + colName, function() {
-    var targetRange = sh.getRange(2, colPos, sheetCtx.dataRowCount, 1);
+    var targetRange = sh.getRange(FIRST_DATA_ROW_, colPos, sheetCtx.dataRowCount, 1);
     var dvBuilder = sheetCtx.newDvFn();
     var ruleBuilt = null;
     if (valSpec.type === 'checkbox' && typeof dvBuilder.requireCheckbox === 'function') {
@@ -3154,6 +3288,11 @@ function applyColumnUxSpec_(sheetCtx, colPos, colName, cSpec) {
         .setAllowInvalid(!valSpec.strict)
         .build();
     } else if (valSpec.type === 'range' && typeof dvBuilder.requireValueInRange === 'function') {
+      // Preserve intact UI-enabled multi-select chip dropdowns matching valSpec.formula while
+      // still repairing missing rows (past Row 200 or cleared mid-column) or mis-targeted rules.
+      if (repairRangeValidationPreservingMultiSelect_(sheetCtx, colPos, targetRange, valSpec)) {
+        return;
+      }
       var rangeRef = resolveA1SheetRange_(sheetCtx.ss, valSpec.formula);
       if (rangeRef) {
         ruleBuilt = dvBuilder
@@ -3283,6 +3422,7 @@ function applyHumanSheetUxFormatting_(ss, env) {
     var sheetCtx = {
       ss: ss,
       sh: sh,
+      spApp: spApp,
       vals: vals,
       sheetName: spec.sheetName,
       dataRowCount: dataRowCount,
@@ -3397,7 +3537,7 @@ function buildAssignedAreasSidebarHtml_(opts) {
     '#msg{margin-top:8px;font-size:12px;color:#1b6e3d}' +
     '</style></head><body>' +
     '<h3>Assign Areas (Row ' + rowNum + ')</h3>' +
-    '<div class=' + Q + 'sub' + Q + '>' + (userEmail ? 'User: ' + escapeHtmlServer_(userEmail) + ' · ' : '') + 'Leave all unchecked for unrestricted (all areas) access.</div>' +
+    '<div class=' + Q + 'sub' + Q + '>' + (userEmail ? 'User: ' + escapeHtmlServer_(userEmail) + ' · ' : '') + 'Optional alternative to picking chips right in the cell dropdown. Leave all unchecked for all areas.</div>' +
     '<input id=' + Q + 'q' + Q + ' type=' + Q + 'search' + Q + ' placeholder=' + Q + 'Filter areas...' + Q + '>' +
     '<div class=' + Q + 'list' + Q + ' id=' + Q + 'areaList' + Q + '>' + itemsHtml + '</div>' +
     '<div class=' + Q + 'btns' + Q + '>' +
@@ -3424,8 +3564,8 @@ function onOpen() {
   try {
     SpreadsheetApp.getUi()
       .createMenu('Atlas Admin')
-      .addItem('Assign Areas Picker (Selected Row)', 'openAssignedAreasSidebar')
-      .addItem('Format Human-Editable Tabs & Dropdowns', 'runFormatHumanSheetsFromMenu')
+      .addItem('Open Area Checkboxes Sidebar (Optional)', 'openAssignedAreasSidebar')
+      .addItem('Repair Human Tabs & Dropdowns', 'runFormatHumanSheetsFromMenu')
       .addToUi();
   } catch (_e) {}
 }
@@ -3488,7 +3628,7 @@ function openAssignedAreasSidebar() {
       areas: sortedAreas,
       selectedAreaIds: resolved.areaIds
     })
-  ).setTitle('Assign Areas Picker');
+  ).setTitle('Area Checkboxes Sidebar');
   ui.showSidebar(html);
 }
 
