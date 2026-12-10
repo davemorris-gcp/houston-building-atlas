@@ -215,7 +215,7 @@ def test_it1_anonymous_readonly_zero_localstorage_and_signout_lockdown(
     # Direct ?mode=moderation entry when anonymous renders read-only Staff sign-in prompt
     page.goto(f"{atlas_base_url}/plat-monitor.html?mode=moderation", wait_until="domcontentloaded")
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
-    assert "Preservation Staff Access Required" in page.locator("#detail").inner_text()
+    expect(page.locator("#detail")).to_contain_text("Preservation Staff Access Required", timeout=15000)
     assert [w for w in page.evaluate("() => window.__anonStorageWrites") if w.get("op") == "set"] == []
 
     # Sign in as Staff -> controls unlock -> sign out -> immediate lockdown without reload!
