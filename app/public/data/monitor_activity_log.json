@@ -1,20 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T02:10:51Z",
-  "lastSweepAt": "2026-12-10T02:03:27Z",
+  "generatedAt": "2026-12-11T05:10:18Z",
+  "lastSweepAt": "2026-12-11T05:05:48Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-11",
+  "retentionFloorDate": "2026-09-12",
   "lastSweepHealth": {
-    "timestamp": "2026-12-10T02:03:27Z",
+    "timestamp": "2026-12-11T05:05:48Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 7,
-    "failedAgencies": [
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -59,28 +57,46 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },
   "summary": {
-    "totalEvents": 1110,
-    "criticalCount": 509,
-    "warningCount": 242,
-    "infoCount": 359,
+    "totalEvents": 1143,
+    "criticalCount": 516,
+    "warningCount": 261,
+    "infoCount": 366,
     "byStream": {
       "watchlist": 0,
-      "agenda": 526,
+      "agenda": 553,
       "staff": 0,
-      "permits": 584
+      "permits": 590
     },
     "operationalNoticeCount": 27,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-10",
+      "lastRunAt": "2026-12-11T05:10:18Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 25,
+      "adverseEventCount": 6,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 19,
+        "staff": 0,
+        "permits": 6
+      }
+    },
     {
       "date": "2026-12-09",
       "lastRunAt": "2026-12-10T02:10:51Z",
@@ -598,11 +614,11 @@
         "chk-10"
       ],
       "allOk": false,
-      "eventCount": 1,
+      "eventCount": 4,
       "adverseEventCount": 1,
       "byStream": {
         "watchlist": 0,
-        "agenda": 0,
+        "agenda": 3,
         "staff": 0,
         "permits": 1
       }
@@ -878,11 +894,11 @@
         "chk-15"
       ],
       "allOk": false,
-      "eventCount": 39,
-      "adverseEventCount": 19,
+      "eventCount": 44,
+      "adverseEventCount": 20,
       "byStream": {
         "watchlist": 0,
-        "agenda": 20,
+        "agenda": 25,
         "staff": 0,
         "permits": 19
       }
@@ -1778,28 +1794,1018 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-11",
-      "lastRunAt": "2026-09-11T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:1107090000001:2026006924",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-09",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026006924): 1400 HERMANN DR",
+      "summary": "1400 HERMANN DR (Built 1957): DSHS Notification #2026006924 filed 2026-12-09 (scheduled 2026-12-10 to 2026-12-11) by SITEK OMNI SERVICES LLC.",
+      "address": "1400 HERMANN DR",
+      "hcad": "1107090000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1107090000001",
+      "lat": 29.72224,
+      "lng": -95.38695,
+      "yearBuilt": 1957,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026006924",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2467150"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238156"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "1400 HERMANN DR",
+        "address": "1400 HERMANN DR",
+        "hcad_num": "1107090000001",
+        "related_hcads": [
+          "1107090000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1107090000001",
+        "year_built": 1957,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72224,
+        "lng": -95.38695,
+        "record": {
+          "notification_number": "2026006924",
+          "start_date": "2026-12-10",
+          "end_date": "2026-12-11",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2467150",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238156",
+          "filing_date": "2026-12-09",
+          "work_type": "Abatement",
+          "abatement_contractor": "SITEK OMNI SERVICES LLC",
+          "facility_owner": "1400 Hermann Council of Co-Owners"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0902580000010:26108618",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-09",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Garage / Accessory Demolition Permit (#26108618): 5410 CHEENA DR",
+      "summary": "5410 CHEENA DR (Built 1959): DEMO RES/NO SEWER DISC (GARAGE ONLY) issued 2026-12-09 to LYTAL WILLIAM.",
+      "address": "5410 CHEENA DR",
+      "hcad": "0902580000010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0902580000010",
+      "lat": 29.66914,
+      "lng": -95.47752,
+      "yearBuilt": 1959,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5410 CHEENA DR",
+        "address": "5410 CHEENA DR",
+        "hcad_num": "0902580000010",
+        "related_hcads": [
+          "0902580000010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0902580000010",
+        "year_built": 1959,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.66914,
+        "lng": -95.47752,
+        "record": {
+          "project_no": "26108618",
+          "date": "2026-12-09",
+          "permit_type": "SD",
+          "permit_type_label": "Garage / Accessory Demolition Permit",
+          "use_desc": "DEMO RES/NO SEWER DISC (GARAGE ONLY)",
+          "owner_occupant": "HALD BETTY",
+          "buyer": "LYTAL WILLIAM",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0670750040097:26107788",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26107788): 4012 REID ST",
+      "summary": "4012 REID ST (Built 1966): DEMO RES/ SEWER DISC issued 2026-12-11.",
+      "address": "4012 REID ST",
+      "hcad": "0670750040097",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0670750040097",
+      "lat": 29.81496,
+      "lng": -95.33114,
+      "yearBuilt": 1966,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4012 REID ST",
+        "address": "4012 REID ST",
+        "hcad_num": "0670750040097",
+        "related_hcads": [
+          "0670750040097"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0670750040097",
+        "year_built": 1966,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81496,
+        "lng": -95.33114,
+        "record": {
+          "project_no": "26107788",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*ROYAL BODKIN, LLC",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0660640250009:26108399",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-09",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108399): 612 GALE ST",
+      "summary": "612 GALE ST (Built 1951): DEMO RES/ SEWER DISC issued 2026-12-09 to GONZALEZ VENANCIO.",
+      "address": "612 GALE ST",
+      "hcad": "0660640250009",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0660640250009",
+      "lat": 29.80544,
+      "lng": -95.36278,
+      "yearBuilt": 1951,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "612 GALE ST",
+        "address": "612 GALE ST",
+        "hcad_num": "0660640250009",
+        "related_hcads": [
+          "0660640250009"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0660640250009",
+        "year_built": 1951,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80544,
+        "lng": -95.36278,
+        "record": {
+          "project_no": "26108399",
+          "date": "2026-12-09",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "STRACK PAUL L SR",
+          "buyer": "GONZALEZ VENANCIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0611340500025:26099600",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26099600): 3359 CHARLESTON ST",
+      "summary": "3359 CHARLESTON ST (Built 1956): RES DEMO/SEWER DISC issued 2026-12-11.",
+      "address": "3359 CHARLESTON ST",
+      "hcad": "0611340500025",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0611340500025",
+      "lat": 29.70747,
+      "lng": -95.36751,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3359 CHARLESTON ST",
+        "address": "3359 CHARLESTON ST",
+        "hcad_num": "0611340500025",
+        "related_hcads": [
+          "0611340500025"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0611340500025",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.70747,
+        "lng": -95.36751,
+        "record": {
+          "project_no": "26099600",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "STEWART            DIANE",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0391140000402:26108717",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-09",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108717): 1512 LAWRENCE ST",
+      "summary": "1512 LAWRENCE ST (Built 1930): RES DEMO/SEWER DISC issued 2026-12-09 to JONES BRADLEY.",
+      "address": "1512 LAWRENCE ST",
+      "hcad": "0391140000402",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0391140000402",
+      "lat": 29.79842,
+      "lng": -95.40745,
+      "yearBuilt": 1930,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1512 LAWRENCE ST",
+        "address": "1512 LAWRENCE ST",
+        "hcad_num": "0391140000402",
+        "related_hcads": [
+          "0391140000402"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0391140000402",
+        "year_built": 1930,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79842,
+        "lng": -95.40745,
+        "record": {
+          "project_no": "26108717",
+          "date": "2026-12-09",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*BROWNSTONE LIVING, LLC",
+          "buyer": "JONES BRADLEY",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1979:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Legacy Villas (2026-1979)",
+      "summary": "Official Public Hearing Notice PDF posted for Legacy Villas (Hearing 2027-01-07).",
+      "address": "2501 E CROSSTIMBERS ST",
+      "hcad": "0570120050011",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1979",
+      "occKey": "2027-01-07::2026-1979",
+      "buildingId": "",
+      "lat": 29.82925,
+      "lng": -95.34634,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93694/OriginalFiles/LEGACY_VILLAS_PLAT_29.10.26-Model.pdf?sv=2021-08-06&se=2051-11-02T16%3A14%3A58Z&sr=b&sp=r&sig=x3LSz0PRgWmzTN1RBSSaPRpaptguHBhRX%2FjIYkYpevE%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1979-Special-Request-Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1979:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Notable Plat Filing (2027-01-07): Legacy Villas (2026-1979)",
+      "summary": "Class 2 Plat (C2) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1950 | Hearing 2027-01-07 | The applicant is requesting a variance Specific Variance is being sought and extent of variance: to allow 3 lots with an area less than an acre to have direct vehicular access to E..",
+      "address": "2501 E CROSSTIMBERS ST",
+      "hcad": "0570120050011",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1979",
+      "occKey": "2027-01-07::2026-1979",
+      "buildingId": "",
+      "lat": 29.82925,
+      "lng": -95.34634,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93694/OriginalFiles/LEGACY_VILLAS_PLAT_29.10.26-Model.pdf?sv=2021-08-06&se=2051-11-02T16%3A14%3A58Z&sr=b&sp=r&sig=x3LSz0PRgWmzTN1RBSSaPRpaptguHBhRX%2FjIYkYpevE%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1979-Special-Request-Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1893:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice Posted (2027-01-07): Anita Trails",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 2025 | Hearing 2027-01-07.",
+      "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+      "hcad": "1487260010007, 1487260010005, 1487260010004, 1487260010003, 1487260010002, 1487260010001",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1893",
+      "occKey": "2027-01-07::2026-1893",
+      "buildingId": "",
+      "lat": 29.73118,
+      "lng": -95.35405,
+      "yearBuilt": 2025,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1893-Anita-Trails_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1864:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice Posted (2027-01-07): Market Square replat no 2",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Hearing 2027-01-07.",
+      "address": "",
+      "hcad": "1291200030009",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1864",
+      "occKey": "2027-01-07::2026-1864",
+      "buildingId": "",
+      "lat": 29.773274,
+      "lng": -95.321333,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1864-Market-Square-replat-no-2_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1861:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice Posted (2027-01-07): Davenport Park Square",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1950 | Hearing 2027-01-07.",
+      "address": "4358 DAVENPORT ST",
+      "hcad": "0761950020009",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1861",
+      "occKey": "2027-01-07::2026-1861",
+      "buildingId": "",
+      "lat": 29.6664,
+      "lng": -95.36217,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1861-Davenport-Park-Square_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1859:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice Posted (2027-01-07): Homes on Swingle Road",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Hearing 2027-01-07.",
+      "address": "",
+      "hcad": "0791560050001",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1859",
+      "occKey": "2027-01-07::2026-1859",
+      "buildingId": "",
+      "lat": 29.621359,
+      "lng": -95.362506,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1859-Homes-on-Swingle-Road_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1801:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Hank Commercial Park (2026-1801)",
+      "summary": "Official Public Hearing Notice PDF posted for Hank Commercial Park (Hearing 2027-01-07).",
+      "address": "9407 HANK HOLLY LN; 9409 HANK HOLLY LN",
+      "hcad": "1481350010003, 1481350010004",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1801",
+      "occKey": "2027-01-07::2026-1801",
+      "buildingId": "",
+      "lat": 29.81282,
+      "lng": -95.52089,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94125/OriginalFiles/26053_-_Plat.pdf?sv=2021-08-06&se=2051-11-02T15%3A33%3A45Z&sr=b&sp=r&sig=LJUvv8ICfrLXD4jpvmSgsnBlaw5UwJ%2Fd0I0ZbFqM4K4%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1801-Hank-Commercial-Park_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1801:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Notable Plat Filing (2027-01-07): Hank Commercial Park (2026-1801)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1960 | Hearing 2027-01-07.",
+      "address": "9407 HANK HOLLY LN; 9409 HANK HOLLY LN",
+      "hcad": "1481350010003, 1481350010004",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1801",
+      "occKey": "2027-01-07::2026-1801",
+      "buildingId": "",
+      "lat": 29.81282,
+      "lng": -95.52089,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94125/OriginalFiles/26053_-_Plat.pdf?sv=2021-08-06&se=2051-11-02T15%3A33%3A45Z&sr=b&sp=r&sig=LJUvv8ICfrLXD4jpvmSgsnBlaw5UwJ%2Fd0I0ZbFqM4K4%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1801-Hank-Commercial-Park_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1763:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Indian Springs Sec 4 (2026-1763)",
+      "summary": "Official Public Hearing Notice PDF posted for Indian Springs Sec 4 (Hearing 2027-01-07).",
+      "address": "20103 TRIBAL LN",
+      "hcad": "1490220020058",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1763",
+      "occKey": "2027-01-07::2026-1763",
+      "buildingId": "",
+      "lat": 29.968665,
+      "lng": -95.118775,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94054/OriginalFiles/Indian_Springs_Sec_4_RePlat_No_1.pdf?sv=2021-08-06&se=2051-10-30T20%3A25%3A06Z&sr=b&sp=r&sig=jk0PgzM5ycmyuWOiFxZ15klkUdWTcBI4owEoTMHu2Gk%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1763-Indian-Springs-Sec-4-partial-replat-no-1_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1763:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "Notable Plat Filing (2027-01-07): Indian Springs Sec 4 (2026-1763)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Hearing 2027-01-07.",
+      "address": "20103 TRIBAL LN",
+      "hcad": "1490220020058",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1763",
+      "occKey": "2027-01-07::2026-1763",
+      "buildingId": "",
+      "lat": 29.968665,
+      "lng": -95.118775,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94054/OriginalFiles/Indian_Springs_Sec_4_RePlat_No_1.pdf?sv=2021-08-06&se=2051-10-30T20%3A25%3A06Z&sr=b&sp=r&sig=jk0PgzM5ycmyuWOiFxZ15klkUdWTcBI4owEoTMHu2Gk%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1763-Indian-Springs-Sec-4-partial-replat-no-1_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:DPV-117:dpv",
+      "stream": "agenda",
+      "kind": "agenda_item_dpv",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Section K DPV Added (2026-12-03): 6102 Waltway Drive",
+      "summary": "Development Plat Variance (DPV) in K. Development Plat Variances | Built 1954 | The applicant is requesting a 10-foot building line along W..",
+      "address": "6102 WALTWAY DR",
+      "hcad": "0812420000020",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "DPV-117",
+      "occKey": "2026-12-03::DPV-117",
+      "buildingId": "",
+      "lat": 29.79321,
+      "lng": -95.42324,
+      "yearBuilt": 1954,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/DPV_26084127_6102-Waltway-Drive_notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:DPV-116:dpv",
+      "stream": "agenda",
+      "kind": "agenda_item_dpv",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Section K DPV Added (2026-12-03): 1323 South Boulevard",
+      "summary": "Development Plat Variance (DPV) in K. Development Plat Variances | The applicant is requesting To allow a 0\u2019 building line in lieu of the 10\u2019 building line along Bissonnet St, a major collector, for a 10\u2019 high CMU wall..",
+      "address": "1323 South Boulevard",
+      "hcad": "",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "DPV-116",
+      "occKey": "2026-12-03::DPV-116",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/DPV-26083840-1323-South-Boulevard-Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:DPV-115:dpv",
+      "stream": "agenda",
+      "kind": "agenda_item_dpv",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Section K DPV Added (2026-12-03): 6722 Cindy Lane",
+      "summary": "Development Plat Variance (DPV) in K. Development Plat Variances | Built 1958 | The applicant is requesting a 15-foot 9-inch building line in lieu of the city ordinance 20-foot garage building line along Cindy Lane, a local street, for a new single-family residence..",
+      "address": "6722 CINDY LN",
+      "hcad": "0891410000013",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "DPV-115",
+      "occKey": "2026-12-03::DPV-115",
+      "buildingId": "",
+      "lat": 29.79578,
+      "lng": -95.43554,
+      "yearBuilt": 1958,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/DPV-26088890-6722-Cindy-Lane-Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:2026-1979:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-03): Legacy Villas (2026-1979)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in C. Public Hearing Notice Posted (Hearing: Jan 7, 2027) | Built 1950 | The applicant is requesting a variance Specific Variance is being sought and extent of variance: to allow 3 lots with an area less than an acre to have direct vehicular access to E..",
+      "address": "2501 E CROSSTIMBERS ST",
+      "hcad": "0570120050011",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "2026-1979",
+      "occKey": "2026-12-03::2026-1979",
+      "buildingId": "",
+      "lat": 29.82925,
+      "lng": -95.34634,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93694/OriginalFiles/LEGACY_VILLAS_PLAT_29.10.26-Model.pdf?sv=2021-08-06&se=2051-11-02T16%3A14%3A58Z&sr=b&sp=r&sig=x3LSz0PRgWmzTN1RBSSaPRpaptguHBhRX%2FjIYkYpevE%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1979-Special-Request-Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:2026-1861:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-03): Davenport Park Square (2026-1861)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in II. Establish Public Hearing Date (Jan 7, 2027) | Built 1950.",
+      "address": "4358 DAVENPORT ST",
+      "hcad": "0761950020009",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "2026-1861",
+      "occKey": "2026-12-03::2026-1861",
+      "buildingId": "",
+      "lat": 29.6664,
+      "lng": -95.36217,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1861-Davenport-Park-Square_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:2026-1801:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-03): Hank Commercial Park (2026-1801)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in II. Establish Public Hearing Date (Jan 7, 2027) | Built 1960.",
+      "address": "9407 HANK HOLLY LN; 9409 HANK HOLLY LN",
+      "hcad": "1481350010003, 1481350010004",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "2026-1801",
+      "occKey": "2026-12-03::2026-1801",
+      "buildingId": "",
+      "lat": 29.81282,
+      "lng": -95.52089,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94125/OriginalFiles/26053_-_Plat.pdf?sv=2021-08-06&se=2051-11-02T15%3A33%3A45Z&sr=b&sp=r&sig=LJUvv8ICfrLXD4jpvmSgsnBlaw5UwJ%2Fd0I0ZbFqM4K4%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1801-Hank-Commercial-Park_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:2026-1893:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-03): Anita Trails (2026-1893)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in II. Establish Public Hearing Date (Jan 7, 2027) | Built 2025.",
+      "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+      "hcad": "1487260010007, 1487260010005, 1487260010004, 1487260010003, 1487260010002, 1487260010001",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "2026-1893",
+      "occKey": "2026-12-03::2026-1893",
+      "buildingId": "",
+      "lat": 29.73118,
+      "lng": -95.35405,
+      "yearBuilt": 2025,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1893-Anita-Trails_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:2026-1864:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-03): Market Square replat no 2 (2026-1864)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in II. Establish Public Hearing Date (Jan 7, 2027).",
+      "address": "",
+      "hcad": "1291200030009",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "2026-1864",
+      "occKey": "2026-12-03::2026-1864",
+      "buildingId": "",
+      "lat": 29.773274,
+      "lng": -95.321333,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1864-Market-Square-replat-no-2_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-03:2026-1859:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-10",
+      "localDate": "2026-12-10",
+      "timestamp": "2026-12-11T05:10:18Z",
+      "discoveredAt": "2026-12-11T05:10:18Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-12-03): Homes on Swingle Road (2026-1859)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in II. Establish Public Hearing Date (Jan 7, 2027).",
+      "address": "",
+      "hcad": "0791560050001",
+      "checkId": "",
+      "cycleKey": "2026-12-03",
+      "appNo": "2026-1859",
+      "occKey": "2026-12-03::2026-1859",
+      "buildingId": "",
+      "lat": 29.621359,
+      "lng": -95.362506,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1859-Homes-on-Swingle-Road_PH.pdf"
+        }
+      ]
+    },
     {
       "id": "permit:coh:0965310000022:26104054",
       "stream": "permits",
@@ -25934,6 +26940,111 @@
       }
     },
     {
+      "id": "agenda:item:2026-11-12:2026-1810:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-11-12",
+      "localDate": "2026-11-12",
+      "timestamp": "2026-11-12T12:00:00Z",
+      "discoveredAt": "2026-11-12T12:00:00Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Legacy Villas (2026-1810)",
+      "summary": "Official Public Hearing Notice PDF posted for Legacy Villas (Hearing 2027-01-07).",
+      "address": "2501 E CROSSTIMBERS ST",
+      "hcad": "0570120050011",
+      "checkId": "",
+      "cycleKey": "2026-11-12",
+      "appNo": "2026-1810",
+      "occKey": "2026-11-12::2026-1810",
+      "buildingId": "",
+      "lat": 29.82925,
+      "lng": -95.34634,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93694/OriginalFiles/LEGACY_VILLAS_PLAT_29.10.26-Model.pdf?sv=2021-08-06&se=2051-11-02T16%3A14%3A58Z&sr=b&sp=r&sig=x3LSz0PRgWmzTN1RBSSaPRpaptguHBhRX%2FjIYkYpevE%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1979-Special-Request-Notice.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-11-12:2026-1801:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-11-12",
+      "localDate": "2026-11-12",
+      "timestamp": "2026-11-12T12:00:00Z",
+      "discoveredAt": "2026-11-12T12:00:00Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Hank Commercial Park (2026-1801)",
+      "summary": "Official Public Hearing Notice PDF posted for Hank Commercial Park (Hearing 2027-01-07).",
+      "address": "9407 HANK HOLLY LN; 9409 HANK HOLLY LN",
+      "hcad": "1481350010003, 1481350010004",
+      "checkId": "",
+      "cycleKey": "2026-11-12",
+      "appNo": "2026-1801",
+      "occKey": "2026-11-12::2026-1801",
+      "buildingId": "",
+      "lat": 29.81282,
+      "lng": -95.52089,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94125/OriginalFiles/26053_-_Plat.pdf?sv=2021-08-06&se=2051-11-02T15%3A33%3A45Z&sr=b&sp=r&sig=LJUvv8ICfrLXD4jpvmSgsnBlaw5UwJ%2Fd0I0ZbFqM4K4%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1801-Hank-Commercial-Park_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-11-12:2026-1763:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-11-12",
+      "localDate": "2026-11-12",
+      "timestamp": "2026-11-12T12:00:00Z",
+      "discoveredAt": "2026-11-12T12:00:00Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Indian Springs Sec 4 partial replat no 1 (2026-1763)",
+      "summary": "Official Public Hearing Notice PDF posted for Indian Springs Sec 4 partial replat no 1 (Hearing 2027-01-07).",
+      "address": "20103 TRIBAL LN",
+      "hcad": "1490220020058",
+      "checkId": "",
+      "cycleKey": "2026-11-12",
+      "appNo": "2026-1763",
+      "occKey": "2026-11-12::2026-1763",
+      "buildingId": "",
+      "lat": 29.968665,
+      "lng": -95.118775,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94054/OriginalFiles/Indian_Springs_Sec_4_RePlat_No_1.pdf?sv=2021-08-06&se=2051-10-30T20%3A25%3A06Z&sr=b&sp=r&sig=jk0PgzM5ycmyuWOiFxZ15klkUdWTcBI4owEoTMHu2Gk%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1763-Indian-Springs-Sec-4-partial-replat-no-1_PH.pdf"
+        }
+      ]
+    },
+    {
       "id": "permit:dshs:0410070260026:2026006332",
       "stream": "permits",
       "kind": "permit_dshs_alert",
@@ -40089,6 +41200,177 @@
           "is_structural_demo": true
         }
       }
+    },
+    {
+      "id": "agenda:item:2026-10-29:PH-125:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-10-29): Eastwood Street Villas (PH-125)",
+      "summary": "Class 3 Replat - Establish Public Hearing Date (C3N) in III. Establish Public Hearing Date (Dec 3, 2026) | Built 1949.",
+      "address": "7108 EASTWOOD ST",
+      "hcad": "0332280550022",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-125",
+      "occKey": "2026-10-29::PH-125",
+      "buildingId": "",
+      "lat": 29.6858,
+      "lng": -95.35616,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93804/OriginalFiles/Eastwood_Street_Villas-Replat.pdf?sv=2021-08-06&se=2051-09-18T15%3A24%3A56Z&sr=b&sp=r&sig=V3UCRAQIvot98Bn%2BAV%2F%2F8Bdqdxmz06xb2hnTkAIbwLo%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1703_Eastwood-Street-Villas_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-10-29:PH-127:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-10-29): Vibe at Little York (PH-127)",
+      "summary": "Class 3 Replat - Establish Public Hearing Date (C3N) in III. Establish Public Hearing Date (Dec 3, 2026) | Built 2013.",
+      "address": "10560 SOMERSET LN",
+      "hcad": "1333600010001",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-127",
+      "occKey": "2026-10-29::PH-127",
+      "buildingId": "",
+      "lat": 29.86717,
+      "lng": -95.34486,
+      "yearBuilt": 2013,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93936/OriginalFiles/HOU-I-348_Vibe_at_Little_York_10-05-2026.pdf?sv=2021-08-06&se=2051-10-05T14%3A47%3A01Z&sr=b&sp=r&sig=ROHrnEENNwhTCgSHNUbM3yJypP8ZHWkwHmBr%2BSlr6so%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1649_Vibe-at-Little-York_PHS.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-10-29:PH-126:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-10-29): Gallahad Street Homes (PH-126)",
+      "summary": "Class 3 Replat - Establish Public Hearing Date (C3N) in III. Establish Public Hearing Date (Dec 3, 2026).",
+      "address": "8133 GALLAHAD",
+      "hcad": "0771530120188",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-126",
+      "occKey": "2026-10-29::PH-126",
+      "buildingId": "",
+      "lat": 29.851953,
+      "lng": -95.276334,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93922/OriginalFiles/Gallahad_Street_Homes.pdf?sv=2021-08-06&se=2051-10-05T10%3A57%3A56Z&sr=b&sp=r&sig=TAmtR0O1mM7yL7Cq5RRBeh4A2Td3OOCiMaVYxZrmh9s%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1632_Gallahad-Street-Homes_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-10-29:PH-124:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-10-29): Churchs Cullen (PH-124)",
+      "summary": "Class 3 Replat - Establish Public Hearing Date (C3N) in III. Establish Public Hearing Date (Dec 3, 2026) | Built 1984.",
+      "address": "8841 CULLEN BLVD",
+      "hcad": "0770330010002",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-124",
+      "occKey": "2026-10-29::PH-124",
+      "buildingId": "",
+      "lat": 29.66362,
+      "lng": -95.35524,
+      "yearBuilt": 1984,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93815/OriginalFiles/065030713-Churchs_Cullen_V1.pdf?sv=2021-08-06&se=2051-09-20T01%3A30%3A42Z&sr=b&sp=r&sig=XWJyZMmJBDvHy6suIQIV7KXQpQLfEbXJ2NR3%2BFXzQ%2FY%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1551_Churchs-Cullen_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-10-29:PH-123:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2026-10-29): Aisla Villas (PH-123)",
+      "summary": "Class 3 Replat - Establish Public Hearing Date (C3N) in III. Establish Public Hearing Date (Dec 3, 2026).",
+      "address": "",
+      "hcad": "",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-123",
+      "occKey": "2026-10-29::PH-123",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1724_Aisla-Villas_PH.pdf"
+        }
+      ]
     },
     {
       "id": "agenda:item:2026-10-29:DPV-26075937:dpv",
