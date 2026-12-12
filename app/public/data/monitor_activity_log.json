@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T05:10:18Z",
-  "lastSweepAt": "2026-12-11T05:05:48Z",
+  "generatedAt": "2026-12-12T05:00:06Z",
+  "lastSweepAt": "2026-12-12T04:55:27Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-12",
+  "retentionFloorDate": "2026-09-13",
   "lastSweepHealth": {
-    "timestamp": "2026-12-11T05:05:48Z",
+    "timestamp": "2026-12-12T04:55:27Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -65,20 +65,38 @@
     }
   },
   "summary": {
-    "totalEvents": 1143,
-    "criticalCount": 516,
+    "totalEvents": 1150,
+    "criticalCount": 523,
     "warningCount": 261,
     "infoCount": 366,
     "byStream": {
       "watchlist": 0,
       "agenda": 553,
       "staff": 0,
-      "permits": 590
+      "permits": 597
     },
     "operationalNoticeCount": 27,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-11",
+      "lastRunAt": "2026-12-12T05:00:06Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 7,
+      "adverseEventCount": 7,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 7
+      }
+    },
     {
       "date": "2026-12-10",
       "lastRunAt": "2026-12-11T05:10:18Z",
@@ -1775,28 +1793,462 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-12",
-      "lastRunAt": "2026-09-12T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:0532780000005:2026007053",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026007053): 2101 NASA PKY",
+      "summary": "2101 NASA PKY (Built 1963): DSHS Notification #2026007053 filed 2026-12-11 (scheduled 2026-12-28 to 2027-02-12).",
+      "address": "2101 NASA PKY",
+      "hcad": "0532780000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0532780000005",
+      "lat": 29.558515,
+      "lng": -95.08889,
+      "yearBuilt": 1963,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007053",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2468094"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238379"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "2101 NASA PKY",
+        "address": "2101 NASA PKY",
+        "hcad_num": "0532780000005",
+        "related_hcads": [
+          "0532780000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "0532780000005",
+        "year_built": 1963,
+        "yr_remodel": 0,
+        "architect": "Brown & Root / Charles Luckman Associates",
+        "style": "Aerospace Modernist",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.558515,
+        "lng": -95.08889,
+        "record": {
+          "notification_number": "2026007053",
+          "start_date": "2026-12-28",
+          "end_date": "2027-02-12",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2468094",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238379",
+          "filing_date": "2026-12-11",
+          "work_type": "Abatement",
+          "facility_owner": "NASA-Johnson Space Center"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0532780000005:2026007044",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007044): 2101 NASA PKY",
+      "summary": "2101 NASA PKY (Built 1963): DSHS Notification #2026007044 filed 2026-12-11 (scheduled 2027-01-01 to 2027-12-31).",
+      "address": "2101 NASA PKY",
+      "hcad": "0532780000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0532780000005",
+      "lat": 29.558515,
+      "lng": -95.08889,
+      "yearBuilt": 1963,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007044",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2468056"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238368"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "2101 NASA PKY",
+        "address": "2101 NASA PKY",
+        "hcad_num": "0532780000005",
+        "related_hcads": [
+          "0532780000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "0532780000005",
+        "year_built": 1963,
+        "yr_remodel": 0,
+        "architect": "Brown & Root / Charles Luckman Associates",
+        "style": "Aerospace Modernist",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.558515,
+        "lng": -95.08889,
+        "record": {
+          "notification_number": "2026007044",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2468056",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238368",
+          "filing_date": "2026-12-11",
+          "facility_owner": "NASA-Johnson Space Center"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:1496880010001:26109122",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-10",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109122): 2008 ARBOR ST",
+      "summary": "2008 ARBOR ST (Built 1938): DEMO RES/ SEWER DISC issued 2026-12-10 to RODRIGUEZ FERNANDO.",
+      "address": "2008 ARBOR ST",
+      "hcad": "1496880010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1496880010001",
+      "lat": 29.72525,
+      "lng": -95.37664,
+      "yearBuilt": 1938,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2008 ARBOR ST",
+        "address": "2008 ARBOR ST",
+        "hcad_num": "1496880010001",
+        "related_hcads": [
+          "1496880010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1496880010001",
+        "year_built": 1938,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72525,
+        "lng": -95.37664,
+        "record": {
+          "project_no": "26109122",
+          "date": "2026-12-10",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*ARBOR DEVELOPMENT COMPANY LLC",
+          "buyer": "RODRIGUEZ FERNANDO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0741520410011:26108209",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-10",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108209): 3725 REBECCA ST",
+      "summary": "3725 REBECCA ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-10 to MONREAL CELESTINO.",
+      "address": "3725 REBECCA ST",
+      "hcad": "0741520410011",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0741520410011",
+      "lat": 29.68228,
+      "lng": -95.36967,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3725 REBECCA ST",
+        "address": "3725 REBECCA ST",
+        "hcad_num": "0741520410011",
+        "related_hcads": [
+          "0741520410011"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0741520410011",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68228,
+        "lng": -95.36967,
+        "record": {
+          "project_no": "26108209",
+          "date": "2026-12-10",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "AMOS W A",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0740100020043:26108868",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-10",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108868): 8902 CADAWAC RD",
+      "summary": "8902 CADAWAC RD (Built 1960): RES DEMO/SEWER DISC issued 2026-12-10 to RODRIGUEZ JAPHED.",
+      "address": "8902 CADAWAC RD",
+      "hcad": "0740100020043",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0740100020043",
+      "lat": 29.68212,
+      "lng": -95.51202,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "8902 CADAWAC RD",
+        "address": "8902 CADAWAC RD",
+        "hcad_num": "0740100020043",
+        "related_hcads": [
+          "0740100020043"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0740100020043",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68212,
+        "lng": -95.51202,
+        "record": {
+          "project_no": "26108868",
+          "date": "2026-12-10",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "BUCHER JR ELDON D",
+          "buyer": "RODRIGUEZ JAPHED",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0461780000010:26109013",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-10",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109013): 15930 JOHN F KENNEDY BLVD",
+      "summary": "15930 JOHN F KENNEDY BLVD (Built 1968): DEMO BLD/SEWER DISC issued 2026-12-10 to FRANKLN CHRISTIAN.",
+      "address": "15930 JOHN F KENNEDY BLVD",
+      "hcad": "0461780000010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0461780000010",
+      "lat": 29.95113,
+      "lng": -95.33122,
+      "yearBuilt": 1968,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "15930 JOHN F KENNEDY BLVD",
+        "address": "15930 JOHN F KENNEDY BLVD",
+        "hcad_num": "0461780000010",
+        "related_hcads": [
+          "0461780000010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0461780000010",
+        "year_built": 1968,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.95113,
+        "lng": -95.33122,
+        "record": {
+          "project_no": "26109013",
+          "date": "2026-12-10",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO BLD/SEWER DISC",
+          "owner_occupant": "*TEXAS PETROLEUM GROUP/TIMEWISE FOOD STORE",
+          "buyer": "FRANKLN CHRISTIAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0282910000013:26109075",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-10",
+      "localDate": "2026-12-11",
+      "timestamp": "2026-12-12T05:00:06Z",
+      "discoveredAt": "2026-12-12T05:00:06Z",
+      "loggedAt": "",
+      "title": "Garage / Accessory Demolition Permit (#26109075): 7916 FINDLAY ST",
+      "summary": "7916 FINDLAY ST (Built 1945): RESIDENTIAL DEMO OF GARAGE ONLY issued 2026-12-10 to ABEJA ELIO.",
+      "address": "7916 FINDLAY ST",
+      "hcad": "0282910000013",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0282910000013",
+      "lat": 29.69326,
+      "lng": -95.28178,
+      "yearBuilt": 1945,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7916 FINDLAY ST",
+        "address": "7916 FINDLAY ST",
+        "hcad_num": "0282910000013",
+        "related_hcads": [
+          "0282910000013"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0282910000013",
+        "year_built": 1945,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69326,
+        "lng": -95.28178,
+        "record": {
+          "project_no": "26109075",
+          "date": "2026-12-10",
+          "permit_type": "SD",
+          "permit_type_label": "Garage / Accessory Demolition Permit",
+          "use_desc": "RESIDENTIAL DEMO OF GARAGE ONLY",
+          "owner_occupant": "ABEJA HELIODORO",
+          "buyer": "ABEJA ELIO",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
     {
       "id": "permit:dshs:1107090000001:2026006924",
       "stream": "permits",
