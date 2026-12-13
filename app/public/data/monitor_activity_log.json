@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T05:00:06Z",
-  "lastSweepAt": "2026-12-12T04:55:27Z",
+  "generatedAt": "2026-12-13T03:42:40Z",
+  "lastSweepAt": "2026-12-13T03:40:03Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-13",
+  "retentionFloorDate": "2026-09-14",
   "lastSweepHealth": {
-    "timestamp": "2026-12-12T04:55:27Z",
+    "timestamp": "2026-12-13T03:40:03Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-15"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -57,28 +59,48 @@
         "error": ""
       },
       "chk-15": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": ""
+        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
       }
     }
   },
   "summary": {
-    "totalEvents": 1150,
-    "criticalCount": 523,
+    "totalEvents": 1158,
+    "criticalCount": 530,
     "warningCount": 261,
-    "infoCount": 366,
+    "infoCount": 367,
     "byStream": {
       "watchlist": 0,
-      "agenda": 553,
+      "agenda": 554,
       "staff": 0,
-      "permits": 597
+      "permits": 604
     },
-    "operationalNoticeCount": 27,
+    "operationalNoticeCount": 28,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-12",
+      "lastRunAt": "2026-12-13T03:42:40Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 7,
+      "adverseEventCount": 7,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 7
+      }
+    },
     {
       "date": "2026-12-11",
       "lastRunAt": "2026-12-12T05:00:06Z",
@@ -912,11 +934,11 @@
         "chk-15"
       ],
       "allOk": false,
-      "eventCount": 44,
+      "eventCount": 45,
       "adverseEventCount": 20,
       "byStream": {
         "watchlist": 0,
-        "agenda": 25,
+        "agenda": 26,
         "staff": 0,
         "permits": 19
       }
@@ -1774,28 +1796,481 @@
         "staff": 0,
         "permits": 2
       }
-    },
-    {
-      "date": "2026-09-13",
-      "lastRunAt": "2026-09-13T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0940920000013:26109419",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109419): 5303 PAISLEY ST",
+      "summary": "5303 PAISLEY ST (Built 1961): RES DEMO/SEWER DISC issued 2026-12-11 to *RODRIGUEZ FELIX.",
+      "address": "5303 PAISLEY ST",
+      "hcad": "0940920000013",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0940920000013",
+      "lat": 29.67438,
+      "lng": -95.47285,
+      "yearBuilt": 1961,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5303 PAISLEY ST",
+        "address": "5303 PAISLEY ST",
+        "hcad_num": "0940920000013",
+        "related_hcads": [
+          "0940920000013"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0940920000013",
+        "year_built": 1961,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.67438,
+        "lng": -95.47285,
+        "record": {
+          "project_no": "26109419",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "VISOSO OMAR",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0870700000015:26109388",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109388): 12815 TRAVIATA DR",
+      "summary": "12815 TRAVIATA DR (Built 1956): DEMO RES/SEWER DISC issued 2026-12-11 to PALMERO SERGIO.",
+      "address": "12815 TRAVIATA DR",
+      "hcad": "0870700000015",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0870700000015",
+      "lat": 29.76912,
+      "lng": -95.56189,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "12815 TRAVIATA DR",
+        "address": "12815 TRAVIATA DR",
+        "hcad_num": "0870700000015",
+        "related_hcads": [
+          "0870700000015"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0870700000015",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.76912,
+        "lng": -95.56189,
+        "record": {
+          "project_no": "26109388",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*EYEVIEW INVESTMENTS LLC",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0813580000027:26108047",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108047): 1233 WYCLIFFE DR",
+      "summary": "1233 WYCLIFFE DR (Built 1953): DEMO RES/SEWER DISC issued 2026-12-11 to MONREAL CELESTINO.",
+      "address": "1233 WYCLIFFE DR",
+      "hcad": "0813580000027",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0813580000027",
+      "lat": 29.78968,
+      "lng": -95.57489,
+      "yearBuilt": 1953,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1233 WYCLIFFE DR",
+        "address": "1233 WYCLIFFE DR",
+        "hcad_num": "0813580000027",
+        "related_hcads": [
+          "0813580000027"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0813580000027",
+        "year_built": 1953,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78968,
+        "lng": -95.57489,
+        "record": {
+          "project_no": "26108047",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*DACASA HOMES & CONSTRUCTION LP",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0772450050027:26003812",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26003812): 4610 DEVON ST",
+      "summary": "4610 DEVON ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-11 to *SOTO CLEANUP SERVICES.",
+      "address": "4610 DEVON ST",
+      "hcad": "0772450050027",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0772450050027",
+      "lat": 29.73657,
+      "lng": -95.45372,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4610 DEVON ST",
+        "address": "4610 DEVON ST",
+        "hcad_num": "0772450050027",
+        "related_hcads": [
+          "0772450050027"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0772450050027",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73657,
+        "lng": -95.45372,
+        "record": {
+          "project_no": "26003812",
+          "date": "2026-12-11",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*REZA HOMES",
+          "buyer": "*SOTO CLEANUP SERVICES",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0771820180014:26109391",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109391): 914 WORTHSHIRE ST",
+      "summary": "914 WORTHSHIRE ST (Built 1951): DEMO RES/SEWER DISC issued 2026-12-11 to PALMERO SERGIO.",
+      "address": "914 WORTHSHIRE ST",
+      "hcad": "0771820180014",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0771820180014",
+      "lat": 29.78884,
+      "lng": -95.41489,
+      "yearBuilt": 1951,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "914 WORTHSHIRE ST",
+        "address": "914 WORTHSHIRE ST",
+        "hcad_num": "0771820180014",
+        "related_hcads": [
+          "0771820180014"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0771820180014",
+        "year_built": 1951,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78884,
+        "lng": -95.41489,
+        "record": {
+          "project_no": "26109391",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*TOMO DEVELOPMENT, LLC",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0660460230020:26108202",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108202): 777 SUE BARNETT DR",
+      "summary": "777 SUE BARNETT DR (Built 1940): DEMO RES/SEWER DISC issued 2026-12-11 to MONREAL CELESTINO.",
+      "address": "777 SUE BARNETT DR",
+      "hcad": "0660460230020",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0660460230020",
+      "lat": 29.82128,
+      "lng": -95.414,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "777 SUE BARNETT DR",
+        "address": "777 SUE BARNETT DR",
+        "hcad_num": "0660460230020",
+        "related_hcads": [
+          "0660460230020"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0660460230020",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.82128,
+        "lng": -95.414,
+        "record": {
+          "project_no": "26108202",
+          "date": "2026-12-11",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*MATA MONROE LLC",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0570120040007:26072066",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-11",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:42:40Z",
+      "discoveredAt": "2026-12-13T03:42:40Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26072066): 2415 MANN ST",
+      "summary": "2415 MANN ST (Built 1947): D.B./RESIDENTIAL/DEMO issued 2026-12-11 to MCWASHINGTON EDDIE.",
+      "address": "2415 MANN ST",
+      "hcad": "0570120040007",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0570120040007",
+      "lat": 29.83227,
+      "lng": -95.3474,
+      "yearBuilt": 1947,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2415 MANN ST",
+        "address": "2415 MANN ST",
+        "hcad_num": "0570120040007",
+        "related_hcads": [
+          "0570120040007"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0570120040007",
+        "year_built": 1947,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83227,
+        "lng": -95.3474,
+        "record": {
+          "project_no": "26072066",
+          "date": "2026-12-11",
+          "permit_type": "4D",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "D.B./RESIDENTIAL/DEMO",
+          "owner_occupant": "MC WASHINGTON EDDIE",
+          "buyer": "MCWASHINGTON EDDIE",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-12:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-12",
+      "localDate": "2026-12-12",
+      "timestamp": "2026-12-13T03:40:03Z",
+      "discoveredAt": "2026-12-13T03:40:03Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:dshs:0532780000005:2026007053",
       "stream": "permits",
@@ -41777,6 +42252,41 @@
       "cycleKey": "2026-10-29",
       "appNo": "PH-124",
       "occKey": "2026-10-29::PH-124",
+      "buildingId": "",
+      "lat": 29.66362,
+      "lng": -95.35524,
+      "yearBuilt": 1984,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93815/OriginalFiles/065030713-Churchs_Cullen_V1.pdf?sv=2021-08-06&se=2051-09-20T01%3A30%3A42Z&sr=b&sp=r&sig=XWJyZMmJBDvHy6suIQIV7KXQpQLfEbXJ2NR3%2BFXzQ%2FY%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1551_Churchs-Cullen_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-10-29:PH-123:plat_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_plat_pdf",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "Plat Drawing PDF Posted: Churchs Cullen (PH-123)",
+      "summary": "Submittal plat PDF attached for Churchs Cullen on the 2026-10-29 agenda.",
+      "address": "8841 CULLEN BLVD",
+      "hcad": "0770330010002",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-123",
+      "occKey": "2026-10-29::PH-123",
       "buildingId": "",
       "lat": 29.66362,
       "lng": -95.35524,

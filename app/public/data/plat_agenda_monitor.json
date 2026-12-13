@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-12T04:55:22Z",
+  "generatedAt": "2026-12-13T03:39:58Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -17,7 +17,7 @@
     "totalAgendaItems": 112,
     "spreadsheetPlatCount": 140,
     "dpvVarianceCount": 0,
-    "publicHearingNoticeCount": 27,
+    "publicHearingNoticeCount": 25,
     "gisPolygonMatchCount": 150,
     "gisAutoHcadCount": 51,
     "onMeetingAgendaCount": 112,
@@ -22240,7 +22240,7 @@
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "",
+        "recordationStatus": "Submitted",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
         "submittedIso": "2026-11-01",
@@ -22752,7 +22752,7 @@
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "",
+        "recordationStatus": "Submitted",
         "reviewCycle": "2026-24",
         "pcDateIso": "2026-12-03",
         "submittedIso": "2026-11-01",
@@ -26064,7 +26064,7 @@
         },
         {
           "cycleKey": "2026-10-29",
-          "app": "PH-122",
+          "app": "PH-121",
           "linkedAppNo": "2026-1647",
           "name": "Andores Rest",
           "agendaItemNo": "Sec. III",
@@ -27705,8 +27705,8 @@
           "yearBuilt": "1941",
           "designation": "None found",
           "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+          "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
           "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
         }
       ],
@@ -30402,15 +30402,15 @@
         },
         {
           "cycleKey": "2026-10-29",
-          "app": "2026-1614",
-          "linkedAppNo": "",
+          "app": "PH-124",
+          "linkedAppNo": "2026-1614",
           "name": "Cruz Auto Shop",
           "agendaItemNo": "Sec. III",
           "onMeetingAgenda": true,
           "deferral": "",
           "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+          "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+          "special": "Establish Public Hearing Date (Dec 3, 2026)",
           "developer": "Cruz Differential",
           "lots": "0",
           "hearingDateIso": "2026-12-03",
@@ -30908,7 +30908,7 @@
         },
         {
           "cycleKey": "2026-10-29",
-          "app": "PH-124",
+          "app": "PH-123",
           "linkedAppNo": "2026-1551",
           "name": "Churchs Cullen",
           "agendaItemNo": "Sec. III",
@@ -36248,7 +36248,7 @@
         "totalAgendaItems": 93,
         "spreadsheetPlatCount": 123,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 103,
         "gisAutoHcadCount": 67,
         "onMeetingAgendaCount": 93,
@@ -60906,7 +60906,7 @@
         "totalAgendaItems": 93,
         "spreadsheetPlatCount": 117,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 105,
         "gisAutoHcadCount": 52,
         "onMeetingAgendaCount": 93,
@@ -96239,7 +96239,7 @@
         "totalAgendaItems": 94,
         "spreadsheetPlatCount": 117,
         "dpvVarianceCount": 2,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 115,
         "gisAutoHcadCount": 60,
         "onMeetingAgendaCount": 94,
@@ -124360,202 +124360,6 @@
           ]
         },
         {
-          "name": "Cruz Auto Shop",
-          "app": "2026-1614",
-          "pcDate": "46324.6041666667",
-          "pcDateIso": "2026-10-29",
-          "submitted": "46297.6154976852",
-          "submittedIso": "2026-10-02",
-          "hearingDateIso": "2026-12-03",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
-          "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-          "council": "",
-          "city": "ETJ",
-          "county": "Harris",
-          "precinct": "H2",
-          "keymap": "373P",
-          "tract": "241500",
-          "zip": "77032",
-          "isd": "Aldine ISD",
-          "prevSub": "Gatewood Addition, Section 4",
-          "tirz": "",
-          "mgmt": "Aldine North Expansion Tract1",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted",
-          "acreage": "0.3903000000",
-          "lots": "0",
-          "hcad": "0902600000527",
-          "developer": "Cruz Differential",
-          "org": "REKHA ENGINEERING INC.",
-          "applicant": "JOHN ENGLISH",
-          "phone": "713-895-8080",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D",
-          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "Sec. III",
-          "deferral": "",
-          "linkedSourceCycle": "2026-10-15",
-          "onMeetingAgenda": true,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1614",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
-            "recordationStatus": "",
-            "reviewCycle": "2026-25",
-            "pcDateIso": "2026-12-17",
-            "submittedIso": "2026-10-02",
-            "uploadDateIso": "2026-10-02",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 0.3899,
-            "centroid": [
-              -95.376107,
-              29.943282
-            ],
-            "interiorPoint": [
-              -95.376107,
-              29.943282
-            ],
-            "bbox": [
-              -95.376325,
-              29.943108,
-              -95.37589,
-              29.943457
-            ],
-            "polygon": [
-              [
-                [
-                  -95.376325,
-                  29.943452
-                ],
-                [
-                  -95.375895,
-                  29.943457
-                ],
-                [
-                  -95.37589,
-                  29.943113
-                ],
-                [
-                  -95.37632,
-                  29.943108
-                ],
-                [
-                  -95.376325,
-                  29.943452
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2026-10-29::2026-1614",
-          "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
-          "atlas": {
-            "addresses": [
-              "954 SALTER DR"
-            ],
-            "primaryAddress": "954 SALTER DR",
-            "earliestYearBuilt": 2013,
-            "allYearsBuilt": [
-              2013
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0902600000527",
-                "address": "954 SALTER DR",
-                "buildingName": "",
-                "oldestYearBuilt": 2013,
-                "allYearsBuilt": [
-                  2013
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "CRUZ AMILCAR M",
-            "ownerAcquiredDate": "2013-01-29",
-            "lng": -95.3762,
-            "lat": 29.94325,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "GATEWOOD SEC 1",
-            "subdivisionId": "plat_2138_gatewood",
-            "subdivisionEarliestYear": 1920,
-            "subdivisionMedianYear": 1974,
-            "subdivisionPre1940Count": 2,
-            "subdivisionPre1965Count": 99,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "etj",
-            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
-            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "use",
-              "reserve"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": false
-          },
-          "continuityKey": "app:2026-1614",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-15",
-              "app": "2026-1614",
-              "linkedAppNo": "",
-              "name": "Cruz Auto Shop",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing",
-              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
-              "special": "Variance",
-              "developer": "Cruz Differential",
-              "lots": "0",
-              "hearingDateIso": "2026-12-03",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0902600000527",
-              "address": "954 SALTER DR",
-              "yearBuilt": "2013",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-15",
-          "allCycles": [
-            "2026-10-15",
-            "2026-10-29"
-          ]
-        },
-        {
           "name": "High Meadows Sec 2 partial replat no 1",
           "app": "2026-1735",
           "pcDate": "46324.6041666667",
@@ -124723,7 +124527,7 @@
         },
         {
           "name": "Andores Rest",
-          "app": "PH-122",
+          "app": "PH-121",
           "pcDate": "46324.6041666667",
           "pcDateIso": "2026-10-29",
           "submitted": "46300.403912037",
@@ -124819,7 +124623,7 @@
             "autoResolvedHcad": true,
             "matchedParcelCount": 1
           },
-          "occurrenceKey": "2026-10-29::PH-122",
+          "occurrenceKey": "2026-10-29::PH-121",
           "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
           "atlas": {
             "addresses": [
@@ -124918,7 +124722,7 @@
         },
         {
           "name": "Aisla Villas",
-          "app": "PH-123",
+          "app": "PH-122",
           "pcDate": "46324.6041666667",
           "pcDateIso": "2026-10-29",
           "submitted": "46324.6041666667",
@@ -124957,7 +124761,7 @@
           "agendaItemNo": "Sec. III",
           "deferral": "",
           "onMeetingAgenda": true,
-          "occurrenceKey": "2026-10-29::PH-123",
+          "occurrenceKey": "2026-10-29::PH-122",
           "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
           "atlas": {
             "addresses": [],
@@ -125010,7 +124814,7 @@
         },
         {
           "name": "Churchs Cullen",
-          "app": "PH-124",
+          "app": "PH-123",
           "pcDate": "46324.6041666667",
           "pcDateIso": "2026-10-29",
           "submitted": "46284.8557175926",
@@ -125113,7 +124917,7 @@
             "autoResolvedHcad": false,
             "matchedParcelCount": 1
           },
-          "occurrenceKey": "2026-10-29::PH-124",
+          "occurrenceKey": "2026-10-29::PH-123",
           "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
           "atlas": {
             "addresses": [
@@ -125237,6 +125041,203 @@
           "firstCycleKey": "2026-10-01",
           "allCycles": [
             "2026-10-01",
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Cruz Auto Shop",
+          "app": "PH-124",
+          "pcDate": "46324.6041666667",
+          "pcDateIso": "2026-10-29",
+          "submitted": "46297.6154976852",
+          "submittedIso": "2026-10-02",
+          "hearingDateIso": "2026-12-03",
+          "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+          "special": "Establish Public Hearing Date (Dec 3, 2026)",
+          "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
+          "council": "",
+          "city": "ETJ",
+          "county": "Harris",
+          "precinct": "H2",
+          "keymap": "373P",
+          "tract": "241500",
+          "zip": "77032",
+          "isd": "Aldine ISD",
+          "prevSub": "Gatewood Addition, Section 4",
+          "tirz": "",
+          "mgmt": "Aldine North Expansion Tract1",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted",
+          "acreage": "0.3903000000",
+          "lots": "0",
+          "hcad": "0902600000527",
+          "developer": "Cruz Differential",
+          "org": "REKHA ENGINEERING INC.",
+          "applicant": "JOHN ENGLISH",
+          "phone": "713-895-8080",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D",
+          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "Sec. III",
+          "deferral": "",
+          "linkedAppNo": "2026-1614",
+          "linkedSourceCycle": "2026-10-15",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1614",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-10-02",
+            "uploadDateIso": "2026-10-02",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.3899,
+            "centroid": [
+              -95.376107,
+              29.943282
+            ],
+            "interiorPoint": [
+              -95.376107,
+              29.943282
+            ],
+            "bbox": [
+              -95.376325,
+              29.943108,
+              -95.37589,
+              29.943457
+            ],
+            "polygon": [
+              [
+                [
+                  -95.376325,
+                  29.943452
+                ],
+                [
+                  -95.375895,
+                  29.943457
+                ],
+                [
+                  -95.37589,
+                  29.943113
+                ],
+                [
+                  -95.37632,
+                  29.943108
+                ],
+                [
+                  -95.376325,
+                  29.943452
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::PH-124",
+          "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
+          "atlas": {
+            "addresses": [
+              "954 SALTER DR"
+            ],
+            "primaryAddress": "954 SALTER DR",
+            "earliestYearBuilt": 2013,
+            "allYearsBuilt": [
+              2013
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0902600000527",
+                "address": "954 SALTER DR",
+                "buildingName": "",
+                "oldestYearBuilt": 2013,
+                "allYearsBuilt": [
+                  2013
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "CRUZ AMILCAR M",
+            "ownerAcquiredDate": "2013-01-29",
+            "lng": -95.3762,
+            "lat": 29.94325,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "GATEWOOD SEC 1",
+            "subdivisionId": "plat_2138_gatewood",
+            "subdivisionEarliestYear": 1920,
+            "subdivisionMedianYear": 1974,
+            "subdivisionPre1940Count": 2,
+            "subdivisionPre1965Count": 99,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "etj",
+            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "use",
+              "reserve"
+            ],
+            "score": 5,
+            "code": "C3N",
+            "inCity": false
+          },
+          "continuityKey": "app:2026-1614",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1614",
+              "linkedAppNo": "",
+              "name": "Cruz Auto Shop",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing",
+              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+              "special": "Variance",
+              "developer": "Cruz Differential",
+              "lots": "0",
+              "hearingDateIso": "2026-12-03",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0902600000527",
+              "address": "954 SALTER DR",
+              "yearBuilt": "2013",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
             "2026-10-15",
             "2026-10-29"
           ]
@@ -132017,7 +132018,7 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 120,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 111,
         "gisAutoHcadCount": 48,
         "onMeetingAgendaCount": 0,
@@ -139717,7 +139718,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-01",
@@ -140490,7 +140491,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-01",
@@ -162633,7 +162634,7 @@
         "totalAgendaItems": 112,
         "spreadsheetPlatCount": 140,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 150,
         "gisAutoHcadCount": 51,
         "onMeetingAgendaCount": 112,
@@ -184856,7 +184857,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-01",
@@ -185368,7 +185369,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-01",
@@ -188680,7 +188681,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-122",
+              "app": "PH-121",
               "linkedAppNo": "2026-1647",
               "name": "Andores Rest",
               "agendaItemNo": "Sec. III",
@@ -190321,8 +190322,8 @@
               "yearBuilt": "1941",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -193018,15 +193019,15 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "2026-1614",
-              "linkedAppNo": "",
+              "app": "PH-124",
+              "linkedAppNo": "2026-1614",
               "name": "Cruz Auto Shop",
               "agendaItemNo": "Sec. III",
               "onMeetingAgenda": true,
               "deferral": "",
               "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+              "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+              "special": "Establish Public Hearing Date (Dec 3, 2026)",
               "developer": "Cruz Differential",
               "lots": "0",
               "hearingDateIso": "2026-12-03",
@@ -193524,7 +193525,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-124",
+              "app": "PH-123",
               "linkedAppNo": "2026-1551",
               "name": "Churchs Cullen",
               "agendaItemNo": "Sec. III",
@@ -198821,9 +198822,9 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 139,
-        "gisAutoHcadCount": 126,
+        "gisAutoHcadCount": 128,
         "onMeetingAgendaCount": 0,
         "cycleFilingOnlyCount": 139,
         "toCheckCount": 0,
@@ -199370,21 +199371,21 @@
           "pcDateIso": "2026-12-17",
           "submitted": "2026-10-02",
           "submittedIso": "2026-10-02",
-          "hearingDateIso": "2026-12-03",
+          "hearingDateIso": "2026-12-17",
           "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
-          "city": "ETJ",
+          "city": "City",
           "county": "Harris",
-          "precinct": "H2",
-          "keymap": "373U",
-          "tract": "241500",
-          "zip": "77032",
-          "isd": "Aldine ISD",
-          "prevSub": "Gatewood Addition, Section 4",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "GATEWOOD SEC 1",
           "tirz": "",
-          "mgmt": "Aldine North Expansion Tract1",
+          "mgmt": "",
           "hd": "",
           "superN": "",
           "park": "",
@@ -199393,19 +199394,19 @@
           "acreage": "0.3899",
           "lots": "0",
           "hcad": "0902600000527",
-          "developer": "Cruz Differential",
-          "org": "REKHA ENGINEERING INC.",
-          "applicant": "JOHN ENGLISH",
-          "phone": "713-895-8080",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D",
-          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
           "noticeLocation": "",
           "varianceSummary": "",
           "agendaItemNo": "",
           "deferral": "",
           "isEarlyGisFiling": true,
-          "linkedSourceCycle": "2026-12-03",
           "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-1614",
             "appCode": "C3N",
@@ -199457,7 +199458,7 @@
                 ]
               ]
             ],
-            "autoResolvedHcad": false,
+            "autoResolvedHcad": true,
             "matchedParcelCount": 1
           },
           "occurrenceKey": "2026-12-17::2026-1614",
@@ -199508,9 +199509,9 @@
             "suggestedTier": ""
           },
           "_c": {
-            "group": "etj",
-            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
-            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
               "hearing",
@@ -199519,7 +199520,7 @@
             ],
             "score": 5,
             "code": "C3N",
-            "inCity": false
+            "inCity": true
           },
           "continuityKey": "app:2026-1614",
           "priorCycles": [
@@ -199553,15 +199554,15 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "2026-1614",
-              "linkedAppNo": "",
+              "app": "PH-124",
+              "linkedAppNo": "2026-1614",
               "name": "Cruz Auto Shop",
               "agendaItemNo": "Sec. III",
               "onMeetingAgenda": true,
               "deferral": "",
               "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+              "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+              "special": "Establish Public Hearing Date (Dec 3, 2026)",
               "developer": "Cruz Differential",
               "lots": "0",
               "hearingDateIso": "2026-12-03",
@@ -199608,7 +199609,9 @@
               "followup": ""
             }
           ],
-          "materialChanges": [],
+          "materialChanges": [
+            "New public hearing scheduled (2026-12-17)"
+          ],
           "firstCycleKey": "2026-10-15",
           "allCycles": [
             "2026-10-15",
@@ -200571,42 +200574,42 @@
           "pcDateIso": "2026-12-17",
           "submitted": "2026-10-19",
           "submittedIso": "2026-10-19",
-          "hearingDateIso": "2026-12-03",
+          "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Public Hearing Notification",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "C",
+          "council": "City Council District C",
           "city": "City",
           "county": "Harris",
-          "precinct": "H1",
-          "keymap": "492H",
-          "tract": "510600",
-          "zip": "77007",
-          "isd": "Houston ISD",
-          "prevSub": "Spencer Addition",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "SPENCER",
           "tirz": "",
           "mgmt": "",
           "hd": "",
           "superN": "WASHINGTON AVENUE COALITION / MEMORIAL PARK",
-          "park": "14 West Side Inside Loop",
-          "thoroughfare": "IH 10",
+          "park": "",
+          "thoroughfare": "",
           "landUse": "Subdivision / Replat Filing",
           "acreage": "0.1046",
           "lots": "1",
           "hcad": "0342120000004",
-          "developer": "CE Engineers & Development Consultants Inc.",
-          "org": "CE Engineers & Development Consultants INC",
-          "applicant": "Melissa Lopez",
-          "phone": "726-437-3840",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
-          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
-          "noticeLocation": "the southeast intersection of Thompson Street and W IH-10",
-          "varianceSummary": "The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
           "agendaItemNo": "",
           "deferral": "",
           "isEarlyGisFiling": true,
-          "linkedSourceCycle": "2026-12-03",
           "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-1716",
             "appCode": "C2R",
@@ -200658,7 +200661,7 @@
                 ]
               ]
             ],
-            "autoResolvedHcad": false,
+            "autoResolvedHcad": true,
             "matchedParcelCount": 1
           },
           "occurrenceKey": "2026-12-17::2026-1716",
@@ -200746,8 +200749,8 @@
               "yearBuilt": "1941",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             },
             {
@@ -200774,8 +200777,8 @@
               "yearBuilt": "1941",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -222102,7 +222105,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-122",
+              "app": "PH-121",
               "linkedAppNo": "2026-1647",
               "name": "Andores Rest",
               "agendaItemNo": "Sec. III",
@@ -255004,7 +255007,7 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 25,
         "gisPolygonMatchCount": 7,
         "gisAutoHcadCount": 7,
         "onMeetingAgendaCount": 0,
