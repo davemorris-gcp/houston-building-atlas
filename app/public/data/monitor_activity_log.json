@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-13T03:42:40Z",
-  "lastSweepAt": "2026-12-13T03:40:03Z",
+  "generatedAt": "2026-12-14T03:07:39Z",
+  "lastSweepAt": "2026-12-14T03:01:50Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-14",
+  "retentionFloorDate": "2026-09-15",
   "lastSweepHealth": {
-    "timestamp": "2026-12-13T03:40:03Z",
+    "timestamp": "2026-12-14T03:01:50Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 7,
@@ -67,20 +67,40 @@
     }
   },
   "summary": {
-    "totalEvents": 1158,
-    "criticalCount": 530,
-    "warningCount": 261,
-    "infoCount": 367,
+    "totalEvents": 1136,
+    "criticalCount": 526,
+    "warningCount": 246,
+    "infoCount": 364,
     "byStream": {
       "watchlist": 0,
-      "agenda": 554,
+      "agenda": 534,
       "staff": 0,
-      "permits": 604
+      "permits": 602
     },
-    "operationalNoticeCount": 28,
+    "operationalNoticeCount": 29,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-13",
+      "lastRunAt": "2026-12-14T03:07:39Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 3,
+      "adverseEventCount": 0,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 3,
+        "staff": 0,
+        "permits": 0
+      }
+    },
     {
       "date": "2026-12-12",
       "lastRunAt": "2026-12-13T03:42:40Z",
@@ -934,11 +954,11 @@
         "chk-15"
       ],
       "allOk": false,
-      "eventCount": 45,
+      "eventCount": 46,
       "adverseEventCount": 20,
       "byStream": {
         "watchlist": 0,
-        "agenda": 26,
+        "agenda": 27,
         "staff": 0,
         "permits": 19
       }
@@ -1777,28 +1797,138 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-14",
-      "lastRunAt": "2026-09-14T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 26,
-      "adverseEventCount": 4,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 24,
-        "staff": 0,
-        "permits": 2
-      }
     }
   ],
   "events": [
+    {
+      "id": "agenda:item:2026-12-17:2026-1716:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-13",
+      "localDate": "2026-12-13",
+      "timestamp": "2026-12-14T03:07:39Z",
+      "discoveredAt": "2026-12-14T03:07:39Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Thompson Heights (2026-1716)",
+      "summary": "Official Public Hearing Notice PDF posted for Thompson Heights (Hearing 2026-12-03).",
+      "address": "1816 THOMPSON ST",
+      "hcad": "0342120000004",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1716",
+      "occKey": "2026-12-17::2026-1716",
+      "buildingId": "",
+      "lat": 29.77636,
+      "lng": -95.40413,
+      "yearBuilt": 1941,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1614:notice_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_notice_pdf",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-13",
+      "localDate": "2026-12-13",
+      "timestamp": "2026-12-14T03:07:39Z",
+      "discoveredAt": "2026-12-14T03:07:39Z",
+      "loggedAt": "",
+      "title": "Public Hearing Notice PDF Posted: Cruz Auto Shop (2026-1614)",
+      "summary": "Official Public Hearing Notice PDF posted for Cruz Auto Shop (Hearing 2026-12-03).",
+      "address": "954 SALTER DR",
+      "hcad": "0902600000527",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1614",
+      "occKey": "2026-12-17::2026-1614",
+      "buildingId": "",
+      "lat": 29.94325,
+      "lng": -95.3762,
+      "yearBuilt": 2013,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2026-12-17:2026-1614:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-13",
+      "localDate": "2026-12-13",
+      "timestamp": "2026-12-14T03:07:39Z",
+      "discoveredAt": "2026-12-14T03:07:39Z",
+      "loggedAt": "",
+      "title": "Notable Plat Filing (2026-12-17): Cruz Auto Shop (2026-1614)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 2013 | Hearing 2026-12-03.",
+      "address": "954 SALTER DR",
+      "hcad": "0902600000527",
+      "checkId": "",
+      "cycleKey": "2026-12-17",
+      "appNo": "2026-1614",
+      "occKey": "2026-12-17::2026-1614",
+      "buildingId": "",
+      "lat": 29.94325,
+      "lng": -95.3762,
+      "yearBuilt": 2013,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf"
+        }
+      ]
+    },
+    {
+      "id": "wl:sweep:2026-12-13:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-13",
+      "localDate": "2026-12-13",
+      "timestamp": "2026-12-14T03:01:50Z",
+      "discoveredAt": "2026-12-14T03:01:50Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:0940920000013:26109419",
       "stream": "permits",
@@ -42335,6 +42465,41 @@
       ]
     },
     {
+      "id": "agenda:item:2026-10-29:PH-122:plat_pdf",
+      "stream": "agenda",
+      "kind": "agenda_item_plat_pdf",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-10-29",
+      "localDate": "2026-10-29",
+      "timestamp": "2026-10-29T12:00:00Z",
+      "discoveredAt": "2026-10-29T12:00:00Z",
+      "loggedAt": "",
+      "title": "Plat Drawing PDF Posted: Andores Rest (PH-122)",
+      "summary": "Submittal plat PDF attached for Andores Rest on the 2026-10-29 agenda.",
+      "address": "19407 PINE TREE LN",
+      "hcad": "0422470020015",
+      "checkId": "",
+      "cycleKey": "2026-10-29",
+      "appNo": "PH-122",
+      "occKey": "2026-10-29::PH-122",
+      "buildingId": "",
+      "lat": 30.05557,
+      "lng": -95.86022,
+      "yearBuilt": 2010,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1647/OriginalFiles/ANDORES_REST_Replat..pdf?sv=2021-08-06&se=2051-10-07T14%3A22%3A46Z&sr=b&sp=r&sig=c5n30qjKopMZqkwJnoH5dNVlPbG4ZIyyizfF2cJt0lE%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1736_Andores-Rest_PH.pdf"
+        }
+      ]
+    },
+    {
       "id": "agenda:item:2026-10-29:DPV-26075937:dpv",
       "stream": "agenda",
       "kind": "agenda_item_dpv",
@@ -55387,900 +55552,6 @@
           "is_structural_demo": true
         }
       }
-    },
-    {
-      "id": "permit:dshs:0010320000001:2026005306",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005306): 1001 PRESTON ST",
-      "summary": "1001 PRESTON ST (Built 1975): DSHS Notification #2026005306 filed 2026-09-14 (scheduled 2026-10-19 to 2026-10-20) | Historic District: Main Street/Market Square Historic District.",
-      "address": "1001 PRESTON ST",
-      "hcad": "0010320000001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "0010320000001",
-      "lat": 29.761446,
-      "lng": -95.36064,
-      "yearBuilt": 1975,
-      "designation": "Historic District: Main Street/Market Square Historic District",
-      "links": [
-        {
-          "label": "DSHS #2026005306",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2442437"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233838"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "1001 PRESTON ST",
-        "address": "1001 PRESTON ST",
-        "hcad_num": "0010320000001",
-        "related_hcads": [
-          "0010320000001"
-        ],
-        "watchlist_id": "",
-        "building_id": "0010320000001",
-        "year_built": 1975,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "Main Street/Market Square Historic District",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.761446,
-        "lng": -95.36064,
-        "record": {
-          "notification_number": "2026005306",
-          "start_date": "2026-10-19",
-          "end_date": "2026-10-20",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2442437",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=233838",
-          "filing_date": "2026-09-14",
-          "work_type": "Abatement"
-        }
-      }
-    },
-    {
-      "id": "permit:coh:0201020000015:26080237",
-      "stream": "permits",
-      "kind": "permit_coh_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Sewer Disconnection Permit (#26080237): 1810 CORTLANDT ST",
-      "summary": "1810 CORTLANDT ST (Built 1920): DEMO RES/ NO SEWER DISC REQ (GARAGE ONLY issued 2026-09-14 to *ROBLES CLEAN UP SERVICE LLC | Historic District: Houston Heights East Historic District.",
-      "address": "1810 CORTLANDT ST",
-      "hcad": "0201020000015",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "0201020000015",
-      "lat": 29.802391,
-      "lng": -95.39527,
-      "yearBuilt": 1920,
-      "designation": "Historic District: Houston Heights East Historic District",
-      "links": [
-        {
-          "label": "Houston Sold Permits",
-          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "coh",
-        "title": "1810 CORTLANDT ST",
-        "address": "1810 CORTLANDT ST",
-        "hcad_num": "0201020000015",
-        "related_hcads": [
-          "0201020000015"
-        ],
-        "watchlist_id": "",
-        "building_id": "0201020000015",
-        "year_built": 1920,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "Houston Heights East Historic District",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.802391,
-        "lng": -95.39527,
-        "record": {
-          "project_no": "26080237",
-          "date": "2026-09-14",
-          "permit_type": "SD",
-          "permit_type_label": "Sewer Disconnection Permit",
-          "use_desc": "DEMO RES/ NO SEWER DISC REQ (GARAGE ONLY",
-          "owner_occupant": "*DEBELLOWICH LLC",
-          "buyer": "*ROBLES CLEAN UP SERVICE LLC",
-          "is_sewer_disconnect": true,
-          "is_structural_demo": true
-        }
-      }
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1442:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): E Street at Forest Green (2026-1442)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1968 | Hearing 2026-11-12.",
-      "address": "8802 FOREST HOLLOW ST; 8803 FOREST HOLLOW ST; 8805 FOREST HOLLOW ST; 8806 FOREST HOLLOW ST; 8810 FOREST HOLLOW ST; 8812 FOREST HOLLOW ST; 8816 FOREST HOLLOW ST; 8820 FOREST HOLLOW ST; 8822 FOREST HOLLOW ST; 8826 FOREST HOLLOW ST; 8828 FOREST HOLLOW ST; 8830 FOREST HOLLOW ST; 8833 FOREST HOLLOW ST; 8835 FOREST HOLLOW ST; 8838 FOREST HOLLOW ST; 8840 FOREST HOLLOW ST; 8844 FOREST HOLLOW ST; 8850 FOREST HOLLOW ST; 8854 FOREST HOLLOW ST; 8856 FOREST HOLLOW ST; 8858 FOREST HOLLOW ST; 8862 FOREST HOLLOW ST; 8864 FOREST HOLLOW ST; 8868 FOREST HOLLOW ST; 8872 FOREST HOLLOW ST; 8876 FOREST HOLLOW ST; 8880 FOREST HOLLOW ST; 8884 FOREST HOLLOW ST; 8886 FOREST HOLLOW ST; 8888 FOREST HOLLOW ST; 8892 FOREST HOLLOW ST; 8894 FOREST HOLLOW ST; 8898 FOREST HOLLOW ST; 8900 FOREST HOLLOW ST; 8902 FOREST HOLLOW ST; 8904 FOREST HOLLOW ST; 8908 FOREST HOLLOW ST; 8910 FOREST HOLLOW ST; 8912 FOREST HOLLOW ST; 8916 FOREST HOLLOW ST; 8920 FOREST HOLLOW ST; 8924 FOREST HOLLOW ST; 8930 FOREST HOLLOW ST; 8956 FOREST HOLLOW ST; 8960 FOREST HOLLOW ST; 8966 FOREST HOLLOW ST; 8972 FOREST HOLLOW ST; 8976 FOREST HOLLOW ST; 8807 FOREST HOLLOW ST; 8809 FOREST HOLLOW ST; 8813 FOREST HOLLOW ST; 8815 FOREST HOLLOW ST; 8819 FOREST HOLLOW ST; 8825 FOREST HOLLOW ST; 8829 FOREST HOLLOW ST; 8936 FOREST HOLLOW ST; 8938 FOREST HOLLOW ST; 8944 FOREST HOLLOW ST; 8950 FOREST HOLLOW ST; 8954 FOREST HOLLOW ST",
-      "hcad": "1023520000084, 1023520000085, 1023520000086, 1023520000082, 1023520000080, 1023520000079, 1023520000078, 1023520000076, 1023520000075, 1023520000073, 1023520000072, 1023520000071, 1023520000098, 1023520000099, 1023520000069, 1023520000068, 1023520000066, 1023520000063, 1023520000062, 1023520000061, 1023520000060, 1023520000058, 1023520000057, 1023520000055, 1023520000053, 1023520000051, 1023520000049, 1023520000047, 1023520000046, 1023520000045, 1023520000043, 1023520000042, 1023520000040, 1023520000039, 1023520000038, 1023520000037, 1023520000035, 1023520000034, 1023520000033, 1023520000031, 1023520000029, 1023520000027, 1023520000024, 1023520000011, 1023520000009, 1023520000006, 1023520000003, 1023520000001, 1023520000087, 1023520000088, 1023520000090, 1023520000091, 1023520000093, 1023520000094, 1023520000096, 1023520000021, 1023520000020, 1023520000017, 1023520000014, 1023520000012",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1442",
-      "occKey": "2026-09-14::2026-1442",
-      "buildingId": "",
-      "lat": 29.86458,
-      "lng": -95.26207,
-      "yearBuilt": 1968,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93626/OriginalFiles/20260806-PLAT-E_STREET_AT_FOREST_GREEN-61365-P136348_1_1.pdf?sv=2021-08-06&se=2051-08-21T14%3A35%3A35Z&sr=b&sp=r&sig=aA2lbKBY67n81jmixDjVHV9MWaeEQnS2t%2BCJHhrSgRY%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1442_Forest-Green-Reserve_PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1317:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Park Enclave at St Augustine (2026-1317)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1949.",
-      "address": "6807 SAINT AUGUSTINE ST",
-      "hcad": "0332220310003",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1317",
-      "occKey": "2026-09-14::2026-1317",
-      "buildingId": "",
-      "lat": 29.69071,
-      "lng": -95.35899,
-      "yearBuilt": 1949,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1317/OriginalFiles/PARK_ENCLAVE_AT_ST_AUGUSTINE-Layout1.pdf?sv=2021-08-06&se=2051-08-14T22%3A53%3A46Z&sr=b&sp=r&sig=4WIt4HZh2FQjJZMyKmw%2Fn7JWvCEw%2B3%2BMpId6Kp7wRSY%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1502:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Sevilla Commercial (2026-1502)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1950 | Hearing 2026-10-29.",
-      "address": "8017 HOMESTEAD RD",
-      "hcad": "0731100150467",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1502",
-      "occKey": "2026-09-14::2026-1502",
-      "buildingId": "",
-      "lat": 29.8356,
-      "lng": -95.30232,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93743/OriginalFiles/26-0052-Plat-Sevilla_Commercial.pdf?sv=2021-08-06&se=2051-09-08T14%3A17%3A40Z&sr=b&sp=r&sig=0%2B5DJHS22upvEOnGWHJuEqZnkHTWx4ew%2BEsdx2gYuh0%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1502-Sevilla-Commercial-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1481:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Jutland Homes (2026-1481)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-10-29.",
-      "address": "4941 ANGLETON ST",
-      "hcad": "0770330040011",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1481",
-      "occKey": "2026-09-14::2026-1481",
-      "buildingId": "",
-      "lat": 29.665282,
-      "lng": -95.349103,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93754/OriginalFiles/Jutland_Homes.pdf?sv=2021-08-06&se=2051-09-08T03%3A20%3A37Z&sr=b&sp=r&sig=jfXOYQ7M659GmIQYp8Llcwr%2FgV1fMPS94YVKLwtTxig%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1481-Jutland-Homes-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1480:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Tabor Residences (2026-1480)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1935.",
-      "address": "206 TABOR ST",
-      "hcad": "0330800000004",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1480",
-      "occKey": "2026-09-14::2026-1480",
-      "buildingId": "",
-      "lat": 29.79256,
-      "lng": -95.37683,
-      "yearBuilt": 1935,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93699/OriginalFiles/TABOR_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-09-08T02%3A48%3A03Z&sr=b&sp=r&sig=fRTkgvPQdj6h2HMaUpzpU6ITxnPNhlN4iL0c4PslksA%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1477:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Brookfield Residences Park (2026-1477)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1940.",
-      "address": "5802 BROOKFIELD DR",
-      "hcad": "0681350000411",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1477",
-      "occKey": "2026-09-14::2026-1477",
-      "buildingId": "",
-      "lat": 29.61521,
-      "lng": -95.47009,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93704/OriginalFiles/BROOKFIELD_RESIDENCES_PARK-Layout1.pdf?sv=2021-08-06&se=2051-09-08T01%3A06%3A37Z&sr=b&sp=r&sig=yOZzcQqysUYbPu%2FvKJxqDwcglHq8YoNKMn7PNewoIwM%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1472:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Residences at Sheldon Park (2026-1472)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1920.",
-      "address": "2015 SHELDON ST",
-      "hcad": "0121720000001",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1472",
-      "occKey": "2026-09-14::2026-1472",
-      "buildingId": "",
-      "lat": 29.80523,
-      "lng": -95.38957,
-      "yearBuilt": 1920,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93723/OriginalFiles/RESIDENCES_AT_SHELDON_PARK-Layout1.pdf?sv=2021-08-06&se=2051-09-07T23%3A58%3A02Z&sr=b&sp=r&sig=ReNH96NtUP2iuVnKh0m0Otnm5IuuZJfkUR%2BLb8dP3%2BQ%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1466:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Chestnut Estates (2026-1466)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Vacant / Demolished (verified override).",
-      "address": "1808 CHESTNUT ST",
-      "hcad": "0031860000004",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1466",
-      "occKey": "2026-09-14::2026-1466",
-      "buildingId": "",
-      "lat": 29.77651,
-      "lng": -95.35883,
-      "yearBuilt": 0,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93750/OriginalFiles/CHESTNUT_ESTATES_SHARED_DRIVE_REPLAT_PDF.pdf?sv=2021-08-06&se=2051-09-07T15%3A15%3A33Z&sr=b&sp=r&sig=h709NXbvMz5eIjDw0fim9O9WChYbu8ncSWdbVaQwbTM%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1454:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice PDF Posted: Winged Oaks (2026-1454)",
-      "summary": "Official Public Hearing Notice PDF posted for Winged Oaks (Hearing 2026-12-17).",
-      "address": "1334 BRITTMOORE RD",
-      "hcad": "1190740010012, 1190740010013",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1454",
-      "occKey": "2026-09-14::2026-1454",
-      "buildingId": "",
-      "lat": 29.79562,
-      "lng": -95.56825,
-      "yearBuilt": 2018,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93740/OriginalFiles/26-0515_1334_BRITTMOORE_ROAD_PLAT-SHEET_1.pdf?sv=2021-08-06&se=2051-09-04T19%3A37%3A07Z&sr=b&sp=r&sig=jlHl9pE9jhA4m5sKTD53%2BPlOp6f3TuNeE50gmIAv7yk%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1446:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): YDM Beggs (2026-1446)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1939.",
-      "address": "4110 BEGGS ST",
-      "hcad": "0211770500005",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1446",
-      "occKey": "2026-09-14::2026-1446",
-      "buildingId": "",
-      "lat": 29.79756,
-      "lng": -95.36532,
-      "yearBuilt": 1939,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93599/OriginalFiles/PRELIM_SUBDIVISION_PLAT.pdf?sv=2021-08-06&se=2051-09-01T19%3A38%3A56Z&sr=b&sp=r&sig=mmYYD8%2FJqxtKDtK49xlu2NHvcm7lT97FzYd%2FVtdMqPw%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1445:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Citadel on Delano (2026-1445)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1935.",
-      "address": "2710 DELANO ST",
-      "hcad": "0190490000007",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1445",
-      "occKey": "2026-09-14::2026-1445",
-      "buildingId": "bld_003670",
-      "lat": 29.73528,
-      "lng": -95.35958,
-      "yearBuilt": 1935,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/SUBDIVISION_PLAT-Layout1.pdf?sv=2021-08-06&se=2051-09-09T19%3A22%3A37Z&sr=b&sp=r&sig=X6qawZwuU4Z74Q8RMeLen%2FbqQ2R5VRJuZT%2FY%2FDRbjCI%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1436:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Alabama Reserve (2026-1436)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1926.",
-      "address": "1516 W ALABAMA ST",
-      "hcad": "0522220000015",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1436",
-      "occKey": "2026-09-14::2026-1436",
-      "buildingId": "",
-      "lat": 29.73893,
-      "lng": -95.39847,
-      "yearBuilt": 1926,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93728/OriginalFiles/CS_26212_ALABAMA_RESERVE_09-03-26.pdf?sv=2021-08-06&se=2051-09-04T04%3A08%3A07Z&sr=b&sp=r&sig=Oolhr7sLPO4y38DB%2FLRELn2UMWt6BjmmsQIlViFihV8%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1435:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Enterprise Houston Downtown (2026-1435)",
-      "summary": "Class 2 subdivision plat (C2) in A. Consent | Built 1935.",
-      "address": "2101 TRAVIS ST",
-      "hcad": "0021600000009",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1435",
-      "occKey": "2026-09-14::2026-1435",
-      "buildingId": "",
-      "lat": 29.74901,
-      "lng": -95.37227,
-      "yearBuilt": 1935,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93729/OriginalFiles/CS_26068_ENTERPRISE_HOUSTON_DOWNTOWN_9-3-26.pdf?sv=2021-08-06&se=2051-09-04T04%3A35%3A55Z&sr=b&sp=r&sig=7qQf%2BciRwLb5NFyBtnSLTOYUlE3reJ9fTuYWGt8mhv8%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1394:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Napoleon Park Residences (2026-1394)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1936.",
-      "address": "3009 NAPOLEON ST",
-      "hcad": "0171520000005",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1394",
-      "occKey": "2026-09-14::2026-1394",
-      "buildingId": "",
-      "lat": 29.72976,
-      "lng": -95.35039,
-      "yearBuilt": 1936,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93641/OriginalFiles/NAPOLEON_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-08-23T19%3A57%3A48Z&sr=b&sp=r&sig=CCdpXDCT4bFs7aOQ72xgniVwkj%2F%2BSfAK8wmwPonVq2g%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1284:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): OST Acres Second Addition partial replat no 2 (2026-1284)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1936.",
-      "address": "3009 NAPOLEON ST",
-      "hcad": "0171520000005",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1284",
-      "occKey": "2026-09-14::2026-1284",
-      "buildingId": "",
-      "lat": 29.72976,
-      "lng": -95.35039,
-      "yearBuilt": 1936,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1284/OriginalFiles/25-0046-001_PLAT1.pdf?sv=2021-08-06&se=2051-08-27T19%3A05%3A13Z&sr=b&sp=r&sig=vGCzbD57iu4KGi9MV3QJWUqR%2BI3pEmOVjKmLiRvhh80%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1239:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Cresmere Place partial replat no 5 (2026-1239)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1940.",
-      "address": "2024 MILFORD ST",
-      "hcad": "0660390070001",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1239",
-      "occKey": "2026-09-14::2026-1239",
-      "buildingId": "",
-      "lat": 29.72896,
-      "lng": -95.40819,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93468/OriginalFiles/Cresmere_Place_Partial_Replat_No_5.pdf?sv=2021-08-06&se=2051-07-27T14%3A01%3A24Z&sr=b&sp=r&sig=xo%2B7xXWLoiQibNtzxsfUymAOwpfepiEXwW91cq5J4uI%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1175:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Riverside Terrace Sec 6 partial replat no 4 (2026-1175)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1936.",
-      "address": "2220 MACGREGOR WAY",
-      "hcad": "0611270360001, 0611270360035, 0611270360002",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1175",
-      "occKey": "2026-09-14::2026-1175",
-      "buildingId": "",
-      "lat": 29.71575,
-      "lng": -95.38015,
-      "yearBuilt": 1936,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93407/OriginalFiles/26-0013-001.pdf?sv=2021-08-06&se=2051-07-24T14%3A39%3A33Z&sr=b&sp=r&sig=%2FB%2FAYrcxuFws%2FjAR668D2SVDSG6WFOeo4aoP8Sy%2F%2F%2BM%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1020:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Maxroys Corner (2026-1020)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 1928.",
-      "address": "5936 PETTY ST",
-      "hcad": "0102420000654",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1020",
-      "occKey": "2026-09-14::2026-1020",
-      "buildingId": "",
-      "lat": 29.7807,
-      "lng": -95.43091,
-      "yearBuilt": 1928,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1020/OriginalFiles/45-2630_PLAT-Layout1_REV2.pdf?sv=2021-08-06&se=2051-09-14T14%3A56%3A06Z&sr=b&sp=r&sig=HrgiGd%2BkaY20825Y3O8UDZAnCnaDBYwS60lEsLUhOY4%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-0955:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Charlesmont Corner (2026-0955)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-11-12.",
-      "address": "8005 CHARLESMONT ST",
-      "hcad": "0810960000228",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-0955",
-      "occKey": "2026-09-14::2026-0955",
-      "buildingId": "",
-      "lat": 29.860017,
-      "lng": -95.279084,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-0955/OriginalFiles/CHARLESMONT_CORNER_PLAT_31.07.26-Model.pdf?sv=2021-08-06&se=2051-08-13T15%3A58%3A39Z&sr=b&sp=r&sig=aPCub0hA0smw6AakwFQoiCChZT1MiqeoN5TcWe%2FCUp4%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1639_Charlesmont-Corner_PHS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:cycle:2026-09-14",
-      "stream": "agenda",
-      "kind": "agenda_cycle_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Planning Commission Agenda Posted: 2026-09-14",
-      "summary": "Ingested 122 agenda items (72 flagged for historic review, 0 Section K Development Plat Variance(s), 25 Public Hearing Notice(s)).",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Agenda Spreadsheet (.xlsx)",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-09-14-2026.xlsx"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1441:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Eleanor Enclave (2026-1441)",
-      "summary": "Class 3 subdivision final plat (C3F) in A. Consent | Built 1949.",
-      "address": "407 ELEANOR ST",
-      "hcad": "0660640410042",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1441",
-      "occKey": "2026-09-14::2026-1441",
-      "buildingId": "",
-      "lat": 29.81258,
-      "lng": -95.36659,
-      "yearBuilt": 1949,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93736/OriginalFiles/260202_-_Eleanor_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-09-04T15%3A39%3A32Z&sr=b&sp=r&sig=j0wIh%2FTdoykQZm4%2FdXKTRr2vvPNLSqG7zzhhL1DEzPA%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1302:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Reserves at Park Place (2026-1302)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1950.",
-      "address": "3827 BROADWAY ST",
-      "hcad": "0283120000009",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1302",
-      "occKey": "2026-09-14::2026-1302",
-      "buildingId": "",
-      "lat": 29.68685,
-      "lng": -95.27657,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93552/OriginalFiles/RESERVES_AT_PARK_PLACE_PLAT_080726.pdf?sv=2021-08-06&se=2051-08-08T00%3A01%3A05Z&sr=b&sp=r&sig=pJJS0HHyI3E1b0v8W5CB6tg4EQvyn%2BlRpp8jNjjrn3g%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1276:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Midline GP (2026-1276)",
-      "summary": "General plan (GP) in D. Variances | Built 1961.",
-      "address": "2400 W BAY AREA BLVD",
-      "hcad": "0402100000223, 0402100000259",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1276",
-      "occKey": "2026-09-14::2026-1276",
-      "buildingId": "",
-      "lat": 29.533144,
-      "lng": -95.152958,
-      "yearBuilt": 1961,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93395/OriginalFiles/3293-10037_Midline_General_Plan_07-24-26.pdf?sv=2021-08-06&se=2051-07-27T16%3A01%3A04Z&sr=b&sp=r&sig=gihWQ5C0kFMo6JCT%2BUGsGHs6LiBUBfdA%2FQV1ROacoiI%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-09-14:2026-1120:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "info",
-      "adverse": false,
-      "date": "2026-09-14",
-      "localDate": "2026-09-14",
-      "timestamp": "2026-09-14T12:00:00Z",
-      "discoveredAt": "2026-09-14T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-09-14): Westheimer Subdivision partial replat no 1 (2026-1120)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Built 2017.",
-      "address": "2531 KUESTER ST",
-      "hcad": "1211140020001",
-      "checkId": "",
-      "cycleKey": "2026-09-14",
-      "appNo": "2026-1120",
-      "occKey": "2026-09-14::2026-1120",
-      "buildingId": "",
-      "lat": 29.74344,
-      "lng": -95.40029,
-      "yearBuilt": 2017,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1120/OriginalFiles/Plat-24x36_rev.pdf?sv=2021-08-06&se=2051-08-11T16%3A40%3A05Z&sr=b&sp=r&sig=WimGekwiRuEgyo%2BaRuuTIJtrUD8Bk1zvsL%2FiXIhGVO8%3D"
-        }
-      ]
     }
   ],
   "publicOnly": true,
