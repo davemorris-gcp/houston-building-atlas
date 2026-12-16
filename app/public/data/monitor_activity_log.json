@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T09:19:59Z",
-  "lastSweepAt": "2026-12-15T09:16:28Z",
+  "generatedAt": "2026-12-16T05:33:14Z",
+  "lastSweepAt": "2026-12-16T05:28:43Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
   "retentionFloorDate": "2026-09-17",
   "lastSweepHealth": {
-    "timestamp": "2026-12-15T09:16:28Z",
+    "timestamp": "2026-12-16T05:28:43Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-15"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -57,10 +59,10 @@
         "error": ""
       },
       "chk-15": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": ""
+        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
       }
     }
   },
@@ -75,19 +77,21 @@
       "staff": 0,
       "permits": 611
     },
-    "operationalNoticeCount": 29,
+    "operationalNoticeCount": 30,
     "daysTracked": 88
   },
   "dailyRuns": [
     {
       "date": "2026-12-15",
-      "lastRunAt": "2026-12-15T09:19:59Z",
-      "runCount": 1,
+      "lastRunAt": "2026-12-16T05:33:14Z",
+      "runCount": 2,
       "sweepsExecuted": true,
       "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
       "eventCount": 173,
       "adverseEventCount": 12,
       "byStream": {
@@ -1778,6 +1782,30 @@
     }
   ],
   "events": [
+    {
+      "id": "wl:sweep:2026-12-15:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-15",
+      "localDate": "2026-12-15",
+      "timestamp": "2026-12-16T05:28:43Z",
+      "discoveredAt": "2026-12-16T05:28:43Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:0891410000013:26109837",
       "stream": "permits",
