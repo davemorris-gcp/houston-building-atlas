@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-16T05:28:39Z",
+  "generatedAt": "2026-12-16T20:41:15Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -3525,7 +3525,7 @@
       "landUse": "Unrestricted",
       "acreage": "1.3890000000",
       "lots": "0",
-      "hcad": "1193690010001",
+      "hcad": "0660600110008",
       "developer": "Haug Designs",
       "org": "Texas Land Maps",
       "applicant": "Alan Torres",
@@ -3550,45 +3550,45 @@
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
         "submittedIso": "2026-12-07",
-        "uploadDateIso": "2026-12-07",
+        "uploadDateIso": "2026-12-15",
         "lotCount": 0,
         "reserveCount": 1,
-        "acreage": 1.3854,
+        "acreage": 1.3843,
         "centroid": [
-          -95.258112,
-          29.829088
+          -95.257024,
+          29.832753
         ],
         "interiorPoint": [
-          -95.258112,
-          29.829088
+          -95.257024,
+          29.832753
         ],
         "bbox": [
-          -95.258481,
-          29.828733,
-          -95.257716,
-          29.829433
+          -95.257383,
+          29.832395,
+          -95.256618,
+          29.833094
         ],
         "polygon": [
           [
             [
-              -95.258473,
-              29.828733
+              -95.257375,
+              29.832395
             ],
             [
-              -95.258481,
-              29.829428
+              -95.257383,
+              29.83309
             ],
             [
-              -95.257724,
-              29.829433
+              -95.256626,
+              29.833094
             ],
             [
-              -95.257716,
-              29.828741
+              -95.256618,
+              29.832403
             ],
             [
-              -95.258473,
-              29.828733
+              -95.257375,
+              29.832395
             ]
           ]
         ],
@@ -3599,30 +3599,30 @@
       "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under B. Replats)",
       "atlas": {
         "addresses": [
-          "7355 ROUNDHOUSE LN"
+          "9023 LEYCREST"
         ],
-        "primaryAddress": "7355 ROUNDHOUSE LN",
-        "earliestYearBuilt": 1981,
+        "primaryAddress": "9023 LEYCREST",
+        "earliestYearBuilt": 1950,
         "allYearsBuilt": [
-          1981
+          1950
         ],
         "parcelBreakdown": [
           {
-            "hcad": "1193690010001",
-            "address": "7355 ROUNDHOUSE LN",
+            "hcad": "0660600110008",
+            "address": "9023 LEYCREST",
             "buildingName": "",
-            "oldestYearBuilt": 1981,
+            "oldestYearBuilt": 1950,
             "allYearsBuilt": [
-              1981
+              1950
             ],
             "usedCuratedOverride": false,
             "isVacant": false
           }
         ],
-        "owner": "INFRA-METALS CO",
-        "ownerAcquiredDate": "2006-08-08",
-        "lng": -95.25677,
-        "lat": 29.8294,
+        "owner": "CYRSTAL SURFACE LLC",
+        "ownerAcquiredDate": "2024-05-08",
+        "lng": -95.25698,
+        "lat": 29.83274,
         "coordSource": "parcel",
         "buildingId": "",
         "buildingName": "",
@@ -3640,7 +3640,7 @@
         "smlsProtections": [],
         "hasActivePermit": false,
         "activePermitHeadline": "",
-        "suggestedTier": ""
+        "suggestedTier": "2"
       },
       "_c": {
         "group": "check",
@@ -3649,9 +3649,10 @@
         "overriddenFromOut": false,
         "flags": [
           "use",
-          "reserve"
+          "reserve",
+          "pre1976"
         ],
-        "score": 3,
+        "score": 7,
         "code": "C2R",
         "inCity": true
       },
@@ -7025,7 +7026,7 @@
             "isVacant": true
           }
         ],
-        "owner": "NAV VENTURES LLC",
+        "owner": "PATEL DILIPBHAI",
         "ownerAcquiredDate": "",
         "lng": -95.259427,
         "lat": 29.601245,
@@ -11948,7 +11949,7 @@
         "appNo": "2026-1953",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
@@ -12270,7 +12271,7 @@
         "appNo": "2026-1951",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
@@ -12592,7 +12593,7 @@
         "appNo": "2026-1949",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
@@ -17041,7 +17042,7 @@
         "appNo": "2026-1925",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
@@ -23096,7 +23097,7 @@
         "appNo": "2026-1870",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
@@ -27774,7 +27775,7 @@
         "appNo": "2026-1816",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Being Reviewed",
+        "appStatus": "Updating Action Form",
         "recordationStatus": "",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
@@ -57439,7 +57440,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-02",
@@ -92527,7 +92528,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-02",
@@ -106434,7 +106435,7 @@
             "appNo": "2026-1816",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -113285,7 +113286,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-11-02",
@@ -122278,7 +122279,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-10-30",
@@ -124098,7 +124099,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-30",
@@ -143896,7 +143897,7 @@
             "appNo": "2026-1870",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -144722,7 +144723,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
@@ -154365,7 +154366,7 @@
             "appNo": "2026-1816",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -160359,7 +160360,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-10-30",
@@ -175531,7 +175532,7 @@
           "landUse": "Unrestricted",
           "acreage": "1.3890000000",
           "lots": "0",
-          "hcad": "1193690010001",
+          "hcad": "0660600110008",
           "developer": "Haug Designs",
           "org": "Texas Land Maps",
           "applicant": "Alan Torres",
@@ -175556,45 +175557,45 @@
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-07",
+            "uploadDateIso": "2026-12-15",
             "lotCount": 0,
             "reserveCount": 1,
-            "acreage": 1.3854,
+            "acreage": 1.3843,
             "centroid": [
-              -95.258112,
-              29.829088
+              -95.257024,
+              29.832753
             ],
             "interiorPoint": [
-              -95.258112,
-              29.829088
+              -95.257024,
+              29.832753
             ],
             "bbox": [
-              -95.258481,
-              29.828733,
-              -95.257716,
-              29.829433
+              -95.257383,
+              29.832395,
+              -95.256618,
+              29.833094
             ],
             "polygon": [
               [
                 [
-                  -95.258473,
-                  29.828733
+                  -95.257375,
+                  29.832395
                 ],
                 [
-                  -95.258481,
-                  29.829428
+                  -95.257383,
+                  29.83309
                 ],
                 [
-                  -95.257724,
-                  29.829433
+                  -95.256626,
+                  29.833094
                 ],
                 [
-                  -95.257716,
-                  29.828741
+                  -95.256618,
+                  29.832403
                 ],
                 [
-                  -95.258473,
-                  29.828733
+                  -95.257375,
+                  29.832395
                 ]
               ]
             ],
@@ -175605,30 +175606,30 @@
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under B. Replats)",
           "atlas": {
             "addresses": [
-              "7355 ROUNDHOUSE LN"
+              "9023 LEYCREST"
             ],
-            "primaryAddress": "7355 ROUNDHOUSE LN",
-            "earliestYearBuilt": 1981,
+            "primaryAddress": "9023 LEYCREST",
+            "earliestYearBuilt": 1950,
             "allYearsBuilt": [
-              1981
+              1950
             ],
             "parcelBreakdown": [
               {
-                "hcad": "1193690010001",
-                "address": "7355 ROUNDHOUSE LN",
+                "hcad": "0660600110008",
+                "address": "9023 LEYCREST",
                 "buildingName": "",
-                "oldestYearBuilt": 1981,
+                "oldestYearBuilt": 1950,
                 "allYearsBuilt": [
-                  1981
+                  1950
                 ],
                 "usedCuratedOverride": false,
                 "isVacant": false
               }
             ],
-            "owner": "INFRA-METALS CO",
-            "ownerAcquiredDate": "2006-08-08",
-            "lng": -95.25677,
-            "lat": 29.8294,
+            "owner": "CYRSTAL SURFACE LLC",
+            "ownerAcquiredDate": "2024-05-08",
+            "lng": -95.25698,
+            "lat": 29.83274,
             "coordSource": "parcel",
             "buildingId": "",
             "buildingName": "",
@@ -175646,7 +175647,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": ""
+            "suggestedTier": "2"
           },
           "_c": {
             "group": "check",
@@ -175655,9 +175656,10 @@
             "overriddenFromOut": false,
             "flags": [
               "use",
-              "reserve"
+              "reserve",
+              "pre1976"
             ],
-            "score": 3,
+            "score": 7,
             "code": "C2R",
             "inCity": true
           },
@@ -179031,7 +179033,7 @@
                 "isVacant": true
               }
             ],
-            "owner": "NAV VENTURES LLC",
+            "owner": "PATEL DILIPBHAI",
             "ownerAcquiredDate": "",
             "lng": -95.259427,
             "lat": 29.601245,
@@ -183954,7 +183956,7 @@
             "appNo": "2026-1953",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -184276,7 +184278,7 @@
             "appNo": "2026-1951",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -184598,7 +184600,7 @@
             "appNo": "2026-1949",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -189047,7 +189049,7 @@
             "appNo": "2026-1925",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -195102,7 +195104,7 @@
             "appNo": "2026-1870",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
@@ -199780,7 +199782,7 @@
             "appNo": "2026-1816",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Updating Action Form",
             "recordationStatus": "",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",

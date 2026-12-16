@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T05:33:14Z",
-  "lastSweepAt": "2026-12-16T05:28:43Z",
+  "generatedAt": "2026-12-16T20:51:39Z",
+  "lastSweepAt": "2026-12-16T20:41:20Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-17",
+  "retentionFloorDate": "2026-09-18",
   "lastSweepHealth": {
-    "timestamp": "2026-12-16T05:28:43Z",
+    "timestamp": "2026-12-16T20:41:20Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 7,
@@ -67,20 +67,40 @@
     }
   },
   "summary": {
-    "totalEvents": 1306,
-    "criticalCount": 535,
+    "totalEvents": 1312,
+    "criticalCount": 541,
     "warningCount": 265,
     "infoCount": 506,
     "byStream": {
       "watchlist": 0,
       "agenda": 695,
       "staff": 0,
-      "permits": 611
+      "permits": 617
     },
-    "operationalNoticeCount": 30,
+    "operationalNoticeCount": 31,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-16",
+      "lastRunAt": "2026-12-16T20:51:39Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 6,
+      "adverseEventCount": 6,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 6
+      }
+    },
     {
       "date": "2026-12-15",
       "lastRunAt": "2026-12-16T05:33:14Z",
@@ -1760,28 +1780,417 @@
         "staff": 0,
         "permits": 3
       }
-    },
-    {
-      "date": "2026-09-17",
-      "lastRunAt": "2026-09-17T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:1459680010004:26110785",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-15",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:51:39Z",
+      "discoveredAt": "2026-12-16T20:51:39Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26110785): 6123 GOFORTH ST",
+      "summary": "6123 GOFORTH ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-15 to NAVARRETE JUAN.",
+      "address": "6123 GOFORTH ST",
+      "hcad": "1459680010004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1459680010004",
+      "lat": 29.6981,
+      "lng": -95.35239,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6123 GOFORTH ST",
+        "address": "6123 GOFORTH ST",
+        "hcad_num": "1459680010004",
+        "related_hcads": [
+          "1459680010004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1459680010004",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.6981,
+        "lng": -95.35239,
+        "record": {
+          "project_no": "26110785",
+          "date": "2026-12-15",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "CHEN YU ZHU",
+          "buyer": "NAVARRETE JUAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0892680000025:26110439",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-15",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:51:39Z",
+      "discoveredAt": "2026-12-16T20:51:39Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26110439): 3922 RIPPLEBROOK DR",
+      "summary": "3922 RIPPLEBROOK DR (Built 1960): DEMO RES/ SEWER DISC issued 2026-12-15 to SANCHEZ MELISSA.",
+      "address": "3922 RIPPLEBROOK DR",
+      "hcad": "0892680000025",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0892680000025",
+      "lat": 29.62644,
+      "lng": -95.4365,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3922 RIPPLEBROOK DR",
+        "address": "3922 RIPPLEBROOK DR",
+        "hcad_num": "0892680000025",
+        "related_hcads": [
+          "0892680000025"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0892680000025",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.62644,
+        "lng": -95.4365,
+        "record": {
+          "project_no": "26110439",
+          "date": "2026-12-15",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "WASHINGTON SHIRLEY A.",
+          "buyer": "SANCHEZ MELISSA",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0651230290498:25091132",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:51:39Z",
+      "discoveredAt": "2026-12-16T20:51:39Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#25091132): 4510 PICKFAIR ST",
+      "summary": "4510 PICKFAIR ST (Built 1938): DEMO RES/ SEWER DISC issued 2026-12-16.",
+      "address": "4510 PICKFAIR ST",
+      "hcad": "0651230290498",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0651230290498",
+      "lat": 29.80164,
+      "lng": -95.31852,
+      "yearBuilt": 1938,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4510 PICKFAIR ST",
+        "address": "4510 PICKFAIR ST",
+        "hcad_num": "0651230290498",
+        "related_hcads": [
+          "0651230290498"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0651230290498",
+        "year_built": 1938,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80164,
+        "lng": -95.31852,
+        "record": {
+          "project_no": "25091132",
+          "date": "2026-12-16",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "PATRICK            EDDIE LEE",
+          "buyer": "",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0332240400007:26085116",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:51:39Z",
+      "discoveredAt": "2026-12-16T20:51:39Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26085116): 6913 EASTWOOD ST",
+      "summary": "6913 EASTWOOD ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-16.",
+      "address": "6913 EASTWOOD ST",
+      "hcad": "0332240400007",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0332240400007",
+      "lat": 29.68775,
+      "lng": -95.35475,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6913 EASTWOOD ST",
+        "address": "6913 EASTWOOD ST",
+        "hcad_num": "0332240400007",
+        "related_hcads": [
+          "0332240400007"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0332240400007",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68775,
+        "lng": -95.35475,
+        "record": {
+          "project_no": "26085116",
+          "date": "2026-12-16",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*HOUSTON MILESTONE HOLDING LLC",
+          "buyer": "",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0282940000016:26098702",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:51:39Z",
+      "discoveredAt": "2026-12-16T20:51:39Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26098702): 4046 ERIE ST",
+      "summary": "4046 ERIE ST (Built 1945): COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTRACT #4600017396-BLD-2-SHED issued 2026-12-16.",
+      "address": "4046 ERIE ST",
+      "hcad": "0282940000016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0282940000016",
+      "lat": 29.68209,
+      "lng": -95.27912,
+      "yearBuilt": 1945,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4046 ERIE ST",
+        "address": "4046 ERIE ST",
+        "hcad_num": "0282940000016",
+        "related_hcads": [
+          "0282940000016"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0282940000016",
+        "year_built": 1945,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68209,
+        "lng": -95.27912,
+        "record": {
+          "project_no": "26098702",
+          "date": "2026-12-16",
+          "permit_type": "CC",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "COH DEMO/RESIDENTIAL/2026 DAP LIST/CONTRACT #4600017396-BLD-2-SHED",
+          "owner_occupant": "*CITY OF HOUSTON",
+          "buyer": "",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0201150000047:26104084",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:51:39Z",
+      "discoveredAt": "2026-12-16T20:51:39Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26104084): 1707 YALE ST",
+      "summary": "1707 YALE ST (Built 1920): DEMO RES/SEWER DISC issued 2026-12-16.",
+      "address": "1707 YALE ST",
+      "hcad": "0201150000047",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0201150000047",
+      "lat": 29.801325,
+      "lng": -95.399412,
+      "yearBuilt": 1920,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1707 YALE ST",
+        "address": "1707 YALE ST",
+        "hcad_num": "0201150000047",
+        "related_hcads": [
+          "0201150000047"
+        ],
+        "watchlist_id": "",
+        "building_id": "0201150000047",
+        "year_built": 1920,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.801325,
+        "lng": -95.399412,
+        "record": {
+          "project_no": "26104084",
+          "date": "2026-12-16",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "WYATT              VERA R",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-16:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-16",
+      "localDate": "2026-12-16",
+      "timestamp": "2026-12-16T20:41:20Z",
+      "discoveredAt": "2026-12-16T20:41:20Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "wl:sweep:2026-12-15:degraded:chk-15",
       "stream": "watchlist",
