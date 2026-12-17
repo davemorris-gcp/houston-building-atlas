@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T20:51:39Z",
-  "lastSweepAt": "2026-12-16T20:41:20Z",
+  "generatedAt": "2026-12-17T18:59:53Z",
+  "lastSweepAt": "2026-12-17T17:32:20Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-18",
+  "retentionFloorDate": "2026-09-19",
   "lastSweepHealth": {
-    "timestamp": "2026-12-16T20:41:20Z",
+    "timestamp": "2026-12-17T17:32:20Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 7,
+    "succeededAgencies": 6,
     "failedAgencies": [
+      "chk-10",
       "chk-15"
     ],
     "skippedAgencies": [],
@@ -41,10 +42,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": ""
+        "error": "TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS (100 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (108 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (112 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (4705 LIBERTY): HTTP request failed or timed out"
       },
       "chk-13": {
         "status": "ok",
@@ -67,20 +68,41 @@
     }
   },
   "summary": {
-    "totalEvents": 1312,
-    "criticalCount": 541,
-    "warningCount": 265,
+    "totalEvents": 1309,
+    "criticalCount": 542,
+    "warningCount": 261,
     "infoCount": 506,
     "byStream": {
       "watchlist": 0,
-      "agenda": 695,
+      "agenda": 691,
       "staff": 0,
-      "permits": 617
+      "permits": 618
     },
-    "operationalNoticeCount": 31,
+    "operationalNoticeCount": 32,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-17",
+      "lastRunAt": "2026-12-17T18:59:53Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 6,
+      "failedAgencies": [
+        "chk-10",
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 4,
+      "adverseEventCount": 4,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 4
+      }
+    },
     {
       "date": "2026-12-16",
       "lastRunAt": "2026-12-16T20:51:39Z",
@@ -1761,28 +1783,289 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-18",
-      "lastRunAt": "2026-09-18T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 7,
-      "adverseEventCount": 3,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 4,
-        "staff": 0,
-        "permits": 3
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0780590070009:26108638",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-17",
+      "timestamp": "2026-12-17T18:59:53Z",
+      "discoveredAt": "2026-12-17T18:59:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108638): 1625 LONGACRE DR",
+      "summary": "1625 LONGACRE DR (Built 1953): RES DEMO/SEWER DISC issued 2026-12-16 to MONREAL CELESTINO.",
+      "address": "1625 LONGACRE DR",
+      "hcad": "0780590070009",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0780590070009",
+      "lat": 29.79973,
+      "lng": -95.50471,
+      "yearBuilt": 1953,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1625 LONGACRE DR",
+        "address": "1625 LONGACRE DR",
+        "hcad_num": "0780590070009",
+        "related_hcads": [
+          "0780590070009"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0780590070009",
+        "year_built": 1953,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79973,
+        "lng": -95.50471,
+        "record": {
+          "project_no": "26108638",
+          "date": "2026-12-16",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "GALLOWAY JOHN N",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0700410020010:26111039",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-17",
+      "timestamp": "2026-12-17T18:59:53Z",
+      "discoveredAt": "2026-12-17T18:59:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111039): 4803 EPPES ST",
+      "summary": "4803 EPPES ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-16 to ROMERO RENE.",
+      "address": "4803 EPPES ST",
+      "hcad": "0700410020010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0700410020010",
+      "lat": 29.70143,
+      "lng": -95.34333,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4803 EPPES ST",
+        "address": "4803 EPPES ST",
+        "hcad_num": "0700410020010",
+        "related_hcads": [
+          "0700410020010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0700410020010",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.70143,
+        "lng": -95.34333,
+        "record": {
+          "project_no": "26111039",
+          "date": "2026-12-16",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "WILSON THERESA",
+          "buyer": "ROMERO RENE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0691060080029:26087279",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-17",
+      "timestamp": "2026-12-17T18:59:53Z",
+      "discoveredAt": "2026-12-17T18:59:53Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26087279): 4505 PERRY ST",
+      "summary": "4505 PERRY ST (Built 1942): DEMO RES/SEWER DISC issued 2026-12-16 to VASQUEZ ARI.",
+      "address": "4505 PERRY ST",
+      "hcad": "0691060080029",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0691060080029",
+      "lat": 29.69615,
+      "lng": -95.3502,
+      "yearBuilt": 1942,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4505 PERRY ST",
+        "address": "4505 PERRY ST",
+        "hcad_num": "0691060080029",
+        "related_hcads": [
+          "0691060080029"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0691060080029",
+        "year_built": 1942,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69615,
+        "lng": -95.3502,
+        "record": {
+          "project_no": "26087279",
+          "date": "2026-12-16",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*PIN PROPERTY BUYERS LLC",
+          "buyer": "VASQUEZ ARI",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0402240000057:26110950",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-17",
+      "timestamp": "2026-12-17T18:59:53Z",
+      "discoveredAt": "2026-12-17T18:59:53Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26110950): 943 TULLY RD",
+      "summary": "943 TULLY RD (Built 1960): DEMO BLD/SEWER DISC issued 2026-12-16 to FARMER JERRY.",
+      "address": "943 TULLY RD",
+      "hcad": "0402240000057",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0402240000057",
+      "lat": 29.78213,
+      "lng": -95.60274,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "943 TULLY RD",
+        "address": "943 TULLY RD",
+        "hcad_num": "0402240000057",
+        "related_hcads": [
+          "0402240000057"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0402240000057",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78213,
+        "lng": -95.60274,
+        "record": {
+          "project_no": "26110950",
+          "date": "2026-12-16",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO BLD/SEWER DISC",
+          "owner_occupant": "*24 HOUR TIRE HOUSTON-KATY",
+          "buyer": "FARMER JERRY",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-17:degraded:chk-10-chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-17",
+      "localDate": "2026-12-17",
+      "timestamp": "2026-12-17T17:32:20Z",
+      "discoveredAt": "2026-12-17T17:32:20Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (6/8 agencies OK)",
+      "summary": "2 agency endpoint(s) did not complete cleanly: TDLR Architectural Barriers (TABS) (TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS (100 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (108 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (112 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (4705 LIBERTY): HTTP request failed or timed out); TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:1459680010004:26110785",
       "stream": "permits",
@@ -61233,332 +61516,6 @@
         {
           "label": "Public Hearing Notice PDF",
           "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1553_Denton-Street-Villas_PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "permit:dshs:0302450000012:2026005412",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Demolition Filing (#2026005412): 4444 MONTROSE BLVD",
-      "summary": "4444 MONTROSE BLVD (Built 1956): DSHS Notification #2026005412 filed 2026-09-18 (scheduled 2026-10-14 to 2026-10-21).",
-      "address": "4444 MONTROSE BLVD",
-      "hcad": "0302450000012",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0302450000012",
-      "lat": 29.73297,
-      "lng": -95.39157,
-      "yearBuilt": 1956,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005412",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2444301"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234113"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "4444 MONTROSE BLVD",
-        "address": "4444 MONTROSE BLVD",
-        "hcad_num": "0302450000012",
-        "related_hcads": [
-          "0302450000012"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0302450000012",
-        "year_built": 1956,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.73297,
-        "lng": -95.39157,
-        "record": {
-          "notification_number": "2026005412",
-          "start_date": "2026-10-14",
-          "end_date": "2026-10-21",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2444301",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234113",
-          "filing_date": "2026-09-18",
-          "work_type": "Demolition",
-          "facility_owner": "ASIM KAREDIA"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0041190000006:2026005413",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005413): 4519 LYONS AVE",
-      "summary": "4519 LYONS AVE (Built 1960): DSHS Notification #2026005413 filed 2026-09-18 (scheduled 2026-10-09 to 2026-10-12) by COMPASS ABATEMENT SERVICES LLC.",
-      "address": "4519 LYONS AVE",
-      "hcad": "0041190000006",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0041190000006",
-      "lat": 29.77644,
-      "lng": -95.32403,
-      "yearBuilt": 1960,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005413",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2444302"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234115"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "4519 LYONS AVE",
-        "address": "4519 LYONS AVE",
-        "hcad_num": "0041190000006",
-        "related_hcads": [
-          "0041190000006"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0041190000006",
-        "year_built": 1960,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.77644,
-        "lng": -95.32403,
-        "record": {
-          "notification_number": "2026005413",
-          "start_date": "2026-10-09",
-          "end_date": "2026-10-12",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2444302",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234115",
-          "filing_date": "2026-09-18",
-          "work_type": "Abatement",
-          "abatement_contractor": "COMPASS ABATEMENT SERVICES LLC"
-        }
-      }
-    },
-    {
-      "id": "permit:coh:0031950000018:26078220",
-      "stream": "permits",
-      "kind": "permit_coh_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "Sewer Disconnection Permit (#26078220): 213 HOGAN ST",
-      "summary": "213 HOGAN ST (Built 1910): DEMO RES/SEWER DISC issued 2026-09-18 to SALINAS JAIME.",
-      "address": "213 HOGAN ST",
-      "hcad": "0031950000018",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "0031950000018",
-      "lat": 29.775049,
-      "lng": -95.365036,
-      "yearBuilt": 1910,
-      "designation": "",
-      "links": [
-        {
-          "label": "Houston Sold Permits",
-          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "coh",
-        "title": "213 HOGAN ST",
-        "address": "213 HOGAN ST",
-        "hcad_num": "0031950000018",
-        "related_hcads": [
-          "0031950000018"
-        ],
-        "watchlist_id": "",
-        "building_id": "0031950000018",
-        "year_built": 1910,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.775049,
-        "lng": -95.365036,
-        "record": {
-          "project_no": "26078220",
-          "date": "2026-09-18",
-          "permit_type": "SD",
-          "permit_type_label": "Sewer Disconnection Permit",
-          "use_desc": "DEMO RES/SEWER DISC",
-          "owner_occupant": "PEREZ MARIA",
-          "buyer": "SALINAS JAIME",
-          "is_sewer_disconnect": true,
-          "is_structural_demo": true
-        }
-      }
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1520:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Partial Replat of Sandalwood Sec 2 and 3 partial replat no 1 (2026-1520)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 2018 | Hearing 2026-10-29.",
-      "address": "58 PATTI LYNN LN",
-      "hcad": "0912960000010",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1520",
-      "occKey": "2026-10-29::2026-1520",
-      "buildingId": "",
-      "lat": 29.75186,
-      "lng": -95.53469,
-      "yearBuilt": 2018,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93798/OriginalFiles/54_and_58_Patti_Lynn_Lane__-_PARTIAL_REPLAT_OF_SANDALWOOD_SECTIONS_2_and_3_PR_NO_1_-_8-19-26.pdf?sv=2021-08-06&se=2051-09-18T14%3A58%3A56Z&sr=b&sp=r&sig=i5EOm8%2FUi%2FqPHAw4UmSG5wGYhBZuuEx8PIW8dicrzzw%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1520-Partial-Replat-of-Sandalwood-Sec-2-and-3-prno1-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-15:2026-1533:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-15): Altosvilla (2026-1533)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1940.",
-      "address": "3014 WAYNE ST",
-      "hcad": "0393450000006",
-      "checkId": "",
-      "cycleKey": "2026-10-15",
-      "appNo": "2026-1533",
-      "occKey": "2026-10-15::2026-1533",
-      "buildingId": "",
-      "lat": 29.7886,
-      "lng": -95.32553,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93812/OriginalFiles/26-0021-001.pdf?sv=2021-08-06&se=2051-09-18T17%3A36%3A36Z&sr=b&sp=r&sig=SydgDrrIpvw8GGXIGkHp4LrIzz8mIarf5lc%2FBNjDL58%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1533:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Altosvilla (2026-1533)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1940.",
-      "address": "3014 WAYNE ST",
-      "hcad": "0393450000006",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1533",
-      "occKey": "2026-10-01::2026-1533",
-      "buildingId": "",
-      "lat": 29.7886,
-      "lng": -95.32553,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93812/OriginalFiles/26-0021-001.pdf?sv=2021-08-06&se=2051-09-18T17%3A36%3A36Z&sr=b&sp=r&sig=SydgDrrIpvw8GGXIGkHp4LrIzz8mIarf5lc%2FBNjDL58%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1523:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-18",
-      "localDate": "2026-09-18",
-      "timestamp": "2026-09-18T12:00:00Z",
-      "discoveredAt": "2026-09-18T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Acre Home Addition partial replat no 2 (2026-1523)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
-      "address": "12409 DUMAS ST",
-      "hcad": "0031460200022",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1523",
-      "occKey": "2026-10-01::2026-1523",
-      "buildingId": "",
-      "lat": 29.62752,
-      "lng": -95.20414,
-      "yearBuilt": 1930,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93544/OriginalFiles/ACRE_HOME_ADDITION_PARTIAL_REPLAT_NO_2_FOR_SUBMITTAL_9.18.26.pdf?sv=2021-08-06&se=2051-09-18T15%3A30%3A23Z&sr=b&sp=r&sig=YQ532txTGkgEHEDzi3Omu6JqcmnBg4H93dnCTedQaG0%3D"
         }
       ]
     }
