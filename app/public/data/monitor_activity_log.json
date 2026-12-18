@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T18:59:53Z",
-  "lastSweepAt": "2026-12-17T17:32:20Z",
+  "generatedAt": "2026-12-18T17:37:21Z",
+  "lastSweepAt": "2026-12-18T17:13:57Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-19",
+  "retentionFloorDate": "2026-09-20",
   "lastSweepHealth": {
-    "timestamp": "2026-12-17T17:32:20Z",
+    "timestamp": "2026-12-18T17:13:57Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 6,
@@ -68,20 +68,41 @@
     }
   },
   "summary": {
-    "totalEvents": 1309,
-    "criticalCount": 542,
+    "totalEvents": 1318,
+    "criticalCount": 551,
     "warningCount": 261,
     "infoCount": 506,
     "byStream": {
       "watchlist": 0,
       "agenda": 691,
       "staff": 0,
-      "permits": 618
+      "permits": 627
     },
-    "operationalNoticeCount": 32,
+    "operationalNoticeCount": 33,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-18",
+      "lastRunAt": "2026-12-18T17:37:21Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 6,
+      "failedAgencies": [
+        "chk-10",
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 9,
+      "adverseEventCount": 9,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 9
+      }
+    },
     {
       "date": "2026-12-17",
       "lastRunAt": "2026-12-17T18:59:53Z",
@@ -1764,28 +1785,609 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-19",
-      "lastRunAt": "2026-09-19T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:1034880001256:26108099",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108099): 10118 INWOOD DR",
+      "summary": "10118 INWOOD DR (Built 1972): RES DEMO/SEWER DISC issued 2026-12-17 to MCPHERSON JOHN.",
+      "address": "10118 INWOOD DR",
+      "hcad": "1034880001256",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1034880001256",
+      "lat": 29.74597,
+      "lng": -95.55289,
+      "yearBuilt": 1972,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "10118 INWOOD DR",
+        "address": "10118 INWOOD DR",
+        "hcad_num": "1034880001256",
+        "related_hcads": [
+          "1034880001256"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1034880001256",
+        "year_built": 1972,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74597,
+        "lng": -95.55289,
+        "record": {
+          "project_no": "26108099",
+          "date": "2026-12-17",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*SHERPA CONSTRUCTION LLC",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0821860000005:26108095",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108095): 7511 DEARBORN ST",
+      "summary": "7511 DEARBORN ST (Built 1956): RES DEMO/SEWER DISC issued 2026-12-17 to MCPHERSON JOHN.",
+      "address": "7511 DEARBORN ST",
+      "hcad": "0821860000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0821860000005",
+      "lat": 29.80015,
+      "lng": -95.47785,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7511 DEARBORN ST",
+        "address": "7511 DEARBORN ST",
+        "hcad_num": "0821860000005",
+        "related_hcads": [
+          "0821860000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0821860000005",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.80015,
+        "lng": -95.47785,
+        "record": {
+          "project_no": "26108095",
+          "date": "2026-12-17",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*AIREX INTERNATIONAL, INC.",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0751900030002:26109823",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109823): 4821 BURMA RD",
+      "summary": "4821 BURMA RD (Built 1950): D.B./DEMO/RESIDENTIAL-MAIN STRUCTURE issued 2026-12-17 to PAREDES BAUTISTA.",
+      "address": "4821 BURMA RD",
+      "hcad": "0751900030002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0751900030002",
+      "lat": 29.68187,
+      "lng": -95.34779,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4821 BURMA RD",
+        "address": "4821 BURMA RD",
+        "hcad_num": "0751900030002",
+        "related_hcads": [
+          "0751900030002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0751900030002",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68187,
+        "lng": -95.34779,
+        "record": {
+          "project_no": "26109823",
+          "date": "2026-12-17",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "D.B./DEMO/RESIDENTIAL-MAIN STRUCTURE",
+          "owner_occupant": "*PINELL HOMES LLC",
+          "buyer": "PAREDES BAUTISTA",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0751890230010:26073852",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26073852): 5218 PERSHING ST",
+      "summary": "5218 PERSHING ST (Built 1950): DEMO RES/SEWER DISC issued 2026-12-17 to MURILLO MARCELINO.",
+      "address": "5218 PERSHING ST",
+      "hcad": "0751890230010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0751890230010",
+      "lat": 29.67661,
+      "lng": -95.34313,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5218 PERSHING ST",
+        "address": "5218 PERSHING ST",
+        "hcad_num": "0751890230010",
+        "related_hcads": [
+          "0751890230010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0751890230010",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.67661,
+        "lng": -95.34313,
+        "record": {
+          "project_no": "26073852",
+          "date": "2026-12-17",
+          "permit_type": "P1",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "KRETSCHMAR WALTER",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0611390170025:26092461",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26092461): 4409 FERNWOOD DR",
+      "summary": "4409 FERNWOOD DR (Built 1950): D.B./RESIDENTIAL/DEMO-MAIN STRUCTURE issued 2026-12-17 to PLAIR YOSHIKO.",
+      "address": "4409 FERNWOOD DR",
+      "hcad": "0611390170025",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0611390170025",
+      "lat": 29.70803,
+      "lng": -95.3459,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4409 FERNWOOD DR",
+        "address": "4409 FERNWOOD DR",
+        "hcad_num": "0611390170025",
+        "related_hcads": [
+          "0611390170025"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0611390170025",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.70803,
+        "lng": -95.3459,
+        "record": {
+          "project_no": "26092461",
+          "date": "2026-12-17",
+          "permit_type": "4D",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "D.B./RESIDENTIAL/DEMO-MAIN STRUCTURE",
+          "owner_occupant": "PLAIR YOSHIKO",
+          "buyer": "PLAIR YOSHIKO",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0561290000002:26111198",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111198): 2307 WESTHEIMER RD",
+      "summary": "2307 WESTHEIMER RD (Built 1960): BLDG DEMO/SEWER DISC BLDG 2 issued 2026-12-17 to NAVARRETE JUAN.",
+      "address": "2307 WESTHEIMER RD",
+      "hcad": "0561290000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0561290000002",
+      "lat": 29.74225,
+      "lng": -95.41507,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2307 WESTHEIMER RD",
+        "address": "2307 WESTHEIMER RD",
+        "hcad_num": "0561290000002",
+        "related_hcads": [
+          "0561290000002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0561290000002",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74225,
+        "lng": -95.41507,
+        "record": {
+          "project_no": "26111198",
+          "date": "2026-12-17",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "BLDG DEMO/SEWER DISC BLDG 2",
+          "owner_occupant": "*AARK ASSOCIATES GROUP LLC",
+          "buyer": "NAVARRETE JUAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0561290000002:26111192",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111192): 2307 WESTHEIMER RD",
+      "summary": "2307 WESTHEIMER RD (Built 1960): BLG DEMO/SEWER DISC BLDG 7 issued 2026-12-17 to NAVARRETE JUAN.",
+      "address": "2307 WESTHEIMER RD",
+      "hcad": "0561290000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0561290000002",
+      "lat": 29.74225,
+      "lng": -95.41507,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2307 WESTHEIMER RD",
+        "address": "2307 WESTHEIMER RD",
+        "hcad_num": "0561290000002",
+        "related_hcads": [
+          "0561290000002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0561290000002",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74225,
+        "lng": -95.41507,
+        "record": {
+          "project_no": "26111192",
+          "date": "2026-12-17",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "BLG DEMO/SEWER DISC BLDG 7",
+          "owner_occupant": "*AARK ASSOCIATES GROUP LLC",
+          "buyer": "NAVARRETE JUAN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0561210000025:26111288",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111288): 2038 SUL ROSS ST",
+      "summary": "2038 SUL ROSS ST (Built 1950): DEMO RES/SEWER DIS issued 2026-12-17 to PALMERO SERGIO.",
+      "address": "2038 SUL ROSS ST",
+      "hcad": "0561210000025",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0561210000025",
+      "lat": 29.73792,
+      "lng": -95.40969,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2038 SUL ROSS ST",
+        "address": "2038 SUL ROSS ST",
+        "hcad_num": "0561210000025",
+        "related_hcads": [
+          "0561210000025"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0561210000025",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73792,
+        "lng": -95.40969,
+        "record": {
+          "project_no": "26111288",
+          "date": "2026-12-17",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DIS",
+          "owner_occupant": "*TOMO DEVELOPMENT LLC",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0300180170010:26109000",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-17",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:37:21Z",
+      "discoveredAt": "2026-12-18T17:37:21Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26109000): 7844 SANDY ST",
+      "summary": "7844 SANDY ST (Built 1935): D.B. /RESIDENTIAL/DEMO issued 2026-12-17 to *HOUZE BUILDERS LLC C/O MICHAE.",
+      "address": "7844 SANDY ST",
+      "hcad": "0300180170010",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0300180170010",
+      "lat": 29.81359,
+      "lng": -95.2852,
+      "yearBuilt": 1935,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7844 SANDY ST",
+        "address": "7844 SANDY ST",
+        "hcad_num": "0300180170010",
+        "related_hcads": [
+          "0300180170010"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0300180170010",
+        "year_built": 1935,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81359,
+        "lng": -95.2852,
+        "record": {
+          "project_no": "26109000",
+          "date": "2026-12-17",
+          "permit_type": "4D",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "D.B. /RESIDENTIAL/DEMO",
+          "owner_occupant": "RODRIGUEZ MICHAEL",
+          "buyer": "*HOUZE BUILDERS LLC C/O MICHAE",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-18:degraded:chk-10-chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-18",
+      "localDate": "2026-12-18",
+      "timestamp": "2026-12-18T17:13:57Z",
+      "discoveredAt": "2026-12-18T17:13:57Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (6/8 agencies OK)",
+      "summary": "2 agency endpoint(s) did not complete cleanly: TDLR Architectural Barriers (TABS) (TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS (100 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (108 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (112 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (4705 LIBERTY): HTTP request failed or timed out); TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:0780590070009:26108638",
       "stream": "permits",
