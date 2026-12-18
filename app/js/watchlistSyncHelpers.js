@@ -12,7 +12,7 @@ import {
   parseClerkLegalTokens,
   formatClerkPartyTokens,
   cleanClerkSubdivisionDesc,
-} from "./clerkSearchHelpers.js?v=20261210a";
+} from "./clerkSearchHelpers.js?v=20261218a";
 import {
   THREAT_CATEGORIES,
   parseHcadAccountList,
@@ -25,7 +25,7 @@ import {
   stripCorporateSuffixCommas,
   cleanEntityListString,
   canonicalPropertyAddressKey,
-} from "./platMonitorHelpers.js?v=20261210a";
+} from "./platMonitorHelpers.js?v=20261218a";
 import {
   canonicalizeCampusId,
   computeAttentionLevel,
@@ -39,7 +39,7 @@ import {
   resolveCanonicalParcelId,
   resolveMergedAreaIds,
   sanitizeMonitoringText,
-} from "./parcelMonitoringModel.js?v=20261210a";
+} from "./parcelMonitoringModel.js?v=20261218a";
 import {
   EXPLICIT_NONE_DESIGNATION,
   extractSpecificHistoricDistrictName,
@@ -48,7 +48,7 @@ import {
   isUncheckedDesignation,
   normalizeHumanWatchlistDesignationInput,
   resolveEffectiveDesignationAndProtection,
-} from "./parcelDesignationPolicy.js?v=20261210a";
+} from "./parcelDesignationPolicy.js?v=20261218a";
 import {
   applyReviewYearTransition,
   applyWatchPropertyYearTransition,
@@ -56,14 +56,14 @@ import {
   isWatchPropertyYearCleared,
   normalizeNonZeroYearText,
   resolveSyncYearTransitionArgs,
-} from "./yearBuiltStateHelpers.js?v=20261210a";
+} from "./yearBuiltStateHelpers.js?v=20261218a";
 import {
   hasOverlappingHcads,
   isIsoTimestampStrictlyNewer,
   mutateReviewFieldTag,
   resolveWatchlistSpatialAreaInputs,
   unwrapCuratedOverridesMap,
-} from "./parcelIdentityPolicy.js?v=20261210a";
+} from "./parcelIdentityPolicy.js?v=20261218a";
 
 export {
   stripCorporateSuffixCommas,
@@ -2621,6 +2621,102 @@ export function reconcileWatchlistProperty(staticProp, cloudProp, localProp) {
 
   rebuildFindingsLog(base);
   return base;
+}
+
+function getMaxWatchlistSweepMs(prop) {
+  if (!prop || typeof prop !== "object") return 0;
+  let maxMs = parseIsoMs(prop.lastAutoSweepAt);
+  for (const row of Array.isArray(prop.checklist) ? prop.checklist : []) {
+    const rowMs = parseIsoMs(row?.lastAutoSweepAt);
+    if (rowMs > maxMs) maxMs = rowMs;
+  }
+  return maxMs;
+}
+
+function hasNewerAutoSweepChecks(incomingProp, prevProp) {
+  const prevKeys = new Set();
+  for (const row of Array.isArray(prevProp?.checklist) ? prevProp.checklist : []) {
+    const rid = String(row?.id || "");
+    for (const chk of Array.isArray(row?.checks) ? row.checks : []) {
+      if (isAutoSweepCheck(chk)) prevKeys.add(`${rid}::${getAutoSweepDedupeKey(rid, chk)}`);
+    }
+  }
+  for (const row of Array.isArray(incomingProp?.checklist) ? incomingProp.checklist : []) {
+    const rid = String(row?.id || "");
+    for (const chk of Array.isArray(row?.checks) ? row.checks : []) {
+      if (isAutoSweepCheck(chk) && !prevKeys.has(`${rid}::${getAutoSweepDedupeKey(rid, chk)}`)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/**
+ * Merge an authenticated cloud Watchlist dossier into a previously hydrated/cached cloud entry.
+ * Nightly automated sweeps update `lastAutoSweepAt` and `[AUTO-SWEEP]` checklist entries in
+ * Google Workspace without advancing human `updatedAt`, so a cached entry with a newer human
+ * `updatedAt` must still absorb fresher cloud sweep telemetry rather than dropping the row.
+ */
+export function mergeHydratedCloudWatchlistEntry(prevCloud, incomingCloud) {
+  if (!incomingCloud || typeof incomingCloud !== "object") {
+    return { entry: prevCloud || null, updated: false };
+  }
+  if (!prevCloud || typeof prevCloud !== "object") {
+    return { entry: incomingCloud, updated: true };
+  }
+  const prevMs = parseIsoMs(prevCloud.updatedAt);
+  const nextMs = parseIsoMs(incomingCloud.updatedAt);
+  const prevSweepMs = getMaxWatchlistSweepMs(prevCloud);
+  const nextSweepMs = getMaxWatchlistSweepMs(incomingCloud);
+
+  if (nextMs >= prevMs) {
+    if (
+      !isRemovedWatchlistTombstone(incomingCloud) &&
+      !isRemovedWatchlistTombstone(prevCloud) &&
+      prevSweepMs > nextSweepMs
+    ) {
+      const merged = reconcileWatchlistProperty(null, incomingCloud, prevCloud);
+      return { entry: merged || incomingCloud, updated: true };
+    }
+    return { entry: incomingCloud, updated: true };
+  }
+
+  if (isRemovedWatchlistTombstone(prevCloud) || isRemovedWatchlistTombstone(incomingCloud)) {
+    return { entry: prevCloud, updated: false };
+  }
+
+  if (nextSweepMs > prevSweepMs || hasNewerAutoSweepChecks(incomingCloud, prevCloud)) {
+    const merged = reconcileWatchlistProperty(null, incomingCloud, prevCloud);
+    return { entry: merged || prevCloud, updated: Boolean(merged) };
+  }
+  return { entry: prevCloud, updated: false };
+}
+
+/**
+ * Return the newest valid ISO `lastAutoSweepAt` timestamp across `fallbackIso` and active
+ * reconciled Watchlist dossiers so header sweep badges reflect fresh Workspace sweeps even
+ * when the static public telemetry stub lags behind.
+ */
+export function resolveLatestWatchlistSweepTimestamp(watchedProperties = [], fallbackIso = "") {
+  let bestIso = String(fallbackIso || "").trim();
+  let bestMs = parseIsoMs(bestIso);
+  for (const prop of Array.isArray(watchedProperties) ? watchedProperties : []) {
+    if (!prop || typeof prop !== "object" || isRemovedWatchlistTombstone(prop)) continue;
+    const candidates = [prop.lastAutoSweepAt];
+    for (const row of Array.isArray(prop.checklist) ? prop.checklist : []) {
+      if (row?.lastAutoSweepAt) candidates.push(row.lastAutoSweepAt);
+    }
+    for (const rawTs of candidates) {
+      const iso = String(rawTs || "").trim();
+      const ms = parseIsoMs(iso);
+      if (ms > bestMs) {
+        bestMs = ms;
+        bestIso = iso;
+      }
+    }
+  }
+  return bestIso;
 }
 
 /**

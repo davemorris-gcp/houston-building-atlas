@@ -13,7 +13,7 @@
  * Strictly enforces TX Tax Code Sec. 25.025 homeowner confidentiality fail-closed.
  */
 
-import { decodeAppraiserNote, explainPermitRecord } from "./permitPlainEnglish.js?v=20261210a";
+import { decodeAppraiserNote, explainPermitRecord } from "./permitPlainEnglish.js?v=20261218a";
 
 export const THC_FORM_VERSION = "3/2013";
 

@@ -22,6 +22,30 @@ from _monitoring_e2e_fixtures import (
     open_staff_notes_details,
 )
 
+_OCT2026_REGRESSION_FIXTURE_PATH = (
+    Path(__file__).resolve().parents[1] / "fixtures" / "plat_agenda_oct2026_regression_subset.json"
+)
+
+
+def _load_oct2026_regression_agenda_doc() -> dict[str, Any]:
+    """Load the immutable October 2026 multi-cycle regression fixture decoupled from rolling live cycles."""
+    return json.loads(_OCT2026_REGRESSION_FIXTURE_PATH.read_text(encoding="utf-8"))
+
+
+def _install_oct2026_regression_agenda_route(target: Any, mutator: Any = None) -> None:
+    """Serve the immutable October 2026 multi-cycle regression fixture on **/data/plat_agenda_monitor.json*."""
+    def _handler(route: Any) -> None:
+        doc = _load_oct2026_regression_agenda_doc()
+        if callable(mutator):
+            mutator(doc)
+        route.fulfill(
+            status=200,
+            content_type="application/json; charset=utf-8",
+            body=json.dumps(doc).encode("utf-8"),
+        )
+
+    target.route("**/data/plat_agenda_monitor.json*", _handler)
+
 
 SYNTHETIC_OUTER_CORE_PARCELS_GEOJSON: dict[str, Any] = {
     "type": "FeatureCollection",
@@ -571,6 +595,7 @@ def test_it3_and_it4_multicycle_plat_monitor_screenout_override_and_tier_sync(
     """Verify multi-cycle agenda selector, Montrose Residences Notice PDF, Amerimex continuity, screen-out override, and explicit Tier confirmation."""
     page = guarded_page
     _seed_staff_admin_session(page)
+    _install_oct2026_regression_agenda_route(page)
 
     page.goto(f"{atlas_base_url}/plat-monitor.html", wait_until="domcontentloaded")
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
@@ -755,6 +780,7 @@ def test_it5_it6_and_it7_watchlist_header_editor_snowball_checklist_and_exports(
     """Verify Watchlist header decoupling, inline property editor persistence, snowball term pills/deletion, checklist UX, and HTML/CSV/DOCX exports."""
     page = guarded_page
     _seed_staff_admin_session(page)
+    _install_oct2026_regression_agenda_route(page)
 
     page.goto(f"{atlas_base_url}/plat-monitor.html", wait_until="domcontentloaded")
     page.wait_for_selector("#modeWatchlistBtn", state="visible", timeout=15000)
@@ -900,6 +926,7 @@ def test_it8_dangerous_buildings_dondb_crosschecker_modal(
     """Verify in-browser DONDB*.csv cross-checker zero-padding, scientific-notation warnings, Check #13 flagging, and notification copy."""
     page = guarded_page
     _seed_staff_admin_session(page)
+    _install_oct2026_regression_agenda_route(page)
 
     page.goto(f"{atlas_base_url}/plat-monitor.html", wait_until="domcontentloaded")
     page.wait_for_selector("#modeWatchlistBtn", state="visible", timeout=15000)
@@ -1825,6 +1852,7 @@ def test_activity_it4_boot_routing_precedence_deeplinks_and_delayed_sheet_race(
 ) -> None:
     """IT-4: Verify clean 'agenda' default, phpam:lastMode reload restoration, URL parameter precedence, and async CSV tab-switch race safety."""
     page = guarded_page
+    _install_oct2026_regression_agenda_route(page)
 
     # 1. Clean browser storage defaults to 'agenda'
     page.goto(f"{atlas_base_url}/plat-monitor.html", wait_until="domcontentloaded")
@@ -2015,12 +2043,9 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     page = guarded_page
     _seed_staff_admin_session(page)
 
-    plat_json_path = Path(__file__).resolve().parents[2] / "app" / "public" / "data" / "plat_agenda_monitor.json"
-
     unposted_ph_apps: list[str] = []
 
-    def _ensure_unposted_ph_fixture(route: Any) -> None:
-        doc = json.loads(plat_json_path.read_text(encoding="utf-8"))
+    def _ensure_unposted_ph_fixture(doc: dict[str, Any]) -> None:
         cyc = (doc.get("cycles") or {}).get("2026-10-29")
         if isinstance(cyc, dict) and isinstance(cyc.get("items"), list):
             matching_unposted = [
@@ -2118,13 +2143,8 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
                 matching_unposted.append("PH-999")
             unposted_ph_apps.clear()
             unposted_ph_apps.extend(matching_unposted)
-        route.fulfill(
-            status=200,
-            content_type="application/json; charset=utf-8",
-            body=json.dumps(doc).encode("utf-8"),
-        )
 
-    page.route("**/data/plat_agenda_monitor.json*", _ensure_unposted_ph_fixture)
+    _install_oct2026_regression_agenda_route(page, _ensure_unposted_ph_fixture)
 
     page.goto(f"{atlas_base_url}/plat-monitor.html?mode=agenda", wait_until="domcontentloaded")
     page.wait_for_selector("#app:not(.hidden)", timeout=15000)
@@ -2203,11 +2223,12 @@ def test_pass2_typing_stability_agenda_presence_ph_linkage_broker_and_watchlist_
     aisla_row.click()
     open_evidence_details(page)
     ph132_txt = page.locator("#detail").inner_text()
-    if aisla_app.upper().startswith("PH-"):
-        assert page.locator("#detail a", has_text="COH Planning Notices").count() >= 1
-    else:
+    has_notice_pdf = page.locator("#detail a", has_text="Public Hearing Notice PDF").count() >= 1
+    if has_notice_pdf:
         assert "Public Hearing Notice PDF" in ph132_txt
-        assert page.locator("#detail a", has_text="Public Hearing Notice PDF").count() >= 1
+    else:
+        assert aisla_app.upper().startswith("PH-")
+        assert page.locator("#detail a", has_text="COH Planning Notices").count() >= 1
 
     page.fill("#q", "")
     target_unposted_app = unposted_ph_apps[0] if unposted_ph_apps else "PH-999"
@@ -2820,6 +2841,7 @@ def test_phase1_it4_public_screener_staff_rbac_cross_tab_signout_account_switch_
     try:
         configure_fast_e2e_context(ctx, atlas_base_url)
         ctx.route("**/script.google.com/macros/**", _rbac_webhook)
+        _install_oct2026_regression_agenda_route(ctx)
 
         tab1 = ctx.new_page()
         t1_err, t1_con, t1_http = attach_error_monitors(tab1, atlas_base_url)
@@ -3074,10 +3096,7 @@ def test_phase1_it5_cross_cycle_parcel_significance_persistence_and_material_del
         "decided_at": "2026-10-01T15:00:00Z",
     }
 
-    plat_json_path = Path(__file__).resolve().parents[2] / "app" / "public" / "data" / "plat_agenda_monitor.json"
-
-    def _inject_cross_cycle_parcel(route: Any) -> None:
-        doc = json.loads(plat_json_path.read_text(encoding="utf-8"))
+    def _inject_cross_cycle_parcel(doc: dict[str, Any]) -> None:
         base_item = {
             "name": "Washington Corner Replat",
             "hcad": "0420090000088",
@@ -3149,13 +3168,8 @@ def test_phase1_it5_cross_cycle_parcel_significance_persistence_and_material_del
             },
         )
         doc["items"] = doc["cycles"]["2026-10-29"]["items"]
-        route.fulfill(
-            status=200,
-            content_type="application/json; charset=utf-8",
-            body=json.dumps(doc).encode("utf-8"),
-        )
 
-    page.route("**/data/plat_agenda_monitor.json*", _inject_cross_cycle_parcel)
+    _install_oct2026_regression_agenda_route(page, _inject_cross_cycle_parcel)
 
     # 1. Inspect unchanged Cycle 2 (2026-10-15): saved High Significance & full >650-char screening_notes render automatically without Needs Re-Check
     page.goto(

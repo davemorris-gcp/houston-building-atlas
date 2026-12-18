@@ -1,0 +1,4996 @@
+{
+  "app": "Plat Agenda Monitor",
+  "version": 3,
+  "generatedAt": "2026-10-30T12:00:00Z",
+  "autoSweepSchedule": "Daily at 7:00 AM CT",
+  "scrapeFailed": false,
+  "error": "",
+  "cycleKey": "2026-10-29",
+  "meetingDate": "2026-10-29",
+  "pcDate": "2026-10-29T00:00:00.000Z",
+  "fileName": "Plat-Current-Agenda-Spreadsheet-10-29-2026.xlsx",
+  "sourceSpreadsheetUrl": "https://www.houstontx.gov/sites/default/files/migrated/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-10-29-2026.xlsx",
+  "agendaOutlineUrl": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/2026/PC-Draft-Agenda-Outline-102926.pdf",
+  "noticesPageUrl": "https://www.houstontx.gov/planning/notices/",
+  "platTrackerGisUrl": "https://mycity2.houstontx.gov/geoplat01/rest/services/PlatTracker/PT365_PLAT_MAPPING/MapServer/1/query",
+  "summary": {
+    "totalAgendaItems": 9,
+    "toCheckCount": 7
+  },
+  "items": [
+    {
+      "name": "Amerimex Motors",
+      "app": "2026-1659",
+      "pcDate": "46324.6041666667",
+      "submitted": "46300.4557638889",
+      "type": "Class 2 subdivision plat (C2)",
+      "special": "Variance",
+      "section": "D. Variances",
+      "council": "H",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "H2",
+      "keymap": "494P",
+      "tract": "310400",
+      "zip": "77003",
+      "isd": "Houston ISD",
+      "prevSub": "",
+      "tirz": "",
+      "mgmt": "East End MD",
+      "hd": "",
+      "superN": "SECOND WARD",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Unrestricted",
+      "acreage": "7.3160000000",
+      "lots": "0",
+      "hcad": "",
+      "developer": "Amerimex Motor and Controls",
+      "org": "Conley Land Services LLC",
+      "applicant": "Sean Conley",
+      "phone": "832-729-4997",
+      "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93941/OriginalFiles/26.0077_PP1.pdf?sv=2021-08-06&se=2051-10-05T15%3A55%3A35Z&sr=b&sp=r&sig=68E4eJTDVrBUSL9u6ZMEv2yU509KyF8JzFoqvLS3kPQ%3D",
+      "pcDateIso": "2026-10-29",
+      "submittedIso": "2026-10-05",
+      "agendaItemNo": "",
+      "deferral": "",
+      "noticePdf": "",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "hearingDateIso": "",
+      "onMeetingAgenda": false,
+      "occurrenceKey": "2026-10-29::2026-1659",
+      "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+      "atlas": {
+        "addresses": [],
+        "primaryAddress": "",
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
+        "parcelBreakdown": [],
+        "owner": "",
+        "ownerAcquiredDate": "",
+        "lng": -95.32607,
+        "lat": 29.75163,
+        "coordSource": "super_neighborhood",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "Second Ward",
+        "superNeighborhoodId": "snbr_63",
+        "superNeighborhoodEarliestYear": 1895,
+        "superNeighborhoodMedianYear": 1939,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": ""
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "variance"
+        ],
+        "score": 2,
+        "code": "C2",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1659",
+      "priorCycles": [
+        {
+          "cycleKey": "2026-10-15",
+          "app": "2026-1659",
+          "linkedAppNo": "",
+          "name": "Amerimex Motors",
+          "agendaItemNo": "",
+          "onMeetingAgenda": false,
+          "deferral": "",
+          "section": "D. Variances",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "Variance",
+          "developer": "Amerimex Motor and Controls",
+          "lots": "0",
+          "hearingDateIso": "",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "tier": "",
+          "tierConfirmed": false,
+          "hasDirectTierDecision": false,
+          "isHumanReviewed": false,
+          "hcad": "",
+          "address": "",
+          "yearBuilt": "",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
+        }
+      ],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-15",
+      "allCycles": [
+        "2026-10-15",
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "Houston Chinese Church Reserves",
+      "app": "2026-1620",
+      "pcDate": "46324.6041666667",
+      "submitted": "46297.6901967593",
+      "type": "Class 2 subdivision plat (C2)",
+      "special": "Variance",
+      "section": "D. Variances",
+      "council": "K",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "H1",
+      "keymap": "532T",
+      "tract": "334100",
+      "zip": "77054",
+      "isd": "Houston ISD",
+      "prevSub": "",
+      "tirz": "GREATER HOUSTON",
+      "mgmt": "",
+      "hd": "",
+      "superN": "SOUTH MAIN",
+      "park": "",
+      "thoroughfare": "BELLFORT, MAIN",
+      "landUse": "Unrestricted",
+      "acreage": "15.7337000000",
+      "lots": "0",
+      "hcad": "",
+      "developer": "Tri Tech",
+      "org": "Tri-Tech Surveying Company LP",
+      "applicant": "Tom Duecker",
+      "phone": "713-667-0800",
+      "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93913/OriginalFiles/PLAT-PLAT.pdf?sv=2021-08-06&se=2051-10-02T21%3A27%3A25Z&sr=b&sp=r&sig=SftW2tJyo4omj3cw63fKYHKdqmpa2ftxQ66kOU5JKrM%3D",
+      "pcDateIso": "2026-10-29",
+      "submittedIso": "2026-10-02",
+      "agendaItemNo": "",
+      "deferral": "",
+      "noticePdf": "",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "hearingDateIso": "",
+      "onMeetingAgenda": false,
+      "occurrenceKey": "2026-10-29::2026-1620",
+      "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+      "atlas": {
+        "addresses": [],
+        "primaryAddress": "",
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
+        "parcelBreakdown": [],
+        "owner": "",
+        "ownerAcquiredDate": "",
+        "lng": -95.41304,
+        "lat": 29.67411,
+        "coordSource": "super_neighborhood",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "South Main",
+        "superNeighborhoodId": "snbr_35",
+        "superNeighborhoodEarliestYear": 1940,
+        "superNeighborhoodMedianYear": 2006,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": ""
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "variance",
+          "inst"
+        ],
+        "score": 5,
+        "code": "C2",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1620",
+      "priorCycles": [
+        {
+          "cycleKey": "2026-10-15",
+          "app": "2026-1620",
+          "linkedAppNo": "",
+          "name": "Houston Chinese Church Reserves",
+          "agendaItemNo": "",
+          "onMeetingAgenda": false,
+          "deferral": "",
+          "section": "D. Variances",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "Variance",
+          "developer": "Tri Tech",
+          "lots": "0",
+          "hearingDateIso": "",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "tier": "",
+          "tierConfirmed": false,
+          "hasDirectTierDecision": false,
+          "isHumanReviewed": false,
+          "hcad": "",
+          "address": "",
+          "yearBuilt": "",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
+        }
+      ],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-15",
+      "allCycles": [
+        "2026-10-15",
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "Citadel on Delano",
+      "app": "2026-1445",
+      "pcDate": "46324.6041666667",
+      "submitted": "46269.4941319444",
+      "type": "Class 2 subdivision replat (C2R)",
+      "special": "",
+      "section": "B. Replats",
+      "council": "D",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "H1",
+      "keymap": "493Z",
+      "tract": "312300",
+      "zip": "77004",
+      "isd": "Houston ISD",
+      "prevSub": "Holman Outlot",
+      "tirz": "",
+      "mgmt": "Greater Southeast MD",
+      "hd": "",
+      "superN": "GREATER THIRD WARD",
+      "park": "15 South Side Inside Loop",
+      "thoroughfare": "",
+      "landUse": "Single Family Residential (Shared Driveways)",
+      "acreage": "0.1260000000",
+      "lots": "2",
+      "hcad": "0190490000007",
+      "developer": "IRON CITADEL HOLDINGS LLC",
+      "org": "Gage Architecture",
+      "applicant": "CRAIG GARCIA",
+      "phone": "713-240-8968",
+      "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+      "pcDateIso": "2026-10-29",
+      "submittedIso": "2026-09-04",
+      "agendaItemNo": "39",
+      "deferral": "DEF2",
+      "noticePdf": "",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "hearingDateIso": "",
+      "onMeetingAgenda": true,
+      "hcadSource": "plattracker_gis",
+      "platTracker": {
+        "appNo": "2026-1445",
+        "appCode": "C2R",
+        "appTypeLabel": "Class 2 Replat (C2R)",
+        "appStatus": "Action Form Completed",
+        "recordationStatus": "",
+        "reviewCycle": "2026-22",
+        "pcDateIso": "2026-10-29",
+        "submittedIso": "2026-09-04",
+        "uploadDateIso": "2026-09-03",
+        "lotCount": 2,
+        "reserveCount": 2,
+        "acreage": 0.1143,
+        "centroid": [
+          -95.359579,
+          29.735285
+        ],
+        "interiorPoint": [
+          -95.359579,
+          29.735285
+        ],
+        "bbox": [
+          -95.359813,
+          29.735169,
+          -95.359464,
+          29.735438
+        ],
+        "polygon": [
+          [
+            [
+              -95.359464,
+              29.735282
+            ],
+            [
+              -95.359553,
+              29.735169
+            ],
+            [
+              -95.359813,
+              29.735325
+            ],
+            [
+              -95.359723,
+              29.735438
+            ],
+            [
+              -95.359464,
+              29.735282
+            ]
+          ]
+        ],
+        "autoResolvedHcad": true,
+        "matchedParcelCount": 1
+      },
+      "occurrenceKey": "2026-10-29::2026-1445",
+      "meetingAction": "Agenda Item #39 \u00b7 B. Replats \u00b7 Deferred (DEF2 - deferral #2)",
+      "atlas": {
+        "addresses": [
+          "2710 DELANO ST"
+        ],
+        "primaryAddress": "2710 DELANO ST",
+        "earliestYearBuilt": 1935,
+        "allYearsBuilt": [
+          1935
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "0190490000007",
+            "address": "2710 DELANO ST",
+            "buildingName": "",
+            "oldestYearBuilt": 1935,
+            "allYearsBuilt": [
+              1935
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "IRON CITADEL HOLDINGS LLC",
+        "ownerAcquiredDate": "2026-03-10",
+        "lng": -95.35958,
+        "lat": 29.73528,
+        "coordSource": "parcel",
+        "buildingId": "bld_003670",
+        "buildingName": "",
+        "subdivisionMatch": "HOLMAN OUTLOT 61",
+        "subdivisionId": "plat_2647_holman_outlot",
+        "subdivisionEarliestYear": 1890,
+        "subdivisionMedianYear": 1999,
+        "subdivisionPre1940Count": 321,
+        "subdivisionPre1965Count": 597,
+        "superNeighborhoodMatch": "Greater Third Ward",
+        "superNeighborhoodId": "snbr_67",
+        "superNeighborhoodEarliestYear": 1890,
+        "superNeighborhoodMedianYear": 1940,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": "1"
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "deferred",
+          "split",
+          "shared",
+          "pre1976"
+        ],
+        "score": 9,
+        "code": "C2R",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1445",
+      "priorCycles": [
+        {
+          "cycleKey": "2026-10-01",
+          "app": "2026-1445",
+          "linkedAppNo": "",
+          "name": "Citadel on Delano",
+          "agendaItemNo": "57",
+          "onMeetingAgenda": true,
+          "deferral": "",
+          "section": "B. Replats",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "developer": "IRON CITADEL HOLDINGS LLC",
+          "lots": "2",
+          "hearingDateIso": "",
+          "meetingAction": "Agenda Item #57 \u00b7 B. Replats",
+          "tier": "1",
+          "tierConfirmed": false,
+          "hasDirectTierDecision": false,
+          "isHumanReviewed": false,
+          "hcad": "0190490000007",
+          "address": "2710 DELANO ST",
+          "yearBuilt": "1935",
+          "designation": "None found",
+          "threatCategory": "Significant Building Threatened",
+          "why": "Atlas matched HCAD parcel at 2710 DELANO ST with a standing structure built in 1935 in Holman Outlot. Proposed replat divides 0.1260000000 ac into 2 lots (Single Family Residential (Shared Driveways)).",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+          "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+        },
+        {
+          "cycleKey": "2026-10-15",
+          "app": "2026-1445",
+          "linkedAppNo": "",
+          "name": "Citadel on Delano",
+          "agendaItemNo": "39",
+          "onMeetingAgenda": true,
+          "deferral": "DEF1",
+          "section": "B. Replats",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "developer": "IRON CITADEL HOLDINGS LLC",
+          "lots": "2",
+          "hearingDateIso": "",
+          "meetingAction": "Agenda Item #39 \u00b7 B. Replats \u00b7 Deferred (DEF1 - deferral #1)",
+          "tier": "1",
+          "tierConfirmed": false,
+          "hasDirectTierDecision": false,
+          "isHumanReviewed": false,
+          "hcad": "0190490000007",
+          "address": "2710 DELANO ST",
+          "yearBuilt": "1935",
+          "designation": "None found",
+          "threatCategory": "Significant Building Threatened",
+          "why": "Atlas matched HCAD parcel at 2710 DELANO ST with a standing structure built in 1935 in Holman Outlot. Proposed replat divides 0.1260000000 ac into 2 lots (Single Family Residential (Shared Driveways)).",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+          "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+        }
+      ],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-01",
+      "allCycles": [
+        "2026-10-01",
+        "2026-10-15",
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "801 McGowen Street",
+      "app": "DPV-26073533",
+      "pcDate": "46324.6041666667",
+      "pcDateIso": "2026-10-29",
+      "submitted": "46324.6041666667",
+      "submittedIso": "2026-10-29",
+      "hearingDateIso": "2026-10-29",
+      "type": "Development Plat Variance (DPV)",
+      "special": "Development Plat Variance (Section K)",
+      "section": "K. Development Plat Variances",
+      "council": "C",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "",
+      "keymap": "",
+      "tract": "",
+      "zip": "",
+      "isd": "HISD",
+      "prevSub": "South Side Buffalo Bayou (Midtown)",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "MIDTOWN",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Commercial (Convenience Store, Fuel Canopy & Retail Shell)",
+      "acreage": "0.4408",
+      "lots": "1",
+      "hcad": "0132680000011",
+      "developer": "801 Business LLC",
+      "org": "",
+      "applicant": "Jessica Rubio",
+      "phone": "713-541-3195",
+      "pdf": "",
+      "noticePdf": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/DPV-26073533-801-McGowen-Street.pdf",
+      "noticeLocation": "801 McGowen Street",
+      "varianceSummary": "Requesting a Development Plat Variance (DPV) to allow auto-related uses in the pedestrian realm along McGowen Street for a new convenience store, fuel canopy, and retail shell building at the intersection of McGowen, Milam, and Travis Streets.",
+      "agendaItemNo": "93",
+      "deferral": "",
+      "onMeetingAgenda": true,
+      "occurrenceKey": "2026-10-29::DPV-26073533",
+      "meetingAction": "Agenda Item #93 - Commission action: Approved the application. Speaker(s): None Motion: Baldwin Second: Heisch Vote: Unanimous",
+      "atlas": {
+        "addresses": [
+          "801 MCGOWEN ST"
+        ],
+        "primaryAddress": "801 MCGOWEN ST",
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
+        "parcelBreakdown": [
+          {
+            "hcad": "",
+            "address": "801 MCGOWEN ST",
+            "buildingName": "",
+            "oldestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "usedCuratedOverride": false,
+            "isVacant": true
+          }
+        ],
+        "owner": "801 BUSINESS LLC",
+        "ownerAcquiredDate": "2026-06-25",
+        "lng": -95.38182,
+        "lat": 29.74964,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "Midtown",
+        "superNeighborhoodId": "snbr_62",
+        "superNeighborhoodEarliestYear": 1845,
+        "superNeighborhoodMedianYear": 1999,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": "1"
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "dpv",
+          "variance",
+          "use"
+        ],
+        "score": 8,
+        "code": "DPV",
+        "inCity": true
+      },
+      "continuityKey": "app:DPV-26073533",
+      "priorCycles": [
+        {
+          "cycleKey": "2026-10-15",
+          "app": "DPV-26073533",
+          "linkedAppNo": "",
+          "name": "801 McGowen Street",
+          "agendaItemNo": "90",
+          "onMeetingAgenda": true,
+          "deferral": "",
+          "section": "K. Development Plat Variances",
+          "type": "Development Plat Variance (DPV)",
+          "special": "Development Plat Variance (Section K)",
+          "developer": "801 Business LLC",
+          "lots": "1",
+          "hearingDateIso": "2026-10-15",
+          "meetingAction": "Commission action: Deferred. Speaker(s): Giselle Martinez, Alexander Spike, Marian Wright - opposed Motion: Baldwin Second: Ballard Vote: Unanimous 91 4801 N MAIN Street Staff recommendation: Approve",
+          "tier": "",
+          "tierConfirmed": false,
+          "hasDirectTierDecision": false,
+          "isHumanReviewed": false,
+          "hcad": "0132680000011",
+          "address": "801 MCGOWEN ST",
+          "yearBuilt": "",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
+        }
+      ],
+      "materialChanges": [
+        "New public hearing scheduled (2026-10-29)"
+      ],
+      "firstCycleKey": "2026-10-15",
+      "allCycles": [
+        "2026-10-15",
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "Aisla Villas",
+      "app": "2026-1724",
+      "pcDate": "46324.6041666667",
+      "pcDateIso": "2026-10-29",
+      "submitted": "46324.6041666667",
+      "submittedIso": "2026-10-29",
+      "hearingDateIso": "2026-12-03",
+      "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+      "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+      "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
+      "council": "City Council District A",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "",
+      "keymap": "",
+      "tract": "",
+      "zip": "",
+      "isd": "",
+      "prevSub": "NEUEN MANOR",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "SPRING BRANCH CENTRAL",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Single Family Residential Replat",
+      "acreage": "0.5786",
+      "lots": "10",
+      "hcad": "0751250000184",
+      "developer": "",
+      "org": "",
+      "applicant": "",
+      "phone": "",
+      "pdf": "",
+      "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1724_Aisla-Villas_PH.pdf",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "agendaItemNo": "Sec. III",
+      "deferral": "",
+      "onMeetingAgenda": true,
+      "hcadSource": "plattracker_gis",
+      "platTracker": {
+        "appNo": "2026-1724",
+        "appCode": "C3N",
+        "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+        "appStatus": "Action Form Completed",
+        "recordationStatus": "",
+        "reviewCycle": "2026-24",
+        "pcDateIso": "2026-12-03",
+        "submittedIso": "2026-10-19",
+        "uploadDateIso": "2026-10-16",
+        "lotCount": 10,
+        "reserveCount": 4,
+        "acreage": 0.5786,
+        "centroid": [
+          -95.521624,
+          29.807433
+        ],
+        "interiorPoint": [
+          -95.521624,
+          29.807433
+        ],
+        "bbox": [
+          -95.52178,
+          29.807101,
+          -95.521432,
+          29.80775
+        ],
+        "polygon": [
+          [
+            [
+              -95.52178,
+              29.807747
+            ],
+            [
+              -95.521439,
+              29.80775
+            ],
+            [
+              -95.521432,
+              29.807101
+            ],
+            [
+              -95.521774,
+              29.807112
+            ],
+            [
+              -95.52178,
+              29.807747
+            ]
+          ]
+        ],
+        "autoResolvedHcad": true,
+        "matchedParcelCount": 1
+      },
+      "occurrenceKey": "2026-10-29::2026-1724",
+      "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
+      "atlas": {
+        "addresses": [
+          "9418 CAMPBELL RD"
+        ],
+        "primaryAddress": "9418 CAMPBELL RD",
+        "earliestYearBuilt": 1950,
+        "allYearsBuilt": [
+          1950
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "0751250000184",
+            "address": "9418 CAMPBELL RD",
+            "buildingName": "",
+            "oldestYearBuilt": 1950,
+            "allYearsBuilt": [
+              1950
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "AISLA LLC",
+        "ownerAcquiredDate": "2024-11-13",
+        "lng": -95.52168,
+        "lat": 29.8073,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "NEUEN MANOR",
+        "subdivisionId": "plat_3866_neuen_manor",
+        "subdivisionEarliestYear": 1935,
+        "subdivisionMedianYear": 2017,
+        "subdivisionPre1940Count": 1,
+        "subdivisionPre1965Count": 121,
+        "superNeighborhoodMatch": "Spring Branch Central",
+        "superNeighborhoodId": "snbr_85",
+        "superNeighborhoodEarliestYear": 1920,
+        "superNeighborhoodMedianYear": 1970,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": "1"
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "hearing",
+          "pre1976"
+        ],
+        "score": 6,
+        "code": "C3N",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1724",
+      "priorCycles": [],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-29",
+      "allCycles": [
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "Andores Rest",
+      "app": "2026-1736",
+      "pcDate": "46324.6041666667",
+      "pcDateIso": "2026-10-29",
+      "submitted": "46300.403912037",
+      "submittedIso": "2026-10-05",
+      "hearingDateIso": "2026-12-03",
+      "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+      "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+      "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
+      "council": "",
+      "city": "ETJ",
+      "county": "Harris",
+      "precinct": "H4",
+      "keymap": "283Z",
+      "tract": "556000",
+      "zip": "77484",
+      "isd": "",
+      "prevSub": "Andores Rest",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "",
+      "park": "",
+      "thoroughfare": "KICKAPOO",
+      "landUse": "Single Family Residential (Public Street)",
+      "acreage": "6.1532000000",
+      "lots": "2",
+      "hcad": "0422470020015",
+      "developer": "Tilson Custom Home Builder",
+      "org": "Chesterfield Development Services",
+      "applicant": "Monica Fontenot-Poindexter",
+      "phone": "713-538-5364",
+      "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1647/OriginalFiles/ANDORES_REST_Replat..pdf?sv=2021-08-06&se=2051-10-07T14%3A22%3A46Z&sr=b&sp=r&sig=c5n30qjKopMZqkwJnoH5dNVlPbG4ZIyyizfF2cJt0lE%3D",
+      "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1736_Andores-Rest_PH.pdf",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "agendaItemNo": "Sec. III",
+      "deferral": "",
+      "linkedAppNo": "2026-1647",
+      "linkedSourceCycle": "2026-10-15",
+      "onMeetingAgenda": true,
+      "hcadSource": "plattracker_gis",
+      "platTracker": {
+        "appNo": "2026-1736",
+        "appCode": "C3N",
+        "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+        "appStatus": "Action Form Completed",
+        "recordationStatus": "",
+        "reviewCycle": "2026-24",
+        "pcDateIso": "2026-12-03",
+        "submittedIso": "2026-10-19",
+        "uploadDateIso": "2026-10-19",
+        "lotCount": 2,
+        "reserveCount": 0,
+        "acreage": 6.1336,
+        "centroid": [
+          -95.860686,
+          30.05537
+        ],
+        "interiorPoint": [
+          -95.860686,
+          30.05537
+        ],
+        "bbox": [
+          -95.861728,
+          30.0548,
+          -95.859637,
+          30.055938
+        ],
+        "polygon": [
+          [
+            [
+              -95.859648,
+              30.055938
+            ],
+            [
+              -95.859637,
+              30.054818
+            ],
+            [
+              -95.861717,
+              30.0548
+            ],
+            [
+              -95.861728,
+              30.05592
+            ],
+            [
+              -95.859648,
+              30.055938
+            ]
+          ]
+        ],
+        "autoResolvedHcad": true,
+        "matchedParcelCount": 1
+      },
+      "occurrenceKey": "2026-10-29::2026-1736",
+      "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
+      "atlas": {
+        "addresses": [
+          "19407 PINE TREE LN"
+        ],
+        "primaryAddress": "19407 PINE TREE LN",
+        "earliestYearBuilt": 2010,
+        "allYearsBuilt": [
+          2010
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "0422470020015",
+            "address": "19407 PINE TREE LN",
+            "buildingName": "",
+            "oldestYearBuilt": 2010,
+            "allYearsBuilt": [
+              2010
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "BAUMGARTEN DENISE ASHLEY & SCOTT ALAN",
+        "ownerAcquiredDate": "2026-06-10",
+        "lng": -95.86022,
+        "lat": 30.05557,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "",
+        "superNeighborhoodId": "",
+        "superNeighborhoodEarliestYear": null,
+        "superNeighborhoodMedianYear": null,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": ""
+      },
+      "_c": {
+        "group": "etj",
+        "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+        "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+        "overriddenFromOut": false,
+        "flags": [
+          "hearing"
+        ],
+        "score": 2,
+        "code": "C3N",
+        "inCity": false
+      },
+      "continuityKey": "app:2026-1736",
+      "priorCycles": [
+        {
+          "cycleKey": "2026-10-15",
+          "app": "2026-1647",
+          "linkedAppNo": "",
+          "name": "Andores Rest",
+          "agendaItemNo": "1",
+          "onMeetingAgenda": true,
+          "deferral": "",
+          "section": "A. Consent",
+          "type": "Class 3 subdivision preliminary plat (C3P)",
+          "special": "",
+          "developer": "Tilson Custom Home Builder",
+          "lots": "2",
+          "hearingDateIso": "2026-12-03",
+          "meetingAction": "Agenda Item #1 \u00b7 A. Consent",
+          "tier": "",
+          "tierConfirmed": false,
+          "hasDirectTierDecision": false,
+          "isHumanReviewed": false,
+          "hcad": "0422470020015",
+          "address": "19407 PINE TREE LN",
+          "yearBuilt": "2010",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
+        }
+      ],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-15",
+      "allCycles": [
+        "2026-10-15",
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "Montrose Residences",
+      "app": "2026-1585",
+      "pcDate": "46324.6041666667",
+      "pcDateIso": "2026-10-29",
+      "submitted": "46324.6041666667",
+      "submittedIso": "2026-10-29",
+      "hearingDateIso": "2026-11-12",
+      "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+      "special": "Public Hearing Notification (Hearing Date: Nov 12, 2026)",
+      "section": "C. Public Hearing Notice Posted (Hearing: Nov 12, 2026)",
+      "council": "City Council District C",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "",
+      "keymap": "",
+      "tract": "",
+      "zip": "",
+      "isd": "",
+      "prevSub": "Montrose Vista",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "NEARTOWN - MONTROSE",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Single Family Residential Replat",
+      "acreage": "0.2673",
+      "lots": "0",
+      "hcad": "1490700010001, 1490700010002, 1490700010003, 1490700010004, 1490700020001, 1490700020002, 1490700020003, 1490700020004",
+      "developer": "",
+      "org": "",
+      "applicant": "",
+      "phone": "",
+      "pdf": "",
+      "noticePdf": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1585_Montrose-Residences_PH.pdf",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "agendaItemNo": "",
+      "deferral": "",
+      "onMeetingAgenda": false,
+      "platTracker": {
+        "appNo": "2026-1585",
+        "appCode": "C3N",
+        "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+        "appStatus": "Action Form Completed",
+        "recordationStatus": "",
+        "reviewCycle": "2026-23",
+        "pcDateIso": "2026-11-12",
+        "submittedIso": "2026-09-21",
+        "uploadDateIso": "2026-11-10",
+        "lotCount": 0,
+        "reserveCount": 1,
+        "acreage": 0.2673,
+        "centroid": [
+          -95.394984,
+          29.754212
+        ],
+        "interiorPoint": [
+          -95.394984,
+          29.754212
+        ],
+        "bbox": [
+          -95.39517,
+          29.754071,
+          -95.394795,
+          29.754352
+        ],
+        "polygon": [
+          [
+            [
+              -95.39517,
+              29.754346
+            ],
+            [
+              -95.394802,
+              29.754352
+            ],
+            [
+              -95.394795,
+              29.754077
+            ],
+            [
+              -95.395163,
+              29.754071
+            ],
+            [
+              -95.39517,
+              29.754346
+            ]
+          ]
+        ],
+        "autoResolvedHcad": false,
+        "matchedParcelCount": 2
+      },
+      "occurrenceKey": "2026-10-29::2026-1585",
+      "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Nov 12, 2026))",
+      "atlas": {
+        "addresses": [
+          "1226-1230 W PIERCE ST",
+          "1226 W PIERCE ST",
+          "1230 W PIERCE ST"
+        ],
+        "primaryAddress": "1226-1230 W PIERCE ST",
+        "earliestYearBuilt": 2025,
+        "allYearsBuilt": [
+          2025
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "1490700010002",
+            "address": "1226 W PIERCE ST",
+            "buildingName": "",
+            "oldestYearBuilt": 2025,
+            "allYearsBuilt": [
+              2025
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          },
+          {
+            "hcad": "1490700020001",
+            "address": "1230 W PIERCE ST",
+            "buildingName": "",
+            "oldestYearBuilt": 2025,
+            "allYearsBuilt": [
+              2025
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "TEXAS SIM IV LLC",
+        "ownerAcquiredDate": "2023-09-19",
+        "lng": -95.39492,
+        "lat": 29.75416,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "MONTROSE",
+        "subdivisionId": "plat_3791_montrose",
+        "subdivisionEarliestYear": 1905,
+        "subdivisionMedianYear": 1948,
+        "subdivisionPre1940Count": 385,
+        "subdivisionPre1965Count": 481,
+        "superNeighborhoodMatch": "Neartown - Montrose",
+        "superNeighborhoodId": "snbr_24",
+        "superNeighborhoodEarliestYear": 1885,
+        "superNeighborhoodMedianYear": 1950,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": ""
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "hearing",
+          "reserve"
+        ],
+        "score": 3,
+        "code": "C3N",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1585",
+      "priorCycles": [
+        {
+          "cycleKey": "2026-10-01",
+          "app": "2026-1585",
+          "linkedAppNo": "",
+          "name": "Montrose Vista Replat No 1",
+          "agendaItemNo": "",
+          "onMeetingAgenda": false,
+          "deferral": "",
+          "section": "D. Variances",
+          "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+          "special": "",
+          "developer": "Alison CRE",
+          "lots": "0",
+          "hearingDateIso": "",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "tier": "3",
+          "tierConfirmed": true,
+          "hasDirectTierDecision": true,
+          "isHumanReviewed": true,
+          "hcad": "1490700020001, 1490700010002",
+          "address": "1230 W PIERCE ST; 1226 W PIERCE ST",
+          "yearBuilt": "2025",
+          "designation": "None found",
+          "threatCategory": "",
+          "why": "",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93833/OriginalFiles/MONTROSE_VISTA_REPLAT_No.1_9-18-26.pdf?sv=2021-08-06&se=2051-09-19T01%3A56%3A54Z&sr=b&sp=r&sig=EZScbv4y%2BQ%2BAO9ZGcCRD9TYpBtu3sD2dKwslL4HanEQ%3D",
+          "followup": ""
+        },
+        {
+          "cycleKey": "2026-10-15",
+          "app": "2026-1585",
+          "linkedAppNo": "",
+          "name": "Montrose Residences",
+          "agendaItemNo": "Sec. IV",
+          "onMeetingAgenda": true,
+          "deferral": "",
+          "section": "IV. Establish Public Hearing Date (Nov 12, 2026)",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Nov 12, 2026)",
+          "developer": "",
+          "lots": "",
+          "hearingDateIso": "2026-11-12",
+          "meetingAction": "Agenda Item #Sec. IV \u00b7 Established public hearing date (2026-11-12)",
+          "tier": "3",
+          "tierConfirmed": true,
+          "hasDirectTierDecision": true,
+          "isHumanReviewed": true,
+          "hcad": "1490700020001, 1490700010002",
+          "address": "1230 W PIERCE ST; 1226 W PIERCE ST",
+          "yearBuilt": "2025",
+          "designation": "None found",
+          "threatCategory": "",
+          "why": "",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93833/OriginalFiles/MONTROSE_VISTA_REPLAT_No.1_9-18-26.pdf?sv=2021-08-06&se=2051-09-19T01%3A56%3A54Z&sr=b&sp=r&sig=EZScbv4y%2BQ%2BAO9ZGcCRD9TYpBtu3sD2dKwslL4HanEQ%3D",
+          "followup": ""
+        }
+      ],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-01",
+      "allCycles": [
+        "2026-10-01",
+        "2026-10-15",
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "City of Houston District 71 Ground Water Facility",
+      "app": "2026-1699",
+      "pcDate": "46324.6041666667",
+      "submitted": "46312.7567013889",
+      "type": "Class 2 subdivision plat (C2)",
+      "special": "",
+      "section": "A. Consent",
+      "council": "G",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "H4",
+      "keymap": "489P",
+      "tract": "451100",
+      "zip": "77077",
+      "isd": "Houston ISD",
+      "prevSub": "DAIRY ASHFORD/WILCREST/BRIAR FOREST",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "BRIAR FOREST",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Water Treatment, Production or Repressurization",
+      "acreage": "2.8725000000",
+      "lots": "0",
+      "hcad": "0451380010187",
+      "developer": "Freese and Nichols",
+      "org": "Skyline Planning & Development LLC",
+      "applicant": "Joshua Kester",
+      "phone": "808-745-3502",
+      "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94020/OriginalFiles/District_71_Ground_Water_Facility__PRELIM.pdf?sv=2021-08-06&se=2051-10-17T23%3A07%3A15Z&sr=b&sp=r&sig=WMJMXn8s2CHszUvTYPgKDG9%2FmSiVcDx8G8CEopGa6T8%3D",
+      "pcDateIso": "2026-10-29",
+      "submittedIso": "2026-10-17",
+      "agendaItemNo": "9",
+      "deferral": "",
+      "noticePdf": "",
+      "noticeLocation": "",
+      "varianceSummary": "",
+      "hearingDateIso": "",
+      "onMeetingAgenda": true,
+      "hcadSource": "plattracker_gis",
+      "platTracker": {
+        "appNo": "2026-1699",
+        "appCode": "C2",
+        "appTypeLabel": "Class 2 Plat (C2)",
+        "appStatus": "Action Form Completed",
+        "recordationStatus": "",
+        "reviewCycle": "2026-22",
+        "pcDateIso": "2026-10-29",
+        "submittedIso": "2026-10-17",
+        "uploadDateIso": "2026-10-17",
+        "lotCount": 0,
+        "reserveCount": 1,
+        "acreage": 2.8649,
+        "centroid": [
+          -95.576933,
+          29.750321
+        ],
+        "interiorPoint": [
+          -95.576933,
+          29.750321
+        ],
+        "bbox": [
+          -95.57738,
+          29.749691,
+          -95.57649,
+          29.750953
+        ],
+        "polygon": [
+          [
+            [
+              -95.576513,
+              29.750953
+            ],
+            [
+              -95.57649,
+              29.749702
+            ],
+            [
+              -95.577357,
+              29.749691
+            ],
+            [
+              -95.57738,
+              29.750942
+            ],
+            [
+              -95.576513,
+              29.750953
+            ]
+          ]
+        ],
+        "autoResolvedHcad": true,
+        "matchedParcelCount": 1
+      },
+      "occurrenceKey": "2026-10-29::2026-1699",
+      "meetingAction": "Agenda Item #9 \u00b7 A. Consent",
+      "atlas": {
+        "addresses": [],
+        "primaryAddress": "",
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
+        "parcelBreakdown": [
+          {
+            "hcad": "0451380010187",
+            "address": "",
+            "buildingName": "",
+            "oldestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "CITY OF HOUSTON",
+        "ownerAcquiredDate": "2020-01-01",
+        "lng": -95.576933,
+        "lat": 29.750321,
+        "coordSource": "plattracker_gis",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "Briar Forest",
+        "superNeighborhoodId": "snbr_18",
+        "superNeighborhoodEarliestYear": 1920,
+        "superNeighborhoodMedianYear": 1975,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": ""
+      },
+      "_c": {
+        "group": "out",
+        "reason": "Utility site.",
+        "originalReason": "Utility site.",
+        "overriddenFromOut": false,
+        "flags": [],
+        "score": 0,
+        "code": "C2",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1699",
+      "priorCycles": [],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-29",
+      "allCycles": [
+        "2026-10-29"
+      ]
+    },
+    {
+      "name": "Aeric Oaks",
+      "app": "2026-1739",
+      "pcDate": "46324.6041666667",
+      "submitted": "46314.4576041667",
+      "type": "Class 2 subdivision replat (C2R)",
+      "special": "Variance",
+      "section": "D. Variances",
+      "council": "G",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "H4",
+      "keymap": "491R",
+      "tract": "411300",
+      "zip": "77027",
+      "isd": "Houston ISD",
+      "prevSub": "Roy B. Nichols Subdivision",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "AFTON OAKS / RIVER OAKS AREA",
+      "park": "14 West Side Inside Loop",
+      "thoroughfare": "",
+      "landUse": "Landscape or Open Space; Residential Guest Parking; Single Family Residential (Shared Driveways)",
+      "acreage": "3.1708000000",
+      "lots": "20",
+      "hcad": "0451400020105",
+      "developer": "DIVYA Group of Companies LLC",
+      "org": "Pioneer Engineering LLC",
+      "applicant": "Karla Martinez",
+      "phone": "832-307-0010",
+      "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93995/OriginalFiles/26059_-_Plat.pdf?sv=2021-08-06&se=2051-10-19T15%3A09%3A17Z&sr=b&sp=r&sig=tkM6f8a34plILEsJIbBDPorjtsUtiA1ZzqsYsfuHEvk%3D",
+      "pcDateIso": "2026-10-29",
+      "submittedIso": "2026-10-19",
+      "agendaItemNo": "",
+      "deferral": "",
+      "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1739-Aeric-Oaks-notification.pdf",
+      "noticeLocation": "50 Briar Hollow, at the southeast intersection of Briar Hollow Lane and Emmett Road",
+      "varianceSummary": "The applicant is requesting a variance to allow for 5' of right-of-way dedication for widening for Emmett Road, in lieu of the required 15'.",
+      "hearingDateIso": "2026-12-03",
+      "onMeetingAgenda": false,
+      "platTracker": {
+        "appNo": "2026-1739",
+        "appCode": "C2R",
+        "appTypeLabel": "Class 2 Replat (C2R)",
+        "appStatus": "Being Reviewed",
+        "recordationStatus": "",
+        "reviewCycle": "2026-25",
+        "pcDateIso": "2026-12-17",
+        "submittedIso": "2026-10-19",
+        "uploadDateIso": "2026-11-12",
+        "lotCount": 20,
+        "reserveCount": 8,
+        "acreage": 3.1175,
+        "centroid": [
+          -95.450527,
+          29.754578
+        ],
+        "interiorPoint": [
+          -95.450527,
+          29.754578
+        ],
+        "bbox": [
+          -95.451934,
+          29.754184,
+          -95.449281,
+          29.754871
+        ],
+        "polygon": [
+          [
+            [
+              -95.451934,
+              29.754747
+            ],
+            [
+              -95.451919,
+              29.754761
+            ],
+            [
+              -95.450722,
+              29.754805
+            ],
+            [
+              -95.450723,
+              29.754819
+            ],
+            [
+              -95.449281,
+              29.754871
+            ],
+            [
+              -95.449288,
+              29.754664
+            ],
+            [
+              -95.449372,
+              29.754635
+            ],
+            [
+              -95.449541,
+              29.754505
+            ],
+            [
+              -95.449474,
+              29.754292
+            ],
+            [
+              -95.449493,
+              29.754252
+            ],
+            [
+              -95.449533,
+              29.75423
+            ],
+            [
+              -95.44957,
+              29.754225
+            ],
+            [
+              -95.449655,
+              29.754255
+            ],
+            [
+              -95.449822,
+              29.754249
+            ],
+            [
+              -95.450054,
+              29.754184
+            ],
+            [
+              -95.450169,
+              29.754371
+            ],
+            [
+              -95.450473,
+              29.754414
+            ],
+            [
+              -95.45083,
+              29.754402
+            ],
+            [
+              -95.451925,
+              29.754362
+            ],
+            [
+              -95.451934,
+              29.754747
+            ]
+          ]
+        ],
+        "autoResolvedHcad": false,
+        "matchedParcelCount": 1
+      },
+      "occurrenceKey": "2026-10-29::2026-1739",
+      "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+      "atlas": {
+        "addresses": [
+          "50 BRIAR HOLLOW LN"
+        ],
+        "primaryAddress": "50 BRIAR HOLLOW LN",
+        "earliestYearBuilt": 1978,
+        "allYearsBuilt": [
+          1978
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "0451400020105",
+            "address": "50 BRIAR HOLLOW LN",
+            "buildingName": "",
+            "oldestYearBuilt": 1978,
+            "allYearsBuilt": [
+              1978
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "AERIC OAK LLC",
+        "ownerAcquiredDate": "2026-10-02",
+        "lng": -95.45142,
+        "lat": 29.75463,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "ROY B NICHOLS ADDITION",
+        "subdivisionId": "plat_4988_roy_b_nichols",
+        "subdivisionEarliestYear": 1924,
+        "subdivisionMedianYear": 1925,
+        "subdivisionPre1940Count": 21,
+        "subdivisionPre1965Count": 23,
+        "superNeighborhoodMatch": "Afton Oaks / River Oaks Area",
+        "superNeighborhoodId": "snbr_23",
+        "superNeighborhoodEarliestYear": 1911,
+        "superNeighborhoodMedianYear": 1979,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": ""
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "variance",
+          "shared"
+        ],
+        "score": 3,
+        "code": "C2R",
+        "inCity": true
+      },
+      "continuityKey": "app:2026-1739",
+      "priorCycles": [],
+      "materialChanges": [],
+      "firstCycleKey": "2026-10-29",
+      "allCycles": [
+        "2026-10-29"
+      ]
+    }
+  ],
+  "reviews": {},
+  "cycleOrder": [
+    "2026-10-29",
+    "2026-11-12",
+    "2026-10-15",
+    "2026-10-01"
+  ],
+  "cycles": {
+    "2026-10-29": {
+      "cycleKey": "2026-10-29",
+      "meetingDate": "2026-10-29",
+      "pcDate": "2026-10-29T00:00:00.000Z",
+      "fileName": "Plat-Current-Agenda-Spreadsheet-10-29-2026.xlsx",
+      "sourceSpreadsheetUrl": "https://www.houstontx.gov/sites/default/files/migrated/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-10-29-2026.xlsx",
+      "agendaOutlineUrl": "https://www.houstontx.gov/sites/default/files/migrated/planning/Commissions/docs_pdfs/2026/PC-Draft-Agenda-Outline-102926.pdf",
+      "isEarlyGisCycle": false,
+      "items": [
+        {
+          "name": "Amerimex Motors",
+          "app": "2026-1659",
+          "pcDate": "46324.6041666667",
+          "submitted": "46300.4557638889",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "Variance",
+          "section": "D. Variances",
+          "council": "H",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H2",
+          "keymap": "494P",
+          "tract": "310400",
+          "zip": "77003",
+          "isd": "Houston ISD",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "East End MD",
+          "hd": "",
+          "superN": "SECOND WARD",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted",
+          "acreage": "7.3160000000",
+          "lots": "0",
+          "hcad": "",
+          "developer": "Amerimex Motor and Controls",
+          "org": "Conley Land Services LLC",
+          "applicant": "Sean Conley",
+          "phone": "832-729-4997",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93941/OriginalFiles/26.0077_PP1.pdf?sv=2021-08-06&se=2051-10-05T15%3A55%3A35Z&sr=b&sp=r&sig=68E4eJTDVrBUSL9u6ZMEv2yU509KyF8JzFoqvLS3kPQ%3D",
+          "pcDateIso": "2026-10-29",
+          "submittedIso": "2026-10-05",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "occurrenceKey": "2026-10-29::2026-1659",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.32607,
+            "lat": 29.75163,
+            "coordSource": "super_neighborhood",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Second Ward",
+            "superNeighborhoodId": "snbr_63",
+            "superNeighborhoodEarliestYear": 1895,
+            "superNeighborhoodMedianYear": 1939,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "variance"
+            ],
+            "score": 2,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1659",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1659",
+              "linkedAppNo": "",
+              "name": "Amerimex Motors",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "D. Variances",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "Variance",
+              "developer": "Amerimex Motor and Controls",
+              "lots": "0",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "",
+              "address": "",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Houston Chinese Church Reserves",
+          "app": "2026-1620",
+          "pcDate": "46324.6041666667",
+          "submitted": "46297.6901967593",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "Variance",
+          "section": "D. Variances",
+          "council": "K",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "532T",
+          "tract": "334100",
+          "zip": "77054",
+          "isd": "Houston ISD",
+          "prevSub": "",
+          "tirz": "GREATER HOUSTON",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SOUTH MAIN",
+          "park": "",
+          "thoroughfare": "BELLFORT, MAIN",
+          "landUse": "Unrestricted",
+          "acreage": "15.7337000000",
+          "lots": "0",
+          "hcad": "",
+          "developer": "Tri Tech",
+          "org": "Tri-Tech Surveying Company LP",
+          "applicant": "Tom Duecker",
+          "phone": "713-667-0800",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93913/OriginalFiles/PLAT-PLAT.pdf?sv=2021-08-06&se=2051-10-02T21%3A27%3A25Z&sr=b&sp=r&sig=SftW2tJyo4omj3cw63fKYHKdqmpa2ftxQ66kOU5JKrM%3D",
+          "pcDateIso": "2026-10-29",
+          "submittedIso": "2026-10-02",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "occurrenceKey": "2026-10-29::2026-1620",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.41304,
+            "lat": 29.67411,
+            "coordSource": "super_neighborhood",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "South Main",
+            "superNeighborhoodId": "snbr_35",
+            "superNeighborhoodEarliestYear": 1940,
+            "superNeighborhoodMedianYear": 2006,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "variance",
+              "inst"
+            ],
+            "score": 5,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1620",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1620",
+              "linkedAppNo": "",
+              "name": "Houston Chinese Church Reserves",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "D. Variances",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "Variance",
+              "developer": "Tri Tech",
+              "lots": "0",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "",
+              "address": "",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Citadel on Delano",
+          "app": "2026-1445",
+          "pcDate": "46324.6041666667",
+          "submitted": "46269.4941319444",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "section": "B. Replats",
+          "council": "D",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "493Z",
+          "tract": "312300",
+          "zip": "77004",
+          "isd": "Houston ISD",
+          "prevSub": "Holman Outlot",
+          "tirz": "",
+          "mgmt": "Greater Southeast MD",
+          "hd": "",
+          "superN": "GREATER THIRD WARD",
+          "park": "15 South Side Inside Loop",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential (Shared Driveways)",
+          "acreage": "0.1260000000",
+          "lots": "2",
+          "hcad": "0190490000007",
+          "developer": "IRON CITADEL HOLDINGS LLC",
+          "org": "Gage Architecture",
+          "applicant": "CRAIG GARCIA",
+          "phone": "713-240-8968",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+          "pcDateIso": "2026-10-29",
+          "submittedIso": "2026-09-04",
+          "agendaItemNo": "39",
+          "deferral": "DEF2",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1445",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-22",
+            "pcDateIso": "2026-10-29",
+            "submittedIso": "2026-09-04",
+            "uploadDateIso": "2026-09-03",
+            "lotCount": 2,
+            "reserveCount": 2,
+            "acreage": 0.1143,
+            "centroid": [
+              -95.359579,
+              29.735285
+            ],
+            "interiorPoint": [
+              -95.359579,
+              29.735285
+            ],
+            "bbox": [
+              -95.359813,
+              29.735169,
+              -95.359464,
+              29.735438
+            ],
+            "polygon": [
+              [
+                [
+                  -95.359464,
+                  29.735282
+                ],
+                [
+                  -95.359553,
+                  29.735169
+                ],
+                [
+                  -95.359813,
+                  29.735325
+                ],
+                [
+                  -95.359723,
+                  29.735438
+                ],
+                [
+                  -95.359464,
+                  29.735282
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::2026-1445",
+          "meetingAction": "Agenda Item #39 \u00b7 B. Replats \u00b7 Deferred (DEF2 - deferral #2)",
+          "atlas": {
+            "addresses": [
+              "2710 DELANO ST"
+            ],
+            "primaryAddress": "2710 DELANO ST",
+            "earliestYearBuilt": 1935,
+            "allYearsBuilt": [
+              1935
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0190490000007",
+                "address": "2710 DELANO ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1935,
+                "allYearsBuilt": [
+                  1935
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "IRON CITADEL HOLDINGS LLC",
+            "ownerAcquiredDate": "2026-03-10",
+            "lng": -95.35958,
+            "lat": 29.73528,
+            "coordSource": "parcel",
+            "buildingId": "bld_003670",
+            "buildingName": "",
+            "subdivisionMatch": "HOLMAN OUTLOT 61",
+            "subdivisionId": "plat_2647_holman_outlot",
+            "subdivisionEarliestYear": 1890,
+            "subdivisionMedianYear": 1999,
+            "subdivisionPre1940Count": 321,
+            "subdivisionPre1965Count": 597,
+            "superNeighborhoodMatch": "Greater Third Ward",
+            "superNeighborhoodId": "snbr_67",
+            "superNeighborhoodEarliestYear": 1890,
+            "superNeighborhoodMedianYear": 1940,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "deferred",
+              "split",
+              "shared",
+              "pre1976"
+            ],
+            "score": 9,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1445",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-01",
+              "app": "2026-1445",
+              "linkedAppNo": "",
+              "name": "Citadel on Delano",
+              "agendaItemNo": "57",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "B. Replats",
+              "type": "Class 2 subdivision replat (C2R)",
+              "special": "",
+              "developer": "IRON CITADEL HOLDINGS LLC",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Agenda Item #57 \u00b7 B. Replats",
+              "tier": "1",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0190490000007",
+              "address": "2710 DELANO ST",
+              "yearBuilt": "1935",
+              "designation": "None found",
+              "threatCategory": "Significant Building Threatened",
+              "why": "Atlas matched HCAD parcel at 2710 DELANO ST with a standing structure built in 1935 in Holman Outlot. Proposed replat divides 0.1260000000 ac into 2 lots (Single Family Residential (Shared Driveways)).",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+            },
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1445",
+              "linkedAppNo": "",
+              "name": "Citadel on Delano",
+              "agendaItemNo": "39",
+              "onMeetingAgenda": true,
+              "deferral": "DEF1",
+              "section": "B. Replats",
+              "type": "Class 2 subdivision replat (C2R)",
+              "special": "",
+              "developer": "IRON CITADEL HOLDINGS LLC",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Agenda Item #39 \u00b7 B. Replats \u00b7 Deferred (DEF1 - deferral #1)",
+              "tier": "1",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0190490000007",
+              "address": "2710 DELANO ST",
+              "yearBuilt": "1935",
+              "designation": "None found",
+              "threatCategory": "Significant Building Threatened",
+              "why": "Atlas matched HCAD parcel at 2710 DELANO ST with a standing structure built in 1935 in Holman Outlot. Proposed replat divides 0.1260000000 ac into 2 lots (Single Family Residential (Shared Driveways)).",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01",
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "801 McGowen Street",
+          "app": "DPV-26073533",
+          "pcDate": "46324.6041666667",
+          "pcDateIso": "2026-10-29",
+          "submitted": "46324.6041666667",
+          "submittedIso": "2026-10-29",
+          "hearingDateIso": "2026-10-29",
+          "type": "Development Plat Variance (DPV)",
+          "special": "Development Plat Variance (Section K)",
+          "section": "K. Development Plat Variances",
+          "council": "C",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "HISD",
+          "prevSub": "South Side Buffalo Bayou (Midtown)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "MIDTOWN",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Commercial (Convenience Store, Fuel Canopy & Retail Shell)",
+          "acreage": "0.4408",
+          "lots": "1",
+          "hcad": "0132680000011",
+          "developer": "801 Business LLC",
+          "org": "",
+          "applicant": "Jessica Rubio",
+          "phone": "713-541-3195",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/DPV-26073533-801-McGowen-Street.pdf",
+          "noticeLocation": "801 McGowen Street",
+          "varianceSummary": "Requesting a Development Plat Variance (DPV) to allow auto-related uses in the pedestrian realm along McGowen Street for a new convenience store, fuel canopy, and retail shell building at the intersection of McGowen, Milam, and Travis Streets.",
+          "agendaItemNo": "93",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "occurrenceKey": "2026-10-29::DPV-26073533",
+          "meetingAction": "Agenda Item #93 - Commission action: Approved the application. Speaker(s): None Motion: Baldwin Second: Heisch Vote: Unanimous",
+          "atlas": {
+            "addresses": [
+              "801 MCGOWEN ST"
+            ],
+            "primaryAddress": "801 MCGOWEN ST",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "",
+                "address": "801 MCGOWEN ST",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "801 BUSINESS LLC",
+            "ownerAcquiredDate": "2026-06-25",
+            "lng": -95.38182,
+            "lat": 29.74964,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Midtown",
+            "superNeighborhoodId": "snbr_62",
+            "superNeighborhoodEarliestYear": 1845,
+            "superNeighborhoodMedianYear": 1999,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "dpv",
+              "variance",
+              "use"
+            ],
+            "score": 8,
+            "code": "DPV",
+            "inCity": true
+          },
+          "continuityKey": "app:DPV-26073533",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "DPV-26073533",
+              "linkedAppNo": "",
+              "name": "801 McGowen Street",
+              "agendaItemNo": "90",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "K. Development Plat Variances",
+              "type": "Development Plat Variance (DPV)",
+              "special": "Development Plat Variance (Section K)",
+              "developer": "801 Business LLC",
+              "lots": "1",
+              "hearingDateIso": "2026-10-15",
+              "meetingAction": "Commission action: Deferred. Speaker(s): Giselle Martinez, Alexander Spike, Marian Wright - opposed Motion: Baldwin Second: Ballard Vote: Unanimous 91 4801 N MAIN Street Staff recommendation: Approve",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0132680000011",
+              "address": "801 MCGOWEN ST",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [
+            "New public hearing scheduled (2026-10-29)"
+          ],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Aisla Villas",
+          "app": "2026-1724",
+          "pcDate": "46324.6041666667",
+          "pcDateIso": "2026-10-29",
+          "submitted": "46324.6041666667",
+          "submittedIso": "2026-10-29",
+          "hearingDateIso": "2026-12-03",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+          "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
+          "council": "City Council District A",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "NEUEN MANOR",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SPRING BRANCH CENTRAL",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential Replat",
+          "acreage": "0.5786",
+          "lots": "10",
+          "hcad": "0751250000184",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1724_Aisla-Villas_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "Sec. III",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1724",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-24",
+            "pcDateIso": "2026-12-03",
+            "submittedIso": "2026-10-19",
+            "uploadDateIso": "2026-10-16",
+            "lotCount": 10,
+            "reserveCount": 4,
+            "acreage": 0.5786,
+            "centroid": [
+              -95.521624,
+              29.807433
+            ],
+            "interiorPoint": [
+              -95.521624,
+              29.807433
+            ],
+            "bbox": [
+              -95.52178,
+              29.807101,
+              -95.521432,
+              29.80775
+            ],
+            "polygon": [
+              [
+                [
+                  -95.52178,
+                  29.807747
+                ],
+                [
+                  -95.521439,
+                  29.80775
+                ],
+                [
+                  -95.521432,
+                  29.807101
+                ],
+                [
+                  -95.521774,
+                  29.807112
+                ],
+                [
+                  -95.52178,
+                  29.807747
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::2026-1724",
+          "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
+          "atlas": {
+            "addresses": [
+              "9418 CAMPBELL RD"
+            ],
+            "primaryAddress": "9418 CAMPBELL RD",
+            "earliestYearBuilt": 1950,
+            "allYearsBuilt": [
+              1950
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0751250000184",
+                "address": "9418 CAMPBELL RD",
+                "buildingName": "",
+                "oldestYearBuilt": 1950,
+                "allYearsBuilt": [
+                  1950
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "AISLA LLC",
+            "ownerAcquiredDate": "2024-11-13",
+            "lng": -95.52168,
+            "lat": 29.8073,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "NEUEN MANOR",
+            "subdivisionId": "plat_3866_neuen_manor",
+            "subdivisionEarliestYear": 1935,
+            "subdivisionMedianYear": 2017,
+            "subdivisionPre1940Count": 1,
+            "subdivisionPre1965Count": 121,
+            "superNeighborhoodMatch": "Spring Branch Central",
+            "superNeighborhoodId": "snbr_85",
+            "superNeighborhoodEarliestYear": 1920,
+            "superNeighborhoodMedianYear": 1970,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "pre1976"
+            ],
+            "score": 6,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1724",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Andores Rest",
+          "app": "2026-1736",
+          "pcDate": "46324.6041666667",
+          "pcDateIso": "2026-10-29",
+          "submitted": "46300.403912037",
+          "submittedIso": "2026-10-05",
+          "hearingDateIso": "2026-12-03",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+          "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
+          "council": "",
+          "city": "ETJ",
+          "county": "Harris",
+          "precinct": "H4",
+          "keymap": "283Z",
+          "tract": "556000",
+          "zip": "77484",
+          "isd": "",
+          "prevSub": "Andores Rest",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "KICKAPOO",
+          "landUse": "Single Family Residential (Public Street)",
+          "acreage": "6.1532000000",
+          "lots": "2",
+          "hcad": "0422470020015",
+          "developer": "Tilson Custom Home Builder",
+          "org": "Chesterfield Development Services",
+          "applicant": "Monica Fontenot-Poindexter",
+          "phone": "713-538-5364",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1647/OriginalFiles/ANDORES_REST_Replat..pdf?sv=2021-08-06&se=2051-10-07T14%3A22%3A46Z&sr=b&sp=r&sig=c5n30qjKopMZqkwJnoH5dNVlPbG4ZIyyizfF2cJt0lE%3D",
+          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1736_Andores-Rest_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "Sec. III",
+          "deferral": "",
+          "linkedAppNo": "2026-1647",
+          "linkedSourceCycle": "2026-10-15",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1736",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-24",
+            "pcDateIso": "2026-12-03",
+            "submittedIso": "2026-10-19",
+            "uploadDateIso": "2026-10-19",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 6.1336,
+            "centroid": [
+              -95.860686,
+              30.05537
+            ],
+            "interiorPoint": [
+              -95.860686,
+              30.05537
+            ],
+            "bbox": [
+              -95.861728,
+              30.0548,
+              -95.859637,
+              30.055938
+            ],
+            "polygon": [
+              [
+                [
+                  -95.859648,
+                  30.055938
+                ],
+                [
+                  -95.859637,
+                  30.054818
+                ],
+                [
+                  -95.861717,
+                  30.0548
+                ],
+                [
+                  -95.861728,
+                  30.05592
+                ],
+                [
+                  -95.859648,
+                  30.055938
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::2026-1736",
+          "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
+          "atlas": {
+            "addresses": [
+              "19407 PINE TREE LN"
+            ],
+            "primaryAddress": "19407 PINE TREE LN",
+            "earliestYearBuilt": 2010,
+            "allYearsBuilt": [
+              2010
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0422470020015",
+                "address": "19407 PINE TREE LN",
+                "buildingName": "",
+                "oldestYearBuilt": 2010,
+                "allYearsBuilt": [
+                  2010
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "BAUMGARTEN DENISE ASHLEY & SCOTT ALAN",
+            "ownerAcquiredDate": "2026-06-10",
+            "lng": -95.86022,
+            "lat": 30.05557,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "etj",
+            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing"
+            ],
+            "score": 2,
+            "code": "C3N",
+            "inCity": false
+          },
+          "continuityKey": "app:2026-1736",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1647",
+              "linkedAppNo": "",
+              "name": "Andores Rest",
+              "agendaItemNo": "1",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "A. Consent",
+              "type": "Class 3 subdivision preliminary plat (C3P)",
+              "special": "",
+              "developer": "Tilson Custom Home Builder",
+              "lots": "2",
+              "hearingDateIso": "2026-12-03",
+              "meetingAction": "Agenda Item #1 \u00b7 A. Consent",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0422470020015",
+              "address": "19407 PINE TREE LN",
+              "yearBuilt": "2010",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Montrose Residences",
+          "app": "2026-1585",
+          "pcDate": "46324.6041666667",
+          "pcDateIso": "2026-10-29",
+          "submitted": "46324.6041666667",
+          "submittedIso": "2026-10-29",
+          "hearingDateIso": "2026-11-12",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Nov 12, 2026)",
+          "section": "C. Public Hearing Notice Posted (Hearing: Nov 12, 2026)",
+          "council": "City Council District C",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "Montrose Vista",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "NEARTOWN - MONTROSE",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential Replat",
+          "acreage": "0.2673",
+          "lots": "0",
+          "hcad": "1490700010001, 1490700010002, 1490700010003, 1490700010004, 1490700020001, 1490700020002, 1490700020003, 1490700020004",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1585_Montrose-Residences_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-1585",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-23",
+            "pcDateIso": "2026-11-12",
+            "submittedIso": "2026-09-21",
+            "uploadDateIso": "2026-11-10",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.2673,
+            "centroid": [
+              -95.394984,
+              29.754212
+            ],
+            "interiorPoint": [
+              -95.394984,
+              29.754212
+            ],
+            "bbox": [
+              -95.39517,
+              29.754071,
+              -95.394795,
+              29.754352
+            ],
+            "polygon": [
+              [
+                [
+                  -95.39517,
+                  29.754346
+                ],
+                [
+                  -95.394802,
+                  29.754352
+                ],
+                [
+                  -95.394795,
+                  29.754077
+                ],
+                [
+                  -95.395163,
+                  29.754071
+                ],
+                [
+                  -95.39517,
+                  29.754346
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 2
+          },
+          "occurrenceKey": "2026-10-29::2026-1585",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Nov 12, 2026))",
+          "atlas": {
+            "addresses": [
+              "1226-1230 W PIERCE ST",
+              "1226 W PIERCE ST",
+              "1230 W PIERCE ST"
+            ],
+            "primaryAddress": "1226-1230 W PIERCE ST",
+            "earliestYearBuilt": 2025,
+            "allYearsBuilt": [
+              2025
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "1490700010002",
+                "address": "1226 W PIERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2025,
+                "allYearsBuilt": [
+                  2025
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "1490700020001",
+                "address": "1230 W PIERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2025,
+                "allYearsBuilt": [
+                  2025
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "TEXAS SIM IV LLC",
+            "ownerAcquiredDate": "2023-09-19",
+            "lng": -95.39492,
+            "lat": 29.75416,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "MONTROSE",
+            "subdivisionId": "plat_3791_montrose",
+            "subdivisionEarliestYear": 1905,
+            "subdivisionMedianYear": 1948,
+            "subdivisionPre1940Count": 385,
+            "subdivisionPre1965Count": 481,
+            "superNeighborhoodMatch": "Neartown - Montrose",
+            "superNeighborhoodId": "snbr_24",
+            "superNeighborhoodEarliestYear": 1885,
+            "superNeighborhoodMedianYear": 1950,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "reserve"
+            ],
+            "score": 3,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1585",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-01",
+              "app": "2026-1585",
+              "linkedAppNo": "",
+              "name": "Montrose Vista Replat No 1",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "D. Variances",
+              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+              "special": "",
+              "developer": "Alison CRE",
+              "lots": "0",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+              "tier": "3",
+              "tierConfirmed": true,
+              "hasDirectTierDecision": true,
+              "isHumanReviewed": true,
+              "hcad": "1490700020001, 1490700010002",
+              "address": "1230 W PIERCE ST; 1226 W PIERCE ST",
+              "yearBuilt": "2025",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93833/OriginalFiles/MONTROSE_VISTA_REPLAT_No.1_9-18-26.pdf?sv=2021-08-06&se=2051-09-19T01%3A56%3A54Z&sr=b&sp=r&sig=EZScbv4y%2BQ%2BAO9ZGcCRD9TYpBtu3sD2dKwslL4HanEQ%3D",
+              "followup": ""
+            },
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1585",
+              "linkedAppNo": "",
+              "name": "Montrose Residences",
+              "agendaItemNo": "Sec. IV",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "IV. Establish Public Hearing Date (Nov 12, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Nov 12, 2026)",
+              "developer": "",
+              "lots": "",
+              "hearingDateIso": "2026-11-12",
+              "meetingAction": "Agenda Item #Sec. IV \u00b7 Established public hearing date (2026-11-12)",
+              "tier": "3",
+              "tierConfirmed": true,
+              "hasDirectTierDecision": true,
+              "isHumanReviewed": true,
+              "hcad": "1490700020001, 1490700010002",
+              "address": "1230 W PIERCE ST; 1226 W PIERCE ST",
+              "yearBuilt": "2025",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93833/OriginalFiles/MONTROSE_VISTA_REPLAT_No.1_9-18-26.pdf?sv=2021-08-06&se=2051-09-19T01%3A56%3A54Z&sr=b&sp=r&sig=EZScbv4y%2BQ%2BAO9ZGcCRD9TYpBtu3sD2dKwslL4HanEQ%3D",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01",
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "City of Houston District 71 Ground Water Facility",
+          "app": "2026-1699",
+          "pcDate": "46324.6041666667",
+          "submitted": "46312.7567013889",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "",
+          "section": "A. Consent",
+          "council": "G",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H4",
+          "keymap": "489P",
+          "tract": "451100",
+          "zip": "77077",
+          "isd": "Houston ISD",
+          "prevSub": "DAIRY ASHFORD/WILCREST/BRIAR FOREST",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "BRIAR FOREST",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Water Treatment, Production or Repressurization",
+          "acreage": "2.8725000000",
+          "lots": "0",
+          "hcad": "0451380010187",
+          "developer": "Freese and Nichols",
+          "org": "Skyline Planning & Development LLC",
+          "applicant": "Joshua Kester",
+          "phone": "808-745-3502",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94020/OriginalFiles/District_71_Ground_Water_Facility__PRELIM.pdf?sv=2021-08-06&se=2051-10-17T23%3A07%3A15Z&sr=b&sp=r&sig=WMJMXn8s2CHszUvTYPgKDG9%2FmSiVcDx8G8CEopGa6T8%3D",
+          "pcDateIso": "2026-10-29",
+          "submittedIso": "2026-10-17",
+          "agendaItemNo": "9",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1699",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-22",
+            "pcDateIso": "2026-10-29",
+            "submittedIso": "2026-10-17",
+            "uploadDateIso": "2026-10-17",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 2.8649,
+            "centroid": [
+              -95.576933,
+              29.750321
+            ],
+            "interiorPoint": [
+              -95.576933,
+              29.750321
+            ],
+            "bbox": [
+              -95.57738,
+              29.749691,
+              -95.57649,
+              29.750953
+            ],
+            "polygon": [
+              [
+                [
+                  -95.576513,
+                  29.750953
+                ],
+                [
+                  -95.57649,
+                  29.749702
+                ],
+                [
+                  -95.577357,
+                  29.749691
+                ],
+                [
+                  -95.57738,
+                  29.750942
+                ],
+                [
+                  -95.576513,
+                  29.750953
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::2026-1699",
+          "meetingAction": "Agenda Item #9 \u00b7 A. Consent",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0451380010187",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "CITY OF HOUSTON",
+            "ownerAcquiredDate": "2020-01-01",
+            "lng": -95.576933,
+            "lat": 29.750321,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Briar Forest",
+            "superNeighborhoodId": "snbr_18",
+            "superNeighborhoodEarliestYear": 1920,
+            "superNeighborhoodMedianYear": 1975,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "Utility site.",
+            "originalReason": "Utility site.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1699",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Aeric Oaks",
+          "app": "2026-1739",
+          "pcDate": "46324.6041666667",
+          "submitted": "46314.4576041667",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "Variance",
+          "section": "D. Variances",
+          "council": "G",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H4",
+          "keymap": "491R",
+          "tract": "411300",
+          "zip": "77027",
+          "isd": "Houston ISD",
+          "prevSub": "Roy B. Nichols Subdivision",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "AFTON OAKS / RIVER OAKS AREA",
+          "park": "14 West Side Inside Loop",
+          "thoroughfare": "",
+          "landUse": "Landscape or Open Space; Residential Guest Parking; Single Family Residential (Shared Driveways)",
+          "acreage": "3.1708000000",
+          "lots": "20",
+          "hcad": "0451400020105",
+          "developer": "DIVYA Group of Companies LLC",
+          "org": "Pioneer Engineering LLC",
+          "applicant": "Karla Martinez",
+          "phone": "832-307-0010",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93995/OriginalFiles/26059_-_Plat.pdf?sv=2021-08-06&se=2051-10-19T15%3A09%3A17Z&sr=b&sp=r&sig=tkM6f8a34plILEsJIbBDPorjtsUtiA1ZzqsYsfuHEvk%3D",
+          "pcDateIso": "2026-10-29",
+          "submittedIso": "2026-10-19",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1739-Aeric-Oaks-notification.pdf",
+          "noticeLocation": "50 Briar Hollow, at the southeast intersection of Briar Hollow Lane and Emmett Road",
+          "varianceSummary": "The applicant is requesting a variance to allow for 5' of right-of-way dedication for widening for Emmett Road, in lieu of the required 15'.",
+          "hearingDateIso": "2026-12-03",
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-1739",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-10-19",
+            "uploadDateIso": "2026-11-12",
+            "lotCount": 20,
+            "reserveCount": 8,
+            "acreage": 3.1175,
+            "centroid": [
+              -95.450527,
+              29.754578
+            ],
+            "interiorPoint": [
+              -95.450527,
+              29.754578
+            ],
+            "bbox": [
+              -95.451934,
+              29.754184,
+              -95.449281,
+              29.754871
+            ],
+            "polygon": [
+              [
+                [
+                  -95.451934,
+                  29.754747
+                ],
+                [
+                  -95.451919,
+                  29.754761
+                ],
+                [
+                  -95.450722,
+                  29.754805
+                ],
+                [
+                  -95.450723,
+                  29.754819
+                ],
+                [
+                  -95.449281,
+                  29.754871
+                ],
+                [
+                  -95.449288,
+                  29.754664
+                ],
+                [
+                  -95.449372,
+                  29.754635
+                ],
+                [
+                  -95.449541,
+                  29.754505
+                ],
+                [
+                  -95.449474,
+                  29.754292
+                ],
+                [
+                  -95.449493,
+                  29.754252
+                ],
+                [
+                  -95.449533,
+                  29.75423
+                ],
+                [
+                  -95.44957,
+                  29.754225
+                ],
+                [
+                  -95.449655,
+                  29.754255
+                ],
+                [
+                  -95.449822,
+                  29.754249
+                ],
+                [
+                  -95.450054,
+                  29.754184
+                ],
+                [
+                  -95.450169,
+                  29.754371
+                ],
+                [
+                  -95.450473,
+                  29.754414
+                ],
+                [
+                  -95.45083,
+                  29.754402
+                ],
+                [
+                  -95.451925,
+                  29.754362
+                ],
+                [
+                  -95.451934,
+                  29.754747
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::2026-1739",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "atlas": {
+            "addresses": [
+              "50 BRIAR HOLLOW LN"
+            ],
+            "primaryAddress": "50 BRIAR HOLLOW LN",
+            "earliestYearBuilt": 1978,
+            "allYearsBuilt": [
+              1978
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0451400020105",
+                "address": "50 BRIAR HOLLOW LN",
+                "buildingName": "",
+                "oldestYearBuilt": 1978,
+                "allYearsBuilt": [
+                  1978
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "AERIC OAK LLC",
+            "ownerAcquiredDate": "2026-10-02",
+            "lng": -95.45142,
+            "lat": 29.75463,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "ROY B NICHOLS ADDITION",
+            "subdivisionId": "plat_4988_roy_b_nichols",
+            "subdivisionEarliestYear": 1924,
+            "subdivisionMedianYear": 1925,
+            "subdivisionPre1940Count": 21,
+            "subdivisionPre1965Count": 23,
+            "superNeighborhoodMatch": "Afton Oaks / River Oaks Area",
+            "superNeighborhoodId": "snbr_23",
+            "superNeighborhoodEarliestYear": 1911,
+            "superNeighborhoodMedianYear": 1979,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "variance",
+              "shared"
+            ],
+            "score": 3,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1739",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29"
+          ]
+        }
+      ],
+      "reviews": {}
+    },
+    "2026-11-12": {
+      "cycleKey": "2026-11-12",
+      "meetingDate": "2026-11-12",
+      "pcDate": "2026-11-12T00:00:00.000Z",
+      "fileName": "PlatTracker-Early-GIS-2026-11-12",
+      "sourceSpreadsheetUrl": "",
+      "agendaOutlineUrl": "",
+      "isEarlyGisCycle": true,
+      "items": [
+        {
+          "name": "Early GIS Sample Reserve",
+          "app": "2026-1999",
+          "pcDateIso": "2026-11-12",
+          "submittedIso": "2026-10-30",
+          "type": "Class 2 Replat (C2R)",
+          "section": "Early GIS Preview",
+          "city": "City",
+          "county": "Harris",
+          "onMeetingAgenda": false,
+          "pdf": "",
+          "noticePdf": "",
+          "hcad": "0410170020001",
+          "occurrenceKey": "2026-11-12::2026-1999",
+          "atlas": {
+            "addresses": [
+              "100 EARLY GIS ST"
+            ],
+            "primaryAddress": "100 EARLY GIS ST",
+            "earliestYearBuilt": 1940,
+            "allYearsBuilt": [
+              1940
+            ],
+            "designations": []
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "flags": [
+              "pre1976"
+            ],
+            "score": 3,
+            "code": "C2R",
+            "inCity": true
+          }
+        }
+      ],
+      "reviews": {}
+    },
+    "2026-10-15": {
+      "cycleKey": "2026-10-15",
+      "meetingDate": "2026-10-15",
+      "pcDate": "2026-10-15T00:00:00.000Z",
+      "fileName": "Plat-Current-Agenda-Spreadsheet-10-15-2026.xlsx",
+      "sourceSpreadsheetUrl": "https://www.houstontx.gov/sites/default/files/migrated/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-10-15-2026.xlsx",
+      "agendaOutlineUrl": "",
+      "isEarlyGisCycle": false,
+      "items": [
+        {
+          "name": "Amerimex Motors",
+          "app": "2026-1659",
+          "pcDate": "46310.6041666667",
+          "submitted": "46300.4557638889",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "Variance",
+          "section": "D. Variances",
+          "council": "H",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H2",
+          "keymap": "494P",
+          "tract": "310400",
+          "zip": "77003",
+          "isd": "Houston ISD",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "East End MD",
+          "hd": "",
+          "superN": "SECOND WARD",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted",
+          "acreage": "7.3160000000",
+          "lots": "0",
+          "hcad": "",
+          "developer": "Amerimex Motor and Controls",
+          "org": "Conley Land Services LLC",
+          "applicant": "Sean Conley",
+          "phone": "832-729-4997",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93941/OriginalFiles/26.0077_PP1.pdf?sv=2021-08-06&se=2051-10-05T15%3A55%3A35Z&sr=b&sp=r&sig=68E4eJTDVrBUSL9u6ZMEv2yU509KyF8JzFoqvLS3kPQ%3D",
+          "pcDateIso": "2026-10-15",
+          "submittedIso": "2026-10-05",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "occurrenceKey": "2026-10-15::2026-1659",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.32607,
+            "lat": 29.75163,
+            "coordSource": "super_neighborhood",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Second Ward",
+            "superNeighborhoodId": "snbr_63",
+            "superNeighborhoodEarliestYear": 1895,
+            "superNeighborhoodMedianYear": 1939,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "variance"
+            ],
+            "score": 2,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1659",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15"
+          ]
+        },
+        {
+          "name": "Andores Rest",
+          "app": "2026-1647",
+          "pcDate": "46310.6041666667",
+          "submitted": "46300.403912037",
+          "type": "Class 3 subdivision preliminary plat (C3P)",
+          "special": "",
+          "section": "A. Consent",
+          "council": "",
+          "city": "ETJ",
+          "county": "Harris",
+          "precinct": "H4",
+          "keymap": "283Z",
+          "tract": "556000",
+          "zip": "77484",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "KICKAPOO",
+          "landUse": "Single Family Residential (Public Street)",
+          "acreage": "6.1532000000",
+          "lots": "2",
+          "hcad": "0422470020015",
+          "developer": "Tilson Custom Home Builder",
+          "org": "Chesterfield Development Services",
+          "applicant": "Monica Fontenot-Poindexter",
+          "phone": "713-538-5364",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1647/OriginalFiles/ANDORES_REST_Replat..pdf?sv=2021-08-06&se=2051-10-07T14%3A22%3A46Z&sr=b&sp=r&sig=c5n30qjKopMZqkwJnoH5dNVlPbG4ZIyyizfF2cJt0lE%3D",
+          "pcDateIso": "2026-10-15",
+          "submittedIso": "2026-10-05",
+          "agendaItemNo": "1",
+          "deferral": "",
+          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1736_Andores-Rest_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "2026-12-03",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1647",
+            "appCode": "C3P",
+            "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-21",
+            "pcDateIso": "2026-10-15",
+            "submittedIso": "2026-10-05",
+            "uploadDateIso": "2026-10-12",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 6.1336,
+            "centroid": [
+              -95.860686,
+              30.05537
+            ],
+            "interiorPoint": [
+              -95.860686,
+              30.05537
+            ],
+            "bbox": [
+              -95.861728,
+              30.0548,
+              -95.859637,
+              30.055938
+            ],
+            "polygon": [
+              [
+                [
+                  -95.859648,
+                  30.055938
+                ],
+                [
+                  -95.859637,
+                  30.054818
+                ],
+                [
+                  -95.861717,
+                  30.0548
+                ],
+                [
+                  -95.861728,
+                  30.05592
+                ],
+                [
+                  -95.859648,
+                  30.055938
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-15::2026-1647",
+          "meetingAction": "Agenda Item #1 \u00b7 A. Consent",
+          "atlas": {
+            "addresses": [
+              "19407 PINE TREE LN"
+            ],
+            "primaryAddress": "19407 PINE TREE LN",
+            "earliestYearBuilt": 2010,
+            "allYearsBuilt": [
+              2010
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0422470020015",
+                "address": "19407 PINE TREE LN",
+                "buildingName": "",
+                "oldestYearBuilt": 2010,
+                "allYearsBuilt": [
+                  2010
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "BAUMGARTEN DENISE ASHLEY & SCOTT ALAN",
+            "ownerAcquiredDate": "2026-06-10",
+            "lng": -95.86022,
+            "lat": 30.05557,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "etj",
+            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C3P",
+            "inCity": false
+          },
+          "continuityKey": "app:2026-1647",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15"
+          ]
+        },
+        {
+          "name": "Houston Chinese Church Reserves",
+          "app": "2026-1620",
+          "pcDate": "46310.6041666667",
+          "submitted": "46297.6901967593",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "Variance",
+          "section": "D. Variances",
+          "council": "K",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "532T",
+          "tract": "334100",
+          "zip": "77054",
+          "isd": "Houston ISD",
+          "prevSub": "",
+          "tirz": "GREATER HOUSTON",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SOUTH MAIN",
+          "park": "",
+          "thoroughfare": "BELLFORT, MAIN",
+          "landUse": "Unrestricted",
+          "acreage": "15.7337000000",
+          "lots": "0",
+          "hcad": "",
+          "developer": "Tri Tech",
+          "org": "Tri-Tech Surveying Company LP",
+          "applicant": "Tom Duecker",
+          "phone": "713-667-0800",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93913/OriginalFiles/PLAT-PLAT.pdf?sv=2021-08-06&se=2051-10-02T21%3A27%3A25Z&sr=b&sp=r&sig=SftW2tJyo4omj3cw63fKYHKdqmpa2ftxQ66kOU5JKrM%3D",
+          "pcDateIso": "2026-10-15",
+          "submittedIso": "2026-10-02",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "occurrenceKey": "2026-10-15::2026-1620",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.41304,
+            "lat": 29.67411,
+            "coordSource": "super_neighborhood",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "South Main",
+            "superNeighborhoodId": "snbr_35",
+            "superNeighborhoodEarliestYear": 1940,
+            "superNeighborhoodMedianYear": 2006,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "variance",
+              "inst"
+            ],
+            "score": 5,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1620",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15"
+          ]
+        },
+        {
+          "name": "Citadel on Delano",
+          "app": "2026-1445",
+          "pcDate": "46310.6041666667",
+          "submitted": "46269.4941319444",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "section": "B. Replats",
+          "council": "D",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "493Z",
+          "tract": "312300",
+          "zip": "77004",
+          "isd": "Houston ISD",
+          "prevSub": "Holman Outlot",
+          "tirz": "",
+          "mgmt": "Greater Southeast MD",
+          "hd": "",
+          "superN": "GREATER THIRD WARD",
+          "park": "15 South Side Inside Loop",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential (Shared Driveways)",
+          "acreage": "0.1260000000",
+          "lots": "2",
+          "hcad": "0190490000007",
+          "developer": "IRON CITADEL HOLDINGS LLC",
+          "org": "Gage Architecture",
+          "applicant": "CRAIG GARCIA",
+          "phone": "713-240-8968",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+          "pcDateIso": "2026-10-15",
+          "submittedIso": "2026-09-04",
+          "agendaItemNo": "39",
+          "deferral": "DEF1",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1445",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-22",
+            "pcDateIso": "2026-10-29",
+            "submittedIso": "2026-09-04",
+            "uploadDateIso": "2026-09-03",
+            "lotCount": 2,
+            "reserveCount": 2,
+            "acreage": 0.1143,
+            "centroid": [
+              -95.359579,
+              29.735285
+            ],
+            "interiorPoint": [
+              -95.359579,
+              29.735285
+            ],
+            "bbox": [
+              -95.359813,
+              29.735169,
+              -95.359464,
+              29.735438
+            ],
+            "polygon": [
+              [
+                [
+                  -95.359464,
+                  29.735282
+                ],
+                [
+                  -95.359553,
+                  29.735169
+                ],
+                [
+                  -95.359813,
+                  29.735325
+                ],
+                [
+                  -95.359723,
+                  29.735438
+                ],
+                [
+                  -95.359464,
+                  29.735282
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-15::2026-1445",
+          "meetingAction": "Agenda Item #39 \u00b7 B. Replats \u00b7 Deferred (DEF1 - deferral #1)",
+          "atlas": {
+            "addresses": [
+              "2710 DELANO ST"
+            ],
+            "primaryAddress": "2710 DELANO ST",
+            "earliestYearBuilt": 1935,
+            "allYearsBuilt": [
+              1935
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0190490000007",
+                "address": "2710 DELANO ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1935,
+                "allYearsBuilt": [
+                  1935
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "IRON CITADEL HOLDINGS LLC",
+            "ownerAcquiredDate": "2026-03-10",
+            "lng": -95.35958,
+            "lat": 29.73528,
+            "coordSource": "parcel",
+            "buildingId": "bld_003670",
+            "buildingName": "",
+            "subdivisionMatch": "HOLMAN OUTLOT 61",
+            "subdivisionId": "plat_2647_holman_outlot",
+            "subdivisionEarliestYear": 1890,
+            "subdivisionMedianYear": 1999,
+            "subdivisionPre1940Count": 321,
+            "subdivisionPre1965Count": 597,
+            "superNeighborhoodMatch": "Greater Third Ward",
+            "superNeighborhoodId": "snbr_67",
+            "superNeighborhoodEarliestYear": 1890,
+            "superNeighborhoodMedianYear": 1940,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "deferred",
+              "split",
+              "shared",
+              "pre1976"
+            ],
+            "score": 9,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1445",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-01",
+              "app": "2026-1445",
+              "linkedAppNo": "",
+              "name": "Citadel on Delano",
+              "agendaItemNo": "57",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "B. Replats",
+              "type": "Class 2 subdivision replat (C2R)",
+              "special": "",
+              "developer": "IRON CITADEL HOLDINGS LLC",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Agenda Item #57 \u00b7 B. Replats",
+              "tier": "1",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0190490000007",
+              "address": "2710 DELANO ST",
+              "yearBuilt": "1935",
+              "designation": "None found",
+              "threatCategory": "Significant Building Threatened",
+              "why": "Atlas matched HCAD parcel at 2710 DELANO ST with a standing structure built in 1935 in Holman Outlot. Proposed replat divides 0.1260000000 ac into 2 lots (Single Family Residential (Shared Driveways)).",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01",
+            "2026-10-15"
+          ]
+        },
+        {
+          "name": "801 McGowen Street",
+          "app": "DPV-26073533",
+          "pcDate": "46310.6041666667",
+          "pcDateIso": "2026-10-15",
+          "submitted": "46310.6041666667",
+          "submittedIso": "2026-10-15",
+          "hearingDateIso": "2026-10-15",
+          "type": "Development Plat Variance (DPV)",
+          "special": "Development Plat Variance (Section K)",
+          "section": "K. Development Plat Variances",
+          "council": "C",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "HISD",
+          "prevSub": "South Side Buffalo Bayou (Midtown)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "MIDTOWN",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Commercial (Convenience Store, Fuel Canopy & Retail Shell)",
+          "acreage": "0.4408",
+          "lots": "1",
+          "hcad": "0132680000011",
+          "developer": "801 Business LLC",
+          "org": "",
+          "applicant": "Jessica Rubio",
+          "phone": "713-541-3195",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/DPV-26073533-801-McGowen-Street.pdf",
+          "noticeLocation": "the intersections of McGowen, Milam and Travis Streets",
+          "varianceSummary": "The applicant is requesting to allow auto-related uses in the pedestrian realm along McGowen Street for a new convenience store, fuel canopy, and retail shell building.",
+          "agendaItemNo": "90",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "occurrenceKey": "2026-10-15::DPV-26073533",
+          "meetingAction": "Commission action: Deferred. Speaker(s): Giselle Martinez, Alexander Spike, Marian Wright - opposed Motion: Baldwin Second: Ballard Vote: Unanimous 91 4801 N MAIN Street Staff recommendation: Approve",
+          "atlas": {
+            "addresses": [
+              "801 MCGOWEN ST"
+            ],
+            "primaryAddress": "801 MCGOWEN ST",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "",
+                "address": "801 MCGOWEN ST",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "801 BUSINESS LLC",
+            "ownerAcquiredDate": "2026-06-25",
+            "lng": -95.38182,
+            "lat": 29.74964,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Midtown",
+            "superNeighborhoodId": "snbr_62",
+            "superNeighborhoodEarliestYear": 1845,
+            "superNeighborhoodMedianYear": 1999,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "dpv",
+              "variance",
+              "use"
+            ],
+            "score": 8,
+            "code": "DPV",
+            "inCity": true
+          },
+          "continuityKey": "app:DPV-26073533",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15"
+          ]
+        },
+        {
+          "name": "Montrose Residences",
+          "app": "2026-1585",
+          "pcDate": "46310.6041666667",
+          "pcDateIso": "2026-10-15",
+          "submitted": "46310.6041666667",
+          "submittedIso": "2026-10-15",
+          "hearingDateIso": "2026-11-12",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Nov 12, 2026)",
+          "section": "IV. Establish Public Hearing Date (Nov 12, 2026)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "Montrose Vista",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "NEARTOWN - MONTROSE",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential Replat",
+          "acreage": "",
+          "lots": "",
+          "hcad": "1490700010001, 1490700010002, 1490700010003, 1490700010004, 1490700020001, 1490700020002, 1490700020003, 1490700020004",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1585_Montrose-Residences_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "Sec. IV",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "occurrenceKey": "2026-10-15::2026-1585",
+          "meetingAction": "Agenda Item #Sec. IV \u00b7 Established public hearing date (2026-11-12)",
+          "atlas": {
+            "addresses": [
+              "1226-1230 W PIERCE ST",
+              "1226 W PIERCE ST",
+              "1230 W PIERCE ST"
+            ],
+            "primaryAddress": "1226-1230 W PIERCE ST",
+            "earliestYearBuilt": 2025,
+            "allYearsBuilt": [
+              2025
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "1490700010002",
+                "address": "1226 W PIERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2025,
+                "allYearsBuilt": [
+                  2025
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "1490700020001",
+                "address": "1230 W PIERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2025,
+                "allYearsBuilt": [
+                  2025
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "TEXAS SIM IV LLC",
+            "ownerAcquiredDate": "2023-09-19",
+            "lng": -95.39492,
+            "lat": 29.75416,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "MONTROSE",
+            "subdivisionId": "plat_3791_montrose",
+            "subdivisionEarliestYear": 1905,
+            "subdivisionMedianYear": 1948,
+            "subdivisionPre1940Count": 385,
+            "subdivisionPre1965Count": 481,
+            "superNeighborhoodMatch": "Neartown - Montrose",
+            "superNeighborhoodId": "snbr_24",
+            "superNeighborhoodEarliestYear": 1885,
+            "superNeighborhoodMedianYear": 1950,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing"
+            ],
+            "score": 2,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1585",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-01",
+              "app": "2026-1585",
+              "linkedAppNo": "",
+              "name": "Montrose Vista Replat No 1",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "D. Variances",
+              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+              "special": "",
+              "developer": "Alison CRE",
+              "lots": "0",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+              "tier": "3",
+              "tierConfirmed": true,
+              "hasDirectTierDecision": true,
+              "isHumanReviewed": true,
+              "hcad": "1490700020001, 1490700010002",
+              "address": "1230 W PIERCE ST; 1226 W PIERCE ST",
+              "yearBuilt": "2025",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93833/OriginalFiles/MONTROSE_VISTA_REPLAT_No.1_9-18-26.pdf?sv=2021-08-06&se=2051-09-19T01%3A56%3A54Z&sr=b&sp=r&sig=EZScbv4y%2BQ%2BAO9ZGcCRD9TYpBtu3sD2dKwslL4HanEQ%3D",
+              "followup": ""
+            }
+          ],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01",
+            "2026-10-15"
+          ],
+          "materialChanges": [
+            "New public hearing scheduled (2026-11-12)"
+          ]
+        },
+        {
+          "name": "Old Galveston Road Development",
+          "app": "2026-1624",
+          "pcDate": "46310.6041666667",
+          "submitted": "46298.7047337963",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "",
+          "section": "A. Consent",
+          "council": "E",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H2",
+          "keymap": "617B",
+          "tract": "340100",
+          "zip": "77598",
+          "isd": "Pasadena ISD",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SOUTH BELT / ELLINGTON",
+          "park": "21 Southeast Side Outside Beltway",
+          "thoroughfare": "GALVESTON",
+          "landUse": "Unrestricted; Commercial",
+          "acreage": "6.2879000000",
+          "lots": "0",
+          "hcad": "0451060000155",
+          "developer": "3h Engineering & Construction Inc",
+          "org": "PLS CONSTRUCTION LAYOUT INC",
+          "applicant": "URIEL FIGUEROA",
+          "phone": "713-480-4075",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93920/OriginalFiles/Old_Galveston_Road_Development.pdf?sv=2021-08-06&se=2051-10-03T21%3A52%3A44Z&sr=b&sp=r&sig=T6ZTvTU5G0s%2FKHkR5INY9YvNWrgS1Nd1xntOp69Xnfo%3D",
+          "pcDateIso": "2026-10-15",
+          "submittedIso": "2026-10-03",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-1624",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-23",
+            "pcDateIso": "2026-11-12",
+            "submittedIso": "2026-10-03",
+            "uploadDateIso": "2026-10-03",
+            "lotCount": 0,
+            "reserveCount": 2,
+            "acreage": 6.2708,
+            "centroid": [
+              -95.171186,
+              29.592336
+            ],
+            "interiorPoint": [
+              -95.171186,
+              29.592336
+            ],
+            "bbox": [
+              -95.172526,
+              29.591261,
+              -95.169848,
+              29.593411
+            ],
+            "polygon": [
+              [
+                [
+                  -95.172526,
+                  29.591963
+                ],
+                [
+                  -95.170507,
+                  29.593411
+                ],
+                [
+                  -95.169848,
+                  29.59271
+                ],
+                [
+                  -95.171867,
+                  29.591261
+                ],
+                [
+                  -95.172526,
+                  29.591963
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 2
+          },
+          "occurrenceKey": "2026-10-15::2026-1624",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under A. Consent)",
+          "atlas": {
+            "addresses": [
+              "12450 OLD GALVESTON"
+            ],
+            "primaryAddress": "12450 OLD GALVESTON",
+            "earliestYearBuilt": 1980,
+            "allYearsBuilt": [
+              1980
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0451060000092",
+                "address": "12450 OLD GALVESTON",
+                "buildingName": "",
+                "oldestYearBuilt": 1980,
+                "allYearsBuilt": [
+                  1980
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "ZF GALVESTON INC",
+            "ownerAcquiredDate": "2024-02-24",
+            "lng": -95.171186,
+            "lat": 29.592336,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "South Belt / Ellington",
+            "superNeighborhoodId": "snbr_80",
+            "superNeighborhoodEarliestYear": 1890,
+            "superNeighborhoodMedianYear": 1981,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1624",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15"
+          ]
+        },
+        {
+          "name": "Magnolia Residential",
+          "app": "2026-1661",
+          "pcDate": "46310.6041666667",
+          "submitted": "46300.457962963",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "section": "B. Replats",
+          "council": "B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "412W",
+          "tract": "533200",
+          "zip": "77088",
+          "isd": "Aldine ISD",
+          "prevSub": "Highland Acres Home Annex no 2",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "ACRES HOME",
+          "park": "1 Northwest Side",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential (Public Street)",
+          "acreage": "0.2189000000",
+          "lots": "3",
+          "hcad": "0162680030016",
+          "developer": "CGEA|Planning + Design",
+          "org": "CGEA|Planning + Design",
+          "applicant": "Carlos G Espinoza",
+          "phone": "713-965-7385",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93911/OriginalFiles/091602026_Magnolia_Residential-2-MAGNOLIA_RESIDENTIAL.pdf?sv=2021-08-06&se=2051-10-05T15%3A58%3A18Z&sr=b&sp=r&sig=rZX2ju5qnl7Qzi%2FW7kJbCQ7nLivuJ2zUkeB45xeVqfQ%3D",
+          "pcDateIso": "2026-10-15",
+          "submittedIso": "2026-10-05",
+          "agendaItemNo": "48",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": true,
+          "platTracker": {
+            "appNo": "2026-1661",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "Complete & Accepted",
+            "reviewCycle": "2026-21",
+            "pcDateIso": "2026-10-15",
+            "submittedIso": "2026-10-05",
+            "uploadDateIso": "2026-10-05",
+            "lotCount": 3,
+            "reserveCount": 0,
+            "acreage": 0.2186,
+            "centroid": [
+              -95.447972,
+              29.865548
+            ],
+            "interiorPoint": [
+              -95.447972,
+              29.865548
+            ],
+            "bbox": [
+              -95.448126,
+              29.865374,
+              -95.447904,
+              29.86575
+            ],
+            "polygon": [
+              [
+                [
+                  -95.447904,
+                  29.865375
+                ],
+                [
+                  -95.448125,
+                  29.865374
+                ],
+                [
+                  -95.448126,
+                  29.865749
+                ],
+                [
+                  -95.447905,
+                  29.86575
+                ],
+                [
+                  -95.447904,
+                  29.865375
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-15::2026-1661",
+          "meetingAction": "Agenda Item #48 \u00b7 B. Replats",
+          "atlas": {
+            "addresses": [
+              "2426 WALCOTT LN"
+            ],
+            "primaryAddress": "2426 WALCOTT LN",
+            "earliestYearBuilt": 1954,
+            "allYearsBuilt": [
+              1954
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0162680030016",
+                "address": "2426 WALCOTT LN",
+                "buildingName": "",
+                "oldestYearBuilt": 1954,
+                "allYearsBuilt": [
+                  1954
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "U S SMALL BUSINESS ADMINISTRATION",
+            "ownerAcquiredDate": "2025-06-09",
+            "lng": -95.44804,
+            "lat": 29.86551,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "HIGHLAND ADDITION",
+            "subdivisionId": "plat_2545_highland",
+            "subdivisionEarliestYear": 1902,
+            "subdivisionMedianYear": 1920,
+            "subdivisionPre1940Count": 30,
+            "subdivisionPre1965Count": 31,
+            "superNeighborhoodMatch": "Acres Homes",
+            "superNeighborhoodId": "snbr_6",
+            "superNeighborhoodEarliestYear": 1895,
+            "superNeighborhoodMedianYear": 1970,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "split",
+              "pre1976"
+            ],
+            "score": 7,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1661",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15"
+          ]
+        }
+      ],
+      "reviews": {}
+    },
+    "2026-10-01": {
+      "cycleKey": "2026-10-01",
+      "meetingDate": "2026-10-01",
+      "pcDate": "2026-10-01T00:00:00.000Z",
+      "fileName": "Plat-Current-Agenda-Spreadsheet-10-01-2026.xlsx",
+      "sourceSpreadsheetUrl": "https://www.houstontx.gov/sites/default/files/migrated/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-10-01-2026.xlsx",
+      "agendaOutlineUrl": "",
+      "isEarlyGisCycle": false,
+      "items": [
+        {
+          "name": "Montrose Vista Replat No 1",
+          "app": "2026-1585",
+          "pcDate": "46296.6041666667",
+          "submitted": "46286.4564467593",
+          "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+          "special": "",
+          "section": "D. Variances",
+          "council": "C",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "493N",
+          "tract": "410200",
+          "zip": "77019",
+          "isd": "Houston ISD",
+          "prevSub": "Montrose Vista",
+          "tirz": "",
+          "mgmt": "Montrose Management District",
+          "hd": "",
+          "superN": "NEARTOWN - MONTROSE",
+          "park": "14 West Side Inside Loop",
+          "thoroughfare": "",
+          "landUse": "Unrestricted Intended for Multifamily",
+          "acreage": "0.2686000000",
+          "lots": "0",
+          "hcad": "1490700020001, 1490700010002",
+          "developer": "Alison CRE",
+          "org": "Chesterfield Development Services",
+          "applicant": "Monica Fontenot-Poindexter",
+          "phone": "713-538-5364",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93833/OriginalFiles/MONTROSE_VISTA_REPLAT_No.1_9-18-26.pdf?sv=2021-08-06&se=2051-09-19T01%3A56%3A54Z&sr=b&sp=r&sig=EZScbv4y%2BQ%2BAO9ZGcCRD9TYpBtu3sD2dKwslL4HanEQ%3D",
+          "pcDateIso": "2026-10-01",
+          "submittedIso": "2026-09-21",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1585",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-23",
+            "pcDateIso": "2026-11-12",
+            "submittedIso": "2026-09-21",
+            "uploadDateIso": "2026-11-10",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.2673,
+            "centroid": [
+              -95.394984,
+              29.754212
+            ],
+            "interiorPoint": [
+              -95.394984,
+              29.754212
+            ],
+            "bbox": [
+              -95.39517,
+              29.754071,
+              -95.394795,
+              29.754352
+            ],
+            "polygon": [
+              [
+                [
+                  -95.39517,
+                  29.754346
+                ],
+                [
+                  -95.394802,
+                  29.754352
+                ],
+                [
+                  -95.394795,
+                  29.754077
+                ],
+                [
+                  -95.395163,
+                  29.754071
+                ],
+                [
+                  -95.39517,
+                  29.754346
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 2
+          },
+          "occurrenceKey": "2026-10-01::2026-1585",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+          "atlas": {
+            "addresses": [
+              "1230 W PIERCE ST",
+              "1226 W PIERCE ST"
+            ],
+            "primaryAddress": "1230 W PIERCE ST; 1226 W PIERCE ST",
+            "earliestYearBuilt": 2025,
+            "allYearsBuilt": [
+              2025
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "1490700020001",
+                "address": "1230 W PIERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2025,
+                "allYearsBuilt": [
+                  2025
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "1490700010002",
+                "address": "1226 W PIERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2025,
+                "allYearsBuilt": [
+                  2025
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "TEXAS SIM IV LLC",
+            "ownerAcquiredDate": "2023-09-19",
+            "lng": -95.39508,
+            "lat": 29.75419,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "MONTROSE",
+            "subdivisionId": "plat_3791_montrose",
+            "subdivisionEarliestYear": 1905,
+            "subdivisionMedianYear": 1948,
+            "subdivisionPre1940Count": 385,
+            "subdivisionPre1965Count": 481,
+            "superNeighborhoodMatch": "Neartown - Montrose",
+            "superNeighborhoodId": "snbr_24",
+            "superNeighborhoodEarliestYear": 1885,
+            "superNeighborhoodMedianYear": 1950,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "variance",
+              "use",
+              "reserve"
+            ],
+            "score": 7,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1585",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01"
+          ]
+        },
+        {
+          "name": "Citadel on Delano",
+          "app": "2026-1445",
+          "pcDate": "46296.6041666667",
+          "submitted": "46269.4941319444",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "section": "B. Replats",
+          "council": "D",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "493Z",
+          "tract": "312300",
+          "zip": "77004",
+          "isd": "Houston ISD",
+          "prevSub": "Holman Outlot",
+          "tirz": "",
+          "mgmt": "Greater Southeast MD",
+          "hd": "",
+          "superN": "GREATER THIRD WARD",
+          "park": "15 South Side Inside Loop",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential (Shared Driveways)",
+          "acreage": "0.1260000000",
+          "lots": "2",
+          "hcad": "0190490000007",
+          "developer": "IRON CITADEL HOLDINGS LLC",
+          "org": "Gage Architecture",
+          "applicant": "CRAIG GARCIA",
+          "phone": "713-240-8968",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1445/OriginalFiles/PRELIM_SUBDIVISION_PLAT_1.pdf?sv=2021-08-06&se=2051-09-18T18%3A59%3A24Z&sr=b&sp=r&sig=tcDGRW4K3JTcqMcL1kQTja2mn0QBk%2FJ%2Bizxu5kVbCW8%3D",
+          "pcDateIso": "2026-10-01",
+          "submittedIso": "2026-09-04",
+          "agendaItemNo": "57",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1445",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-22",
+            "pcDateIso": "2026-10-29",
+            "submittedIso": "2026-09-04",
+            "uploadDateIso": "2026-09-03",
+            "lotCount": 2,
+            "reserveCount": 2,
+            "acreage": 0.1143,
+            "centroid": [
+              -95.359579,
+              29.735285
+            ],
+            "interiorPoint": [
+              -95.359579,
+              29.735285
+            ],
+            "bbox": [
+              -95.359813,
+              29.735169,
+              -95.359464,
+              29.735438
+            ],
+            "polygon": [
+              [
+                [
+                  -95.359464,
+                  29.735282
+                ],
+                [
+                  -95.359553,
+                  29.735169
+                ],
+                [
+                  -95.359813,
+                  29.735325
+                ],
+                [
+                  -95.359723,
+                  29.735438
+                ],
+                [
+                  -95.359464,
+                  29.735282
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-01::2026-1445",
+          "meetingAction": "Agenda Item #57 \u00b7 B. Replats",
+          "atlas": {
+            "addresses": [
+              "2710 DELANO ST"
+            ],
+            "primaryAddress": "2710 DELANO ST",
+            "earliestYearBuilt": 1935,
+            "allYearsBuilt": [
+              1935
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0190490000007",
+                "address": "2710 DELANO ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1935,
+                "allYearsBuilt": [
+                  1935
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "IRON CITADEL HOLDINGS LLC",
+            "ownerAcquiredDate": "2026-03-10",
+            "lng": -95.35958,
+            "lat": 29.73528,
+            "coordSource": "parcel",
+            "buildingId": "bld_003670",
+            "buildingName": "",
+            "subdivisionMatch": "HOLMAN OUTLOT 61",
+            "subdivisionId": "plat_2647_holman_outlot",
+            "subdivisionEarliestYear": 1890,
+            "subdivisionMedianYear": 1999,
+            "subdivisionPre1940Count": 321,
+            "subdivisionPre1965Count": 597,
+            "superNeighborhoodMatch": "Greater Third Ward",
+            "superNeighborhoodId": "snbr_67",
+            "superNeighborhoodEarliestYear": 1890,
+            "superNeighborhoodMedianYear": 1940,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "split",
+              "shared",
+              "pre1976"
+            ],
+            "score": 8,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1445",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01"
+          ]
+        },
+        {
+          "name": "Kingwood 1A",
+          "app": "2026-1475",
+          "pcDate": "46296.6041666667",
+          "submitted": "46272.8210416667",
+          "type": "Class 2 subdivision plat (C2)",
+          "special": "",
+          "section": "A. Consent",
+          "council": "E",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H3",
+          "keymap": "296V",
+          "tract": "251300",
+          "zip": "77339",
+          "isd": "Humble ISD",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "KINGWOOD AREA",
+          "park": "",
+          "thoroughfare": "NORTHPARK, WOODLAND HILLS",
+          "landUse": "Water Treatment, Production or Repressurization",
+          "acreage": "1.1950000000",
+          "lots": "0",
+          "hcad": "",
+          "developer": "Gorrondona & Associates Inc.",
+          "org": "M2L Associates Inc.",
+          "applicant": "Karen Rogers",
+          "phone": "713-722-8897",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93608/OriginalFiles/FNI_1520.00_-White_Oak_01D_R00_R01_020f-24x36_Landscape.pdf?sv=2021-08-06&se=2051-09-08T00%3A24%3A34Z&sr=b&sp=r&sig=JQ4VWWBDwp%2FOF79cg%2F2s677e61YXe9%2F9%2F6PCNyCcElk%3D",
+          "pcDateIso": "2026-10-01",
+          "submittedIso": "2026-09-07",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "occurrenceKey": "2026-10-01::2026-1475",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under A. Consent)",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.18333,
+            "lat": 30.06017,
+            "coordSource": "super_neighborhood",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Kingwood Area",
+            "superNeighborhoodId": "snbr_43",
+            "superNeighborhoodEarliestYear": 1923,
+            "superNeighborhoodMedianYear": 1986,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1475",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01"
+          ]
+        },
+        {
+          "name": "Maybell Springs",
+          "app": "2026-1586",
+          "pcDate": "46296.6041666667",
+          "submitted": "46286.4566898148",
+          "type": "Class 2 subdivision replat (C2R)",
+          "special": "",
+          "section": "B. Replats",
+          "council": "B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "412Y",
+          "tract": "530800",
+          "zip": "77091",
+          "isd": "Houston ISD",
+          "prevSub": "Highland Heights",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "ACRES HOME",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Residential Guest Parking; Single Family Residential (Shared Driveways)",
+          "acreage": "0.9470000000",
+          "lots": "11",
+          "hcad": "0162780030007",
+          "developer": "CE Engineers & Development Consultants Inc.",
+          "org": "CE Engineers & Development Consultants INC",
+          "applicant": "Melissa Lopez",
+          "phone": "726-437-3840",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93863/OriginalFiles/261062125-Model.pdf?sv=2021-08-06&se=2051-09-21T15%3A56%3A18Z&sr=b&sp=r&sig=MbqWmErZdSQqQdB0Gf1L8oqS8VPjLsZuF2ZODm7jQyw%3D",
+          "pcDateIso": "2026-10-01",
+          "submittedIso": "2026-09-21",
+          "agendaItemNo": "",
+          "deferral": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "hearingDateIso": "",
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1586",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-23",
+            "pcDateIso": "2026-11-12",
+            "submittedIso": "2026-09-21",
+            "uploadDateIso": "2026-11-12",
+            "lotCount": 11,
+            "reserveCount": 1,
+            "acreage": 0.7322,
+            "centroid": [
+              -95.42213,
+              29.856129
+            ],
+            "interiorPoint": [
+              -95.42213,
+              29.856129
+            ],
+            "bbox": [
+              -95.422691,
+              29.856002,
+              -95.421591,
+              29.856262
+            ],
+            "polygon": [
+              [
+                [
+                  -95.421591,
+                  29.856009
+                ],
+                [
+                  -95.422688,
+                  29.856002
+                ],
+                [
+                  -95.422691,
+                  29.856255
+                ],
+                [
+                  -95.421594,
+                  29.856262
+                ],
+                [
+                  -95.421591,
+                  29.856009
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-01::2026-1586",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under B. Replats)",
+          "atlas": {
+            "addresses": [
+              "6533 MAYBELL ST"
+            ],
+            "primaryAddress": "6533 MAYBELL ST",
+            "earliestYearBuilt": 1947,
+            "allYearsBuilt": [
+              1947
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0162780030007",
+                "address": "6533 MAYBELL ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1947,
+                "allYearsBuilt": [
+                  1947
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "JACKSON TOM ESTATE",
+            "ownerAcquiredDate": "1998-01-17",
+            "lng": -95.42213,
+            "lat": 29.85613,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "HIGHLAND HEIGHTS ANNEX NO 2",
+            "subdivisionId": "plat_2563_highland_heights_annex",
+            "subdivisionEarliestYear": 1920,
+            "subdivisionMedianYear": 2001,
+            "subdivisionPre1940Count": 153,
+            "subdivisionPre1965Count": 742,
+            "superNeighborhoodMatch": "Acres Homes",
+            "superNeighborhoodId": "snbr_6",
+            "superNeighborhoodEarliestYear": 1895,
+            "superNeighborhoodMedianYear": 1970,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "shared",
+              "pre1976"
+            ],
+            "score": 5,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1586",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-01",
+          "allCycles": [
+            "2026-10-01"
+          ]
+        }
+      ],
+      "reviews": {}
+    }
+  }
+}

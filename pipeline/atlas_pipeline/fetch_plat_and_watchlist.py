@@ -6716,6 +6716,7 @@ def sweep_watched_property_agencies(
     plat_data: dict,
     idx: dict,
     sweep_date_iso: str,
+    circuit_state: dict | None = None,
 ) -> dict:
     """Execute 8-agency public open-data sweeps for a single watched property with error isolation."""
     ctx = _extract_property_sweep_context(prop)
@@ -6849,11 +6850,26 @@ def sweep_watched_property_agencies(
     )
 
     # Check #10: TDLR Architectural Barriers (TABS) scoped strictly to Harris County (2101)
+    # Apply a per-run consecutive-failure circuit breaker so prolonged TDLR portal outages
+    # fail fast with honest degraded telemetry instead of blocking cron runs for 90+ minutes.
     tabs_collected: list[dict] = []
     seen_tabs_proj: set[str] = set()
     tabs_statuses: list[tuple[str, str]] = []
     tabs_unverified_overflow = False
+    tdlr_breaker_threshold = 3
     for addr in addrs[:6]:
+        if (
+            isinstance(circuit_state, dict)
+            and int(circuit_state.get("tdlr_consecutive_failures") or 0) >= tdlr_breaker_threshold
+        ):
+            tabs_statuses.append(
+                (
+                    "failed",
+                    f"TDLR TABS circuit breaker open after {tdlr_breaker_threshold} consecutive failures",
+                )
+            )
+            tabs_unverified_overflow = True
+            break
         params = build_tdlr_tabs_search_params(address=addr, county_code="2101")
         body = urllib.parse.urlencode(params).encode("utf-8")
         t_raw, t_st, t_err = _fetch_json_with_status(
@@ -6867,6 +6883,13 @@ def sweep_watched_property_agencies(
             },
         )
         raw_rows, t_st, t_err = _validate_tdlr_tabs_rows(t_raw, t_st, t_err, addr)
+        if isinstance(circuit_state, dict):
+            if t_st == "failed":
+                circuit_state["tdlr_consecutive_failures"] = (
+                    int(circuit_state.get("tdlr_consecutive_failures") or 0) + 1
+                )
+            elif t_st == "ok":
+                circuit_state["tdlr_consecutive_failures"] = 0
         tabs_statuses.append((t_st, t_err))
         sorted_raw_rows = sorted(
             [r_item for r_item in raw_rows if isinstance(r_item, dict)],
@@ -9639,6 +9662,7 @@ def build_property_watchlist(
 
     # Execute 8-agency sweeps for every active watched property and roll up worst-case sweep health
     per_property_healths: list[dict] = []
+    sweep_circuit_state: dict[str, int] = {}
     for pid, prop in watched_by_id.items():
         if is_archived_watchlist_status(prop.get("trackerStatus")) or prop.get("trackerStatus") in ("Lost", "Saved"):
             prop["lastAutoSweepAt"] = now_iso
@@ -9647,7 +9671,9 @@ def build_property_watchlist(
             prop["likelyDemolishedReason"] = ""
             continue
         if run_live_sweeps:
-            sweep_res = sweep_watched_property_agencies(prop, plat_data, idx, sweep_date)
+            sweep_res = sweep_watched_property_agencies(
+                prop, plat_data, idx, sweep_date, circuit_state=sweep_circuit_state
+            )
             if isinstance(sweep_res.get("agencyHealth"), dict):
                 per_property_healths.append(sweep_res["agencyHealth"])
             merge_auto_sweep_findings_into_property(prop, sweep_res, now_iso)

@@ -281,9 +281,40 @@ def test_e2e_plat_monitor_and_watchlist_spatial_thumbnails_desktop_and_mobile(
     page.set_viewport_size(DEFAULT_E2E_VIEWPORT)
     page_errors, console_errors, local_http_errors = attach_error_monitors(page, atlas_base_url)
 
-    # --- Surface 3: plat-monitor.html?mode=agenda&cycle=2026-12-03&app=2026-1883 ---
+    # --- Surface 3: live GIS-backed plat item inside a Super Neighborhood / Historic District
+    # (dynamically resolved so rolling cycles never break E2E) ---
+    plat_doc = json.loads(
+        (Path(__file__).resolve().parents[2] / "app" / "public" / "data" / "plat_agenda_monitor.json").read_text(
+            encoding="utf-8"
+        )
+    )
+    cycle_order = list(plat_doc.get("cycleOrder") or list((plat_doc.get("cycles") or {}).keys()))
+    active_ck = str(plat_doc.get("cycleKey") or "")
+    if active_ck and active_ck in cycle_order:
+        cycle_order = [active_ck] + [c for c in cycle_order if c != active_ck]
+    gis_cycle, gis_app = "", ""
+    for require_agenda in (True, False):
+        for ck in cycle_order:
+            for it in (plat_doc.get("cycles", {}).get(ck) or {}).get("items") or []:
+                pt = it.get("platTracker") if isinstance(it.get("platTracker"), dict) else {}
+                has_zone = bool((it.get("superN") or "").strip() or (it.get("hd") or "").strip())
+                if (
+                    pt.get("polygon")
+                    and pt.get("centroid")
+                    and it.get("app")
+                    and has_zone
+                    and (not require_agenda or it.get("onMeetingAgenda"))
+                ):
+                    gis_cycle, gis_app = str(ck), str(it["app"])
+                    break
+            if gis_cycle:
+                break
+        if gis_cycle:
+            break
+    assert gis_cycle and gis_app, "Expected at least one live GIS-backed plat item with Super Neighborhood or Historic District in plat_agenda_monitor.json"
+
     page.goto(
-        f"{atlas_base_url}/plat-monitor.html?mode=agenda&cycle=2026-12-03&app=2026-1883",
+        f"{atlas_base_url}/plat-monitor.html?mode=agenda&cycle={gis_cycle}&app={gis_app}",
         wait_until="domcontentloaded",
     )
     # F7: Full interactive 610-Loop spatial thumbnail moved to top-left Plat Monitor detail header;

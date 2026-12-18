@@ -74,6 +74,8 @@ import {
   serializeWatchPropertyForSync,
   stringifyWatchPropertyForSheetCell,
   reconcileWatchlistProperty,
+  mergeHydratedCloudWatchlistEntry,
+  resolveLatestWatchlistSweepTimestamp,
   syncWatchlistTierToPlatReviews,
   syncPlatTierToWatchlist,
   sortWatchedProperties,
@@ -1197,7 +1199,7 @@ test("MOD-1, SCH-1, SCH-3, SCH-4, SCH-5: Modularity, multi-cycle schema, zero ma
   assert.equal(/checklist\[\s*\d+\s*\]/.test(htmlSrc), false, "plat-monitor.html must use row.id, not checklist[N]");
   assert.equal(/checklist\[\s*\d+\s*\]/.test(pySrc), false, "fetch_plat_and_watchlist.py must use row['id'], not checklist[N]");
 
-  // SCH-1: Multi-cycle plat_agenda_monitor.json preserves backward-compatible top-level keys + cycles map
+  // SCH-1: Multi-cycle plat_agenda_monitor.json preserves backward-compatible top-level keys + rolling cycles map
   const platData = JSON.parse(
     fs.readFileSync(path.join(REPO_ROOT, "app", "public", "data", "plat_agenda_monitor.json"), "utf8")
   );
@@ -1205,10 +1207,24 @@ test("MOD-1, SCH-1, SCH-3, SCH-4, SCH-5: Modularity, multi-cycle schema, zero ma
   assert.equal(typeof platData.meetingDate, "string");
   assert.equal(typeof platData.reviews, "object");
   assert.ok(platData.cycles && typeof platData.cycles === "object");
-  for (const expectedCycle of ["2026-10-01", "2026-10-15", "2026-10-29"]) {
+  assert.ok(
+    Array.isArray(platData.cycleOrder) && platData.cycleOrder.length >= 3,
+    `Expected at least 3 cycles in plat_agenda_monitor.json cycleOrder, got ${JSON.stringify(platData.cycleOrder)}`
+  );
+  assert.match(
+    String(platData.cycleKey || ""),
+    /^\d{4}-\d{2}-\d{2}$/,
+    `Expected ISO cycleKey in plat_agenda_monitor.json, got ${platData.cycleKey}`
+  );
+  assert.ok(
+    platData.cycles[platData.cycleKey] && Array.isArray(platData.cycles[platData.cycleKey].items) && platData.cycles[platData.cycleKey].items.length > 0,
+    `Expected active cycle ${platData.cycleKey} with non-empty items in plat_agenda_monitor.json`
+  );
+  for (const cycleKey of platData.cycleOrder) {
+    assert.match(cycleKey, /^\d{4}-\d{2}-\d{2}$/, `Invalid cycleKey ${cycleKey} in cycleOrder`);
     assert.ok(
-      platData.cycles[expectedCycle],
-      `Expected cycle ${expectedCycle} in plat_agenda_monitor.json`
+      platData.cycles[cycleKey] && Array.isArray(platData.cycles[cycleKey].items),
+      `Expected cycle ${cycleKey} with items array in plat_agenda_monitor.json`
     );
   }
 
@@ -3333,4 +3349,86 @@ test("normalizeWatchProperty forwards attentionOverride so Staff-overridden Watc
   });
   assert.equal(wp.attentionOverride, "act");
   assert.equal(wp.tier, "1");
+});
+
+test("mergeHydratedCloudWatchlistEntry absorbs fresher cloud lastAutoSweepAt and [AUTO-SWEEP] checks even when cached updatedAt is newer", () => {
+  const cachedProp = normalizeWatchProperty({
+    id: "prop-sweep-cache-test",
+    propertyName: "1658-1660 Sample Ave",
+    address: "1658-1660 Sample Ave",
+    hcadAccount: "1463480010001",
+    tier: "1",
+    tierConfirmed: true,
+    trackerStatus: "Monitoring",
+    notes: "Newer human field note cached on 12/03",
+    updatedAt: "2026-12-03T23:46:40.000Z",
+    lastAutoSweepAt: "2026-12-03T12:00:00Z",
+    checklist: [
+      {
+        id: "chk-05",
+        status: "In Progress",
+        lastAutoSweepAt: "2026-12-03T12:00:00Z",
+        checks: [
+          { date: "2026-11-25", result: "[AUTO-SWEEP] HCAD baseline", source: "auto-sweep", agencyRecordId: "hcad:1" },
+        ],
+      },
+      {
+        id: "chk-14",
+        status: "To Do",
+        lastAutoSweepAt: "2026-12-03T12:00:00Z",
+        checks: [],
+      },
+    ],
+  });
+
+  // Nightly pipeline_push_sweep_results advances lastAutoSweepAt without bumping human updatedAt
+  const cloudProp = normalizeWatchProperty({
+    id: "prop-sweep-cache-test",
+    propertyName: "1658-1660 Sample Ave",
+    address: "1658-1660 Sample Ave",
+    hcadAccount: "1463480010001",
+    tier: "1",
+    tierConfirmed: true,
+    trackerStatus: "Monitoring",
+    notes: "Older human note from 11/13",
+    updatedAt: "2026-11-13T23:05:09.338Z",
+    lastAutoSweepAt: "2026-12-17T17:32:20Z",
+    checklist: [
+      {
+        id: "chk-05",
+        status: "In Progress",
+        lastAutoSweepAt: "2026-12-17T17:32:20Z",
+        checks: [
+          { date: "2026-11-25", result: "[AUTO-SWEEP] HCAD baseline", source: "auto-sweep", agencyRecordId: "hcad:1" },
+        ],
+      },
+      {
+        id: "chk-14",
+        status: "Flagged",
+        lastAutoSweepAt: "2026-12-17T17:32:20Z",
+        checks: [
+          {
+            date: "2026-12-16",
+            discoveredAt: "2026-12-17",
+            result: "[AUTO-SWEEP] COH Permit #26109999: DEMO RES/SEWER DISC",
+            source: "auto-sweep",
+            agencyRecordId: "coh-permit:26109999",
+            adverse: true,
+          },
+        ],
+      },
+    ],
+  });
+
+  const { entry, updated } = mergeHydratedCloudWatchlistEntry(cachedProp, cloudProp);
+  assert.equal(updated, true);
+  assert.equal(entry.lastAutoSweepAt, "2026-12-17T17:32:20Z");
+  assert.equal(entry.notes, "Newer human field note cached on 12/03");
+  const chk14 = findChecklistRow(entry.checklist, "chk-14");
+  assert.equal(chk14.lastAutoSweepAt, "2026-12-17T17:32:20Z");
+  assert.equal(chk14.status, "Flagged");
+  assert.ok(chk14.checks.some((c) => c.agencyRecordId === "coh-permit:26109999"));
+
+  const latestTs = resolveLatestWatchlistSweepTimestamp([entry], "2026-12-10T02:03:27Z");
+  assert.equal(latestTs, "2026-12-17T17:32:20Z");
 });

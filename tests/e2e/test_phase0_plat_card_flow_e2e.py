@@ -9,7 +9,9 @@ draft isolation, and Corrections drawer parity.
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from playwright.sync_api import expect
 
@@ -22,6 +24,21 @@ from _monitoring_e2e_fixtures import (
     wait_until,
 )
 from test_preservationist_ux_gate import _make_plat_item
+
+_CHICAGO_TZ = ZoneInfo("America/Chicago")
+
+
+def _future_cst_iso(days: int) -> str:
+    """Return a YYYY-MM-DD date strictly `days` ahead of today in America/Chicago."""
+    return (datetime.now(_CHICAGO_TZ).date() + timedelta(days=int(days))).isoformat()
+
+
+def _future_utc_iso(days: int) -> str:
+    """Return a UTC ISO-8601 timestamp strictly `days` ahead of current wall-clock time."""
+    return (
+        (datetime.now(timezone.utc) + timedelta(days=int(days)))
+        .strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    )
 
 
 def test_phase0_e2e1_four_archetypes_and_simplified_five_section_card(
@@ -270,21 +287,21 @@ def test_phase0_e2e3_pin_undo_watchlist_rollback_and_existing_dossier_restore(
         "2026-9702",
         "Soon Hearing Replat",
         hcad="0970200000001",
-        pcDateIso="2026-12-10",
+        pcDateIso=_future_cst_iso(7),
         atlas={"primaryAddress": "200 SOON ST", "earliestYearBuilt": 1928},
     )
     item_next = _make_plat_item(
         "2026-9703",
         "Next Unscreened Replat",
         hcad="0970300000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "300 NEXT ST", "earliestYearBuilt": 1924},
     )
     item_existing_wl = _make_plat_item(
         "2026-9705",
         "Existing Watchlist Parcel",
         hcad="0333333000003",
-        pcDateIso="2026-12-20",
+        pcDateIso=_future_cst_iso(17),
         atlas={"primaryAddress": "300 EXISTING WL ST", "earliestYearBuilt": 1922},
     )
     env = setup_smoke_monitoring_page(
@@ -378,7 +395,7 @@ def test_phase0_e2e4_corrections_amber_conflict_zero_hcad_and_threat_toggle(
         "2026-9712",
         "Conflict & Threat Replat",
         hcad="0971200000001",
-        pcDateIso="2026-12-10",
+        pcDateIso=_future_cst_iso(7),
         type="C3N",
         atlas={"primaryAddress": "200 CONFLICT ST", "earliestYearBuilt": 1928},
     )
@@ -386,7 +403,7 @@ def test_phase0_e2e4_corrections_amber_conflict_zero_hcad_and_threat_toggle(
         "2026-9713",
         "Zero HCAD Replat",
         hcad="",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "300 NO HCAD ST", "earliestYearBuilt": 0},
     )
     env = setup_smoke_monitoring_page(
@@ -453,14 +470,14 @@ def test_phase0_e2e5a_cst_next_action_date_default_sort(
         "2026-9721",
         "Later Hearing Replat",
         hcad="0972100000001",
-        pcDateIso="2026-12-24",
+        pcDateIso=_future_cst_iso(21),
         atlas={"primaryAddress": "100 LATER ST", "earliestYearBuilt": 1930},
     )
     item_soon = _make_plat_item(
         "2026-9722",
         "Soon Hearing Replat",
         hcad="0972200000001",
-        pcDateIso="2026-12-10",
+        pcDateIso=_future_cst_iso(7),
         atlas={"primaryAddress": "200 SOON ST", "earliestYearBuilt": 1928},
     )
     setup_smoke_monitoring_page(
@@ -499,7 +516,7 @@ def test_phase0_e2e5b_waiting_for_docs_repeat_parcel_auto_return(
             "2026-9724",
             "Repeat Parcel Current Cycle",
             hcad="0972400000001",
-            pcDateIso="2026-12-18",
+            pcDateIso=_future_cst_iso(15),
             atlas={"primaryAddress": "400 WAITING ST", "earliestYearBuilt": 1932},
         ),
         "pdf": "",
@@ -604,7 +621,7 @@ def test_phase0_e2e6_hide_staff_notes_and_watchlist_screener_confirm(
         "2026-9731",
         "Screen Share Sample",
         hcad="0973100000001",
-        pcDateIso="2026-12-18",
+        pcDateIso=_future_cst_iso(15),
         atlas={"primaryAddress": "400 SHARE ST", "earliestYearBuilt": 1932},
     )
     env = setup_smoke_monitoring_page(
@@ -748,14 +765,14 @@ def test_phase0_e2e8_unscreened_staff_sig_and_outcome_stay_draft_until_confirm(
         "2026-9811",
         "Relocated House Replat",
         hcad="0981100000001",
-        pcDateIso="2026-12-10",
+        pcDateIso=_future_cst_iso(7),
         atlas={"primaryAddress": "110 MOVED ST", "earliestYearBuilt": 1922},
     )
     item_act = _make_plat_item(
         "2026-9812",
         "Act No Watchlist Replat",
         hcad="0981200000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "120 ACT ST", "earliestYearBuilt": 1925},
     )
     env = setup_smoke_monitoring_page(
@@ -815,7 +832,7 @@ def test_phase0_e2e9_corrections_save_does_not_fabricate_vacant_year_zero(
         "2026-9821",
         "Blank Year Replat",
         hcad="0982100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "210 UNKNOWN ST", "earliestYearBuilt": None},
     )
     env = setup_smoke_monitoring_page(
@@ -853,14 +870,14 @@ def test_phase0_e2e10a_needs_research_and_confirmed_outcome_draft(
         "2026-9831",
         "Confirmed Outcome Draft",
         hcad="0983100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "310 SIBLING ST", "earliestYearBuilt": 1924},
     )
     item_research = _make_plat_item(
         "2026-9832",
         "Research Needed Replat",
         hcad="0983200000001",
-        pcDateIso="2026-12-18",
+        pcDateIso=_future_cst_iso(15),
         atlas={"primaryAddress": "320 RESEARCH ST", "earliestYearBuilt": 1926},
     )
     env = setup_smoke_monitoring_page(
@@ -919,7 +936,7 @@ def test_phase0_e2e10b_multi_cycle_undo_and_cross_session_cloud_reset_hydration(
         "2026-9831",
         "Multi Cycle Sibling",
         hcad="0983100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "310 SIBLING ST", "earliestYearBuilt": 1924},
     )
 
@@ -963,6 +980,7 @@ def test_phase0_e2e10b_multi_cycle_undo_and_cross_session_cloud_reset_hydration(
 
     # Simulate another session undoing in cloud (newer decided_at + review_status=not_reviewed) while
     # this browser still holds a stale confirmed Tier 1 review in localStorage!
+    cloud_reset_iso = _future_utc_iso(30)
     env["parcels_by_id"]["0983100000001"].update(
         review_status="not_reviewed",
         significance_level="",
@@ -971,7 +989,7 @@ def test_phase0_e2e10b_multi_cycle_undo_and_cross_session_cloud_reset_hydration(
         attention_override="",
         recommended_outcome="",
         recommended_significance="",
-        updated_at="2027-01-15T12:00:00.000Z",
+        updated_at=cloud_reset_iso,
     )
     env["decisions_by_id"]["0983100000001"].update(
         review_status="not_reviewed",
@@ -981,7 +999,7 @@ def test_phase0_e2e10b_multi_cycle_undo_and_cross_session_cloud_reset_hydration(
         attention_override="",
         recommended_outcome="",
         recommended_significance="",
-        decided_at="2027-01-15T12:00:00.000Z",
+        decided_at=cloud_reset_iso,
     )
     reload_waiting_for_cloud_pull(page)
     page.select_option("#cycleSelect", "2026-10-15")
@@ -1003,7 +1021,7 @@ def test_phase0_e2e11_staff_adjust_and_confirm_preserves_screener_recommended_si
         "2026-9841",
         "Adjust Confirm Replat",
         hcad="0984100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "410 ADJUST ST", "earliestYearBuilt": 1923},
     )
     env = setup_smoke_monitoring_page(
@@ -1052,7 +1070,7 @@ def test_phase0_e2e12_closed_not_relevant_replaces_prior_saved_tier3_outcome(
         "2026-9851",
         "Previously Saved Replat",
         hcad="0985100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "510 SAVED ST", "earliestYearBuilt": 1926},
     )
     env = setup_smoke_monitoring_page(
@@ -1161,7 +1179,7 @@ def test_phase0_e2e14_corrections_unified_single_write_and_lost_parcel_year_edit
         "2026-9871",
         "Demolished Landmark Replat",
         hcad="0987100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "710 LOST ST", "earliestYearBuilt": 1925},
     )
     env = setup_smoke_monitoring_page(
@@ -1216,7 +1234,7 @@ def test_phase0_agenda_notes_and_summary_stamp_on_confirm_and_revert_on_undo(
         "2026-9881",
         "Note Stamp Bungalow Replat",
         hcad="0988100000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "881 SAMPLE BUNGALOW ST", "earliestYearBuilt": 1926},
     )
     env = setup_smoke_monitoring_page(
@@ -1289,7 +1307,7 @@ def test_phase0_uncheck_vacant_and_enter_standing_year_saves_cleanly(
         "2026-9882",
         "Vacant To Standing Correction",
         hcad="0988200000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "882 SAMPLE RECOVERY ST", "earliestYearBuilt": 0, "confirmedVacant": True},
     )
     env = setup_smoke_monitoring_page(
@@ -1339,7 +1357,7 @@ def test_phase0_cross_session_undo_of_confirmed_screener_rec_clears_stale_tier(
         "2026-9883",
         "Cross Session Screener Rec Undo",
         hcad="0988300000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "883 SAMPLE UNDO ST", "earliestYearBuilt": 1931},
     )
     env = setup_smoke_monitoring_page(
@@ -1400,7 +1418,7 @@ def test_phase0_waiting_for_docs_and_needs_research_flush_buffered_notes_without
         "2026-9884",
         "Buffered Flush & Corrections Guard",
         hcad="0988400000001",
-        pcDateIso="2026-12-17",
+        pcDateIso=_future_cst_iso(14),
         atlas={"primaryAddress": "884 SAMPLE FLUSH ST", "earliestYearBuilt": 1929},
     )
     env = setup_smoke_monitoring_page(

@@ -4706,3 +4706,49 @@ def test_phase0_binding_hd_factual_vacancy_preservation_and_carry_forward_waitin
     assert winton_res["confirmedVacant"] is True
     assert winton_res["unscreenedSuggestion"]["suggestionKind"] == "closed_vacant"
 
+
+def test_tdlr_tabs_consecutive_timeout_circuit_breaker(monkeypatch) -> None:
+    """Verify chk-10 TDLR TABS circuit breaker trips after 3 consecutive failures, stops redundant
+    TDLR requests, keeps chk10VerifiedComplete=False, and allows the other 7 agencies to succeed."""
+    tdlr_calls: list[str] = []
+
+    def fake_fetch_bytes(
+        url: str,
+        timeout: int = 12,
+        data: bytes | None = None,
+        headers: dict[str, str] | None = None,
+    ) -> bytes | None:
+        if "tdlr.texas.gov" in url:
+            tdlr_calls.append(url)
+            return None
+        if "arcweb.hcad.org" in url:
+            return json.dumps({"features": []}).encode("utf-8")
+        return b"[]"
+
+    monkeypatch.setattr(fpw, "fetch_bytes", fake_fetch_bytes)
+
+    circuit_state: dict[str, int] = {}
+    props = [
+        {"id": f"prop-cb-{i}", "address": f"{1000 + i * 10} Main St.", "hcadAccount": f"015230000000{i}"}
+        for i in range(1, 7)
+    ]
+    results = [
+        fpw.sweep_watched_property_agencies(
+            prop=p,
+            plat_data={"cycles": {}},
+            idx={},
+            sweep_date_iso="2026-12-18",
+            circuit_state=circuit_state,
+        )
+        for p in props
+    ]
+
+    assert len(tdlr_calls) == 3, f"Expected TDLR circuit breaker to trip after 3 timeouts, saw {len(tdlr_calls)}"
+    assert circuit_state["tdlr_consecutive_failures"] == 3
+    for res in results:
+        assert res["chk10VerifiedComplete"] is False
+        assert res["agencyHealth"]["chk-10"]["ok"] is False
+        assert res["agencyHealth"]["chk-05"]["ok"] is True
+    assert "circuit breaker" in results[-1]["agencyHealth"]["chk-10"]["error"].lower()
+
+

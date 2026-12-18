@@ -25,8 +25,8 @@ import {
   resolveConfirmedUnifiedOutcome,
   sanitizeMonitoringText,
   toChicagoCalendarDate,
-} from "./parcelMonitoringModel.js?v=20261210a";
-import { isReviewYearCleared } from "./yearBuiltStateHelpers.js?v=20261210a";
+} from "./parcelMonitoringModel.js?v=20261218a";
+import { isReviewYearCleared } from "./yearBuiltStateHelpers.js?v=20261218a";
 
 export const AGENDA_NOTE_DRAFT_KEYS = Object.freeze([
   "buildingSummaryDraft",

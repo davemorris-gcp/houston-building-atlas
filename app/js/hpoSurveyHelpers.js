@@ -6,8 +6,8 @@
  * and `.coh-landmark-report-card`.
  */
 
-import { isClaimSuppressed } from "./curatedEdits.js?v=20261210a";
-import { escapeHtml, sanitizeHttpUrl } from "./urlValidators.js?v=20261210a";
+import { isClaimSuppressed } from "./curatedEdits.js?v=20261218a";
+import { escapeHtml, sanitizeHttpUrl } from "./urlValidators.js?v=20261218a";
 
 const STATUS_CODE_LABELS = Object.freeze({
   C: "Contributing",
