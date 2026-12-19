@@ -2,19 +2,16 @@
   "schemaVersion": "2.0-public-stub",
   "requiresAuth": true,
   "privacyNotice": "Internal Significance assessments, Watchlist investigative dossiers, and Staff-Only strategy notes require authenticated Preservation Houston Staff or Screener sign-in.",
-  "updatedAt": "2026-12-18T17:13:57Z",
-  "lastAutoSweepAt": "2026-12-18T17:13:57Z",
+  "updatedAt": "2026-12-19T16:21:54Z",
+  "lastAutoSweepAt": "2026-12-19T16:21:54Z",
   "lastSweepHealth": {
-    "timestamp": "2026-12-18T17:13:57Z",
+    "timestamp": "2026-12-19T16:21:54Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 6,
-    "failedAgencies": [
-      "chk-10",
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -41,10 +38,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": "TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS (100 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (108 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (112 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (4705 LIBERTY): HTTP request failed or timed out"
+        "error": ""
       },
       "chk-13": {
         "status": "ok",
@@ -59,10 +56,10 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },

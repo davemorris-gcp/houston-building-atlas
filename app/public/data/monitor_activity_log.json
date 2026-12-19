@@ -1,21 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T17:37:21Z",
-  "lastSweepAt": "2026-12-18T17:13:57Z",
+  "generatedAt": "2026-12-19T16:26:08Z",
+  "lastSweepAt": "2026-12-19T16:21:54Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-20",
+  "retentionFloorDate": "2026-09-21",
   "lastSweepHealth": {
-    "timestamp": "2026-12-18T17:13:57Z",
+    "timestamp": "2026-12-19T16:21:54Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 6,
-    "failedAgencies": [
-      "chk-10",
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -42,10 +39,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": "TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS (100 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (108 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (112 N ST CHARLES): HTTP request failed or timed out; TDLR TABS (4705 LIBERTY): HTTP request failed or timed out"
+        "error": ""
       },
       "chk-13": {
         "status": "ok",
@@ -60,28 +57,46 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },
   "summary": {
-    "totalEvents": 1318,
-    "criticalCount": 551,
-    "warningCount": 261,
+    "totalEvents": 1330,
+    "criticalCount": 566,
+    "warningCount": 258,
     "infoCount": 506,
     "byStream": {
       "watchlist": 0,
-      "agenda": 691,
+      "agenda": 688,
       "staff": 0,
-      "permits": 627
+      "permits": 642
     },
     "operationalNoticeCount": 33,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-19",
+      "lastRunAt": "2026-12-19T16:26:08Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 14,
+      "adverseEventCount": 14,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 14
+      }
+    },
     {
       "date": "2026-12-18",
       "lastRunAt": "2026-12-18T17:37:21Z",
@@ -155,13 +170,13 @@
         "chk-15"
       ],
       "allOk": false,
-      "eventCount": 173,
-      "adverseEventCount": 12,
+      "eventCount": 174,
+      "adverseEventCount": 13,
       "byStream": {
         "watchlist": 0,
         "agenda": 161,
         "staff": 0,
-        "permits": 12
+        "permits": 13
       }
     },
     {
@@ -1766,28 +1781,925 @@
         "staff": 0,
         "permits": 1
       }
-    },
-    {
-      "date": "2026-09-20",
-      "lastRunAt": "2026-09-20T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 3,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 3,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:1251060000048:2026007222",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007222): Four Seasons Hotel Downtown",
+      "summary": "1300 LAMAR ST 468 (Built 1981): DSHS Notification #2026007222 filed 2026-12-16 (scheduled 2027-01-01 to 2027-12-31) by AAR INCORPORATED | City Landmark: Four Seasons Hotel Downtown.",
+      "address": "1300 LAMAR ST 468",
+      "hcad": "1251060000048",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_011574",
+      "lat": 29.754076,
+      "lng": -95.362727,
+      "yearBuilt": 1981,
+      "designation": "City Landmark: Four Seasons Hotel Downtown",
+      "links": [
+        {
+          "label": "DSHS #2026007222",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469245"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238672"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Four Seasons Hotel Downtown",
+        "address": "1300 LAMAR ST 468",
+        "hcad_num": "1251060000048",
+        "related_hcads": [
+          "1251060000048",
+          "osm_city_79451520"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_011574",
+        "year_built": 1981,
+        "yr_remodel": 2016,
+        "architect": "",
+        "style": "",
+        "neighborhood": "Downtown",
+        "historic_district": "",
+        "landmark_name": "Four Seasons Hotel Downtown",
+        "good_brick_summary": "",
+        "owner": "MT JEFFERSON HOLDINGS LLC",
+        "lat": 29.754076,
+        "lng": -95.362727,
+        "record": {
+          "notification_number": "2026007222",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469245",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238672",
+          "filing_date": "2026-12-16",
+          "abatement_contractor": "AAR INCORPORATED"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1239940010003:2026007224",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007224): 4126 SOUTHWEST FWY",
+      "summary": "4126 SOUTHWEST FWY (Built 1973): DSHS Notification #2026007224 filed 2026-12-16 (scheduled 2027-01-01 to 2027-12-31) by AAR INCORPORATED.",
+      "address": "4126 SOUTHWEST FWY",
+      "hcad": "1239940010003",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1239940010003",
+      "lat": 29.73003,
+      "lng": -95.44492,
+      "yearBuilt": 1973,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007224",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469253"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238674"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "4126 SOUTHWEST FWY",
+        "address": "4126 SOUTHWEST FWY",
+        "hcad_num": "1239940010003",
+        "related_hcads": [
+          "1239940010003"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1239940010003",
+        "year_built": 1973,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73003,
+        "lng": -95.44492,
+        "record": {
+          "notification_number": "2026007224",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469253",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238674",
+          "filing_date": "2026-12-16",
+          "abatement_contractor": "AAR INCORPORATED"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1121580000002:2026007220",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007220): 3711 SAN FELIPE ST",
+      "summary": "3711 SAN FELIPE ST (Built 1962): DSHS Notification #2026007220 filed 2026-12-16 (scheduled 2027-01-01 to 2027-12-31) by AAR INCORPORATED.",
+      "address": "3711 SAN FELIPE ST",
+      "hcad": "1121580000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1121580000002",
+      "lat": 29.74661,
+      "lng": -95.43716,
+      "yearBuilt": 1962,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007220",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469239"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238670"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "3711 SAN FELIPE ST",
+        "address": "3711 SAN FELIPE ST",
+        "hcad_num": "1121580000002",
+        "related_hcads": [
+          "1121580000002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1121580000002",
+        "year_built": 1962,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74661,
+        "lng": -95.43716,
+        "record": {
+          "notification_number": "2026007220",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469239",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238670",
+          "filing_date": "2026-12-16",
+          "abatement_contractor": "AAR INCORPORATED"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1071700000007:2026007311",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007311): 12301 KURLAND DR",
+      "summary": "12301 KURLAND DR (Built 1974): DSHS Notification #2026007311 filed 2026-12-18 (scheduled 2027-01-01 to 2027-12-31) by INLAND ENVIRONMENTS LTD.",
+      "address": "12301 KURLAND DR",
+      "hcad": "1071700000007",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1071700000007",
+      "lat": 29.61523,
+      "lng": -95.20655,
+      "yearBuilt": 1974,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007311",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470120"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238845"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "12301 KURLAND DR",
+        "address": "12301 KURLAND DR",
+        "hcad_num": "1071700000007",
+        "related_hcads": [
+          "1071700000007"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1071700000007",
+        "year_built": 1974,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.61523,
+        "lng": -95.20655,
+        "record": {
+          "notification_number": "2026007311",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470120",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238845",
+          "filing_date": "2026-12-18",
+          "abatement_contractor": "INLAND ENVIRONMENTS LTD",
+          "facility_owner": "Mission Kurland Investors"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0985720000002:2026007248",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-16",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026007248): 1233 W LOOP S",
+      "summary": "1233 W LOOP S (Built 1973): DSHS Notification #2026007248 filed 2026-12-16 (scheduled 2026-12-17 to 2026-12-17) by AMX ENVIRONMENTAL SERVICES INC.",
+      "address": "1233 W LOOP S",
+      "hcad": "0985720000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0985720000002",
+      "lat": 29.7561,
+      "lng": -95.45466,
+      "yearBuilt": 1973,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007248",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469529"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238730"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "1233 W LOOP S",
+        "address": "1233 W LOOP S",
+        "hcad_num": "0985720000002",
+        "related_hcads": [
+          "0985720000002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0985720000002",
+        "year_built": 1973,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.7561,
+        "lng": -95.45466,
+        "record": {
+          "notification_number": "2026007248",
+          "start_date": "2026-12-17",
+          "end_date": "2026-12-17",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2469529",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238730",
+          "filing_date": "2026-12-16",
+          "work_type": "Abatement",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0330780000022:2026007338",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026007338): 402 TABOR ST",
+      "summary": "402 TABOR ST (Built 1940): DSHS Notification #2026007338 filed 2026-12-18 (scheduled 2027-01-01 to 2027-01-05) by COMPASS ABATEMENT SERVICES LLC.",
+      "address": "402 TABOR ST",
+      "hcad": "0330780000022",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0330780000022",
+      "lat": 29.7943,
+      "lng": -95.37686,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007338",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470308"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238888"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "402 TABOR ST",
+        "address": "402 TABOR ST",
+        "hcad_num": "0330780000022",
+        "related_hcads": [
+          "0330780000022"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0330780000022",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.7943,
+        "lng": -95.37686,
+        "record": {
+          "notification_number": "2026007338",
+          "start_date": "2027-01-01",
+          "end_date": "2027-01-05",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470308",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238888",
+          "filing_date": "2026-12-18",
+          "work_type": "Abatement",
+          "abatement_contractor": "COMPASS ABATEMENT SERVICES LLC"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0201210000041:2026007325",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026007325): 1701 N  DURHAM DR",
+      "summary": "1701 N  DURHAM DR (Built 1978): DSHS Notification #2026007325 filed 2026-12-18 (scheduled 2027-01-04 to 2027-01-06).",
+      "address": "1701 N  DURHAM DR",
+      "hcad": "0201210000041",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0201210000041",
+      "lat": 29.800961,
+      "lng": -95.412578,
+      "yearBuilt": 1978,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007325",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470213"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238864"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "1701 N  DURHAM DR",
+        "address": "1701 N  DURHAM DR",
+        "hcad_num": "0201210000041",
+        "related_hcads": [
+          "0201210000041"
+        ],
+        "watchlist_id": "",
+        "building_id": "0201210000041",
+        "year_built": 1978,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.800961,
+        "lng": -95.412578,
+        "record": {
+          "notification_number": "2026007325",
+          "start_date": "2027-01-04",
+          "end_date": "2027-01-06",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470213",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238864",
+          "filing_date": "2026-12-18",
+          "work_type": "Abatement"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0011490000001:2026007310",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007310): Houston City Hall and Hermann Square",
+      "summary": "901 BAGBY ST (Built 1939): DSHS Notification #2026007310 filed 2026-12-18 (scheduled 2027-01-01 to 2027-12-31) by INLAND ENVIRONMENTS LTD | City Landmark: Houston City Hall and Hermann Square | 1997 Good Brick Award.",
+      "address": "901 BAGBY ST",
+      "hcad": "0011490000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_003326",
+      "lat": 29.760196,
+      "lng": -95.369379,
+      "yearBuilt": 1939,
+      "designation": "City Landmark: Houston City Hall and Hermann Square | 1997 Good Brick Award",
+      "links": [
+        {
+          "label": "DSHS #2026007310",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470116"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238844"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Houston City Hall and Hermann Square",
+        "address": "901 BAGBY ST",
+        "hcad_num": "0011490000001",
+        "related_hcads": [
+          "0011490000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_003326",
+        "year_built": 1939,
+        "yr_remodel": 0,
+        "architect": "Joseph Finger",
+        "style": "Masonry Block government building",
+        "neighborhood": "Downtown",
+        "historic_district": "",
+        "landmark_name": "Houston City Hall and Hermann Square",
+        "good_brick_summary": "1997 Good Brick Award",
+        "owner": "CITY OF HOUSTON",
+        "lat": 29.760196,
+        "lng": -95.369379,
+        "record": {
+          "notification_number": "2026007310",
+          "start_date": "2027-01-01",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470116",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238844",
+          "filing_date": "2026-12-18",
+          "abatement_contractor": "INLAND ENVIRONMENTS LTD"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0752320020045:26111578",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111578): 7606 BRYONWOOD DR",
+      "summary": "7606 BRYONWOOD DR (Built 1965): DEMO RES/SEWER DISC issued 2026-12-18 to PALMERO SERGIO.",
+      "address": "7606 BRYONWOOD DR",
+      "hcad": "0752320020045",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0752320020045",
+      "lat": 29.78752,
+      "lng": -95.48036,
+      "yearBuilt": 1965,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "7606 BRYONWOOD DR",
+        "address": "7606 BRYONWOOD DR",
+        "hcad_num": "0752320020045",
+        "related_hcads": [
+          "0752320020045"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0752320020045",
+        "year_built": 1965,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78752,
+        "lng": -95.48036,
+        "record": {
+          "project_no": "26111578",
+          "date": "2026-12-18",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "MARE ALBERT",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0611350550008:26111921",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111921): 3603 RIO VISTA ST",
+      "summary": "3603 RIO VISTA ST (Built 1945): DEMO RES/SEWER DISC issued 2026-12-18 to *RODRIGUEZ FELIX.",
+      "address": "3603 RIO VISTA ST",
+      "hcad": "0611350550008",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0611350550008",
+      "lat": 29.7087,
+      "lng": -95.36158,
+      "yearBuilt": 1945,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3603 RIO VISTA ST",
+        "address": "3603 RIO VISTA ST",
+        "hcad_num": "0611350550008",
+        "related_hcads": [
+          "0611350550008"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0611350550008",
+        "year_built": 1945,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.7087,
+        "lng": -95.36158,
+        "record": {
+          "project_no": "26111921",
+          "date": "2026-12-18",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "ELDER DERRICK",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0410500030315:26111625",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111625): 706 LEHMAN ST",
+      "summary": "706 LEHMAN ST (Built 1940): DEMO BLD/SEWER DISC issued 2026-12-18 to PALMERO SERGIO.",
+      "address": "706 LEHMAN ST",
+      "hcad": "0410500030315",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0410500030315",
+      "lat": 29.83945,
+      "lng": -95.41227,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "706 LEHMAN ST",
+        "address": "706 LEHMAN ST",
+        "hcad_num": "0410500030315",
+        "related_hcads": [
+          "0410500030315"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0410500030315",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83945,
+        "lng": -95.41227,
+        "record": {
+          "project_no": "26111625",
+          "date": "2026-12-18",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO BLD/SEWER DISC",
+          "owner_occupant": "*TEXCAST INC.",
+          "buyer": "PALMERO SERGIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0332060220006:26109432",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109432): 6823 BURKETT ST",
+      "summary": "6823 BURKETT ST (Built 1950): D.B./DEMO/RESIDENTIAL issued 2026-12-18 to MONREAL CELESTINO.",
+      "address": "6823 BURKETT ST",
+      "hcad": "0332060220006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0332060220006",
+      "lat": 29.69702,
+      "lng": -95.37046,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6823 BURKETT ST",
+        "address": "6823 BURKETT ST",
+        "hcad_num": "0332060220006",
+        "related_hcads": [
+          "0332060220006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0332060220006",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69702,
+        "lng": -95.37046,
+        "record": {
+          "project_no": "26109432",
+          "date": "2026-12-18",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "D.B./DEMO/RESIDENTIAL",
+          "owner_occupant": "*ESTATE OF NOBLE LEE SMITH C/O CHARLES SMITH",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0332060220006:26109373",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109373): 6823 BURKETT ST",
+      "summary": "6823 BURKETT ST (Built 1950): D.B./DEMO/RESIDENTIAL issued 2026-12-18 to MONREAL CELESTINO.",
+      "address": "6823 BURKETT ST",
+      "hcad": "0332060220006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0332060220006",
+      "lat": 29.69702,
+      "lng": -95.37046,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6823 BURKETT ST",
+        "address": "6823 BURKETT ST",
+        "hcad_num": "0332060220006",
+        "related_hcads": [
+          "0332060220006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0332060220006",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69702,
+        "lng": -95.37046,
+        "record": {
+          "project_no": "26109373",
+          "date": "2026-12-18",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "D.B./DEMO/RESIDENTIAL",
+          "owner_occupant": "*ESTATE OF NOBLE LEE SMITH C/O CHARLES SMITH",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0201750000001:26109021",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-18",
+      "localDate": "2026-12-19",
+      "timestamp": "2026-12-19T16:26:08Z",
+      "discoveredAt": "2026-12-19T16:26:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26109021): 1248 HERKIMER ST",
+      "summary": "1248 HERKIMER ST (Built 1920): DEMO RES/SEWER DISC issued 2026-12-18 to MONREAL CELESTINO.",
+      "address": "1248 HERKIMER ST",
+      "hcad": "0201750000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0201750000001#b1",
+      "lat": 29.794057,
+      "lng": -95.405837,
+      "yearBuilt": 1920,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1248 HERKIMER ST",
+        "address": "1248 HERKIMER ST",
+        "hcad_num": "0201750000001",
+        "related_hcads": [
+          "0201750000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "0201750000001#b1",
+        "year_built": 1920,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.794057,
+        "lng": -95.405837,
+        "record": {
+          "project_no": "26109021",
+          "date": "2026-12-18",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "GULF COAST B",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
     {
       "id": "permit:coh:1034880001256:26108099",
       "stream": "permits",
@@ -3099,6 +4011,73 @@
       "yearBuilt": null,
       "designation": "",
       "links": []
+    },
+    {
+      "id": "permit:dshs:0410100020031:2026007165",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-15",
+      "localDate": "2026-12-15",
+      "timestamp": "2026-12-15T12:00:00Z",
+      "discoveredAt": "2026-12-15T12:00:00Z",
+      "loggedAt": "",
+      "title": "TX DSHS Abatement Filing (#2026007165): 6565 FANNIN ST",
+      "summary": "6565 FANNIN ST (Built 1963): DSHS Notification #2026007165 filed 2026-12-15 (scheduled 2027-01-04 to 2027-01-09) by ALAMO ENVIRONMENTAL INC.",
+      "address": "6565 FANNIN ST",
+      "hcad": "0410100020031",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "good_brick_HCAD:0410100020031",
+      "lat": 29.7105,
+      "lng": -95.3992,
+      "yearBuilt": 1963,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007165",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2468866"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238566"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "6565 FANNIN ST",
+        "address": "6565 FANNIN ST",
+        "hcad_num": "0410100020031",
+        "related_hcads": [
+          "0410100020031"
+        ],
+        "watchlist_id": "",
+        "building_id": "good_brick_HCAD:0410100020031",
+        "year_built": 1963,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.7105,
+        "lng": -95.3992,
+        "record": {
+          "notification_number": "2026007165",
+          "start_date": "2027-01-04",
+          "end_date": "2027-01-09",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2468866",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238566",
+          "filing_date": "2026-12-15",
+          "work_type": "Abatement",
+          "abatement_contractor": "ALAMO ENVIRONMENTAL INC"
+        }
+      }
     },
     {
       "id": "permit:coh:0891410000013:26109837",
@@ -62013,111 +62992,6 @@
         {
           "label": "Public Hearing Notice PDF",
           "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1562_Highland-Heights-Green-partial-replat-no-1_PHS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1554:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-20",
-      "localDate": "2026-09-20",
-      "timestamp": "2026-09-20T12:00:00Z",
-      "discoveredAt": "2026-09-20T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Richland Drive Villas (2026-1554)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-10-29.",
-      "address": "",
-      "hcad": "0760410040102",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1554",
-      "occKey": "2026-10-29::2026-1554",
-      "buildingId": "",
-      "lat": 29.84517,
-      "lng": -95.27899,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93836/OriginalFiles/Richland_Drive_Villas.pdf?sv=2021-08-06&se=2051-09-20T17%3A30%3A37Z&sr=b&sp=r&sig=0aTDvzMpDI5Y5FxCm1OGUbbugzGa7oy6fH2jF7Qe3JQ%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1554-Richland-Drive-Villas-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1555:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-20",
-      "localDate": "2026-09-20",
-      "timestamp": "2026-09-20T12:00:00Z",
-      "discoveredAt": "2026-09-20T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Charlesmont Corner (2026-1555)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-11-12.",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1555",
-      "occKey": "2026-10-01::2026-1555",
-      "buildingId": "",
-      "lat": 29.85873,
-      "lng": -95.27473,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93816/OriginalFiles/CHARLESMONT_CORNER_PLAT_9.19.26-Model.pdf?sv=2021-08-06&se=2051-09-20T18%3A40%3A28Z&sr=b&sp=r&sig=qfoCAQrAtV16idfC%2FOHP7kSn%2BkQncjqG8WhZZXVYLjo%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1639_Charlesmont-Corner_PHS.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1553:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-20",
-      "localDate": "2026-09-20",
-      "timestamp": "2026-09-20T12:00:00Z",
-      "discoveredAt": "2026-09-20T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Denton Street Villas (2026-1553)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-11-12.",
-      "address": "",
-      "hcad": "0760410040102",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1553",
-      "occKey": "2026-10-01::2026-1553",
-      "buildingId": "",
-      "lat": 29.84517,
-      "lng": -95.27899,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93835/OriginalFiles/Denton_Street_Villas.pdf?sv=2021-08-06&se=2051-09-20T17%3A25%3A14Z&sr=b&sp=r&sig=e8dai3ea8flMwjEzZ%2FaFijJU5oq9AHbcjGTceHTHO1A%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1553_Denton-Street-Villas_PH.pdf"
         }
       ]
     }

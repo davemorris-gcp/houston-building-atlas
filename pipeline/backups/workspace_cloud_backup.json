@@ -2,7 +2,7 @@
   "schemaVersion": "2.0",
   "description": "Public Approved_Edits historical map overrides backup (private monitoring and Staff-Only snapshots are stored separately in the restricted Google Drive Atlas_Monitoring_Backups vault).",
   "counts": {
-    "approvedOverrides": 166
+    "approvedOverrides": 170
   },
   "approvedOverrides": {
     "0011150000020": {
@@ -1861,6 +1861,22 @@
       "architect": "",
       "geometry_geojson": ""
     },
+    "0791560050001": {
+      "hcad_num": "0791560050001",
+      "address": "3729 SWINGLE RD",
+      "year_built": "0",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "Non-Contributing",
+      "source_type": "Footprint Issue: Building demolished - lot currently vacant",
+      "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Confirmed demolished or vacant during Preservation Monitoring review. | Verified during Preservation Monitoring review.",
+      "source_url": "",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": ""
+    },
     "0834040000022": {
       "hcad_num": "0834040000022",
       "address": "6501 BELLAIRE BLVD",
@@ -2373,6 +2389,38 @@
       "architect": "",
       "geometry_geojson": ""
     },
+    "1319870010001": {
+      "hcad_num": "1319870010001",
+      "address": "2020 N MEMORIAL WAY",
+      "year_built": "1927",
+      "original_hcad_year": "1927",
+      "historic_district": "",
+      "contributing": "Outside Historic District",
+      "source_type": "Preservation Houston Archival Review + Footprint Issue (Reshaped building footprint (1319870010001))",
+      "source_citation": "[BUILDING NAME / HISTORICAL ALIAS]: Simon Hubig Company | [FOOTPRINT / SHAPE ISSUE - Reshaped building footprint (1319870010001)]: Flagged for building footprint review. | [BUILDING NAME / HISTORICAL ALIAS]: Simon Hubig Company | \"Simon Hubig Completes New Plant.\" Houston Chronicle, April 17, 1927, p. 63 [GEOMETRY_GEOJSON:{\"type\":\"Polygon\",\"coordinates\":[[[-95.379315,29.764077],[-95.379157,29.764078],[-95.379162,29.764352],[-95.379318,29.764351],[-95.379315,29.764077]]]}]",
+      "source_url": "",
+      "building_name": "Simon Hubig Company",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": "{\"type\":\"Polygon\",\"coordinates\":[[[-95.379315,29.764077],[-95.379157,29.764078],[-95.379162,29.764352],[-95.379318,29.764351],[-95.379315,29.764077]]]}"
+    },
+    "1319870010001#aux_1": {
+      "hcad_num": "1319870010001#aux_1",
+      "address": "2020 N MEMORIAL WAY",
+      "year_built": "1927",
+      "original_hcad_year": "1927",
+      "historic_district": "",
+      "contributing": "Outside Historic District",
+      "source_type": "Preservation Houston Staff Polygon Editor + Footprint Issue (Added secondary building footprint (1319870010001#aux_1))",
+      "source_citation": "[BUILDING NAME / HISTORICAL ALIAS]: Simon Hubig Company | [FOOTPRINT / SHAPE ISSUE - Added secondary building footprint (1319870010001#aux_1)]: Flagged for building footprint review. | [BUILDING NAME / HISTORICAL ALIAS]: Simon Hubig Company | [FOOTPRINT / SHAPE ISSUE - Reshaped building footprint (1319870010001)]: Flagged for building footprint review. | [BUILDING NAME / HISTORICAL ALIAS]: Simon Hubig Company | \"Simon Hubig Completes New Plant.\" Houston Chronicle, April 17, 1927, p. 63 [GEOMETRY_GEOJSON:{\"type\":\"Polygon\",\"coordinates\":[[[-95.379316,29.764352],[-95.379163,29.764354],[-95.379164,29.764472],[-95.379318,29.764471],[-95.379316,29.764352]]]}]",
+      "source_url": "",
+      "building_name": "Simon Hubig Company",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": "{\"type\":\"Polygon\",\"coordinates\":[[[-95.379316,29.764352],[-95.379163,29.764354],[-95.379164,29.764472],[-95.379318,29.764471],[-95.379316,29.764352]]]}"
+    },
     "1330200010001": {
       "hcad_num": "1330200010001",
       "address": "3417 LEELAND ST",
@@ -2591,6 +2639,22 @@
       "source_type": "Footprint Issue: Building demolished - lot currently vacant",
       "source_citation": "[DEMOLISHED / VACANT LOT - HIDE FOOTPRINT] | [FOOTPRINT / SHAPE ISSUE - Building demolished - lot currently vacant]: Demolished  between 2019 and 2022 (Google StreetView)",
       "source_url": "https://www.google.com/maps/@?api=1&map_action=map&center=29.758253,-95.342872&zoom=20&basemap=satellite",
+      "building_name": "",
+      "alt_names": "",
+      "bld_style": "",
+      "architect": "",
+      "geometry_geojson": ""
+    },
+    "1487260010007": {
+      "hcad_num": "1487260010007",
+      "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+      "year_built": "2025",
+      "original_hcad_year": "",
+      "historic_district": "",
+      "contributing": "",
+      "source_type": "Preservation Houston Archival Review",
+      "source_citation": "Verified during Preservation Monitoring review.",
+      "source_url": "",
       "building_name": "",
       "alt_names": "",
       "bld_style": "",
