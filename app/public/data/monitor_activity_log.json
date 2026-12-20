@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T16:26:08Z",
-  "lastSweepAt": "2026-12-19T16:21:54Z",
+  "generatedAt": "2026-12-20T16:40:37Z",
+  "lastSweepAt": "2026-12-20T16:37:44Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-21",
+  "retentionFloorDate": "2026-09-22",
   "lastSweepHealth": {
-    "timestamp": "2026-12-19T16:21:54Z",
+    "timestamp": "2026-12-20T16:37:44Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -65,20 +65,38 @@
     }
   },
   "summary": {
-    "totalEvents": 1330,
-    "criticalCount": 566,
-    "warningCount": 258,
+    "totalEvents": 1323,
+    "criticalCount": 565,
+    "warningCount": 252,
     "infoCount": 506,
     "byStream": {
       "watchlist": 0,
-      "agenda": 688,
+      "agenda": 682,
       "staff": 0,
-      "permits": 642
+      "permits": 641
     },
     "operationalNoticeCount": 33,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-20",
+      "lastRunAt": "2026-12-20T16:40:37Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 0,
+      "adverseEventCount": 0,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 0
+      }
+    },
     {
       "date": "2026-12-19",
       "lastRunAt": "2026-12-19T16:26:08Z",
@@ -1761,25 +1779,6 @@
         "agenda": 0,
         "staff": 0,
         "permits": 0
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "lastRunAt": "2026-09-21T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 7,
-      "adverseEventCount": 1,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 6,
-        "staff": 0,
-        "permits": 1
       }
     }
   ],
@@ -62726,274 +62725,6 @@
           "work_type": "Demolition"
         }
       }
-    },
-    {
-      "id": "permit:dshs:1375050030003:2026005440",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005440): 1085 GESSNER RD",
-      "summary": "1085 GESSNER RD (Built 1975): DSHS Notification #2026005440 filed 2026-09-21 (scheduled 2026-10-06 to 2026-10-07).",
-      "address": "1085 GESSNER RD",
-      "hcad": "1375050030003",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_1375050030003",
-      "lat": 29.78854,
-      "lng": -95.54507,
-      "yearBuilt": 1975,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005440",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2444809"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234194"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "1085 GESSNER RD",
-        "address": "1085 GESSNER RD",
-        "hcad_num": "1375050030003",
-        "related_hcads": [
-          "1375050030003"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_1375050030003",
-        "year_built": 1975,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.78854,
-        "lng": -95.54507,
-        "record": {
-          "notification_number": "2026005440",
-          "start_date": "2026-10-06",
-          "end_date": "2026-10-07",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2444809",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234194",
-          "filing_date": "2026-09-21",
-          "work_type": "Abatement"
-        }
-      }
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1570:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Bacher Manor (2026-1570)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Vacant / Demolished (verified override) | Hearing 2026-10-15 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
-      "address": "5603 BACHER ST",
-      "hcad": "0381770000024",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1570",
-      "occKey": "2026-10-29::2026-1570",
-      "buildingId": "",
-      "lat": 29.81229,
-      "lng": -95.27768,
-      "yearBuilt": 0,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1570/OriginalFiles/261061125-Model_REV.pdf?sv=2021-08-06&se=2051-10-20T19%3A43%3A19Z&sr=b&sp=r&sig=G9ocyMmNgHm%2FyMvaHn%2FO9NIAzALvNpym0GqoWQYJRjY%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1570-Bacher-Manor.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1569:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Kafi Commons (2026-1569)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Built 1956 | Hearing 2026-10-29.",
-      "address": "4710 W ALABAMA ST",
-      "hcad": "0780870010001",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1569",
-      "occKey": "2026-10-29::2026-1569",
-      "buildingId": "",
-      "lat": 29.73833,
-      "lng": -95.45628,
-      "yearBuilt": 1956,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93638/OriginalFiles/20260918-PLAT-KAFI_COMMONS-61469-P140399.pdf?sv=2021-08-06&se=2051-09-21T13%3A08%3A05Z&sr=b&sp=r&sig=bInyVS0HNQk1BaDpQAwu3U%2FKUTI1WR1M8MTvXruHSO8%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1569-Kafi-Commons-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-15:2026-1570:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-15): Bacher Manor (2026-1570)",
-      "summary": "Class 2 subdivision replat (C2R) in D. Variances | Vacant / Demolished (verified override) | Hearing 2026-10-15 | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
-      "address": "5603 BACHER ST",
-      "hcad": "0381770000024",
-      "checkId": "",
-      "cycleKey": "2026-10-15",
-      "appNo": "2026-1570",
-      "occKey": "2026-10-15::2026-1570",
-      "buildingId": "",
-      "lat": 29.81229,
-      "lng": -95.27768,
-      "yearBuilt": 0,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93854/OriginalFiles/261061125-Model.pdf?sv=2021-08-06&se=2051-09-21T13%3A29%3A14Z&sr=b&sp=r&sig=HAQ59y4hq8lIuOQj%2BwtFqW%2B9pD5ohqNiVquvlJvGy2U%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1570-Bacher-Manor.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1577:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Lawrence Heights (2026-1577)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
-      "address": "919 LAWRENCE ST",
-      "hcad": "0600850110011",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1577",
-      "occKey": "2026-10-01::2026-1577",
-      "buildingId": "",
-      "lat": 29.78787,
-      "lng": -95.40719,
-      "yearBuilt": 1930,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93861/OriginalFiles/09.21.26_-_Plat.pdf?sv=2021-08-06&se=2051-09-21T14%3A30%3A13Z&sr=b&sp=r&sig=Z5v9AjHKbQXTG2A44qps%2FDc0sxs0l9y251XMFvIB73k%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1564:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Miriam Grove (2026-1564)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1929.",
-      "address": "627 E 14TH ST",
-      "hcad": "0522690000004",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1564",
-      "occKey": "2026-10-01::2026-1564",
-      "buildingId": "",
-      "lat": 29.79659,
-      "lng": -95.39082,
-      "yearBuilt": 1929,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93848/OriginalFiles/MIRIAM_GROVE_9-16-2026_PDF.pdf?sv=2021-08-06&se=2051-09-21T12%3A00%3A30Z&sr=b&sp=r&sig=QAfTt6cX%2B7yLysJOFAwC5PpY%2FgE0VUFqVgeKS3pCXlA%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1562:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-09-21",
-      "localDate": "2026-09-21",
-      "timestamp": "2026-09-21T12:00:00Z",
-      "discoveredAt": "2026-09-21T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-01): Highland Heights Green partial replat no 1 (2026-1562)",
-      "summary": "Class 3 subdivision replat Public Hearing Notification (C3N) in C. Public Hearing | Hearing 2026-11-12.",
-      "address": "within the boundaries of this plat and always available for the general use of said owners and to the public for firefighters, fire fighting equipment, police and emergency vehicles of whatever nature at all times",
-      "hcad": "1452860010033",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1562",
-      "occKey": "2026-10-01::2026-1562",
-      "buildingId": "",
-      "lat": 29.78415,
-      "lng": -95.37079,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93849/OriginalFiles/HIGHLAND_HEIGHTS_GREEN_PARTIAL_REPLAT_NO_1_9-16-2026_PDF.pdf?sv=2021-08-06&se=2051-09-21T11%3A48%3A16Z&sr=b&sp=r&sig=kjkLsQCr5vXgPXJ24uV0xQqtO4PXnmeutEdPjO3K4yU%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1562_Highland-Heights-Green-partial-replat-no-1_PHS.pdf"
-        }
-      ]
     }
   ],
   "publicOnly": true,

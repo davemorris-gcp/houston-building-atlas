@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-19T16:21:49Z",
+  "generatedAt": "2026-12-20T16:37:39Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -14820,20 +14820,20 @@
           "2020 N MEMORIAL WAY"
         ],
         "primaryAddress": "2020 N MEMORIAL WAY",
-        "earliestYearBuilt": 1930,
+        "earliestYearBuilt": 1927,
         "allYearsBuilt": [
-          1930
+          1927
         ],
         "parcelBreakdown": [
           {
             "hcad": "1319870010001",
             "address": "2020 N MEMORIAL WAY",
-            "buildingName": "",
-            "oldestYearBuilt": 1930,
+            "buildingName": "Simon Hubig Company",
+            "oldestYearBuilt": 1927,
             "allYearsBuilt": [
-              1930
+              1927
             ],
-            "usedCuratedOverride": false,
+            "usedCuratedOverride": true,
             "isVacant": false
           }
         ],
@@ -35341,7 +35341,7 @@
             "buildingName": "",
             "oldestYearBuilt": 0,
             "allYearsBuilt": [],
-            "usedCuratedOverride": false,
+            "usedCuratedOverride": true,
             "isVacant": true
           }
         ],
@@ -35933,14 +35933,14 @@
       "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Jan 7, 2027))",
       "atlas": {
         "addresses": [
-          "3314 ANITA ST",
+          "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
           "3318 ANITA ST",
           "3320 ANITA ST",
           "3322 ANITA ST",
           "3324 ANITA ST",
           "3326 ANITA ST"
         ],
-        "primaryAddress": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+        "primaryAddress": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
         "earliestYearBuilt": 2025,
         "allYearsBuilt": [
           2025
@@ -35948,13 +35948,13 @@
         "parcelBreakdown": [
           {
             "hcad": "1487260010007",
-            "address": "3314 ANITA ST",
+            "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
             "buildingName": "",
             "oldestYearBuilt": 2025,
             "allYearsBuilt": [
               2025
             ],
-            "usedCuratedOverride": false,
+            "usedCuratedOverride": true,
             "isVacant": false
           },
           {
@@ -186505,20 +186505,20 @@
               "2020 N MEMORIAL WAY"
             ],
             "primaryAddress": "2020 N MEMORIAL WAY",
-            "earliestYearBuilt": 1930,
+            "earliestYearBuilt": 1927,
             "allYearsBuilt": [
-              1930
+              1927
             ],
             "parcelBreakdown": [
               {
                 "hcad": "1319870010001",
                 "address": "2020 N MEMORIAL WAY",
-                "buildingName": "",
-                "oldestYearBuilt": 1930,
+                "buildingName": "Simon Hubig Company",
+                "oldestYearBuilt": 1927,
                 "allYearsBuilt": [
-                  1930
+                  1927
                 ],
-                "usedCuratedOverride": false,
+                "usedCuratedOverride": true,
                 "isVacant": false
               }
             ],
@@ -207026,7 +207026,7 @@
                 "buildingName": "",
                 "oldestYearBuilt": 0,
                 "allYearsBuilt": [],
-                "usedCuratedOverride": false,
+                "usedCuratedOverride": true,
                 "isVacant": true
               }
             ],
@@ -207618,14 +207618,14 @@
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Jan 7, 2027))",
           "atlas": {
             "addresses": [
-              "3314 ANITA ST",
+              "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
               "3318 ANITA ST",
               "3320 ANITA ST",
               "3322 ANITA ST",
               "3324 ANITA ST",
               "3326 ANITA ST"
             ],
-            "primaryAddress": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+            "primaryAddress": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
             "earliestYearBuilt": 2025,
             "allYearsBuilt": [
               2025
@@ -207633,13 +207633,13 @@
             "parcelBreakdown": [
               {
                 "hcad": "1487260010007",
-                "address": "3314 ANITA ST",
+                "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
                 "buildingName": "",
                 "oldestYearBuilt": 2025,
                 "allYearsBuilt": [
                   2025
                 ],
-                "usedCuratedOverride": false,
+                "usedCuratedOverride": true,
                 "isVacant": false
               },
               {
@@ -209199,12 +209199,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 33,
-        "gisAutoHcadCount": 32,
+        "gisPolygonMatchCount": 37,
+        "gisAutoHcadCount": 36,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 33,
+        "cycleFilingOnlyCount": 37,
         "toCheckCount": 0,
-        "preEnrichedCount": 28,
+        "preEnrichedCount": 32,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -209950,7 +209950,7 @@
                 "buildingName": "",
                 "oldestYearBuilt": 0,
                 "allYearsBuilt": [],
-                "usedCuratedOverride": false,
+                "usedCuratedOverride": true,
                 "isVacant": true
               }
             ],
@@ -210633,14 +210633,14 @@
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
           "atlas": {
             "addresses": [
-              "3314 ANITA ST",
+              "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
               "3318 ANITA ST",
               "3320 ANITA ST",
               "3322 ANITA ST",
               "3324 ANITA ST",
               "3326 ANITA ST"
             ],
-            "primaryAddress": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+            "primaryAddress": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
             "earliestYearBuilt": 2025,
             "allYearsBuilt": [
               2025
@@ -210648,13 +210648,13 @@
             "parcelBreakdown": [
               {
                 "hcad": "1487260010007",
-                "address": "3314 ANITA ST",
+                "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
                 "buildingName": "",
                 "oldestYearBuilt": 2025,
                 "allYearsBuilt": [
                   2025
                 ],
-                "usedCuratedOverride": false,
+                "usedCuratedOverride": true,
                 "isVacant": false
               },
               {
@@ -210798,7 +210798,7 @@
               "hasDirectTierDecision": false,
               "isHumanReviewed": false,
               "hcad": "1487260010007, 1487260010005, 1487260010004, 1487260010003, 1487260010002, 1487260010001",
-              "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
+              "address": "3314 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST; 3318 ANITA ST; 3320 ANITA ST; 3322 ANITA ST; 3324 ANITA ST; 3326 ANITA ST",
               "yearBuilt": "2025",
               "designation": "None found",
               "threatCategory": "",
@@ -216418,6 +216418,721 @@
             "inCity": true
           },
           "continuityKey": "app:2026-2024",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "CLC Center",
+          "app": "2026-2025",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-19",
+          "submittedIso": "2026-12-19",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District E",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "EL DORADO",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "CLEAR LAKE",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "6.6386",
+          "lots": "0",
+          "hcad": "0451040000079",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2025",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-19",
+            "uploadDateIso": "2026-12-19",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 6.6386,
+            "centroid": [
+              -95.159307,
+              29.580349
+            ],
+            "interiorPoint": [
+              -95.159307,
+              29.580349
+            ],
+            "bbox": [
+              -95.160487,
+              29.579265,
+              -95.158214,
+              29.581407
+            ],
+            "polygon": [
+              [
+                [
+                  -95.158578,
+                  29.579886
+                ],
+                [
+                  -95.158735,
+                  29.57977
+                ],
+                [
+                  -95.158889,
+                  29.57965
+                ],
+                [
+                  -95.159039,
+                  29.579526
+                ],
+                [
+                  -95.159186,
+                  29.579397
+                ],
+                [
+                  -95.15933,
+                  29.579265
+                ],
+                [
+                  -95.160487,
+                  29.580489
+                ],
+                [
+                  -95.159239,
+                  29.581407
+                ],
+                [
+                  -95.158271,
+                  29.580375
+                ],
+                [
+                  -95.158251,
+                  29.580352
+                ],
+                [
+                  -95.158235,
+                  29.580326
+                ],
+                [
+                  -95.158223,
+                  29.580298
+                ],
+                [
+                  -95.158216,
+                  29.580268
+                ],
+                [
+                  -95.158214,
+                  29.580237
+                ],
+                [
+                  -95.158217,
+                  29.580207
+                ],
+                [
+                  -95.158225,
+                  29.580177
+                ],
+                [
+                  -95.158237,
+                  29.580149
+                ],
+                [
+                  -95.158254,
+                  29.580123
+                ],
+                [
+                  -95.158275,
+                  29.5801
+                ],
+                [
+                  -95.158299,
+                  29.580082
+                ],
+                [
+                  -95.158437,
+                  29.579982
+                ],
+                [
+                  -95.158578,
+                  29.579886
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2025",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0451040000079",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "BSB REALTY INVESTMENTS LLC",
+            "ownerAcquiredDate": "",
+            "lng": -95.159307,
+            "lat": 29.580349,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "EL DORADO CLEAR LAKE CITY",
+            "subdivisionId": "plat_1752_el_dorado_clear_lake_city",
+            "subdivisionEarliestYear": 2015,
+            "subdivisionMedianYear": 2018,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Clear Lake",
+            "superNeighborhoodId": "snbr_81",
+            "superNeighborhoodEarliestYear": 1955,
+            "superNeighborhoodMedianYear": 1984,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "use",
+              "reserve"
+            ],
+            "score": 3,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2025",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "Madu Residences at Mallow",
+          "app": "2026-2026",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-20",
+          "submittedIso": "2026-12-20",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District D",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "SUNNYSIDE GARDENS",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SUNNYSIDE",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "0.4021",
+          "lots": "4",
+          "hcad": "0751990080005",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2026",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-20",
+            "uploadDateIso": "2026-12-15",
+            "lotCount": 4,
+            "reserveCount": 0,
+            "acreage": 0.4021,
+            "centroid": [
+              -95.351801,
+              29.660098
+            ],
+            "interiorPoint": [
+              -95.351801,
+              29.660098
+            ],
+            "bbox": [
+              -95.351966,
+              29.659834,
+              -95.351672,
+              29.660374
+            ],
+            "polygon": [
+              [
+                [
+                  -95.351966,
+                  29.660371
+                ],
+                [
+                  -95.351683,
+                  29.660374
+                ],
+                [
+                  -95.351672,
+                  29.659838
+                ],
+                [
+                  -95.351956,
+                  29.659834
+                ],
+                [
+                  -95.351966,
+                  29.660371
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2026",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "4817 MALLOW ST"
+            ],
+            "primaryAddress": "4817 MALLOW ST",
+            "earliestYearBuilt": 1958,
+            "allYearsBuilt": [
+              1958
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0751990080005",
+                "address": "4817 MALLOW ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1958,
+                "allYearsBuilt": [
+                  1958
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "FRANK NITA ESTATE OF",
+            "ownerAcquiredDate": "2013-06-06",
+            "lng": -95.3518,
+            "lat": 29.66025,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "SUNNYSIDE GARDENS",
+            "subdivisionId": "plat_5641_sunnyside_gardens",
+            "subdivisionEarliestYear": 1900,
+            "subdivisionMedianYear": 1953,
+            "subdivisionPre1940Count": 19,
+            "subdivisionPre1965Count": 633,
+            "superNeighborhoodMatch": "Sunnyside",
+            "superNeighborhoodId": "snbr_71",
+            "superNeighborhoodEarliestYear": 1900,
+            "superNeighborhoodMedianYear": 1960,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "pre1976"
+            ],
+            "score": 4,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2026",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "Touchstone Enclave Park",
+          "app": "2026-2027",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-20",
+          "submittedIso": "2026-12-20",
+          "hearingDateIso": "2027-01-07",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "ROSEWOOD ESTATES SEC 2",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "TRINITY / HOUSTON GARDENS",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "0.1925",
+          "lots": "2",
+          "hcad": "0731310000064",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2027",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-20",
+            "uploadDateIso": "2026-12-18",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 0.1925,
+            "centroid": [
+              -95.298821,
+              29.838802
+            ],
+            "interiorPoint": [
+              -95.298675,
+              29.838659
+            ],
+            "bbox": [
+              -95.298771,
+              29.838563,
+              -95.298579,
+              29.838949
+            ],
+            "polygon": [
+              [
+                [
+                  -95.298771,
+                  29.838948
+                ],
+                [
+                  -95.298582,
+                  29.838949
+                ],
+                [
+                  -95.298579,
+                  29.838564
+                ],
+                [
+                  -95.298769,
+                  29.838563
+                ],
+                [
+                  -95.298771,
+                  29.838948
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2027",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0731310000064",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "HARRIS FLOYD",
+            "ownerAcquiredDate": "",
+            "lng": -95.298675,
+            "lat": 29.838659,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "ROSEWOOD ESTATES SEC 2",
+            "subdivisionId": "plat_4967_rosewood_estates",
+            "subdivisionEarliestYear": 1930,
+            "subdivisionMedianYear": 1954,
+            "subdivisionPre1940Count": 24,
+            "subdivisionPre1965Count": 398,
+            "superNeighborhoodMatch": "Trinity / Houston Gardens",
+            "superNeighborhoodId": "snbr_48",
+            "superNeighborhoodEarliestYear": 1900,
+            "superNeighborhoodMedianYear": 1954,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "split"
+            ],
+            "score": 5,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2027",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "Conoly Park Residences",
+          "app": "2026-2028",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-20",
+          "submittedIso": "2026-12-20",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District H",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "ROSS & MASTERSON ADDITION",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "GREATER HEIGHTS",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "0.1316",
+          "lots": "2",
+          "hcad": "0400420000010",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2028",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-20",
+            "uploadDateIso": "2026-12-15",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 0.1316,
+            "centroid": [
+              -95.382948,
+              29.799859
+            ],
+            "interiorPoint": [
+              -95.382948,
+              29.799859
+            ],
+            "bbox": [
+              -95.383318,
+              29.799847,
+              -95.38293,
+              29.79998
+            ],
+            "polygon": [
+              [
+                [
+                  -95.38293,
+                  29.799851
+                ],
+                [
+                  -95.383316,
+                  29.799847
+                ],
+                [
+                  -95.383318,
+                  29.799977
+                ],
+                [
+                  -95.382934,
+                  29.79998
+                ],
+                [
+                  -95.38293,
+                  29.799851
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2028",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "131 CONOLY ST"
+            ],
+            "primaryAddress": "131 CONOLY ST",
+            "earliestYearBuilt": 1948,
+            "allYearsBuilt": [
+              1948
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0400420000010",
+                "address": "131 CONOLY ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1948,
+                "allYearsBuilt": [
+                  1948
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "ASONG REAL PROPERTIES TN LLC",
+            "ownerAcquiredDate": "2022-09-16",
+            "lng": -95.38304,
+            "lat": 29.79993,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "ROSS & MASTERSON ADDITION",
+            "subdivisionId": "plat_4973_ross_masterson",
+            "subdivisionEarliestYear": 1920,
+            "subdivisionMedianYear": 1950,
+            "subdivisionPre1940Count": 6,
+            "subdivisionPre1965Count": 20,
+            "superNeighborhoodMatch": "Greater Heights",
+            "superNeighborhoodId": "snbr_15",
+            "superNeighborhoodEarliestYear": 1875,
+            "superNeighborhoodMedianYear": 1951,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "split",
+              "pre1976"
+            ],
+            "score": 7,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2028",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",
