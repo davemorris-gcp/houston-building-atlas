@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T16:40:37Z",
-  "lastSweepAt": "2026-12-20T16:37:44Z",
+  "generatedAt": "2026-12-21T20:45:50Z",
+  "lastSweepAt": "2026-12-21T20:40:21Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-22",
+  "retentionFloorDate": "2026-09-23",
   "lastSweepHealth": {
-    "timestamp": "2026-12-20T16:37:44Z",
+    "timestamp": "2026-12-21T20:40:21Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -65,20 +65,38 @@
     }
   },
   "summary": {
-    "totalEvents": 1323,
-    "criticalCount": 565,
-    "warningCount": 252,
-    "infoCount": 506,
+    "totalEvents": 1332,
+    "criticalCount": 567,
+    "warningCount": 255,
+    "infoCount": 510,
     "byStream": {
       "watchlist": 0,
-      "agenda": 682,
+      "agenda": 689,
       "staff": 0,
-      "permits": 641
+      "permits": 643
     },
     "operationalNoticeCount": 33,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-21",
+      "lastRunAt": "2026-12-21T20:45:50Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 9,
+      "adverseEventCount": 2,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 7,
+        "staff": 0,
+        "permits": 2
+      }
+    },
     {
       "date": "2026-12-20",
       "lastRunAt": "2026-12-20T16:40:37Z",
@@ -1761,28 +1779,382 @@
         "staff": 0,
         "permits": 1
       }
-    },
-    {
-      "date": "2026-09-22",
-      "lastRunAt": "2026-09-22T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0530130000015:26100387",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-20",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26100387): 3317 SIMMONS ST",
+      "summary": "3317 SIMMONS ST (Built 1930): DEMO RES/SEWER DISC issued 2026-12-20 to JONES BRADLEY.",
+      "address": "3317 SIMMONS ST",
+      "hcad": "0530130000015",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0530130000015",
+      "lat": 29.7284,
+      "lng": -95.35558,
+      "yearBuilt": 1930,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3317 SIMMONS ST",
+        "address": "3317 SIMMONS ST",
+        "hcad_num": "0530130000015",
+        "related_hcads": [
+          "0530130000015"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0530130000015",
+        "year_built": 1930,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.7284,
+        "lng": -95.35558,
+        "record": {
+          "project_no": "26100387",
+          "date": "2026-12-20",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "SHAPIRO SAM J",
+          "buyer": "JONES BRADLEY",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0530130000014:26100389",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-20",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26100389): 3315 SIMMONS ST",
+      "summary": "3315 SIMMONS ST (Built 1936): DEMO RES/SEWER DISC issued 2026-12-20 to JONES BRADLEY.",
+      "address": "3315 SIMMONS ST",
+      "hcad": "0530130000014",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0530130000014",
+      "lat": 29.72849,
+      "lng": -95.35575,
+      "yearBuilt": 1936,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3315 SIMMONS ST",
+        "address": "3315 SIMMONS ST",
+        "hcad_num": "0530130000014",
+        "related_hcads": [
+          "0530130000014"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0530130000014",
+        "year_built": 1936,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72849,
+        "lng": -95.35575,
+        "record": {
+          "project_no": "26100389",
+          "date": "2026-12-20",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "BUSH MADGELE",
+          "buyer": "JONES BRADLEY",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-2030:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Homes at Springdale (2026-2030)",
+      "summary": "Class 3 Final Plat (C3F) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1948.",
+      "address": "7328 SPRINGDALE ST",
+      "hcad": "0731320000507",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-2030",
+      "occKey": "2027-01-07::2026-2030",
+      "buildingId": "",
+      "lat": 29.83922,
+      "lng": -95.29655,
+      "yearBuilt": 1948,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1776/OriginalFiles/Homes_at_Springdale_v2.pdf?sv=2021-08-06&se=2051-11-04T15%3A53%3A06Z&sr=b&sp=r&sig=VKR6zOs7geZrHLbZNQdGidM%2BYJzWyq4%2FcEz6N43%2Fiow%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1776_Homes-at-Springdale_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1866:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Bonita Grand (2026-1866)",
+      "summary": "Class 2 Replat (C2R) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1938 | The applicant is requesting a variance not to dedicate 5\u2019 of widening to Live Oak Street and to allow a 0' dual building line for an existing structure..",
+      "address": "25 LIVE OAK ALLEY; 15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY; 2501 COMMERCE ST",
+      "hcad": "1498900010001, 0230990000001, 0230990000021",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1866",
+      "occKey": "2027-01-07::2026-1866",
+      "buildingId": "1498900010001#rec_290",
+      "lat": 29.75654,
+      "lng": -95.34492,
+      "yearBuilt": 1938,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94223/OriginalFiles/25071-BONITA_GRAND_REPLAT_11-15-26.pdf?sv=2021-08-06&se=2051-11-16T01%3A33%3A58Z&sr=b&sp=r&sig=n6g0tC7IlQoWVxmp5K37YflL6yLGdCQJbkCy0AkgdUA%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1866-Bonita-Grand-replat-no-1-and-extension-notification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1799:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Melanie Court (2026-1799)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1960.",
+      "address": "2110 S SHEPHERD DR",
+      "hcad": "0622020020014, 0622020020010",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1799",
+      "occKey": "2027-01-07::2026-1799",
+      "buildingId": "",
+      "lat": 29.74625,
+      "lng": -95.41103,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1799/OriginalFiles/Revised_plat.pdf?sv=2021-08-06&se=2051-11-18T14%3A26%3A07Z&sr=b&sp=r&sig=%2Brccs2fSKaXf05XCYWJvZtAa0fdxcibQi5MAhxgV%2Fpw%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1799_Melanie-Court-partial-replat-no-2_PHS.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-2034:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Bacher Park Residences (2026-2034)",
+      "summary": "Class 3 Final Plat (C3F) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet).",
+      "address": "6817 BACHER ST",
+      "hcad": "0750910050002",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-2034",
+      "occKey": "2027-01-07::2026-2034",
+      "buildingId": "",
+      "lat": 29.825314,
+      "lng": -95.277759,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94002/OriginalFiles/BACHER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-19T13%3A31%3A13Z&sr=b&sp=r&sig=bJFR9%2BDneoU3LIxLjyFm4Dg7v629%2FZt2HawjlQencsA%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1845:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Winged Oaks (2026-1845)",
+      "summary": "Class 2 Replat (C2R) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 2018 | The applicant is requesting a variance to allow the 20 single-family lots to take access to Brittmoore Road through recorded access easements across Unrestricted Reserve \u201cA\u201d, instead of platted Type 2 permanent access easements..",
+      "address": "1334 BRITTMOORE RD",
+      "hcad": "1190740010012",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1845",
+      "occKey": "2027-01-07::2026-1845",
+      "buildingId": "",
+      "lat": 29.79562,
+      "lng": -95.56825,
+      "yearBuilt": 2018,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94171/OriginalFiles/Winged_Oaks_Subdivision_Plat.pdf?sv=2021-08-06&se=2051-11-13T20%3A09%3A13Z&sr=b&sp=r&sig=AuIZm0p90HXWYcbQlN6McD3scFlbSg8FV%2Bu%2BHeZ4sdY%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1802:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Cashmere Owl Development (2026-1802)",
+      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet).",
+      "address": "6653 WINTON ST",
+      "hcad": "0660950060009",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1802",
+      "occKey": "2027-01-07::2026-1802",
+      "buildingId": "",
+      "lat": 29.698616,
+      "lng": -95.366352,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94065/OriginalFiles/Cashmere_Owl_Development_11-2-26.pdf?sv=2021-08-06&se=2051-11-02T15%3A56%3A48Z&sr=b&sp=r&sig=73b3riRkuAS%2Bpz2xYS%2BaOjmvmUK9YPeAFQJfd7crTis%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1802_Cashmere-Owl-Development_PH.pdf"
+        }
+      ]
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-1739:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-21",
+      "localDate": "2026-12-21",
+      "timestamp": "2026-12-21T20:45:50Z",
+      "discoveredAt": "2026-12-21T20:45:50Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Aeric Oaks (2026-1739)",
+      "summary": "Class 2 Replat (C2R) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet) | Built 1978 | The applicant is requesting a variance to allow for 5' of right-of-way dedication for widening for Emmett Road, in lieu of the required 15'..",
+      "address": "50 BRIAR HOLLOW LN",
+      "hcad": "0451400020105",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-1739",
+      "occKey": "2027-01-07::2026-1739",
+      "buildingId": "",
+      "lat": 29.75463,
+      "lng": -95.45142,
+      "yearBuilt": 1978,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1739/OriginalFiles/26059_-_Plat_rev.pdf?sv=2021-08-06&se=2051-11-12T16%3A08%3A47Z&sr=b&sp=r&sig=4BZRvKgsXt1aJh7264tUvVONZp0dtbXHkoRvse%2B5wXI%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://houstontx.gov/sites/default/files/planning/2026/2026-1739-Aeric-Oaks-notification.pdf"
+        }
+      ]
+    },
     {
       "id": "permit:dshs:1251060000048:2026007222",
       "stream": "permits",
