@@ -2,10 +2,10 @@
   "schemaVersion": "2.0-public-stub",
   "requiresAuth": true,
   "privacyNotice": "Internal Significance assessments, Watchlist investigative dossiers, and Staff-Only strategy notes require authenticated Preservation Houston Staff or Screener sign-in.",
-  "updatedAt": "2026-12-21T20:40:21Z",
-  "lastAutoSweepAt": "2026-12-21T20:40:21Z",
+  "updatedAt": "2026-12-22T18:35:46Z",
+  "lastAutoSweepAt": "2026-12-22T18:35:46Z",
   "lastSweepHealth": {
-    "timestamp": "2026-12-21T20:40:21Z",
+    "timestamp": "2026-12-22T18:35:46Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,

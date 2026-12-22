@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T20:45:50Z",
-  "lastSweepAt": "2026-12-21T20:40:21Z",
+  "generatedAt": "2026-12-22T18:48:07Z",
+  "lastSweepAt": "2026-12-22T18:35:46Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-23",
+  "retentionFloorDate": "2026-09-24",
   "lastSweepHealth": {
-    "timestamp": "2026-12-21T20:40:21Z",
+    "timestamp": "2026-12-22T18:35:46Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -65,20 +65,38 @@
     }
   },
   "summary": {
-    "totalEvents": 1332,
-    "criticalCount": 567,
+    "totalEvents": 1342,
+    "criticalCount": 576,
     "warningCount": 255,
-    "infoCount": 510,
+    "infoCount": 511,
     "byStream": {
       "watchlist": 0,
-      "agenda": 689,
+      "agenda": 690,
       "staff": 0,
-      "permits": 643
+      "permits": 652
     },
     "operationalNoticeCount": 33,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-22",
+      "lastRunAt": "2026-12-22T18:48:07Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 11,
+      "adverseEventCount": 10,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 1,
+        "staff": 0,
+        "permits": 10
+      }
+    },
     {
       "date": "2026-12-21",
       "lastRunAt": "2026-12-21T20:45:50Z",
@@ -1760,28 +1778,689 @@
         "staff": 0,
         "permits": 5
       }
-    },
-    {
-      "date": "2026-09-23",
-      "lastRunAt": "2026-09-23T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 1,
-      "adverseEventCount": 1,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 1
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:1201990010008:2026007378",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007378): 3800 BUFFALO SPEEDWAY",
+      "summary": "3800 BUFFALO SPEEDWAY (Built 1976): DSHS Notification #2026007378 filed 2026-12-21 (scheduled 2027-01-04 to 2027-12-31) by AMX ENVIRONMENTAL SERVICES INC.",
+      "address": "3800 BUFFALO SPEEDWAY",
+      "hcad": "1201990010008",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1201990010008",
+      "lat": 29.73159,
+      "lng": -95.42954,
+      "yearBuilt": 1976,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007378",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470848"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238985"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "3800 BUFFALO SPEEDWAY",
+        "address": "3800 BUFFALO SPEEDWAY",
+        "hcad_num": "1201990010008",
+        "related_hcads": [
+          "1201990010008"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1201990010008",
+        "year_built": 1976,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73159,
+        "lng": -95.42954,
+        "record": {
+          "notification_number": "2026007378",
+          "start_date": "2027-01-04",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2470848",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=238985",
+          "filing_date": "2026-12-21",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0261800000025:2026007397",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-22",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007397): 6411 Fannin St",
+      "summary": "6411 Fannin St (Built 1925): DSHS Notification #2026007397 filed 2026-12-22 (scheduled 2027-01-05 to 2027-12-31) by AMX ENVIRONMENTAL SERVICES INC | Historic District: UST / Menil / Texas Medical Center.",
+      "address": "6411 Fannin St",
+      "hcad": "0261800000025",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "good_brick_BLD:0261800000025#ust_20380489_memorial_hermann_hospita",
+      "lat": 29.713388,
+      "lng": -95.396045,
+      "yearBuilt": 1925,
+      "designation": "Historic District: UST / Menil / Texas Medical Center",
+      "links": [
+        {
+          "label": "DSHS #2026007397",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471012"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239019"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "6411 Fannin St",
+        "address": "6411 Fannin St",
+        "hcad_num": "0261800000025",
+        "related_hcads": [
+          "0261800000025"
+        ],
+        "watchlist_id": "",
+        "building_id": "good_brick_BLD:0261800000025#ust_20380489_memorial_hermann_hospita",
+        "year_built": 1925,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "UST / Menil / Texas Medical Center",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.713388,
+        "lng": -95.396045,
+        "record": {
+          "notification_number": "2026007397",
+          "start_date": "2027-01-05",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471012",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239019",
+          "filing_date": "2026-12-22",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC",
+          "facility_owner": "Memorial Hermann Healthcare System"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0803960000002:26110788",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26110788): 9633 PINE LAKE DR",
+      "summary": "9633 PINE LAKE DR (Built 1955): RES DEMO/SEWER DISC issued 2026-12-21 to RAMOS FELIPE.",
+      "address": "9633 PINE LAKE DR",
+      "hcad": "0803960000002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0803960000002",
+      "lat": 29.79,
+      "lng": -95.52765,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "9633 PINE LAKE DR",
+        "address": "9633 PINE LAKE DR",
+        "hcad_num": "0803960000002",
+        "related_hcads": [
+          "0803960000002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0803960000002",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79,
+        "lng": -95.52765,
+        "record": {
+          "project_no": "26110788",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*NEWMARK HOMES",
+          "buyer": "RAMOS FELIPE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0752200220017:26112169",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112169): 6406 SCHILLER ST",
+      "summary": "6406 SCHILLER ST (Built 1949): DEMO RES/SEWER DISC issued 2026-12-21 to RAMOS FELIPE.",
+      "address": "6406 SCHILLER ST",
+      "hcad": "0752200220017",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0752200220017",
+      "lat": 29.79883,
+      "lng": -95.46301,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6406 SCHILLER ST",
+        "address": "6406 SCHILLER ST",
+        "hcad_num": "0752200220017",
+        "related_hcads": [
+          "0752200220017"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0752200220017",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79883,
+        "lng": -95.46301,
+        "record": {
+          "project_no": "26112169",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*NEWMARK HOMES",
+          "buyer": "RAMOS FELIPE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0731210000073:26112210",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112210): 1503 BANKS ST",
+      "summary": "1503 BANKS ST (Built 1947): DEMO RES/SEWER DISC issued 2026-12-21 to MURILLO MARCELINO.",
+      "address": "1503 BANKS ST",
+      "hcad": "0731210000073",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0731210000073",
+      "lat": 29.72956,
+      "lng": -95.39777,
+      "yearBuilt": 1947,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1503 BANKS ST",
+        "address": "1503 BANKS ST",
+        "hcad_num": "0731210000073",
+        "related_hcads": [
+          "0731210000073"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0731210000073",
+        "year_built": 1947,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.72956,
+        "lng": -95.39777,
+        "record": {
+          "project_no": "26112210",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "BONO MICHAEL",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0601620910001:26111514",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111514): 21 WEST LN",
+      "summary": "21 WEST LN (Built 1967): DEMO RES/SEWER DISC issued 2026-12-21 to MONREAL CELESTINO.",
+      "address": "21 WEST LN",
+      "hcad": "0601620910001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0601620910001",
+      "lat": 29.74766,
+      "lng": -95.44729,
+      "yearBuilt": 1967,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "21 WEST LN",
+        "address": "21 WEST LN",
+        "hcad_num": "0601620910001",
+        "related_hcads": [
+          "0601620910001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0601620910001",
+        "year_built": 1967,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74766,
+        "lng": -95.44729,
+        "record": {
+          "project_no": "26111514",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "Q ECKELS",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0601070060007:26110563",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26110563): 4701 MARKET ST",
+      "summary": "4701 MARKET ST (Built 1949): D.B./DEMO/RESIDENTIAL/BLD#1 issued 2026-12-21 to SMITH DELTA.",
+      "address": "4701 MARKET ST",
+      "hcad": "0601070060007",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0601070060007",
+      "lat": 29.77307,
+      "lng": -95.32261,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4701 MARKET ST",
+        "address": "4701 MARKET ST",
+        "hcad_num": "0601070060007",
+        "related_hcads": [
+          "0601070060007"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0601070060007",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77307,
+        "lng": -95.32261,
+        "record": {
+          "project_no": "26110563",
+          "date": "2026-12-21",
+          "permit_type": "4P",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "D.B./DEMO/RESIDENTIAL/BLD#1",
+          "owner_occupant": "NGUYEN DON",
+          "buyer": "SMITH DELTA",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0581390000009:26112473",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112473): 4505 HULL ST",
+      "summary": "4505 HULL ST (Built 1948): DEMO RES/SEWER DISC issued 2026-12-21 to ANDRADE JOSE.",
+      "address": "4505 HULL ST",
+      "hcad": "0581390000009",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0581390000009",
+      "lat": 29.69277,
+      "lng": -95.35181,
+      "yearBuilt": 1948,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4505 HULL ST",
+        "address": "4505 HULL ST",
+        "hcad_num": "0581390000009",
+        "related_hcads": [
+          "0581390000009"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0581390000009",
+        "year_built": 1948,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69277,
+        "lng": -95.35181,
+        "record": {
+          "project_no": "26112473",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "BONNER ABNER",
+          "buyer": "ANDRADE JOSE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0380330000006:26108365",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108365): 901 WACO ST",
+      "summary": "901 WACO ST (Built 1924): DEMO RES/SEWET DISC issued 2026-12-21 to MONREAL CELESTINO.",
+      "address": "901 WACO ST",
+      "hcad": "0380330000006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0380330000006",
+      "lat": 29.77005,
+      "lng": -95.32673,
+      "yearBuilt": 1924,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "901 WACO ST",
+        "address": "901 WACO ST",
+        "hcad_num": "0380330000006",
+        "related_hcads": [
+          "0380330000006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0380330000006",
+        "year_built": 1924,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77005,
+        "lng": -95.32673,
+        "record": {
+          "project_no": "26108365",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWET DISC",
+          "owner_occupant": "RAGUSA JAKE",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0200230000016:26112230",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-21",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112230): 332 W  27TH ST",
+      "summary": "332 W  27TH ST (Built 1910): DEMO RES/SEWER DISC issued 2026-12-21 to PENA RIGOBERTO.",
+      "address": "332 W  27TH ST",
+      "hcad": "0200230000016",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0200230000016",
+      "lat": 29.810814,
+      "lng": -95.40298,
+      "yearBuilt": 1910,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "332 W  27TH ST",
+        "address": "332 W  27TH ST",
+        "hcad_num": "0200230000016",
+        "related_hcads": [
+          "0200230000016"
+        ],
+        "watchlist_id": "",
+        "building_id": "0200230000016",
+        "year_built": 1910,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.810814,
+        "lng": -95.40298,
+        "record": {
+          "project_no": "26112230",
+          "date": "2026-12-21",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "FELIX WAYNE F",
+          "buyer": "PENA RIGOBERTO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "agenda:item:2027-01-07:2026-2056:added",
+      "stream": "agenda",
+      "kind": "agenda_item_added",
+      "severity": "info",
+      "adverse": false,
+      "date": "2026-12-22",
+      "localDate": "2026-12-22",
+      "timestamp": "2026-12-22T18:48:07Z",
+      "discoveredAt": "2026-12-22T18:48:07Z",
+      "loggedAt": "",
+      "title": "New Agenda Item Added (2027-01-07): Fox Creek Village (2026-2056)",
+      "summary": "Class 3 Final Plat (C3F) in GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet).",
+      "address": "2309 FERGUSON WAY",
+      "hcad": "0162630000179, 0162630000033, 0162630000180",
+      "checkId": "",
+      "cycleKey": "2027-01-07",
+      "appNo": "2026-2056",
+      "occKey": "2027-01-07::2026-2056",
+      "buildingId": "",
+      "lat": 29.87774,
+      "lng": -95.4455,
+      "yearBuilt": null,
+      "designation": "",
+      "links": [
+        {
+          "label": "Plat PDF",
+          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1813/OriginalFiles/25042_Plat_v2.pdf?sv=2021-08-06&se=2051-11-06T17%3A56%3A37Z&sr=b&sp=r&sig=SyrRPdta2B8cldk8eKswKj0a%2FOq9usCY9Nxj7QFYyGg%3D"
+        },
+        {
+          "label": "Public Hearing Notice PDF",
+          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1813_Fox-Creek-Village_PHS.pdf"
+        }
+      ]
+    },
     {
       "id": "permit:coh:0530130000015:26100387",
       "stream": "permits",
@@ -63029,72 +63708,6 @@
           "filing_date": "2026-09-24",
           "work_type": "Abatement",
           "abatement_contractor": "GRANT MACKAY ABATEMENT COMPANY"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:1000970000049:2026005478",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-23",
-      "localDate": "2026-09-23",
-      "timestamp": "2026-09-23T12:00:00Z",
-      "discoveredAt": "2026-09-23T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Demolition Filing (#2026005478): 5922 BENT BOUGH LN",
-      "summary": "5922 BENT BOUGH LN (Built 1969): DSHS Notification #2026005478 filed 2026-09-23 (scheduled 2026-10-07 to 2026-10-08).",
-      "address": "5922 BENT BOUGH LN",
-      "hcad": "1000970000049",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_1000970000049",
-      "lat": 29.87286,
-      "lng": -95.47701,
-      "yearBuilt": 1969,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005478",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2445398"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234288"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "5922 BENT BOUGH LN",
-        "address": "5922 BENT BOUGH LN",
-        "hcad_num": "1000970000049",
-        "related_hcads": [
-          "1000970000049"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_1000970000049",
-        "year_built": 1969,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.87286,
-        "lng": -95.47701,
-        "record": {
-          "notification_number": "2026005478",
-          "start_date": "2026-10-07",
-          "end_date": "2026-10-08",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2445398",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234288",
-          "filing_date": "2026-09-23",
-          "work_type": "Demolition"
         }
       }
     }
