@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T18:48:07Z",
-  "lastSweepAt": "2026-12-22T18:35:46Z",
+  "generatedAt": "2026-12-23T18:38:21Z",
+  "lastSweepAt": "2026-12-23T18:32:41Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-24",
+  "retentionFloorDate": "2026-09-25",
   "lastSweepHealth": {
-    "timestamp": "2026-12-22T18:35:46Z",
+    "timestamp": "2026-12-23T18:32:41Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-15"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -57,28 +59,48 @@
         "error": ""
       },
       "chk-15": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": ""
+        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
       }
     }
   },
   "summary": {
-    "totalEvents": 1342,
-    "criticalCount": 576,
+    "totalEvents": 1344,
+    "criticalCount": 578,
     "warningCount": 255,
     "infoCount": 511,
     "byStream": {
       "watchlist": 0,
       "agenda": 690,
       "staff": 0,
-      "permits": 652
+      "permits": 654
     },
-    "operationalNoticeCount": 33,
+    "operationalNoticeCount": 34,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-23",
+      "lastRunAt": "2026-12-23T18:38:21Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 7,
+      "adverseEventCount": 7,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 7
+      }
+    },
     {
       "date": "2026-12-22",
       "lastRunAt": "2026-12-22T18:48:07Z",
@@ -1759,28 +1781,481 @@
         "staff": 0,
         "permits": 1
       }
-    },
-    {
-      "date": "2026-09-24",
-      "lastRunAt": "2026-09-24T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 5,
-      "adverseEventCount": 5,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 5
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:1239030010001:26111841",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26111841): 5521 GASMER DR",
+      "summary": "5521 GASMER DR (Built 1955): DEMO BLD/SEWER DISC issued 2026-12-23.",
+      "address": "5521 GASMER DR",
+      "hcad": "1239030010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1239030010001",
+      "lat": 29.65069,
+      "lng": -95.47449,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "5521 GASMER DR",
+        "address": "5521 GASMER DR",
+        "hcad_num": "1239030010001",
+        "related_hcads": [
+          "1239030010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1239030010001",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.65069,
+        "lng": -95.47449,
+        "record": {
+          "project_no": "26111841",
+          "date": "2026-12-23",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO BLD/SEWER DISC",
+          "owner_occupant": "****",
+          "buyer": "",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0780580040057:26112709",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112709): 4419 FRONTIER DR",
+      "summary": "4419 FRONTIER DR (Built 1958): DEMO RES/SEWER DISC issued 2026-12-23.",
+      "address": "4419 FRONTIER DR",
+      "hcad": "0780580040057",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0780580040057",
+      "lat": 29.8354,
+      "lng": -95.52241,
+      "yearBuilt": 1958,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4419 FRONTIER DR",
+        "address": "4419 FRONTIER DR",
+        "hcad_num": "0780580040057",
+        "related_hcads": [
+          "0780580040057"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0780580040057",
+        "year_built": 1958,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.8354,
+        "lng": -95.52241,
+        "record": {
+          "project_no": "26112709",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "BLEVINS            FREDRICK    C",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0780580040056:26112707",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112707): 4413 FRONTIER DR",
+      "summary": "4413 FRONTIER DR (Built 1964): DEMO RES/SEWER DISC issued 2026-12-23.",
+      "address": "4413 FRONTIER DR",
+      "hcad": "0780580040056",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0780580040056",
+      "lat": 29.83503,
+      "lng": -95.52239,
+      "yearBuilt": 1964,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4413 FRONTIER DR",
+        "address": "4413 FRONTIER DR",
+        "hcad_num": "0780580040056",
+        "related_hcads": [
+          "0780580040056"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0780580040056",
+        "year_built": 1964,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83503,
+        "lng": -95.52239,
+        "record": {
+          "project_no": "26112707",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "LANCLOS            D",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0772860090002:26112475",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112475): 4119 PORTSMOUTH ST",
+      "summary": "4119 PORTSMOUTH ST (Built 1955): DEMO RES/SEWER DISC issued 2026-12-23.",
+      "address": "4119 PORTSMOUTH ST",
+      "hcad": "0772860090002",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0772860090002",
+      "lat": 29.73126,
+      "lng": -95.44378,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4119 PORTSMOUTH ST",
+        "address": "4119 PORTSMOUTH ST",
+        "hcad_num": "0772860090002",
+        "related_hcads": [
+          "0772860090002"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0772860090002",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73126,
+        "lng": -95.44378,
+        "record": {
+          "project_no": "26112475",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*4119 PORTSMOUTH HOLDING LLC",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0200650000004:26112867",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112867): 2039 ARLINGTON ST",
+      "summary": "2039 ARLINGTON ST (Built 1935): DEMO RES/SEWER DISC issued 2026-12-23.",
+      "address": "2039 ARLINGTON ST",
+      "hcad": "0200650000004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0200650000004#b2",
+      "lat": 29.805413,
+      "lng": -95.394959,
+      "yearBuilt": 1935,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2039 ARLINGTON ST",
+        "address": "2039 ARLINGTON ST",
+        "hcad_num": "0200650000004",
+        "related_hcads": [
+          "0200650000004"
+        ],
+        "watchlist_id": "",
+        "building_id": "0200650000004#b2",
+        "year_built": 1935,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.805413,
+        "lng": -95.394959,
+        "record": {
+          "project_no": "26112867",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "COLE               ALVIN W",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0152030000006:26112460",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112460): 2200 MARY ST",
+      "summary": "2200 MARY ST (Built 1940): DEMO RES/SEWER DISC issued 2026-12-23.",
+      "address": "2200 MARY ST",
+      "hcad": "0152030000006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0152030000006",
+      "lat": 29.78179,
+      "lng": -95.3466,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "2200 MARY ST",
+        "address": "2200 MARY ST",
+        "hcad_num": "0152030000006",
+        "related_hcads": [
+          "0152030000006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0152030000006",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.78179,
+        "lng": -95.3466,
+        "record": {
+          "project_no": "26112460",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "BARRON             KARIS L",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0130560000011:26112794",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:38:21Z",
+      "discoveredAt": "2026-12-23T18:38:21Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112794): 4442 LEELAND ST",
+      "summary": "4442 LEELAND ST (Built 1930): DEMO RES/SEWER DISC issued 2026-12-23.",
+      "address": "4442 LEELAND ST",
+      "hcad": "0130560000011",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0130560000011",
+      "lat": 29.73552,
+      "lng": -95.33425,
+      "yearBuilt": 1930,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "4442 LEELAND ST",
+        "address": "4442 LEELAND ST",
+        "hcad_num": "0130560000011",
+        "related_hcads": [
+          "0130560000011"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0130560000011",
+        "year_built": 1930,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73552,
+        "lng": -95.33425,
+        "record": {
+          "project_no": "26112794",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "ROGERS             ROY WAY",
+          "buyer": "",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-23:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-23",
+      "localDate": "2026-12-23",
+      "timestamp": "2026-12-23T18:32:41Z",
+      "discoveredAt": "2026-12-23T18:32:41Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:dshs:1201990010008:2026007378",
       "stream": "permits",
@@ -63374,340 +63849,6 @@
           "filing_date": "2026-09-25",
           "work_type": "Abatement",
           "abatement_contractor": "A&M ENVIRONMENTAL LLC"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0930500000003:2026005541",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-24",
-      "localDate": "2026-09-24",
-      "timestamp": "2026-09-24T12:00:00Z",
-      "discoveredAt": "2026-09-24T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005541): 6535 ROOKIN ST",
-      "summary": "6535 ROOKIN ST (Built 1973): DSHS Notification #2026005541 filed 2026-09-24 (scheduled 2026-10-12 to 2026-10-15).",
-      "address": "6535 ROOKIN ST",
-      "hcad": "0930500000003",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0930500000003",
-      "lat": 29.70964,
-      "lng": -95.49657,
-      "yearBuilt": 1973,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005541",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446081"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234410"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "6535 ROOKIN ST",
-        "address": "6535 ROOKIN ST",
-        "hcad_num": "0930500000003",
-        "related_hcads": [
-          "0930500000003"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0930500000003",
-        "year_built": 1973,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.70964,
-        "lng": -95.49657,
-        "record": {
-          "notification_number": "2026005541",
-          "start_date": "2026-10-12",
-          "end_date": "2026-10-15",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446081",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234410",
-          "filing_date": "2026-09-24",
-          "work_type": "Abatement"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0572140000004:2026005542",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-24",
-      "localDate": "2026-09-24",
-      "timestamp": "2026-09-24T12:00:00Z",
-      "discoveredAt": "2026-09-24T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Demolition Filing (#2026005542): 3114 WEBSTER ST",
-      "summary": "3114 WEBSTER ST (Built 1930): DSHS Notification #2026005542 filed 2026-09-24 (scheduled 2026-10-15 to 2026-10-20).",
-      "address": "3114 WEBSTER ST",
-      "hcad": "0572140000004",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0572140000004",
-      "lat": 29.73768,
-      "lng": -95.35426,
-      "yearBuilt": 1930,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005542",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446083"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234411"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "3114 WEBSTER ST",
-        "address": "3114 WEBSTER ST",
-        "hcad_num": "0572140000004",
-        "related_hcads": [
-          "0572140000004"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0572140000004",
-        "year_built": 1930,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.73768,
-        "lng": -95.35426,
-        "record": {
-          "notification_number": "2026005542",
-          "start_date": "2026-10-15",
-          "end_date": "2026-10-20",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446083",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234411",
-          "filing_date": "2026-09-24",
-          "work_type": "Demolition",
-          "facility_owner": "Kyle Swensen"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0532780000005:2026005539",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-24",
-      "localDate": "2026-09-24",
-      "timestamp": "2026-09-24T12:00:00Z",
-      "discoveredAt": "2026-09-24T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005539): 2101 NASA PKY",
-      "summary": "2101 NASA PKY (Built 1963): DSHS Notification #2026005539 filed 2026-09-24 (scheduled 2026-10-05 to 2026-10-07).",
-      "address": "2101 NASA PKY",
-      "hcad": "0532780000005",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "0532780000005",
-      "lat": 29.558515,
-      "lng": -95.08889,
-      "yearBuilt": 1963,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005539",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446078"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234408"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "2101 NASA PKY",
-        "address": "2101 NASA PKY",
-        "hcad_num": "0532780000005",
-        "related_hcads": [
-          "0532780000005"
-        ],
-        "watchlist_id": "",
-        "building_id": "0532780000005",
-        "year_built": 1963,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.558515,
-        "lng": -95.08889,
-        "record": {
-          "notification_number": "2026005539",
-          "start_date": "2026-10-05",
-          "end_date": "2026-10-07",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446078",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234408",
-          "filing_date": "2026-09-24",
-          "work_type": "Abatement",
-          "facility_owner": "NASA - Johnson Space Center"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0421790000001:2026005518",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-24",
-      "localDate": "2026-09-24",
-      "timestamp": "2026-09-24T12:00:00Z",
-      "discoveredAt": "2026-09-24T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005518): 6100 MAIN ST",
-      "summary": "6100 MAIN ST (Built 1912): DSHS Notification #2026005518 filed 2026-09-24 (scheduled 2026-10-10 to 2026-10-11) by D & T CONTRACTING LP.",
-      "address": "6100 MAIN ST",
-      "hcad": "0421790000001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "0421790000001#rice_58_lovett_hall_administration_b",
-      "lat": 29.7604,
-      "lng": -95.3698,
-      "yearBuilt": 1912,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005518",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2445916"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234374"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "6100 MAIN ST",
-        "address": "6100 MAIN ST",
-        "hcad_num": "0421790000001",
-        "related_hcads": [
-          "0421790000001#rice_58_lovett_hall_administration_b"
-        ],
-        "watchlist_id": "",
-        "building_id": "0421790000001#rice_58_lovett_hall_administration_b",
-        "year_built": 1912,
-        "yr_remodel": 0,
-        "architect": "Cram, Goodhue & Ferguson",
-        "style": "Mediterranean / Byzantine Revival",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.7604,
-        "lng": -95.3698,
-        "record": {
-          "notification_number": "2026005518",
-          "start_date": "2026-10-10",
-          "end_date": "2026-10-11",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2445916",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234374",
-          "filing_date": "2026-09-24",
-          "work_type": "Abatement",
-          "abatement_contractor": "D & T CONTRACTING LP"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0370280000001:2026005531",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-24",
-      "localDate": "2026-09-24",
-      "timestamp": "2026-09-24T12:00:00Z",
-      "discoveredAt": "2026-09-24T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005531): 2537 UNIVERSITY BLVD",
-      "summary": "2537 UNIVERSITY BLVD (Built 1949): DSHS Notification #2026005531 filed 2026-09-24 (scheduled 2026-10-08 to 2026-10-16) by GRANT MACKAY ABATEMENT COMPANY.",
-      "address": "2537 UNIVERSITY BLVD",
-      "hcad": "0370280000001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0370280000001",
-      "lat": 29.71477,
-      "lng": -95.41808,
-      "yearBuilt": 1949,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005531",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446028"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234393"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "2537 UNIVERSITY BLVD",
-        "address": "2537 UNIVERSITY BLVD",
-        "hcad_num": "0370280000001",
-        "related_hcads": [
-          "0370280000001"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0370280000001",
-        "year_built": 1949,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.71477,
-        "lng": -95.41808,
-        "record": {
-          "notification_number": "2026005531",
-          "start_date": "2026-10-08",
-          "end_date": "2026-10-16",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446028",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234393",
-          "filing_date": "2026-09-24",
-          "work_type": "Abatement",
-          "abatement_contractor": "GRANT MACKAY ABATEMENT COMPANY"
         }
       }
     }

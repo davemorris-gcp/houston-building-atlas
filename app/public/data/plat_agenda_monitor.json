@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-22T18:35:46Z",
+  "generatedAt": "2026-12-23T18:32:41Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -2003,7 +2003,7 @@
         "appNo": "2026-1990",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -2830,7 +2830,7 @@
         "appNo": "2026-1988",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Awaiting Assignment",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -3545,7 +3545,7 @@
         "appNo": "2026-1985",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -6702,43 +6702,31 @@
         "appNo": "2026-1976",
         "appCode": "C3F",
         "appTypeLabel": "Class 3 Final Plat (C3F)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
         "submittedIso": "2026-12-07",
-        "uploadDateIso": "2026-12-08",
+        "uploadDateIso": "2026-12-22",
         "lotCount": 0,
         "reserveCount": 1,
-        "acreage": 4.5551,
+        "acreage": 4.4161,
         "centroid": [
-          -95.366758,
-          29.920869
+          -95.366765,
+          29.920883
         ],
         "interiorPoint": [
-          -95.366758,
-          29.920869
+          -95.366765,
+          29.920883
         ],
         "bbox": [
           -95.367755,
-          29.920429,
-          -95.365763,
+          29.92045,
+          -95.365764,
           29.921308
         ],
         "polygon": [
           [
-            [
-              -95.365763,
-              29.920439
-            ],
-            [
-              -95.366213,
-              29.920434
-            ],
-            [
-              -95.367744,
-              29.920429
-            ],
             [
               -95.367755,
               29.921299
@@ -6748,8 +6736,16 @@
               29.921308
             ],
             [
-              -95.365763,
-              29.920439
+              -95.365764,
+              29.920468
+            ],
+            [
+              -95.367744,
+              29.92045
+            ],
+            [
+              -95.367755,
+              29.921299
             ]
           ]
         ],
@@ -8689,12 +8685,12 @@
         "appNo": "2026-1967",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
         "submittedIso": "2026-12-07",
-        "uploadDateIso": "2026-12-07",
+        "uploadDateIso": "2026-12-22",
         "lotCount": 4,
         "reserveCount": 0,
         "acreage": 0.249,
@@ -10542,7 +10538,7 @@
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "",
+        "recordationStatus": "Submitted",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
         "submittedIso": "2026-12-07",
@@ -12112,7 +12108,7 @@
         "appNo": "2026-1952",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -12430,7 +12426,7 @@
         "appNo": "2026-1950",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -14926,7 +14922,7 @@
         "appNo": "2026-1936",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -17430,82 +17426,106 @@
         "appNo": "2026-1923",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
         "submittedIso": "2026-12-04",
-        "uploadDateIso": "2026-12-07",
+        "uploadDateIso": "2026-12-22",
         "lotCount": 4,
         "reserveCount": 0,
         "acreage": 0.0,
         "centroid": [
-          -94.795861,
-          29.572775
+          -96.626313,
+          30.143813
         ],
         "interiorPoint": [
-          -95.517217,
-          29.797811
+          -95.517215,
+          29.797816
         ],
         "bbox": [
-          -95.517219,
-          29.797809,
-          -95.517215,
-          29.797813
+          -95.517218,
+          29.797814,
+          -95.517213,
+          29.797818
         ],
         "polygon": [
           [
             [
-              -95.517215,
-              29.797811
+              -95.517213,
+              29.797816
+            ],
+            [
+              -95.517213,
+              29.797815
+            ],
+            [
+              -95.517214,
+              29.797815
+            ],
+            [
+              -95.517214,
+              29.797814
             ],
             [
               -95.517215,
-              29.79781
+              29.797814
             ],
             [
               -95.517216,
-              29.797809
+              29.797814
             ],
             [
               -95.517217,
-              29.797809
-            ],
-            [
-              -95.517218,
-              29.797809
-            ],
-            [
-              -95.517219,
-              29.79781
-            ],
-            [
-              -95.517219,
-              29.797811
-            ],
-            [
-              -95.517219,
-              29.797812
-            ],
-            [
-              -95.517218,
-              29.797813
+              29.797814
             ],
             [
               -95.517217,
-              29.797813
+              29.797815
+            ],
+            [
+              -95.517218,
+              29.797815
+            ],
+            [
+              -95.517218,
+              29.797816
+            ],
+            [
+              -95.517218,
+              29.797817
+            ],
+            [
+              -95.517217,
+              29.797817
+            ],
+            [
+              -95.517217,
+              29.797818
             ],
             [
               -95.517216,
-              29.797813
+              29.797818
             ],
             [
               -95.517215,
-              29.797812
+              29.797818
             ],
             [
-              -95.517215,
-              29.797811
+              -95.517214,
+              29.797818
+            ],
+            [
+              -95.517214,
+              29.797817
+            ],
+            [
+              -95.517213,
+              29.797817
+            ],
+            [
+              -95.517213,
+              29.797816
             ]
           ]
         ],
@@ -17532,8 +17552,8 @@
         ],
         "owner": "",
         "ownerAcquiredDate": "",
-        "lng": -95.517217,
-        "lat": 29.797811,
+        "lng": -95.517215,
+        "lat": 29.797816,
         "coordSource": "plattracker_gis",
         "buildingId": "",
         "buildingName": "",
@@ -19768,7 +19788,7 @@
         "appNo": "2026-1910",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -22840,7 +22860,7 @@
         "appNo": "2026-1871",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -31219,7 +31239,7 @@
         "appNo": "2026-1741",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -37005,7 +37025,7 @@
         "appNo": "2026-1827",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-02",
         "pcDateIso": "2027-01-21",
@@ -50100,7 +50120,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-05",
@@ -51775,7 +51795,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-04",
@@ -67168,7 +67188,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-09-04",
@@ -67333,7 +67353,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-09-04",
@@ -89601,7 +89621,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-05",
@@ -90221,7 +90241,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-04",
@@ -97373,7 +97393,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-09-04",
@@ -97568,7 +97588,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-09-04",
@@ -112748,7 +112768,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-11-02",
@@ -112994,7 +113014,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-11-02",
@@ -116249,7 +116269,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-10-30",
@@ -121741,7 +121761,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-10-30",
@@ -123383,7 +123403,7 @@
             "appNo": "2026-1741",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -131605,7 +131625,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-05",
@@ -135179,7 +135199,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-09-04",
@@ -139028,7 +139048,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
@@ -143130,7 +143150,7 @@
             "appNo": "2026-1871",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -151564,7 +151584,7 @@
             "appNo": "2026-1827",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-02",
             "pcDateIso": "2027-01-21",
@@ -158518,7 +158538,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-10-30",
@@ -159477,7 +159497,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-10-30",
@@ -160658,7 +160678,7 @@
             "appNo": "2026-1741",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -166200,7 +166220,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-09-04",
@@ -173062,7 +173082,7 @@
             "appNo": "2026-1990",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -173889,7 +173909,7 @@
             "appNo": "2026-1988",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -174604,7 +174624,7 @@
             "appNo": "2026-1985",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -177761,43 +177781,31 @@
             "appNo": "2026-1976",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-08",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 0,
             "reserveCount": 1,
-            "acreage": 4.5551,
+            "acreage": 4.4161,
             "centroid": [
-              -95.366758,
-              29.920869
+              -95.366765,
+              29.920883
             ],
             "interiorPoint": [
-              -95.366758,
-              29.920869
+              -95.366765,
+              29.920883
             ],
             "bbox": [
               -95.367755,
-              29.920429,
-              -95.365763,
+              29.92045,
+              -95.365764,
               29.921308
             ],
             "polygon": [
               [
-                [
-                  -95.365763,
-                  29.920439
-                ],
-                [
-                  -95.366213,
-                  29.920434
-                ],
-                [
-                  -95.367744,
-                  29.920429
-                ],
                 [
                   -95.367755,
                   29.921299
@@ -177807,8 +177815,16 @@
                   29.921308
                 ],
                 [
-                  -95.365763,
-                  29.920439
+                  -95.365764,
+                  29.920468
+                ],
+                [
+                  -95.367744,
+                  29.92045
+                ],
+                [
+                  -95.367755,
+                  29.921299
                 ]
               ]
             ],
@@ -179748,12 +179764,12 @@
             "appNo": "2026-1967",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-07",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 4,
             "reserveCount": 0,
             "acreage": 0.249,
@@ -181601,7 +181617,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-12-07",
@@ -183171,7 +183187,7 @@
             "appNo": "2026-1952",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -183489,7 +183505,7 @@
             "appNo": "2026-1950",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -185985,7 +186001,7 @@
             "appNo": "2026-1936",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -188489,82 +188505,106 @@
             "appNo": "2026-1923",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-04",
-            "uploadDateIso": "2026-12-07",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 4,
             "reserveCount": 0,
             "acreage": 0.0,
             "centroid": [
-              -94.795861,
-              29.572775
+              -96.626313,
+              30.143813
             ],
             "interiorPoint": [
-              -95.517217,
-              29.797811
+              -95.517215,
+              29.797816
             ],
             "bbox": [
-              -95.517219,
-              29.797809,
-              -95.517215,
-              29.797813
+              -95.517218,
+              29.797814,
+              -95.517213,
+              29.797818
             ],
             "polygon": [
               [
                 [
-                  -95.517215,
-                  29.797811
+                  -95.517213,
+                  29.797816
+                ],
+                [
+                  -95.517213,
+                  29.797815
+                ],
+                [
+                  -95.517214,
+                  29.797815
+                ],
+                [
+                  -95.517214,
+                  29.797814
                 ],
                 [
                   -95.517215,
-                  29.79781
+                  29.797814
                 ],
                 [
                   -95.517216,
-                  29.797809
+                  29.797814
                 ],
                 [
                   -95.517217,
-                  29.797809
-                ],
-                [
-                  -95.517218,
-                  29.797809
-                ],
-                [
-                  -95.517219,
-                  29.79781
-                ],
-                [
-                  -95.517219,
-                  29.797811
-                ],
-                [
-                  -95.517219,
-                  29.797812
-                ],
-                [
-                  -95.517218,
-                  29.797813
+                  29.797814
                 ],
                 [
                   -95.517217,
-                  29.797813
+                  29.797815
+                ],
+                [
+                  -95.517218,
+                  29.797815
+                ],
+                [
+                  -95.517218,
+                  29.797816
+                ],
+                [
+                  -95.517218,
+                  29.797817
+                ],
+                [
+                  -95.517217,
+                  29.797817
+                ],
+                [
+                  -95.517217,
+                  29.797818
                 ],
                 [
                   -95.517216,
-                  29.797813
+                  29.797818
                 ],
                 [
                   -95.517215,
-                  29.797812
+                  29.797818
                 ],
                 [
-                  -95.517215,
-                  29.797811
+                  -95.517214,
+                  29.797818
+                ],
+                [
+                  -95.517214,
+                  29.797817
+                ],
+                [
+                  -95.517213,
+                  29.797817
+                ],
+                [
+                  -95.517213,
+                  29.797816
                 ]
               ]
             ],
@@ -188591,8 +188631,8 @@
             ],
             "owner": "",
             "ownerAcquiredDate": "",
-            "lng": -95.517217,
-            "lat": 29.797811,
+            "lng": -95.517215,
+            "lat": 29.797816,
             "coordSource": "plattracker_gis",
             "buildingId": "",
             "buildingName": "",
@@ -190827,7 +190867,7 @@
             "appNo": "2026-1910",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -193899,7 +193939,7 @@
             "appNo": "2026-1871",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -202278,7 +202318,7 @@
             "appNo": "2026-1741",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -208064,7 +208104,7 @@
             "appNo": "2026-1827",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-02",
             "pcDateIso": "2027-01-21",
@@ -208229,12 +208269,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 133,
-        "gisAutoHcadCount": 116,
+        "gisPolygonMatchCount": 137,
+        "gisAutoHcadCount": 118,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 133,
+        "cycleFilingOnlyCount": 137,
         "toCheckCount": 0,
-        "preEnrichedCount": 117,
+        "preEnrichedCount": 118,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -208813,7 +208853,7 @@
           "submittedIso": "2026-10-30",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District A",
           "city": "City",
@@ -208851,7 +208891,7 @@
             "appNo": "2026-1741",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -213578,7 +213618,7 @@
           ]
         },
         {
-          "name": "Maxroy Heights",
+          "name": "Mansfield Lonestar",
           "app": "2026-1870",
           "pcDate": "2027-01-07",
           "pcDateIso": "2027-01-07",
@@ -213805,7 +213845,7 @@
           "submittedIso": "2026-11-16",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -213843,7 +213883,7 @@
             "appNo": "2026-1871",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -216563,7 +216603,7 @@
           "submittedIso": "2026-12-04",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -216601,7 +216641,7 @@
             "appNo": "2026-1910",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -217867,7 +217907,7 @@
           "submittedIso": "2026-12-04",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District A",
           "city": "City",
@@ -217904,82 +217944,106 @@
             "appNo": "2026-1923",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-04",
-            "uploadDateIso": "2026-12-07",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 4,
             "reserveCount": 0,
             "acreage": 0.0,
             "centroid": [
-              -94.795861,
-              29.572775
+              -96.626313,
+              30.143813
             ],
             "interiorPoint": [
-              -95.517217,
-              29.797811
+              -95.517215,
+              29.797816
             ],
             "bbox": [
-              -95.517219,
-              29.797809,
-              -95.517215,
-              29.797813
+              -95.517218,
+              29.797814,
+              -95.517213,
+              29.797818
             ],
             "polygon": [
               [
                 [
-                  -95.517215,
-                  29.797811
+                  -95.517213,
+                  29.797816
+                ],
+                [
+                  -95.517213,
+                  29.797815
+                ],
+                [
+                  -95.517214,
+                  29.797815
+                ],
+                [
+                  -95.517214,
+                  29.797814
                 ],
                 [
                   -95.517215,
-                  29.79781
+                  29.797814
                 ],
                 [
                   -95.517216,
-                  29.797809
+                  29.797814
                 ],
                 [
                   -95.517217,
-                  29.797809
-                ],
-                [
-                  -95.517218,
-                  29.797809
-                ],
-                [
-                  -95.517219,
-                  29.79781
-                ],
-                [
-                  -95.517219,
-                  29.797811
-                ],
-                [
-                  -95.517219,
-                  29.797812
-                ],
-                [
-                  -95.517218,
-                  29.797813
+                  29.797814
                 ],
                 [
                   -95.517217,
-                  29.797813
+                  29.797815
+                ],
+                [
+                  -95.517218,
+                  29.797815
+                ],
+                [
+                  -95.517218,
+                  29.797816
+                ],
+                [
+                  -95.517218,
+                  29.797817
+                ],
+                [
+                  -95.517217,
+                  29.797817
+                ],
+                [
+                  -95.517217,
+                  29.797818
                 ],
                 [
                   -95.517216,
-                  29.797813
+                  29.797818
                 ],
                 [
                   -95.517215,
-                  29.797812
+                  29.797818
                 ],
                 [
-                  -95.517215,
-                  29.797811
+                  -95.517214,
+                  29.797818
+                ],
+                [
+                  -95.517214,
+                  29.797817
+                ],
+                [
+                  -95.517213,
+                  29.797817
+                ],
+                [
+                  -95.517213,
+                  29.797816
                 ]
               ]
             ],
@@ -218006,8 +218070,8 @@
             ],
             "owner": "",
             "ownerAcquiredDate": "",
-            "lng": -95.517217,
-            "lat": 29.797811,
+            "lng": -95.517215,
+            "lat": 29.797816,
             "coordSource": "plattracker_gis",
             "buildingId": "",
             "buildingName": "",
@@ -219365,7 +219429,7 @@
           "submittedIso": "2026-12-04",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -219402,7 +219466,7 @@
             "appNo": "2026-1936",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -220185,7 +220249,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -220223,7 +220287,7 @@
             "appNo": "2026-1950",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -220379,7 +220443,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -220417,7 +220481,7 @@
             "appNo": "2026-1952",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -221630,7 +221694,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District C",
           "city": "City",
@@ -221668,12 +221732,12 @@
             "appNo": "2026-1967",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-07",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 4,
             "reserveCount": 0,
             "acreage": 0.249,
@@ -222579,7 +222643,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -222597,7 +222661,7 @@
           "park": "",
           "thoroughfare": "",
           "landUse": "Unrestricted / Commercial Reserve",
-          "acreage": "4.5551",
+          "acreage": "4.4161",
           "lots": "0",
           "hcad": "0041730000044",
           "developer": "",
@@ -222617,43 +222681,31 @@
             "appNo": "2026-1976",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-08",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 0,
             "reserveCount": 1,
-            "acreage": 4.5551,
+            "acreage": 4.4161,
             "centroid": [
-              -95.366758,
-              29.920869
+              -95.366765,
+              29.920883
             ],
             "interiorPoint": [
-              -95.366758,
-              29.920869
+              -95.366765,
+              29.920883
             ],
             "bbox": [
               -95.367755,
-              29.920429,
-              -95.365763,
+              29.92045,
+              -95.365764,
               29.921308
             ],
             "polygon": [
               [
-                [
-                  -95.365763,
-                  29.920439
-                ],
-                [
-                  -95.366213,
-                  29.920434
-                ],
-                [
-                  -95.367744,
-                  29.920429
-                ],
                 [
                   -95.367755,
                   29.921299
@@ -222663,8 +222715,16 @@
                   29.921308
                 ],
                 [
-                  -95.365763,
-                  29.920439
+                  -95.365764,
+                  29.920468
+                ],
+                [
+                  -95.367744,
+                  29.92045
+                ],
+                [
+                  -95.367755,
+                  29.921299
                 ]
               ]
             ],
@@ -223408,7 +223468,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -223446,7 +223506,7 @@
             "appNo": "2026-1985",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -223604,7 +223664,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District E",
           "city": "City",
@@ -223642,7 +223702,7 @@
             "appNo": "2026-1988",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -223845,7 +223905,7 @@
           "submittedIso": "2026-12-07",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -223883,7 +223943,7 @@
             "appNo": "2026-1990",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -224849,7 +224909,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -224887,7 +224947,7 @@
             "appNo": "2026-1999",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -225210,7 +225270,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
           "city": "City",
@@ -225248,7 +225308,7 @@
             "appNo": "2026-2000",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -225471,7 +225531,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Check-In Complete)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District I",
           "city": "City",
@@ -225509,7 +225569,7 @@
             "appNo": "2026-2001",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Check-In Complete",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -225636,7 +225696,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
           "city": "City",
@@ -225674,7 +225734,7 @@
             "appNo": "2026-2002",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -226258,7 +226318,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -226296,7 +226356,7 @@
             "appNo": "2026-2005",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -226417,7 +226477,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -226455,7 +226515,7 @@
             "appNo": "2026-2006",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -226949,7 +227009,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -226987,7 +227047,7 @@
             "appNo": "2026-2009",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -227215,12 +227275,12 @@
             "appNo": "2026-2010",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-18",
-            "uploadDateIso": "2026-12-18",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 9,
             "reserveCount": 0,
             "acreage": 1.5836,
@@ -227631,7 +227691,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -227669,7 +227729,7 @@
             "appNo": "2026-2011",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -228069,6 +228129,180 @@
           ]
         },
         {
+          "name": "Kroozin FM 1960",
+          "app": "2026-2013",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-18",
+          "submittedIso": "2026-12-18",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "0.5733",
+          "lots": "0",
+          "hcad": "0410960010001",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2013",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-18",
+            "uploadDateIso": "2026-12-21",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.5733,
+            "centroid": [
+              -95.309382,
+              30.003904
+            ],
+            "interiorPoint": [
+              -95.309382,
+              30.003904
+            ],
+            "bbox": [
+              -95.309956,
+              30.003636,
+              -95.309036,
+              30.004059
+            ],
+            "polygon": [
+              [
+                [
+                  -95.309956,
+                  30.004044
+                ],
+                [
+                  -95.30973,
+                  30.004041
+                ],
+                [
+                  -95.309503,
+                  30.004042
+                ],
+                [
+                  -95.309277,
+                  30.004048
+                ],
+                [
+                  -95.309051,
+                  30.004059
+                ],
+                [
+                  -95.309036,
+                  30.003636
+                ],
+                [
+                  -95.30995,
+                  30.003973
+                ],
+                [
+                  -95.309956,
+                  30.004044
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2013",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "7725 FM 1960 BYPASS RD W"
+            ],
+            "primaryAddress": "7725 FM 1960 BYPASS RD W",
+            "earliestYearBuilt": 1999,
+            "allYearsBuilt": [
+              1999
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0410960010001",
+                "address": "7725 FM 1960 BYPASS RD W",
+                "buildingName": "",
+                "oldestYearBuilt": 1999,
+                "allYearsBuilt": [
+                  1999
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "MORGAN SOUTHWEST LAND CO",
+            "ownerAcquiredDate": "2023-06-27",
+            "lng": -95.30932,
+            "lat": 30.00392,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2013",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
           "name": "Sunny Flea Market Gulf Bank",
           "app": "2026-2014",
           "pcDate": "2027-01-07",
@@ -228077,7 +228311,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -228115,7 +228349,7 @@
             "appNo": "2026-2014",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -228284,7 +228518,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -228322,7 +228556,7 @@
             "appNo": "2026-2015",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -228448,7 +228682,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -228485,7 +228719,7 @@
             "appNo": "2026-2016",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -228619,7 +228853,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District C",
           "city": "City",
@@ -228657,7 +228891,7 @@
             "appNo": "2026-2017",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -228784,7 +229018,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -228822,7 +229056,7 @@
             "appNo": "2026-2018",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -228954,7 +229188,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District C",
           "city": "City",
@@ -228992,7 +229226,7 @@
             "appNo": "2026-2019",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -229143,7 +229377,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -229181,7 +229415,7 @@
             "appNo": "2026-2020",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -229330,7 +229564,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -229368,7 +229602,7 @@
             "appNo": "2026-2021",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -229495,7 +229729,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -229533,7 +229767,7 @@
             "appNo": "2026-2022",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -229865,7 +230099,7 @@
           "submittedIso": "2026-12-19",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District C",
           "city": "City",
@@ -229903,7 +230137,7 @@
             "appNo": "2026-2024",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -230031,7 +230265,7 @@
           "submittedIso": "2026-12-19",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District E",
           "city": "City",
@@ -230069,7 +230303,7 @@
             "appNo": "2026-2025",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -230258,7 +230492,7 @@
           "submittedIso": "2026-12-20",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
           "city": "City",
@@ -230296,7 +230530,7 @@
             "appNo": "2026-2026",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -230581,7 +230815,7 @@
           "submittedIso": "2026-12-20",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -230619,7 +230853,7 @@
             "appNo": "2026-2028",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -230746,7 +230980,7 @@
           "submittedIso": "2026-12-20",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -230784,7 +231018,7 @@
             "appNo": "2026-2029",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -231085,7 +231319,7 @@
             "appNo": "2026-2030",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -231300,7 +231534,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
           "city": "City",
@@ -231338,7 +231572,7 @@
             "appNo": "2026-2031",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -231465,7 +231699,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -231503,7 +231737,7 @@
             "appNo": "2026-2032",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -231618,6 +231852,452 @@
           ]
         },
         {
+          "name": "Hardy Regional Pump Station",
+          "app": "2026-2033",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-21",
+          "submittedIso": "2026-12-21",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "19.8133",
+          "lots": "0",
+          "hcad": "0430650000035",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2033",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-21",
+            "uploadDateIso": "2026-12-21",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 19.8133,
+            "centroid": [
+              -95.399562,
+              30.017939
+            ],
+            "interiorPoint": [
+              -95.399562,
+              30.017939
+            ],
+            "bbox": [
+              -95.401591,
+              30.015896,
+              -95.396968,
+              30.019588
+            ],
+            "polygon": [
+              [
+                [
+                  -95.399268,
+                  30.019484
+                ],
+                [
+                  -95.398105,
+                  30.017891
+                ],
+                [
+                  -95.396968,
+                  30.016258
+                ],
+                [
+                  -95.397345,
+                  30.01605
+                ],
+                [
+                  -95.400682,
+                  30.015896
+                ],
+                [
+                  -95.40075,
+                  30.016168
+                ],
+                [
+                  -95.397701,
+                  30.016309
+                ],
+                [
+                  -95.398638,
+                  30.017591
+                ],
+                [
+                  -95.398714,
+                  30.017548
+                ],
+                [
+                  -95.401188,
+                  30.017404
+                ],
+                [
+                  -95.401591,
+                  30.019015
+                ],
+                [
+                  -95.400551,
+                  30.019588
+                ],
+                [
+                  -95.399268,
+                  30.019484
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2033",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "22702 E HARDY RD"
+            ],
+            "primaryAddress": "22702 E HARDY RD",
+            "earliestYearBuilt": 1960,
+            "allYearsBuilt": [
+              1960
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0430650000035",
+                "address": "22702 E HARDY RD",
+                "buildingName": "",
+                "oldestYearBuilt": 1960,
+                "allYearsBuilt": [
+                  1960
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "NORTH HARRIS COUNTY REGIONAL",
+            "ownerAcquiredDate": "2024-01-22",
+            "lng": -95.39998,
+            "lat": 30.01845,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "pre1976"
+            ],
+            "score": 4,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2033",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "Bacher Park Residences",
+          "app": "2026-2034",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-21",
+          "submittedIso": "2026-12-21",
+          "hearingDateIso": "2026-12-17",
+          "type": "Class 3 Final Plat (C3F)",
+          "special": "Public Hearing Notification",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H1",
+          "keymap": "455K",
+          "tract": "230900",
+          "zip": "77028",
+          "isd": "Houston ISD",
+          "prevSub": "June Gardens partial replat no 1",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SETTEGAST",
+          "park": "4 Northeast Side",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "0.2135",
+          "lots": "2",
+          "hcad": "0750910050002",
+          "developer": "New Era Development & Land Services",
+          "org": "New Era Development & Land Services",
+          "applicant": "Nahom Tesfa",
+          "phone": "713-470-9280",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94002/OriginalFiles/BACHER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-19T13%3A31%3A13Z&sr=b&sp=r&sig=bJFR9%2BDneoU3LIxLjyFm4Dg7v629%2FZt2HawjlQencsA%3D",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "linkedAppNo": "2026-1718",
+          "linkedSourceCycle": "2026-12-17",
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2034",
+            "appCode": "C3F",
+            "appTypeLabel": "Class 3 Final Plat (C3F)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-21",
+            "uploadDateIso": "2026-12-21",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 0.2135,
+            "centroid": [
+              -95.277759,
+              29.825314
+            ],
+            "interiorPoint": [
+              -95.277759,
+              29.825314
+            ],
+            "bbox": [
+              -95.277922,
+              29.825202,
+              -95.277429,
+              29.825374
+            ],
+            "polygon": [
+              [
+                [
+                  -95.27792,
+                  29.825367
+                ],
+                [
+                  -95.277429,
+                  29.825374
+                ],
+                [
+                  -95.277432,
+                  29.825209
+                ],
+                [
+                  -95.277922,
+                  29.825202
+                ],
+                [
+                  -95.27792,
+                  29.825367
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2034",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "6817 BACHER ST"
+            ],
+            "primaryAddress": "6817 BACHER ST",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0750910050002",
+                "address": "6817 BACHER ST",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "CJ & V INVESTMENTS LLC",
+            "ownerAcquiredDate": "",
+            "lng": -95.277759,
+            "lat": 29.825314,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "JUNE GARDENS",
+            "subdivisionId": "plat_2894_june_gardens",
+            "subdivisionEarliestYear": 1940,
+            "subdivisionMedianYear": 1940,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 54,
+            "superNeighborhoodMatch": "Settegast",
+            "superNeighborhoodId": "snbr_50",
+            "superNeighborhoodEarliestYear": 1874,
+            "superNeighborhoodMedianYear": 1973,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "split"
+            ],
+            "score": 3,
+            "code": "C3F",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2034",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-29",
+              "app": "2026-1718",
+              "linkedAppNo": "",
+              "name": "Bacher Park Residences",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+              "developer": "",
+              "lots": "2",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0750910050002",
+              "address": "6817 BACHER ST",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            },
+            {
+              "cycleKey": "2026-12-03",
+              "app": "2026-1718",
+              "linkedAppNo": "",
+              "name": "Bacher Park Residences",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+              "developer": "",
+              "lots": "2",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+              "tier": "3",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0750910050002",
+              "address": "6817 BACHER ST",
+              "yearBuilt": "Vacant parcel",
+              "designation": "None found",
+              "threatCategory": "No Historic Impact",
+              "why": "City PlatTracker GIS polygon matched HCAD parcel 0750910050002 (6817 BACHER ST) in JUNE GARDENS with zero standing structures (vacant parcel).",
+              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
+              "followup": "Confirmed vacant parcel via City PlatTracker GIS + HCAD; monitor only if adjacent historic district context applies."
+            },
+            {
+              "cycleKey": "2026-12-17",
+              "app": "2026-1718",
+              "linkedAppNo": "",
+              "name": "Bacher Park Residences",
+              "agendaItemNo": "78",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "C. Public Hearing",
+              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+              "special": "",
+              "developer": "New Era Development & Land Services",
+              "lots": "2",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Agenda Item #78 \u00b7 C. Public Hearing \u00b7 Public hearing scheduled (2026-12-17)",
+              "tier": "3",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0750910050002",
+              "address": "6817 BACHER ST",
+              "yearBuilt": "Vacant parcel",
+              "designation": "None found",
+              "threatCategory": "No Historic Impact",
+              "why": "City PlatTracker GIS polygon matched HCAD parcel 0750910050002 (6817 BACHER ST) in June Gardens partial replat no 1 with zero standing structures (vacant parcel).",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94002/OriginalFiles/BACHER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-19T13%3A31%3A13Z&sr=b&sp=r&sig=bJFR9%2BDneoU3LIxLjyFm4Dg7v629%2FZt2HawjlQencsA%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
+              "followup": "Confirmed vacant parcel via City PlatTracker GIS + HCAD; monitor only if adjacent historic district context applies."
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29",
+            "2026-12-03",
+            "2026-12-17",
+            "2027-01-07"
+          ]
+        },
+        {
           "name": "Scotts Point Lift Station",
           "app": "2026-2035",
           "pcDate": "2027-01-07",
@@ -231626,7 +232306,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District E",
           "city": "City",
@@ -231664,7 +232344,7 @@
             "appNo": "2026-2035",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -231874,7 +232554,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District A",
           "city": "City",
@@ -231912,7 +232592,7 @@
             "appNo": "2026-2036",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -232068,7 +232748,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -232106,7 +232786,7 @@
             "appNo": "2026-2037",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -232343,7 +233023,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Preliminary Plat (C3P)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -232381,7 +233061,7 @@
             "appNo": "2026-2038",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -232655,7 +233335,230 @@
           ]
         },
         {
-          "name": "Montgomery County WCID No 1 Water Plant No 3",
+          "name": "Reserve at Meadowbrook Farms",
+          "app": "2026-2039",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-21",
+          "submittedIso": "2026-12-21",
+          "hearingDateIso": "",
+          "type": "Class 2 Replat (C2R)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "10.3466",
+          "lots": "0",
+          "hcad": "",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-2039",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-21",
+            "uploadDateIso": "2026-12-21",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 10.3466,
+            "centroid": [
+              -95.801764,
+              29.709285
+            ],
+            "interiorPoint": [
+              -95.801764,
+              29.709285
+            ],
+            "bbox": [
+              -95.803748,
+              29.708223,
+              -95.799962,
+              29.710184
+            ],
+            "polygon": [
+              [
+                [
+                  -95.800846,
+                  29.709667
+                ],
+                [
+                  -95.800766,
+                  29.709626
+                ],
+                [
+                  -95.800688,
+                  29.709581
+                ],
+                [
+                  -95.800614,
+                  29.709532
+                ],
+                [
+                  -95.800541,
+                  29.709479
+                ],
+                [
+                  -95.799962,
+                  29.709017
+                ],
+                [
+                  -95.800232,
+                  29.708787
+                ],
+                [
+                  -95.800847,
+                  29.708223
+                ],
+                [
+                  -95.80143,
+                  29.708708
+                ],
+                [
+                  -95.801902,
+                  29.708295
+                ],
+                [
+                  -95.80259,
+                  29.708901
+                ],
+                [
+                  -95.803748,
+                  29.70992
+                ],
+                [
+                  -95.802149,
+                  29.710177
+                ],
+                [
+                  -95.802113,
+                  29.710183
+                ],
+                [
+                  -95.802077,
+                  29.710184
+                ],
+                [
+                  -95.802041,
+                  29.71018
+                ],
+                [
+                  -95.802006,
+                  29.710172
+                ],
+                [
+                  -95.801972,
+                  29.710159
+                ],
+                [
+                  -95.801181,
+                  29.709819
+                ],
+                [
+                  -95.801061,
+                  29.709769
+                ],
+                [
+                  -95.801037,
+                  29.709758
+                ],
+                [
+                  -95.800846,
+                  29.709667
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 0
+          },
+          "occurrenceKey": "2027-01-07::2026-2039",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.801764,
+            "lat": 29.709285,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2R",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2039",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "Montgomery County WCID No 1",
           "app": "2026-2040",
           "pcDate": "2027-01-07",
           "pcDateIso": "2027-01-07",
@@ -232826,7 +233729,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -232864,12 +233767,12 @@
             "appNo": "2026-2041",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-21",
-            "uploadDateIso": "2026-12-17",
+            "uploadDateIso": "2026-12-22",
             "lotCount": 2,
             "reserveCount": 0,
             "acreage": 0.2147,
@@ -233134,6 +234037,277 @@
           ]
         },
         {
+          "name": "Blue Creek Trails Sec 4",
+          "app": "2026-2043",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-21",
+          "submittedIso": "2026-12-21",
+          "hearingDateIso": "",
+          "type": "Class 3 Final Plat (C3F)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "23.5847",
+          "lots": "52",
+          "hcad": "",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-2043",
+            "appCode": "C3F",
+            "appTypeLabel": "Class 3 Final Plat (C3F)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-21",
+            "uploadDateIso": "2026-12-21",
+            "lotCount": 52,
+            "reserveCount": 3,
+            "acreage": 23.5847,
+            "centroid": [
+              -95.754941,
+              29.679566
+            ],
+            "interiorPoint": [
+              -95.754941,
+              29.679566
+            ],
+            "bbox": [
+              -95.757479,
+              29.677108,
+              -95.753038,
+              29.681437
+            ],
+            "polygon": [
+              [
+                [
+                  -95.757227,
+                  29.680267
+                ],
+                [
+                  -95.757374,
+                  29.680432
+                ],
+                [
+                  -95.757462,
+                  29.680518
+                ],
+                [
+                  -95.757478,
+                  29.680552
+                ],
+                [
+                  -95.757475,
+                  29.680589
+                ],
+                [
+                  -95.757455,
+                  29.680621
+                ],
+                [
+                  -95.757268,
+                  29.680817
+                ],
+                [
+                  -95.757101,
+                  29.68103
+                ],
+                [
+                  -95.756955,
+                  29.681258
+                ],
+                [
+                  -95.75686,
+                  29.681437
+                ],
+                [
+                  -95.7531,
+                  29.679982
+                ],
+                [
+                  -95.753038,
+                  29.677108
+                ],
+                [
+                  -95.753162,
+                  29.67719
+                ],
+                [
+                  -95.753625,
+                  29.677529
+                ],
+                [
+                  -95.753755,
+                  29.677649
+                ],
+                [
+                  -95.754073,
+                  29.677976
+                ],
+                [
+                  -95.754276,
+                  29.678148
+                ],
+                [
+                  -95.754495,
+                  29.6783
+                ],
+                [
+                  -95.754727,
+                  29.678429
+                ],
+                [
+                  -95.755547,
+                  29.678798
+                ],
+                [
+                  -95.755685,
+                  29.678869
+                ],
+                [
+                  -95.75571,
+                  29.678896
+                ],
+                [
+                  -95.755718,
+                  29.67892
+                ],
+                [
+                  -95.755715,
+                  29.678958
+                ],
+                [
+                  -95.755703,
+                  29.67898
+                ],
+                [
+                  -95.755859,
+                  29.679073
+                ],
+                [
+                  -95.755885,
+                  29.679049
+                ],
+                [
+                  -95.755916,
+                  29.679037
+                ],
+                [
+                  -95.75598,
+                  29.679043
+                ],
+                [
+                  -95.756231,
+                  29.679217
+                ],
+                [
+                  -95.756454,
+                  29.6794
+                ],
+                [
+                  -95.756663,
+                  29.6796
+                ],
+                [
+                  -95.756855,
+                  29.679816
+                ],
+                [
+                  -95.757227,
+                  29.680267
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 0
+          },
+          "occurrenceKey": "2027-01-07::2026-2043",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.754941,
+            "lat": 29.679566,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "out",
+            "reason": "First-time plat: no previous subdivision.",
+            "originalReason": "First-time plat: no previous subdivision.",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C3F",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2043",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
           "name": "Santo Rosario At Tabor",
           "app": "2026-2044",
           "pcDate": "2027-01-07",
@@ -233142,7 +234316,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -233180,7 +234354,7 @@
             "appNo": "2026-2044",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -233307,7 +234481,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "General Plan (GP)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -233344,7 +234518,7 @@
             "appNo": "2026-2045",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -235562,7 +236736,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -235600,7 +236774,7 @@
             "appNo": "2026-2047",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -235905,7 +237079,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "General Plan (GP)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District E",
           "city": "City",
@@ -235943,7 +237117,7 @@
             "appNo": "2026-2049",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -241678,7 +242852,7 @@
           ]
         },
         {
-          "name": "Shady Hills Landing Lane Street Dedication and Lot",
+          "name": "San Jacinto Preserve Shady Hills Landing Lane Street Dedication and Lot",
           "app": "2026-2050",
           "pcDate": "2027-01-07",
           "pcDateIso": "2027-01-07",
@@ -241686,7 +242860,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Preliminary Plat (C3P)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -241723,7 +242897,7 @@
             "appNo": "2026-2050",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -242134,7 +243308,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -242171,7 +243345,7 @@
             "appNo": "2026-2052",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -242289,7 +243463,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District K",
           "city": "City",
@@ -242327,7 +243501,7 @@
             "appNo": "2026-2053",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -243325,7 +244499,7 @@
             "appNo": "2026-2056",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -243535,7 +244709,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -243572,7 +244746,7 @@
             "appNo": "2026-2057",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -243883,7 +245057,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -243921,7 +245095,7 @@
             "appNo": "2026-2059",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -244225,7 +245399,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -244262,7 +245436,7 @@
             "appNo": "2026-2061",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -244462,7 +245636,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District F",
           "city": "City",
@@ -244500,7 +245674,7 @@
             "appNo": "2026-2062",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -244631,7 +245805,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -244669,7 +245843,7 @@
             "appNo": "2026-2063",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -244792,206 +245966,6 @@
           ]
         },
         {
-          "name": "Richmond Villas Partial Replat No 1",
-          "app": "2026-2064",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-21",
-          "submittedIso": "2026-12-21",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District F",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "RICHMOND VILLAS",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "ELDRIDGE / WEST OAKS",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted / Commercial Reserve",
-          "acreage": "0.1147",
-          "lots": "0",
-          "hcad": "1423940020019",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2064",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Application Submitted",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-21",
-            "uploadDateIso": "2026-12-21",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 0.1147,
-            "centroid": [
-              -95.632848,
-              29.729096
-            ],
-            "interiorPoint": [
-              -95.632238,
-              29.728851
-            ],
-            "bbox": [
-              -95.632324,
-              29.728771,
-              -95.632123,
-              29.72909
-            ],
-            "polygon": [
-              [
-                [
-                  -95.632318,
-                  29.728771
-                ],
-                [
-                  -95.632324,
-                  29.729089
-                ],
-                [
-                  -95.632266,
-                  29.72909
-                ],
-                [
-                  -95.632266,
-                  29.729063
-                ],
-                [
-                  -95.632203,
-                  29.729064
-                ],
-                [
-                  -95.632201,
-                  29.728978
-                ],
-                [
-                  -95.6322,
-                  29.728954
-                ],
-                [
-                  -95.632195,
-                  29.728931
-                ],
-                [
-                  -95.632187,
-                  29.728908
-                ],
-                [
-                  -95.632177,
-                  29.728887
-                ],
-                [
-                  -95.63214,
-                  29.728823
-                ],
-                [
-                  -95.632132,
-                  29.728807
-                ],
-                [
-                  -95.632126,
-                  29.72879
-                ],
-                [
-                  -95.632123,
-                  29.728773
-                ],
-                [
-                  -95.632318,
-                  29.728771
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2064",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [],
-            "primaryAddress": "",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "1423940020019",
-                "address": "",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "CITYWIDE INVESTMENT GROUP LP",
-            "ownerAcquiredDate": "",
-            "lng": -95.632238,
-            "lat": 29.728851,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "Eldridge / West Oaks",
-            "superNeighborhoodId": "snbr_17",
-            "superNeighborhoodEarliestYear": 1960,
-            "superNeighborhoodMedianYear": 1989,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "use",
-              "reserve"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2064",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2027-01-07",
-          "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
           "name": "Almeda Genoa Village",
           "app": "2026-2065",
           "pcDate": "2027-01-07",
@@ -245000,7 +245974,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
           "city": "City",
@@ -245038,7 +246012,7 @@
             "appNo": "2026-2065",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -245223,8 +246197,8 @@
           "pcDateIso": "2027-01-07",
           "submitted": "2026-12-21",
           "submittedIso": "2026-12-21",
-          "hearingDateIso": "",
-          "type": "Class 2 Replat (C2R)",
+          "hearingDateIso": "2027-01-07",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
           "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
@@ -245261,8 +246235,8 @@
           "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-2066",
-            "appCode": "C2R",
-            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
             "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
@@ -245390,7 +246364,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "2"
+            "suggestedTier": "1"
           },
           "_c": {
             "group": "check",
@@ -245398,12 +246372,13 @@
             "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
+              "hearing",
               "use",
               "reserve",
               "pre1976"
             ],
-            "score": 7,
-            "code": "C2R",
+            "score": 9,
+            "code": "C3N",
             "inCity": true
           },
           "continuityKey": "app:2026-2066",
@@ -245423,7 +246398,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District A",
           "city": "City",
@@ -245461,7 +246436,7 @@
             "appNo": "2026-2067",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -245923,7 +246898,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -245961,7 +246936,7 @@
             "appNo": "2026-2070",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -246088,7 +247063,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District B",
           "city": "City",
@@ -246126,7 +247101,7 @@
             "appNo": "2026-2071",
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -247289,7 +248264,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -247327,7 +248302,7 @@
             "appNo": "2026-2072",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -247763,7 +248738,7 @@
           "submittedIso": "2026-11-13",
           "hearingDateIso": "2027-01-21",
           "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District H",
           "city": "City",
@@ -247801,7 +248776,7 @@
             "appNo": "2026-1827",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-02",
             "pcDateIso": "2027-01-21",
@@ -248687,7 +249662,7 @@
           "submittedIso": "2026-12-04",
           "hearingDateIso": "2027-01-21",
           "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Check-In Complete)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District D",
           "city": "City",
@@ -248725,7 +249700,7 @@
             "appNo": "2026-1937",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Check-In Complete",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-02",
             "pcDateIso": "2027-01-21",
