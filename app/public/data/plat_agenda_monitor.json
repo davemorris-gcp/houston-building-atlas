@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-23T18:32:41Z",
+  "generatedAt": "2026-12-24T18:10:15Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -11563,7 +11563,7 @@
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "",
+        "recordationStatus": "Submitted",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
         "submittedIso": "2026-12-07",
@@ -12431,7 +12431,7 @@
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
         "submittedIso": "2026-12-07",
-        "uploadDateIso": "2026-12-03",
+        "uploadDateIso": "2026-12-23",
         "lotCount": 4,
         "reserveCount": 0,
         "acreage": 0.5715,
@@ -116005,7 +116005,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-30",
@@ -123152,8 +123152,8 @@
             "superNeighborhoodMedianYear": 1964,
             "designations": [],
             "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
+            "hasActivePermit": true,
+            "activePermitHeadline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26111625, issued 2026-12-18: DEMO BLD/SEWER DISC); Stage 2 demolition permit not yet pulled.",
             "suggestedTier": "2"
           },
           "_c": {
@@ -123164,9 +123164,10 @@
             "flags": [
               "use",
               "reserve",
-              "pre1976"
+              "pre1976",
+              "permit"
             ],
-            "score": 7,
+            "score": 12,
             "code": "C2R",
             "inCity": true
           },
@@ -146694,7 +146695,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-13",
@@ -160336,8 +160337,8 @@
             "superNeighborhoodMedianYear": 1964,
             "designations": [],
             "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
+            "hasActivePermit": true,
+            "activePermitHeadline": "City of Houston Stage 1 sewer disconnection plumbing permit (1 of 2, #26111625, issued 2026-12-18: DEMO BLD/SEWER DISC); Stage 2 demolition permit not yet pulled.",
             "suggestedTier": "2"
           },
           "_c": {
@@ -160349,9 +160350,10 @@
               "deferred",
               "use",
               "reserve",
-              "pre1976"
+              "pre1976",
+              "permit"
             ],
-            "score": 8,
+            "score": 13,
             "code": "C2R",
             "inCity": true
           },
@@ -182642,7 +182644,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-12-07",
@@ -183510,7 +183512,7 @@
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-03",
+            "uploadDateIso": "2026-12-23",
             "lotCount": 4,
             "reserveCount": 0,
             "acreage": 0.5715,
@@ -208269,12 +208271,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 137,
-        "gisAutoHcadCount": 118,
+        "gisPolygonMatchCount": 138,
+        "gisAutoHcadCount": 119,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 137,
+        "cycleFilingOnlyCount": 138,
         "toCheckCount": 0,
-        "preEnrichedCount": 118,
+        "preEnrichedCount": 119,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -220292,7 +220294,7 @@
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-07",
-            "uploadDateIso": "2026-12-03",
+            "uploadDateIso": "2026-12-23",
             "lotCount": 4,
             "reserveCount": 0,
             "acreage": 0.5715,
@@ -245958,6 +245960,206 @@
             "inCity": true
           },
           "continuityKey": "app:2026-2063",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2027-01-07",
+          "allCycles": [
+            "2027-01-07"
+          ]
+        },
+        {
+          "name": "Richmond Villas",
+          "app": "2026-2064",
+          "pcDate": "2027-01-07",
+          "pcDateIso": "2027-01-07",
+          "submitted": "2026-12-21",
+          "submittedIso": "2026-12-21",
+          "hearingDateIso": "2027-01-07",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District F",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "RICHMOND VILLAS",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "ELDRIDGE / WEST OAKS",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "0.1147",
+          "lots": "0",
+          "hcad": "1423940020019",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2064",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Application Submitted",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-12-21",
+            "uploadDateIso": "2026-12-22",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.1147,
+            "centroid": [
+              -95.632848,
+              29.729096
+            ],
+            "interiorPoint": [
+              -95.632238,
+              29.728851
+            ],
+            "bbox": [
+              -95.632324,
+              29.728771,
+              -95.632123,
+              29.72909
+            ],
+            "polygon": [
+              [
+                [
+                  -95.632318,
+                  29.728771
+                ],
+                [
+                  -95.632324,
+                  29.729089
+                ],
+                [
+                  -95.632266,
+                  29.72909
+                ],
+                [
+                  -95.632266,
+                  29.729063
+                ],
+                [
+                  -95.632203,
+                  29.729064
+                ],
+                [
+                  -95.632201,
+                  29.728978
+                ],
+                [
+                  -95.6322,
+                  29.728954
+                ],
+                [
+                  -95.632195,
+                  29.728931
+                ],
+                [
+                  -95.632187,
+                  29.728908
+                ],
+                [
+                  -95.632177,
+                  29.728887
+                ],
+                [
+                  -95.63214,
+                  29.728823
+                ],
+                [
+                  -95.632132,
+                  29.728807
+                ],
+                [
+                  -95.632126,
+                  29.72879
+                ],
+                [
+                  -95.632123,
+                  29.728773
+                ],
+                [
+                  -95.632318,
+                  29.728771
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-07::2026-2064",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "1423940020019",
+                "address": "",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "CITYWIDE INVESTMENT GROUP LP",
+            "ownerAcquiredDate": "",
+            "lng": -95.632238,
+            "lat": 29.728851,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Eldridge / West Oaks",
+            "superNeighborhoodId": "snbr_17",
+            "superNeighborhoodEarliestYear": 1960,
+            "superNeighborhoodMedianYear": 1989,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "use",
+              "reserve"
+            ],
+            "score": 5,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2064",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",

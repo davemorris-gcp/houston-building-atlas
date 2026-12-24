@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T18:38:21Z",
-  "lastSweepAt": "2026-12-23T18:32:41Z",
+  "generatedAt": "2026-12-24T18:15:56Z",
+  "lastSweepAt": "2026-12-24T18:10:16Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-25",
+  "retentionFloorDate": "2026-09-26",
   "lastSweepHealth": {
-    "timestamp": "2026-12-23T18:32:41Z",
+    "timestamp": "2026-12-24T18:10:16Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 7,
@@ -67,20 +67,40 @@
     }
   },
   "summary": {
-    "totalEvents": 1344,
-    "criticalCount": 578,
+    "totalEvents": 1347,
+    "criticalCount": 581,
     "warningCount": 255,
     "infoCount": 511,
     "byStream": {
       "watchlist": 0,
       "agenda": 690,
       "staff": 0,
-      "permits": 654
+      "permits": 657
     },
-    "operationalNoticeCount": 34,
+    "operationalNoticeCount": 35,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-24",
+      "lastRunAt": "2026-12-24T18:15:56Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 4,
+      "adverseEventCount": 4,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 4
+      }
+    },
     {
       "date": "2026-12-23",
       "lastRunAt": "2026-12-23T18:38:21Z",
@@ -1762,28 +1782,289 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-25",
-      "lastRunAt": "2026-09-25T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 1,
-      "adverseEventCount": 1,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 1
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0680170030012:26113038",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-24",
+      "timestamp": "2026-12-24T18:15:56Z",
+      "discoveredAt": "2026-12-24T18:15:56Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26113038): 6901 BURGESS ST",
+      "summary": "6901 BURGESS ST (Built 1955): DEMO RES/SEWER DISC issued 2026-12-23 to MURILLO MARCELINO.",
+      "address": "6901 BURGESS ST",
+      "hcad": "0680170030012",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0680170030012",
+      "lat": 29.70158,
+      "lng": -95.38262,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "6901 BURGESS ST",
+        "address": "6901 BURGESS ST",
+        "hcad_num": "0680170030012",
+        "related_hcads": [
+          "0680170030012"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0680170030012",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.70158,
+        "lng": -95.38262,
+        "record": {
+          "project_no": "26113038",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "LATTIN DAVID",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0470680000001:26112116",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-24",
+      "timestamp": "2026-12-24T18:15:56Z",
+      "discoveredAt": "2026-12-24T18:15:56Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112116): 8515 NORTH FWY",
+      "summary": "8515 NORTH FWY (Built 1973): DEMO BLD/SEWER DISC issued 2026-12-23 to MCPHERSON JOHN.",
+      "address": "8515 NORTH FWY",
+      "hcad": "0470680000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0470680000001",
+      "lat": 29.88648,
+      "lng": -95.41402,
+      "yearBuilt": 1973,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "8515 NORTH FWY",
+        "address": "8515 NORTH FWY",
+        "hcad_num": "0470680000001",
+        "related_hcads": [
+          "0470680000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0470680000001",
+        "year_built": 1973,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.88648,
+        "lng": -95.41402,
+        "record": {
+          "project_no": "26112116",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO BLD/SEWER DISC",
+          "owner_occupant": "*NORTH FREEWAY NISSAN",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0410500010040:26112931",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-24",
+      "timestamp": "2026-12-24T18:15:56Z",
+      "discoveredAt": "2026-12-24T18:15:56Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112931): 911 LEHMAN ST",
+      "summary": "911 LEHMAN ST (Built 1940): DEMO RES/ SEWER DISC issued 2026-12-23 to LOPEZ DOMINGO.",
+      "address": "911 LEHMAN ST",
+      "hcad": "0410500010040",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0410500010040",
+      "lat": 29.83853,
+      "lng": -95.41748,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "911 LEHMAN ST",
+        "address": "911 LEHMAN ST",
+        "hcad_num": "0410500010040",
+        "related_hcads": [
+          "0410500010040"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0410500010040",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83853,
+        "lng": -95.41748,
+        "record": {
+          "project_no": "26112931",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC",
+          "owner_occupant": "*",
+          "buyer": "LOPEZ DOMINGO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0410500010040:26112929",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-24",
+      "timestamp": "2026-12-24T18:15:56Z",
+      "discoveredAt": "2026-12-24T18:15:56Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112929): 911 LEHMAN ST",
+      "summary": "911 LEHMAN ST (Built 1940): DEMO RES/ SEWER DISC #BEHIND issued 2026-12-23 to LOPEZ DOMINGO.",
+      "address": "911 LEHMAN ST",
+      "hcad": "0410500010040",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0410500010040",
+      "lat": 29.83853,
+      "lng": -95.41748,
+      "yearBuilt": 1940,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "911 LEHMAN ST",
+        "address": "911 LEHMAN ST",
+        "hcad_num": "0410500010040",
+        "related_hcads": [
+          "0410500010040"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0410500010040",
+        "year_built": 1940,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.83853,
+        "lng": -95.41748,
+        "record": {
+          "project_no": "26112929",
+          "date": "2026-12-23",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/ SEWER DISC #BEHIND",
+          "owner_occupant": "*",
+          "buyer": "LOPEZ DOMINGO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-24:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-24",
+      "localDate": "2026-12-24",
+      "timestamp": "2026-12-24T18:10:16Z",
+      "discoveredAt": "2026-12-24T18:10:16Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:coh:1239030010001:26111841",
       "stream": "permits",
@@ -63782,73 +64063,6 @@
           "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234516",
           "filing_date": "2026-09-28",
           "work_type": "Demolition"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:1323610010001:2026005554",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-25",
-      "localDate": "2026-09-25",
-      "timestamp": "2026-09-25T12:00:00Z",
-      "discoveredAt": "2026-09-25T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005554): 7600 BEECHNUT ST",
-      "summary": "7600 BEECHNUT ST (Built 1975): DSHS Notification #2026005554 filed 2026-09-25 (scheduled 2026-10-26 to 2026-11-27) by A&M ENVIRONMENTAL LLC.",
-      "address": "7600 BEECHNUT ST",
-      "hcad": "1323610010001",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_1323610010001",
-      "lat": 29.69341,
-      "lng": -95.52092,
-      "yearBuilt": 1975,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005554",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446296"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234448"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "7600 BEECHNUT ST",
-        "address": "7600 BEECHNUT ST",
-        "hcad_num": "1323610010001",
-        "related_hcads": [
-          "1323610010001"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_1323610010001",
-        "year_built": 1975,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.69341,
-        "lng": -95.52092,
-        "record": {
-          "notification_number": "2026005554",
-          "start_date": "2026-10-26",
-          "end_date": "2026-11-27",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446296",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234448",
-          "filing_date": "2026-09-25",
-          "work_type": "Abatement",
-          "abatement_contractor": "A&M ENVIRONMENTAL LLC"
         }
       }
     }
