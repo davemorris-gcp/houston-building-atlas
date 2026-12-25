@@ -1,20 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-24T18:15:56Z",
-  "lastSweepAt": "2026-12-24T18:10:16Z",
+  "generatedAt": "2026-12-25T18:16:02Z",
+  "lastSweepAt": "2026-12-25T18:11:07Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-26",
+  "retentionFloorDate": "2026-09-27",
   "lastSweepHealth": {
-    "timestamp": "2026-12-24T18:10:16Z",
+    "timestamp": "2026-12-25T18:11:07Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 7,
-    "failedAgencies": [
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -59,28 +57,46 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },
   "summary": {
-    "totalEvents": 1347,
-    "criticalCount": 581,
+    "totalEvents": 1354,
+    "criticalCount": 588,
     "warningCount": 255,
     "infoCount": 511,
     "byStream": {
       "watchlist": 0,
       "agenda": 690,
       "staff": 0,
-      "permits": 657
+      "permits": 664
     },
     "operationalNoticeCount": 35,
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-25",
+      "lastRunAt": "2026-12-25T18:16:02Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 7,
+      "adverseEventCount": 7,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 7
+      }
+    },
     {
       "date": "2026-12-24",
       "lastRunAt": "2026-12-24T18:15:56Z",
@@ -1763,28 +1779,475 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-09-26",
-      "lastRunAt": "2026-09-26T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:osm-city-260359937:2026007461",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007461): 5555 SAN FELIPE STREET",
+      "summary": "5555 SAN FELIPE STREET (Built 1983): DSHS Notification #2026007461 filed 2026-12-23 (scheduled 2027-01-06 to 2027-12-31) by SITEK OMNI SERVICES LLC.",
+      "address": "5555 SAN FELIPE STREET",
+      "hcad": "osm_city_260359937, osm_city_260359937",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "osm_city_260359937#bldg_marathon_oil_tower",
+      "lat": 29.749667,
+      "lng": -95.472006,
+      "yearBuilt": 1983,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007461",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471371"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239117"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "5555 SAN FELIPE STREET",
+        "address": "5555 SAN FELIPE STREET",
+        "hcad_num": "osm-city-260359937",
+        "related_hcads": [
+          "osm_city_260359937"
+        ],
+        "watchlist_id": "",
+        "building_id": "osm_city_260359937#bldg_marathon_oil_tower",
+        "year_built": 1983,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.749667,
+        "lng": -95.472006,
+        "record": {
+          "notification_number": "2026007461",
+          "start_date": "2027-01-06",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471371",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239117",
+          "filing_date": "2026-12-23",
+          "abatement_contractor": "SITEK OMNI SERVICES LLC",
+          "facility_owner": "Stream Realty"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:osm-city-231126584:2026007511",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007511): 3200 SOUTHWEST FREEWAY",
+      "summary": "3200 SOUTHWEST FREEWAY (Built 1984): DSHS Notification #2026007511 filed 2026-12-23 (scheduled 2027-01-06 to 2027-12-31) by ALPHA DEMOLITION & REMEDIATION, LLC.",
+      "address": "3200 SOUTHWEST FREEWAY",
+      "hcad": "osm_city_231126584, osm_city_231126584",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "osm_city_231126584#bldg_phoenix_tower",
+      "lat": 29.730724,
+      "lng": -95.428945,
+      "yearBuilt": 1984,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007511",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471620"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239194"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "3200 SOUTHWEST FREEWAY",
+        "address": "3200 SOUTHWEST FREEWAY",
+        "hcad_num": "osm-city-231126584",
+        "related_hcads": [
+          "osm_city_231126584"
+        ],
+        "watchlist_id": "",
+        "building_id": "osm_city_231126584#bldg_phoenix_tower",
+        "year_built": 1984,
+        "yr_remodel": 0,
+        "architect": "HKS",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.730724,
+        "lng": -95.428945,
+        "record": {
+          "notification_number": "2026007511",
+          "start_date": "2027-01-06",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471620",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239194",
+          "filing_date": "2026-12-23",
+          "abatement_contractor": "ALPHA DEMOLITION & REMEDIATION, LLC"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1490600010001:2026007465",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-23",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007465): 2000 POST OAK BLVD",
+      "summary": "2000 POST OAK BLVD (Built 1974): DSHS Notification #2026007465 filed 2026-12-23 (scheduled 2027-01-06 to 2027-12-31).",
+      "address": "2000 POST OAK BLVD",
+      "hcad": "1490600010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1490600010001",
+      "lat": 29.74456,
+      "lng": -95.46406,
+      "yearBuilt": 1974,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007465",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471384"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239123"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "2000 POST OAK BLVD",
+        "address": "2000 POST OAK BLVD",
+        "hcad_num": "1490600010001",
+        "related_hcads": [
+          "1490600010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1490600010001",
+        "year_built": 1974,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74456,
+        "lng": -95.46406,
+        "record": {
+          "notification_number": "2026007465",
+          "start_date": "2027-01-06",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471384",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239123",
+          "filing_date": "2026-12-23",
+          "facility_owner": "Parkway Realty Management"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1490600010001:2026007432",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-22",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007432): 2000 POST OAK BLVD",
+      "summary": "2000 POST OAK BLVD (Built 1974): DSHS Notification #2026007432 filed 2026-12-22 (scheduled 2027-01-05 to 2027-12-31) by AMX ENVIRONMENTAL SERVICES INC.",
+      "address": "2000 POST OAK BLVD",
+      "hcad": "1490600010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1490600010001",
+      "lat": 29.74456,
+      "lng": -95.46406,
+      "yearBuilt": 1974,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007432",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471230"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239075"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "2000 POST OAK BLVD",
+        "address": "2000 POST OAK BLVD",
+        "hcad_num": "1490600010001",
+        "related_hcads": [
+          "1490600010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1490600010001",
+        "year_built": 1974,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74456,
+        "lng": -95.46406,
+        "record": {
+          "notification_number": "2026007432",
+          "start_date": "2027-01-05",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471230",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239075",
+          "filing_date": "2026-12-22",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1411230010001:2026007412",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-22",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007412): 935 ECHO LN",
+      "summary": "935 ECHO LN (Built 1976): DSHS Notification #2026007412 filed 2026-12-22 (scheduled 2027-01-05 to 2027-12-31) by AMX ENVIRONMENTAL SERVICES INC.",
+      "address": "935 ECHO LN",
+      "hcad": "1411230010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1411230010001",
+      "lat": 29.77974,
+      "lng": -95.52621,
+      "yearBuilt": 1976,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007412",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471137"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239045"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "935 ECHO LN",
+        "address": "935 ECHO LN",
+        "hcad_num": "1411230010001",
+        "related_hcads": [
+          "1411230010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1411230010001",
+        "year_built": 1976,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77974,
+        "lng": -95.52621,
+        "record": {
+          "notification_number": "2026007412",
+          "start_date": "2027-01-05",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471137",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239045",
+          "filing_date": "2026-12-22",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC",
+          "facility_owner": "SPRING BRANCH ISD"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1329090010001:2026007408",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-22",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007408): 14555 FERN DR",
+      "summary": "14555 FERN DR (Built 1988): DSHS Notification #2026007408 filed 2026-12-22 (scheduled 2027-01-05 to 2027-12-31) by AMX ENVIRONMENTAL SERVICES INC.",
+      "address": "14555 FERN DR",
+      "hcad": "1329090010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "school_528",
+      "lat": 29.77369,
+      "lng": -95.60427,
+      "yearBuilt": 1988,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007408",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471118"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239040"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "14555 FERN DR",
+        "address": "14555 FERN DR",
+        "hcad_num": "1329090010001",
+        "related_hcads": [
+          "1329090010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "school_528",
+        "year_built": 1988,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77369,
+        "lng": -95.60427,
+        "record": {
+          "notification_number": "2026007408",
+          "start_date": "2027-01-05",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471118",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239040",
+          "filing_date": "2026-12-22",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC",
+          "facility_owner": "SPRING BRANCH ISD"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0410770000625:2026007405",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-22",
+      "localDate": "2026-12-25",
+      "timestamp": "2026-12-25T18:16:02Z",
+      "discoveredAt": "2026-12-25T18:16:02Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007405): Memorial High School",
+      "summary": "955 CAMPBELL RD (Built 1962): DSHS Notification #2026007405 filed 2026-12-22 (scheduled 2027-01-05 to 2027-12-31) by AMX ENVIRONMENTAL SERVICES INC | City Landmark: Memorial High School.",
+      "address": "955 CAMPBELL RD",
+      "hcad": "0410770000625",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "0410770000625",
+      "lat": 29.782459,
+      "lng": -95.516537,
+      "yearBuilt": 1962,
+      "designation": "City Landmark: Memorial High School",
+      "links": [
+        {
+          "label": "DSHS #2026007405",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471107"
+        },
+        {
+          "label": "DSHS Record",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239037"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Memorial High School",
+        "address": "955 CAMPBELL RD",
+        "hcad_num": "0410770000625",
+        "related_hcads": [
+          "0410770000625"
+        ],
+        "watchlist_id": "",
+        "building_id": "0410770000625",
+        "year_built": 1962,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "Hedwig Village",
+        "historic_district": "",
+        "landmark_name": "Memorial High School",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.782459,
+        "lng": -95.516537,
+        "record": {
+          "notification_number": "2026007405",
+          "start_date": "2027-01-05",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471107",
+          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=239037",
+          "filing_date": "2026-12-22",
+          "abatement_contractor": "AMX ENVIRONMENTAL SERVICES INC",
+          "facility_owner": "SPRING BRANCH ISD"
+        }
+      }
+    },
     {
       "id": "permit:coh:0680170030012:26113038",
       "stream": "permits",
