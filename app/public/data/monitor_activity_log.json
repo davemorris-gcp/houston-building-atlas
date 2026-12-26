@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-25T18:16:02Z",
-  "lastSweepAt": "2026-12-25T18:11:07Z",
+  "generatedAt": "2026-12-26T17:20:25Z",
+  "lastSweepAt": "2026-12-26T17:13:51Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-27",
+  "retentionFloorDate": "2026-09-28",
   "lastSweepHealth": {
-    "timestamp": "2026-12-25T18:11:07Z",
+    "timestamp": "2026-12-26T17:13:51Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
     "succeededAgencies": 8,
@@ -79,6 +79,24 @@
     "daysTracked": 88
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-26",
+      "lastRunAt": "2026-12-26T17:20:25Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 0,
+      "adverseEventCount": 0,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 0
+      }
+    },
     {
       "date": "2026-12-25",
       "lastRunAt": "2026-12-25T18:16:02Z",
@@ -1759,25 +1777,6 @@
         "agenda": 0,
         "staff": 0,
         "permits": 1
-      }
-    },
-    {
-      "date": "2026-09-27",
-      "lastRunAt": "2026-09-27T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 0,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 0
       }
     }
   ],
