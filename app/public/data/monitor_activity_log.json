@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T17:20:25Z",
-  "lastSweepAt": "2026-12-26T17:13:51Z",
+  "generatedAt": "2026-12-27T17:46:11Z",
+  "lastSweepAt": "2026-12-27T17:41:55Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-28",
+  "retentionFloorDate": "2026-09-29",
   "lastSweepHealth": {
-    "timestamp": "2026-12-26T17:13:51Z",
+    "timestamp": "2026-12-27T17:41:55Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-10"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -39,10 +41,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": ""
+        "error": "TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS circuit breaker open after 3 consecutive failures; TDLR TABS circuit breaker open after 3 consecutive failures"
       },
       "chk-13": {
         "status": "ok",
@@ -75,10 +77,30 @@
       "staff": 0,
       "permits": 664
     },
-    "operationalNoticeCount": 35,
-    "daysTracked": 88
+    "operationalNoticeCount": 36,
+    "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-27",
+      "lastRunAt": "2026-12-27T17:46:11Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-10"
+      ],
+      "allOk": false,
+      "eventCount": 0,
+      "adverseEventCount": 0,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 0
+      }
+    },
     {
       "date": "2026-12-26",
       "lastRunAt": "2026-12-26T17:20:25Z",
@@ -307,6 +329,24 @@
         "agenda": 161,
         "staff": 0,
         "permits": 13
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "lastRunAt": "2026-12-14T12:00:00Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 1,
+      "adverseEventCount": 1,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 1
       }
     },
     {
@@ -1759,28 +1799,33 @@
         "staff": 0,
         "permits": 1
       }
-    },
-    {
-      "date": "2026-09-28",
-      "lastRunAt": "2026-09-28T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 1,
-      "adverseEventCount": 1,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 1
-      }
     }
   ],
   "events": [
+    {
+      "id": "wl:sweep:2026-12-27:degraded:chk-10",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-27",
+      "localDate": "2026-12-27",
+      "timestamp": "2026-12-27T17:41:55Z",
+      "discoveredAt": "2026-12-27T17:41:55Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TDLR Architectural Barriers (TABS) (TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS circuit breaker open after 3 consecutive failures; TDLR TABS circuit breaker open after 3 consecutive failures). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:dshs:osm-city-260359937:2026007461",
       "stream": "permits",
@@ -12133,6 +12178,70 @@
           "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93852/OriginalFiles/PLAT-01092-Scotts_Point_LS-24X36.pdf?sv=2021-08-06&se=2051-09-21T15%3A01%3A02Z&sr=b&sp=r&sig=JDXE%2BtzoqqoLkdsls2XnFadyUBk6w3WnCLQsX5YaNfk%3D"
         }
       ]
+    },
+    {
+      "id": "permit:coh:0740100020043:26109777",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-14",
+      "localDate": "2026-12-14",
+      "timestamp": "2026-12-14T12:00:00Z",
+      "discoveredAt": "2026-12-14T12:00:00Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26109777): 8902 CADAWAC RD",
+      "summary": "8902 CADAWAC RD (Built 1960): DEMO RES. SWIMMING POOL 2021 IRC issued 2026-12-14 to CASAS JUAN.",
+      "address": "8902 CADAWAC RD",
+      "hcad": "0740100020043",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0740100020043",
+      "lat": 29.68212,
+      "lng": -95.51202,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "8902 CADAWAC RD",
+        "address": "8902 CADAWAC RD",
+        "hcad_num": "0740100020043",
+        "related_hcads": [
+          "0740100020043"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0740100020043",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.68212,
+        "lng": -95.51202,
+        "record": {
+          "project_no": "26109777",
+          "date": "2026-12-14",
+          "permit_type": "PX",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES. SWIMMING POOL 2021 IRC",
+          "owner_occupant": "LUNA M ROSA",
+          "buyer": "CASAS JUAN",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
     },
     {
       "id": "agenda:item:2026-12-17:2026-1716:notice_pdf",
@@ -64459,72 +64568,6 @@
           "filing_date": "2026-09-29",
           "work_type": "Abatement",
           "abatement_contractor": "SITEK OMNI SERVICES LLC"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0982490000007:2026005569",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-28",
-      "localDate": "2026-09-28",
-      "timestamp": "2026-09-28T12:00:00Z",
-      "discoveredAt": "2026-09-28T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Demolition Filing (#2026005569): 11106 SAGEHEATHER DR",
-      "summary": "11106 SAGEHEATHER DR (Built 1965): DSHS Notification #2026005569 filed 2026-09-28 (scheduled 2026-10-12 to 2026-10-13).",
-      "address": "11106 SAGEHEATHER DR",
-      "hcad": "0982490000007",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0982490000007",
-      "lat": 29.59488,
-      "lng": -95.22135,
-      "yearBuilt": 1965,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005569",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446784"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234516"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "11106 SAGEHEATHER DR",
-        "address": "11106 SAGEHEATHER DR",
-        "hcad_num": "0982490000007",
-        "related_hcads": [
-          "0982490000007"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0982490000007",
-        "year_built": 1965,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.59488,
-        "lng": -95.22135,
-        "record": {
-          "notification_number": "2026005569",
-          "start_date": "2026-10-12",
-          "end_date": "2026-10-13",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2446784",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234516",
-          "filing_date": "2026-09-28",
-          "work_type": "Demolition"
         }
       }
     }

@@ -2,16 +2,18 @@
   "schemaVersion": "2.0-public-stub",
   "requiresAuth": true,
   "privacyNotice": "Internal Significance assessments, Watchlist investigative dossiers, and Staff-Only strategy notes require authenticated Preservation Houston Staff or Screener sign-in.",
-  "updatedAt": "2026-12-26T17:13:51Z",
-  "lastAutoSweepAt": "2026-12-26T17:13:51Z",
+  "updatedAt": "2026-12-27T17:41:55Z",
+  "lastAutoSweepAt": "2026-12-27T17:41:55Z",
   "lastSweepHealth": {
-    "timestamp": "2026-12-26T17:13:51Z",
+    "timestamp": "2026-12-27T17:41:55Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-10"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -38,10 +40,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": ""
+        "error": "TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS circuit breaker open after 3 consecutive failures; TDLR TABS circuit breaker open after 3 consecutive failures"
       },
       "chk-13": {
         "status": "ok",
