@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-28T21:54:27Z",
+  "generatedAt": "2026-12-29T19:31:05Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -18,8 +18,8 @@
     "spreadsheetPlatCount": 139,
     "dpvVarianceCount": 3,
     "publicHearingNoticeCount": 27,
-    "gisPolygonMatchCount": 145,
-    "gisAutoHcadCount": 53,
+    "gisPolygonMatchCount": 144,
+    "gisAutoHcadCount": 52,
     "onMeetingAgendaCount": 112,
     "cycleFilingOnlyCount": 45,
     "toCheckCount": 62,
@@ -17216,9 +17216,9 @@
       "hcadSource": "plattracker_gis",
       "platTracker": {
         "appNo": "2026-1924",
-        "appCode": "C2",
-        "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Completeness",
+        "appCode": "C3P",
+        "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -19257,7 +19257,7 @@
         "appNo": "2026-1914",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Awaiting Assignment",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -22422,10 +22422,10 @@
         "appNo": "2026-1886",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Awaiting Assignment",
         "recordationStatus": "",
-        "reviewCycle": "2027-01",
-        "pcDateIso": "2027-01-07",
+        "reviewCycle": "2027-02",
+        "pcDateIso": "2027-01-21",
         "submittedIso": "2026-11-16",
         "uploadDateIso": "2026-11-13",
         "lotCount": 0,
@@ -27453,7 +27453,7 @@
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "",
+        "recordationStatus": "Submitted",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
         "submittedIso": "2026-11-02",
@@ -27941,7 +27941,7 @@
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "",
+        "recordationStatus": "Submitted",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
         "submittedIso": "2026-11-02",
@@ -28171,7 +28171,7 @@
       "landUse": "Unrestricted",
       "acreage": "7.3160000000",
       "lots": "0",
-      "hcad": "0371960000048, 0371960000057, 0371960000008",
+      "hcad": "",
       "developer": "ALJ Lindsey",
       "org": "Conley Land Services LLC",
       "applicant": "Laura Caldwell",
@@ -28186,132 +28186,19 @@
       "varianceSummary": "",
       "hearingDateIso": "",
       "onMeetingAgenda": false,
-      "hcadSource": "plattracker_gis",
-      "platTracker": {
-        "appNo": "2026-1806",
-        "appCode": "C2",
-        "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Completeness",
-        "recordationStatus": "",
-        "reviewCycle": "2027-01",
-        "pcDateIso": "2027-01-07",
-        "submittedIso": "2026-11-02",
-        "uploadDateIso": "2026-11-02",
-        "lotCount": 0,
-        "reserveCount": 1,
-        "acreage": 7.2889,
-        "centroid": [
-          -95.329664,
-          29.756
-        ],
-        "interiorPoint": [
-          -95.329664,
-          29.756
-        ],
-        "bbox": [
-          -95.33094,
-          29.754944,
-          -95.32837,
-          29.757058
-        ],
-        "polygon": [
-          [
-            [
-              -95.32837,
-              29.756101
-            ],
-            [
-              -95.329262,
-              29.754944
-            ],
-            [
-              -95.33094,
-              29.755927
-            ],
-            [
-              -95.330088,
-              29.757058
-            ],
-            [
-              -95.32898,
-              29.756413
-            ],
-            [
-              -95.328831,
-              29.756329
-            ],
-            [
-              -95.32868,
-              29.756248
-            ],
-            [
-              -95.328526,
-              29.756173
-            ],
-            [
-              -95.32837,
-              29.756101
-            ]
-          ]
-        ],
-        "autoResolvedHcad": true,
-        "matchedParcelCount": 3
-      },
       "occurrenceKey": "2026-12-17::2026-1806",
       "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
       "atlas": {
-        "addresses": [
-          "606 N MILBY ST",
-          "610 N MILBY ST",
-          "707 N DRENNAN ST"
-        ],
-        "primaryAddress": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-        "earliestYearBuilt": 1940,
-        "allYearsBuilt": [
-          1940,
-          1974,
-          2013
-        ],
-        "parcelBreakdown": [
-          {
-            "hcad": "0371960000048",
-            "address": "606 N MILBY ST",
-            "buildingName": "",
-            "oldestYearBuilt": 2013,
-            "allYearsBuilt": [
-              2013
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
-          },
-          {
-            "hcad": "0371960000057",
-            "address": "610 N MILBY ST",
-            "buildingName": "",
-            "oldestYearBuilt": 1974,
-            "allYearsBuilt": [
-              1974
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
-          },
-          {
-            "hcad": "0371960000008",
-            "address": "707 N DRENNAN ST",
-            "buildingName": "",
-            "oldestYearBuilt": 1940,
-            "allYearsBuilt": [
-              1940
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
-          }
-        ],
-        "owner": "SAW CAPITAL LLC 606 N MILBY SERIES / AMERIMEX MOTOR AND CONTROLS INC / 707 DRENNAN LLC",
-        "ownerAcquiredDate": "2018-11-16",
-        "lng": -95.33026,
-        "lat": 29.75612,
-        "coordSource": "parcel",
+        "addresses": [],
+        "primaryAddress": "",
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
+        "parcelBreakdown": [],
+        "owner": "",
+        "ownerAcquiredDate": "",
+        "lng": -95.32607,
+        "lat": 29.75163,
+        "coordSource": "super_neighborhood",
         "buildingId": "",
         "buildingName": "",
         "subdivisionMatch": "",
@@ -28328,7 +28215,7 @@
         "smlsProtections": [],
         "hasActivePermit": false,
         "activePermitHeadline": "",
-        "suggestedTier": "1"
+        "suggestedTier": ""
       },
       "_c": {
         "group": "check",
@@ -28336,10 +28223,9 @@
         "originalReason": "",
         "overriddenFromOut": false,
         "flags": [
-          "variance",
-          "pre1976"
+          "variance"
         ],
-        "score": 6,
+        "score": 2,
         "code": "C2",
         "inCity": true
       },
@@ -28420,14 +28306,14 @@
           "tierConfirmed": true,
           "hasDirectTierDecision": true,
           "isHumanReviewed": true,
-          "hcad": "0371960000048, 0371960000057, 0371960000008",
-          "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-          "yearBuilt": "1940",
-          "designation": "None found",
-          "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-          "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+          "hcad": "",
+          "address": "",
+          "yearBuilt": "",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
         },
         {
           "cycleKey": "2026-12-03",
@@ -28448,14 +28334,14 @@
           "tierConfirmed": true,
           "hasDirectTierDecision": true,
           "isHumanReviewed": true,
-          "hcad": "0371960000048, 0371960000057, 0371960000008",
-          "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-          "yearBuilt": "1940",
-          "designation": "None found",
-          "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-          "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+          "hcad": "",
+          "address": "",
+          "yearBuilt": "",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
         }
       ],
       "materialChanges": [],
@@ -41284,7 +41170,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-21",
             "pcDateIso": "2026-10-15",
             "submittedIso": "2026-10-05",
@@ -51795,7 +51681,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-04",
@@ -68022,7 +67908,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-21",
             "pcDateIso": "2026-10-15",
             "submittedIso": "2026-09-04",
@@ -75305,7 +75191,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-19",
@@ -90241,7 +90127,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-22",
             "pcDateIso": "2026-10-29",
             "submittedIso": "2026-10-04",
@@ -105861,8 +105747,8 @@
         "spreadsheetPlatCount": 120,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 110,
-        "gisAutoHcadCount": 47,
+        "gisPolygonMatchCount": 109,
+        "gisAutoHcadCount": 46,
         "onMeetingAgendaCount": 0,
         "cycleFilingOnlyCount": 120,
         "toCheckCount": 0,
@@ -105918,7 +105804,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-02",
@@ -106687,7 +106573,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-02",
@@ -107731,7 +107617,7 @@
           "landUse": "Unrestricted",
           "acreage": "7.3160000000",
           "lots": "0",
-          "hcad": "0371960000048, 0371960000057, 0371960000008",
+          "hcad": "",
           "developer": "ALJ Lindsey",
           "org": "Conley Land Services LLC",
           "applicant": "Laura Caldwell",
@@ -107746,132 +107632,19 @@
           "varianceSummary": "",
           "hearingDateIso": "",
           "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1806",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-02",
-            "uploadDateIso": "2026-11-02",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 7.2889,
-            "centroid": [
-              -95.329664,
-              29.756
-            ],
-            "interiorPoint": [
-              -95.329664,
-              29.756
-            ],
-            "bbox": [
-              -95.33094,
-              29.754944,
-              -95.32837,
-              29.757058
-            ],
-            "polygon": [
-              [
-                [
-                  -95.32837,
-                  29.756101
-                ],
-                [
-                  -95.329262,
-                  29.754944
-                ],
-                [
-                  -95.33094,
-                  29.755927
-                ],
-                [
-                  -95.330088,
-                  29.757058
-                ],
-                [
-                  -95.32898,
-                  29.756413
-                ],
-                [
-                  -95.328831,
-                  29.756329
-                ],
-                [
-                  -95.32868,
-                  29.756248
-                ],
-                [
-                  -95.328526,
-                  29.756173
-                ],
-                [
-                  -95.32837,
-                  29.756101
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 3
-          },
           "occurrenceKey": "2026-11-12::2026-1806",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
           "atlas": {
-            "addresses": [
-              "606 N MILBY ST",
-              "610 N MILBY ST",
-              "707 N DRENNAN ST"
-            ],
-            "primaryAddress": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-            "earliestYearBuilt": 1940,
-            "allYearsBuilt": [
-              1940,
-              1974,
-              2013
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0371960000048",
-                "address": "606 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 2013,
-                "allYearsBuilt": [
-                  2013
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000057",
-                "address": "610 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1974,
-                "allYearsBuilt": [
-                  1974
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000008",
-                "address": "707 N DRENNAN ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1940,
-                "allYearsBuilt": [
-                  1940
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "SAW CAPITAL LLC 606 N MILBY SERIES / AMERIMEX MOTOR AND CONTROLS INC / 707 DRENNAN LLC",
-            "ownerAcquiredDate": "2018-11-16",
-            "lng": -95.33026,
-            "lat": 29.75612,
-            "coordSource": "parcel",
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.32607,
+            "lat": 29.75163,
+            "coordSource": "super_neighborhood",
             "buildingId": "",
             "buildingName": "",
             "subdivisionMatch": "",
@@ -107888,7 +107661,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "1"
+            "suggestedTier": ""
           },
           "_c": {
             "group": "check",
@@ -107896,10 +107669,9 @@
             "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
-              "variance",
-              "pre1976"
+              "variance"
             ],
-            "score": 6,
+            "score": 2,
             "code": "C2",
             "inCity": true
           },
@@ -113176,7 +112948,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-11-02",
@@ -116005,7 +115777,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-30",
@@ -135926,8 +135698,8 @@
         "spreadsheetPlatCount": 140,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 138,
-        "gisAutoHcadCount": 41,
+        "gisPolygonMatchCount": 137,
+        "gisAutoHcadCount": 40,
         "onMeetingAgendaCount": 112,
         "cycleFilingOnlyCount": 48,
         "toCheckCount": 61,
@@ -135983,7 +135755,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
@@ -139049,7 +138821,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
@@ -139745,10 +139517,10 @@
             "appNo": "2026-1886",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
+            "reviewCycle": "2027-02",
+            "pcDateIso": "2027-01-21",
             "submittedIso": "2026-11-16",
             "uploadDateIso": "2026-11-13",
             "lotCount": 0,
@@ -141897,7 +141669,7 @@
             "designations": [],
             "smlsProtections": [],
             "hasActivePermit": true,
-            "activePermitHeadline": "Texas DSHS demolition notification (#2026006886) scheduled 2026-12-29 to 2027-01-08.",
+            "activePermitHeadline": "City sewer disconnection plumbing permit (1 of 2, #26112807, issued 2026-12-28) paired with Texas DSHS asbestos abatement filing (#2026006886, scheduled 2026-12-29 to 2027-01-08).",
             "suggestedTier": "2"
           },
           "_c": {
@@ -144141,7 +143913,7 @@
             "appCode": "C3F",
             "appTypeLabel": "Class 3 Final Plat (C3F)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Complete & Accepted",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
@@ -146531,7 +146303,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-13",
@@ -153505,7 +153277,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-02",
@@ -154443,7 +154215,7 @@
           "landUse": "Unrestricted",
           "acreage": "7.3160000000",
           "lots": "0",
-          "hcad": "0371960000048, 0371960000057, 0371960000008",
+          "hcad": "",
           "developer": "ALJ Lindsey",
           "org": "Conley Land Services LLC",
           "applicant": "Laura Caldwell",
@@ -154458,132 +154230,19 @@
           "varianceSummary": "",
           "hearingDateIso": "",
           "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1806",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-02",
-            "uploadDateIso": "2026-11-02",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 7.2889,
-            "centroid": [
-              -95.329664,
-              29.756
-            ],
-            "interiorPoint": [
-              -95.329664,
-              29.756
-            ],
-            "bbox": [
-              -95.33094,
-              29.754944,
-              -95.32837,
-              29.757058
-            ],
-            "polygon": [
-              [
-                [
-                  -95.32837,
-                  29.756101
-                ],
-                [
-                  -95.329262,
-                  29.754944
-                ],
-                [
-                  -95.33094,
-                  29.755927
-                ],
-                [
-                  -95.330088,
-                  29.757058
-                ],
-                [
-                  -95.32898,
-                  29.756413
-                ],
-                [
-                  -95.328831,
-                  29.756329
-                ],
-                [
-                  -95.32868,
-                  29.756248
-                ],
-                [
-                  -95.328526,
-                  29.756173
-                ],
-                [
-                  -95.32837,
-                  29.756101
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 3
-          },
           "occurrenceKey": "2026-12-03::2026-1806",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
           "atlas": {
-            "addresses": [
-              "606 N MILBY ST",
-              "610 N MILBY ST",
-              "707 N DRENNAN ST"
-            ],
-            "primaryAddress": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-            "earliestYearBuilt": 1940,
-            "allYearsBuilt": [
-              1940,
-              1974,
-              2013
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0371960000048",
-                "address": "606 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 2013,
-                "allYearsBuilt": [
-                  2013
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000057",
-                "address": "610 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1974,
-                "allYearsBuilt": [
-                  1974
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000008",
-                "address": "707 N DRENNAN ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1940,
-                "allYearsBuilt": [
-                  1940
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "SAW CAPITAL LLC 606 N MILBY SERIES / AMERIMEX MOTOR AND CONTROLS INC / 707 DRENNAN LLC",
-            "ownerAcquiredDate": "2018-11-16",
-            "lng": -95.33026,
-            "lat": 29.75612,
-            "coordSource": "parcel",
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.32607,
+            "lat": 29.75163,
+            "coordSource": "super_neighborhood",
             "buildingId": "",
             "buildingName": "",
             "subdivisionMatch": "",
@@ -154600,7 +154259,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "1"
+            "suggestedTier": ""
           },
           "_c": {
             "group": "check",
@@ -154608,10 +154267,9 @@
             "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
-              "variance",
-              "pre1976"
+              "variance"
             ],
-            "score": 6,
+            "score": 2,
             "code": "C2",
             "inCity": true
           },
@@ -154692,14 +154350,14 @@
               "tierConfirmed": true,
               "hasDirectTierDecision": true,
               "isHumanReviewed": true,
-              "hcad": "0371960000048, 0371960000057, 0371960000008",
-              "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+              "hcad": "",
+              "address": "",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             }
           ],
           "materialChanges": [],
@@ -168371,7 +168029,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-02",
@@ -171099,8 +170757,8 @@
         "spreadsheetPlatCount": 139,
         "dpvVarianceCount": 3,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 145,
-        "gisAutoHcadCount": 53,
+        "gisPolygonMatchCount": 144,
+        "gisAutoHcadCount": 52,
         "onMeetingAgendaCount": 112,
         "cycleFilingOnlyCount": 45,
         "toCheckCount": 62,
@@ -188297,9 +187955,9 @@
           "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-1924",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appCode": "C3P",
+            "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -190338,7 +189996,7 @@
             "appNo": "2026-1914",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -193503,10 +193161,10 @@
             "appNo": "2026-1886",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
+            "reviewCycle": "2027-02",
+            "pcDateIso": "2027-01-21",
             "submittedIso": "2026-11-16",
             "uploadDateIso": "2026-11-13",
             "lotCount": 0,
@@ -198534,7 +198192,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-02",
@@ -199022,7 +198680,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-02",
@@ -199252,7 +198910,7 @@
           "landUse": "Unrestricted",
           "acreage": "7.3160000000",
           "lots": "0",
-          "hcad": "0371960000048, 0371960000057, 0371960000008",
+          "hcad": "",
           "developer": "ALJ Lindsey",
           "org": "Conley Land Services LLC",
           "applicant": "Laura Caldwell",
@@ -199267,132 +198925,19 @@
           "varianceSummary": "",
           "hearingDateIso": "",
           "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1806",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-02",
-            "uploadDateIso": "2026-11-02",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 7.2889,
-            "centroid": [
-              -95.329664,
-              29.756
-            ],
-            "interiorPoint": [
-              -95.329664,
-              29.756
-            ],
-            "bbox": [
-              -95.33094,
-              29.754944,
-              -95.32837,
-              29.757058
-            ],
-            "polygon": [
-              [
-                [
-                  -95.32837,
-                  29.756101
-                ],
-                [
-                  -95.329262,
-                  29.754944
-                ],
-                [
-                  -95.33094,
-                  29.755927
-                ],
-                [
-                  -95.330088,
-                  29.757058
-                ],
-                [
-                  -95.32898,
-                  29.756413
-                ],
-                [
-                  -95.328831,
-                  29.756329
-                ],
-                [
-                  -95.32868,
-                  29.756248
-                ],
-                [
-                  -95.328526,
-                  29.756173
-                ],
-                [
-                  -95.32837,
-                  29.756101
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 3
-          },
           "occurrenceKey": "2026-12-17::2026-1806",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
           "atlas": {
-            "addresses": [
-              "606 N MILBY ST",
-              "610 N MILBY ST",
-              "707 N DRENNAN ST"
-            ],
-            "primaryAddress": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-            "earliestYearBuilt": 1940,
-            "allYearsBuilt": [
-              1940,
-              1974,
-              2013
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0371960000048",
-                "address": "606 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 2013,
-                "allYearsBuilt": [
-                  2013
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000057",
-                "address": "610 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1974,
-                "allYearsBuilt": [
-                  1974
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000008",
-                "address": "707 N DRENNAN ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1940,
-                "allYearsBuilt": [
-                  1940
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "SAW CAPITAL LLC 606 N MILBY SERIES / AMERIMEX MOTOR AND CONTROLS INC / 707 DRENNAN LLC",
-            "ownerAcquiredDate": "2018-11-16",
-            "lng": -95.33026,
-            "lat": 29.75612,
-            "coordSource": "parcel",
+            "addresses": [],
+            "primaryAddress": "",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [],
+            "owner": "",
+            "ownerAcquiredDate": "",
+            "lng": -95.32607,
+            "lat": 29.75163,
+            "coordSource": "super_neighborhood",
             "buildingId": "",
             "buildingName": "",
             "subdivisionMatch": "",
@@ -199409,7 +198954,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": "1"
+            "suggestedTier": ""
           },
           "_c": {
             "group": "check",
@@ -199417,10 +198962,9 @@
             "originalReason": "",
             "overriddenFromOut": false,
             "flags": [
-              "variance",
-              "pre1976"
+              "variance"
             ],
-            "score": 6,
+            "score": 2,
             "code": "C2",
             "inCity": true
           },
@@ -199501,14 +199045,14 @@
               "tierConfirmed": true,
               "hasDirectTierDecision": true,
               "isHumanReviewed": true,
-              "hcad": "0371960000048, 0371960000057, 0371960000008",
-              "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+              "hcad": "",
+              "address": "",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             },
             {
               "cycleKey": "2026-12-03",
@@ -199529,14 +199073,14 @@
               "tierConfirmed": true,
               "hasDirectTierDecision": true,
               "isHumanReviewed": true,
-              "hcad": "0371960000048, 0371960000057, 0371960000008",
-              "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+              "hcad": "",
+              "address": "",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             }
           ],
           "materialChanges": [],
@@ -208271,12 +207815,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 137,
-        "gisAutoHcadCount": 119,
+        "gisPolygonMatchCount": 132,
+        "gisAutoHcadCount": 114,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 137,
+        "cycleFilingOnlyCount": 132,
         "toCheckCount": 0,
-        "preEnrichedCount": 118,
+        "preEnrichedCount": 113,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -211664,358 +211208,6 @@
           ]
         },
         {
-          "name": "Amerimex Motors",
-          "app": "2026-1806",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-11-02",
-          "submittedIso": "2026-11-02",
-          "hearingDateIso": "",
-          "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District H",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "SECOND WARD",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted / Commercial Reserve",
-          "acreage": "7.2889",
-          "lots": "0",
-          "hcad": "0371960000048, 0371960000057, 0371960000008",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1806",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-02",
-            "uploadDateIso": "2026-11-02",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 7.2889,
-            "centroid": [
-              -95.329664,
-              29.756
-            ],
-            "interiorPoint": [
-              -95.329664,
-              29.756
-            ],
-            "bbox": [
-              -95.33094,
-              29.754944,
-              -95.32837,
-              29.757058
-            ],
-            "polygon": [
-              [
-                [
-                  -95.32837,
-                  29.756101
-                ],
-                [
-                  -95.329262,
-                  29.754944
-                ],
-                [
-                  -95.33094,
-                  29.755927
-                ],
-                [
-                  -95.330088,
-                  29.757058
-                ],
-                [
-                  -95.32898,
-                  29.756413
-                ],
-                [
-                  -95.328831,
-                  29.756329
-                ],
-                [
-                  -95.32868,
-                  29.756248
-                ],
-                [
-                  -95.328526,
-                  29.756173
-                ],
-                [
-                  -95.32837,
-                  29.756101
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 3
-          },
-          "occurrenceKey": "2027-01-07::2026-1806",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [
-              "606 N MILBY ST",
-              "610 N MILBY ST",
-              "707 N DRENNAN ST"
-            ],
-            "primaryAddress": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-            "earliestYearBuilt": 1940,
-            "allYearsBuilt": [
-              1940,
-              1974,
-              2013
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0371960000048",
-                "address": "606 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 2013,
-                "allYearsBuilt": [
-                  2013
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000057",
-                "address": "610 N MILBY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1974,
-                "allYearsBuilt": [
-                  1974
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0371960000008",
-                "address": "707 N DRENNAN ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1940,
-                "allYearsBuilt": [
-                  1940
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "SAW CAPITAL LLC 606 N MILBY SERIES / AMERIMEX MOTOR AND CONTROLS INC / 707 DRENNAN LLC",
-            "ownerAcquiredDate": "2018-11-16",
-            "lng": -95.33026,
-            "lat": 29.75612,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "Second Ward",
-            "superNeighborhoodId": "snbr_63",
-            "superNeighborhoodEarliestYear": 1895,
-            "superNeighborhoodMedianYear": 1939,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "2"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "pre1976"
-            ],
-            "score": 4,
-            "code": "C2",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1806",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-15",
-              "app": "2026-1659",
-              "linkedAppNo": "",
-              "name": "Amerimex Motors",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "Amerimex Motor and Controls",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "",
-              "address": "",
-              "yearBuilt": "",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            },
-            {
-              "cycleKey": "2026-10-29",
-              "app": "2026-1659",
-              "linkedAppNo": "",
-              "name": "Amerimex Motors",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "Amerimex Motor and Controls",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "",
-              "address": "",
-              "yearBuilt": "",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            },
-            {
-              "cycleKey": "2026-11-12",
-              "app": "2026-1806",
-              "linkedAppNo": "",
-              "name": "Amerimex Motors",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "ALJ Lindsey",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "3",
-              "tierConfirmed": true,
-              "hasDirectTierDecision": true,
-              "isHumanReviewed": true,
-              "hcad": "0371960000048, 0371960000057, 0371960000008",
-              "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
-            },
-            {
-              "cycleKey": "2026-12-03",
-              "app": "2026-1806",
-              "linkedAppNo": "",
-              "name": "Amerimex Motors",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "ALJ Lindsey",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "3",
-              "tierConfirmed": true,
-              "hasDirectTierDecision": true,
-              "isHumanReviewed": true,
-              "hcad": "0371960000048, 0371960000057, 0371960000008",
-              "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
-            },
-            {
-              "cycleKey": "2026-12-17",
-              "app": "2026-1806",
-              "linkedAppNo": "",
-              "name": "Amerimex Motors",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "ALJ Lindsey",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "3",
-              "tierConfirmed": true,
-              "hasDirectTierDecision": true,
-              "isHumanReviewed": true,
-              "hcad": "0371960000048, 0371960000057, 0371960000008",
-              "address": "606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 606 N MILBY ST; 610 N MILBY ST; 707 N DRENNAN ST with a standing structure built in 1940 in SECOND WARD.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94137/OriginalFiles/AMERIMEX_MOTORS_PLAT-LANDSCAPE.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A01Z&sr=b&sp=r&sig=VVadt5%2FerBrJlV4g12we6zXGiD35PtcB0U9Dzt%2FhPJA%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-15",
-          "allCycles": [
-            "2026-10-15",
-            "2026-10-29",
-            "2026-11-12",
-            "2026-12-03",
-            "2026-12-17",
-            "2027-01-07"
-          ]
-        },
-        {
           "name": "Bellknap South Development",
           "app": "2026-1825",
           "pcDate": "2027-01-07",
@@ -214053,281 +213245,6 @@
               "why": "",
               "sources": "",
               "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-12-03",
-          "allCycles": [
-            "2026-12-03",
-            "2026-12-17",
-            "2027-01-07"
-          ]
-        },
-        {
-          "name": "Hollis Flats",
-          "app": "2026-1886",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-11-16",
-          "submittedIso": "2026-11-16",
-          "hearingDateIso": "",
-          "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District B",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "EAST HOUSTON",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted / Commercial Reserve",
-          "acreage": "21.713",
-          "lots": "0",
-          "hcad": "0440240000250",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1886",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-16",
-            "uploadDateIso": "2026-11-13",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 21.713,
-            "centroid": [
-              -95.270511,
-              29.838341
-            ],
-            "interiorPoint": [
-              -95.270511,
-              29.838341
-            ],
-            "bbox": [
-              -95.272552,
-              29.836588,
-              -95.269108,
-              29.839737
-            ],
-            "polygon": [
-              [
-                [
-                  -95.269148,
-                  29.839717
-                ],
-                [
-                  -95.269111,
-                  29.836925
-                ],
-                [
-                  -95.269108,
-                  29.836673
-                ],
-                [
-                  -95.26978,
-                  29.836673
-                ],
-                [
-                  -95.27027,
-                  29.836673
-                ],
-                [
-                  -95.270269,
-                  29.83659
-                ],
-                [
-                  -95.270886,
-                  29.836588
-                ],
-                [
-                  -95.270977,
-                  29.836807
-                ],
-                [
-                  -95.271116,
-                  29.837014
-                ],
-                [
-                  -95.271224,
-                  29.837145
-                ],
-                [
-                  -95.271472,
-                  29.83739
-                ],
-                [
-                  -95.271559,
-                  29.837802
-                ],
-                [
-                  -95.27184,
-                  29.838377
-                ],
-                [
-                  -95.272007,
-                  29.838375
-                ],
-                [
-                  -95.272552,
-                  29.839614
-                ],
-                [
-                  -95.272123,
-                  29.839724
-                ],
-                [
-                  -95.272123,
-                  29.839737
-                ],
-                [
-                  -95.269148,
-                  29.839717
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-1886",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [
-              "8101 E HOUSTON RD"
-            ],
-            "primaryAddress": "8101 E HOUSTON RD",
-            "earliestYearBuilt": 1940,
-            "allYearsBuilt": [
-              1940
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0440240000250",
-                "address": "8101 E HOUSTON RD",
-                "buildingName": "",
-                "oldestYearBuilt": 1940,
-                "allYearsBuilt": [
-                  1940
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "JULIAN PRESTON J & AMERICAN POINTE REALTY LTD",
-            "ownerAcquiredDate": "2025-12-02",
-            "lng": -95.27071,
-            "lat": 29.83673,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "East Houston",
-            "superNeighborhoodId": "snbr_49",
-            "superNeighborhoodEarliestYear": 1918,
-            "superNeighborhoodMedianYear": 1968,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "2"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "pre1976"
-            ],
-            "score": 4,
-            "code": "C2",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1886",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-12-03",
-              "app": "2026-1886",
-              "linkedAppNo": "",
-              "name": "Hollis Flats",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "Robert Kness",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "1",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0440240000255",
-              "address": "8101 E HOUSTON RD",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 8101 E HOUSTON RD with a standing structure built in 1940 in EAST HOUSTON.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94168/OriginalFiles/068916921_Hollis_Flats_Plat_V2.pdf?sv=2021-08-06&se=2051-11-13T18%3A21%3A29Z&sr=b&sp=r&sig=wVEKaz6dCCYLeaDChwTdMQ0sitkJ9%2Bbn0qAEDsqg0BI%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
-            },
-            {
-              "cycleKey": "2026-12-17",
-              "app": "2026-1886",
-              "linkedAppNo": "",
-              "name": "Hollis Flats",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "D. Variances",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "Variance",
-              "developer": "Robert Kness",
-              "lots": "0",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
-              "tier": "1",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0440240000255",
-              "address": "8101 E HOUSTON RD",
-              "yearBuilt": "1940",
-              "designation": "None found",
-              "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 8101 E HOUSTON RD with a standing structure built in 1940 in EAST HOUSTON.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94168/OriginalFiles/068916921_Hollis_Flats_Plat_V2.pdf?sv=2021-08-06&se=2051-11-13T18%3A21%3A29Z&sr=b&sp=r&sig=wVEKaz6dCCYLeaDChwTdMQ0sitkJ9%2Bbn0qAEDsqg0BI%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
           "materialChanges": [],
@@ -216985,7 +215902,7 @@
           "submittedIso": "2026-12-04",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -217023,7 +215940,7 @@
             "appNo": "2026-1914",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -218149,8 +217066,8 @@
           "submitted": "2026-12-04",
           "submittedIso": "2026-12-04",
           "hearingDateIso": "",
-          "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
+          "type": "Class 3 Preliminary Plat (C3P)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -218186,9 +217103,9 @@
           "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-1924",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
+            "appCode": "C3P",
+            "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -218338,7 +217255,7 @@
               "pre1976"
             ],
             "score": 4,
-            "code": "C2",
+            "code": "C3P",
             "inCity": true
           },
           "continuityKey": "app:2026-1924",
@@ -225695,7 +224612,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -225733,7 +224650,7 @@
             "appNo": "2026-2003",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -229618,193 +228535,6 @@
           ]
         },
         {
-          "name": "Harris County Municipal Utility District No 530",
-          "app": "2026-2023",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-18",
-          "submittedIso": "2026-12-18",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "LAUREL PARK NORTH SEC 1",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted / Commercial Reserve",
-          "acreage": "1.69",
-          "lots": "0",
-          "hcad": "1407070010031",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2023",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Application Submitted",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-18",
-            "uploadDateIso": "2026-12-18",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 1.69,
-            "centroid": [
-              -95.544781,
-              30.067496
-            ],
-            "interiorPoint": [
-              -95.544781,
-              30.067496
-            ],
-            "bbox": [
-              -95.545237,
-              30.067016,
-              -95.544056,
-              30.068295
-            ],
-            "polygon": [
-              [
-                [
-                  -95.545189,
-                  30.067539
-                ],
-                [
-                  -95.544873,
-                  30.067703
-                ],
-                [
-                  -95.545141,
-                  30.067948
-                ],
-                [
-                  -95.545237,
-                  30.068091
-                ],
-                [
-                  -95.544837,
-                  30.068295
-                ],
-                [
-                  -95.544834,
-                  30.068105
-                ],
-                [
-                  -95.544974,
-                  30.068033
-                ],
-                [
-                  -95.544056,
-                  30.067193
-                ],
-                [
-                  -95.54482,
-                  30.067016
-                ],
-                [
-                  -95.544821,
-                  30.06708
-                ],
-                [
-                  -95.545068,
-                  30.067036
-                ],
-                [
-                  -95.545189,
-                  30.067539
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2023",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [],
-            "primaryAddress": "",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "1407070010031",
-                "address": "",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "HT SPRING STUEBNER LAND LP",
-            "ownerAcquiredDate": "",
-            "lng": -95.544781,
-            "lat": 30.067496,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "LAUREL PARK NORTH SEC 1",
-            "subdivisionId": "plat_3212_laurel_park_north",
-            "subdivisionEarliestYear": 2015,
-            "subdivisionMedianYear": 2018,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "use"
-            ],
-            "score": 4,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2023",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2027-01-07",
-          "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
           "name": "Shady Acres Plaza",
           "app": "2026-2024",
           "pcDate": "2027-01-07",
@@ -230354,165 +229084,6 @@
             "inCity": true
           },
           "continuityKey": "app:2026-2026",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2027-01-07",
-          "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
-          "name": "Touchstone Enclave Park",
-          "app": "2026-2027",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-20",
-          "submittedIso": "2026-12-20",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District B",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "ROSEWOOD ESTATES SEC 2",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "TRINITY / HOUSTON GARDENS",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Subdivision / Replat Filing",
-          "acreage": "0.1925",
-          "lots": "2",
-          "hcad": "0731310000064",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2027",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Application Submitted",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-20",
-            "uploadDateIso": "2026-12-18",
-            "lotCount": 2,
-            "reserveCount": 0,
-            "acreage": 0.1925,
-            "centroid": [
-              -95.298821,
-              29.838802
-            ],
-            "interiorPoint": [
-              -95.298675,
-              29.838659
-            ],
-            "bbox": [
-              -95.298771,
-              29.838563,
-              -95.298579,
-              29.838949
-            ],
-            "polygon": [
-              [
-                [
-                  -95.298771,
-                  29.838948
-                ],
-                [
-                  -95.298582,
-                  29.838949
-                ],
-                [
-                  -95.298579,
-                  29.838564
-                ],
-                [
-                  -95.298769,
-                  29.838563
-                ],
-                [
-                  -95.298771,
-                  29.838948
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2027",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [],
-            "primaryAddress": "",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "0731310000064",
-                "address": "",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "HARRIS FLOYD",
-            "ownerAcquiredDate": "",
-            "lng": -95.298675,
-            "lat": 29.838659,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "ROSEWOOD ESTATES SEC 2",
-            "subdivisionId": "plat_4967_rosewood_estates",
-            "subdivisionEarliestYear": 1930,
-            "subdivisionMedianYear": 1954,
-            "subdivisionPre1940Count": 24,
-            "subdivisionPre1965Count": 398,
-            "superNeighborhoodMatch": "Trinity / Houston Gardens",
-            "superNeighborhoodId": "snbr_48",
-            "superNeighborhoodEarliestYear": 1900,
-            "superNeighborhoodMedianYear": 1954,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "split"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2027",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",
@@ -233057,7 +231628,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Replat (C3R)",
-          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -233094,7 +231665,7 @@
             "appNo": "2026-2039",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Being Reviewed",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -233585,164 +232156,6 @@
             "inCity": true
           },
           "continuityKey": "app:2026-2041",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2027-01-07",
-          "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
-          "name": "Galicia Prado Villas",
-          "app": "2026-2042",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-21",
-          "submittedIso": "2026-12-21",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District E",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "MEADOW CREEK 11,12 R/P EXT. 2",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "MEADOWBROOK / ALLENDALE",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Subdivision / Replat Filing",
-          "acreage": "0.7866",
-          "lots": "12",
-          "hcad": "1245530030002",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2042",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Application Submitted",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-21",
-            "uploadDateIso": "2026-12-16",
-            "lotCount": 12,
-            "reserveCount": 4,
-            "acreage": 0.7866,
-            "centroid": [
-              -95.243944,
-              29.682943
-            ],
-            "interiorPoint": [
-              -95.243944,
-              29.682943
-            ],
-            "bbox": [
-              -95.244362,
-              29.682754,
-              -95.243556,
-              29.683138
-            ],
-            "polygon": [
-              [
-                [
-                  -95.244362,
-                  29.683129
-                ],
-                [
-                  -95.243562,
-                  29.683138
-                ],
-                [
-                  -95.243556,
-                  29.682763
-                ],
-                [
-                  -95.244343,
-                  29.682754
-                ],
-                [
-                  -95.244362,
-                  29.683129
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2042",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [],
-            "primaryAddress": "",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "1245530030002",
-                "address": "",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "GALICIA SERGIO",
-            "ownerAcquiredDate": "",
-            "lng": -95.243944,
-            "lat": 29.682943,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "Meadowbrook / Allendale",
-            "superNeighborhoodId": "snbr_75",
-            "superNeighborhoodEarliestYear": 1918,
-            "superNeighborhoodMedianYear": 1954,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing"
-            ],
-            "score": 2,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2042",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",
@@ -236050,7 +234463,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "2027-01-07",
           "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -236088,7 +234501,7 @@
             "appNo": "2026-2046",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -243336,7 +241749,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Preliminary Plat (C3P)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -243374,7 +241787,7 @@
             "appNo": "2026-2054",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -243749,7 +242162,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Replat (C3R)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -243787,7 +242200,7 @@
             "appNo": "2026-2055",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -245688,7 +244101,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "2027-01-07",
           "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "City Council District F",
           "city": "City",
@@ -245726,7 +244139,7 @@
             "appNo": "2026-2064",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -246501,7 +244914,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "General Plan (GP)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -246538,7 +244951,7 @@
             "appNo": "2026-2069",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Assignment",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -248347,12 +246760,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 9,
-        "gisAutoHcadCount": 8,
+        "gisPolygonMatchCount": 10,
+        "gisAutoHcadCount": 9,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 9,
+        "cycleFilingOnlyCount": 10,
         "toCheckCount": 0,
-        "preEnrichedCount": 9,
+        "preEnrichedCount": 10,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -249074,6 +247487,281 @@
               "threatCategory": "Significant Building Threatened",
               "why": "Atlas matched HCAD parcel at 1803 MORSE ST with a standing structure built in 1938 in Hyde Park Main Addition. Proposed replat divides 0.1148000000 ac into 2 lots (Single Family Residential (Public Street)).",
               "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94135/OriginalFiles/MORSE_STREET_VIEWS_10-29-2026_PDF.pdf?sv=2021-08-06&se=2051-11-02T16%3A05%3A10Z&sr=b&sp=r&sig=IBcwqMIyip6dWlOmvPNqmWRlwb9nzbvsO4x0umDpmxM%3D",
+              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-03",
+          "allCycles": [
+            "2026-12-03",
+            "2026-12-17",
+            "2027-01-21"
+          ]
+        },
+        {
+          "name": "Hollis Flats",
+          "app": "2026-1886",
+          "pcDate": "2027-01-21",
+          "pcDateIso": "2027-01-21",
+          "submitted": "2026-11-16",
+          "submittedIso": "2026-11-16",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District B",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "EAST HOUSTON",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted / Commercial Reserve",
+          "acreage": "21.713",
+          "lots": "0",
+          "hcad": "0440240000250",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1886",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Awaiting Assignment",
+            "recordationStatus": "",
+            "reviewCycle": "2027-02",
+            "pcDateIso": "2027-01-21",
+            "submittedIso": "2026-11-16",
+            "uploadDateIso": "2026-11-13",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 21.713,
+            "centroid": [
+              -95.270511,
+              29.838341
+            ],
+            "interiorPoint": [
+              -95.270511,
+              29.838341
+            ],
+            "bbox": [
+              -95.272552,
+              29.836588,
+              -95.269108,
+              29.839737
+            ],
+            "polygon": [
+              [
+                [
+                  -95.269148,
+                  29.839717
+                ],
+                [
+                  -95.269111,
+                  29.836925
+                ],
+                [
+                  -95.269108,
+                  29.836673
+                ],
+                [
+                  -95.26978,
+                  29.836673
+                ],
+                [
+                  -95.27027,
+                  29.836673
+                ],
+                [
+                  -95.270269,
+                  29.83659
+                ],
+                [
+                  -95.270886,
+                  29.836588
+                ],
+                [
+                  -95.270977,
+                  29.836807
+                ],
+                [
+                  -95.271116,
+                  29.837014
+                ],
+                [
+                  -95.271224,
+                  29.837145
+                ],
+                [
+                  -95.271472,
+                  29.83739
+                ],
+                [
+                  -95.271559,
+                  29.837802
+                ],
+                [
+                  -95.27184,
+                  29.838377
+                ],
+                [
+                  -95.272007,
+                  29.838375
+                ],
+                [
+                  -95.272552,
+                  29.839614
+                ],
+                [
+                  -95.272123,
+                  29.839724
+                ],
+                [
+                  -95.272123,
+                  29.839737
+                ],
+                [
+                  -95.269148,
+                  29.839717
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-21::2026-1886",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "8101 E HOUSTON RD"
+            ],
+            "primaryAddress": "8101 E HOUSTON RD",
+            "earliestYearBuilt": 1940,
+            "allYearsBuilt": [
+              1940
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0440240000250",
+                "address": "8101 E HOUSTON RD",
+                "buildingName": "",
+                "oldestYearBuilt": 1940,
+                "allYearsBuilt": [
+                  1940
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "JULIAN PRESTON J & AMERICAN POINTE REALTY LTD",
+            "ownerAcquiredDate": "2025-12-02",
+            "lng": -95.27071,
+            "lat": 29.83673,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "East Houston",
+            "superNeighborhoodId": "snbr_49",
+            "superNeighborhoodEarliestYear": 1918,
+            "superNeighborhoodMedianYear": 1968,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "pre1976"
+            ],
+            "score": 4,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1886",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-12-03",
+              "app": "2026-1886",
+              "linkedAppNo": "",
+              "name": "Hollis Flats",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "D. Variances",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "Variance",
+              "developer": "Robert Kness",
+              "lots": "0",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+              "tier": "1",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0440240000255",
+              "address": "8101 E HOUSTON RD",
+              "yearBuilt": "1940",
+              "designation": "None found",
+              "threatCategory": "Significant Building Threatened",
+              "why": "Atlas matched HCAD parcel at 8101 E HOUSTON RD with a standing structure built in 1940 in EAST HOUSTON.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94168/OriginalFiles/068916921_Hollis_Flats_Plat_V2.pdf?sv=2021-08-06&se=2051-11-13T18%3A21%3A29Z&sr=b&sp=r&sig=wVEKaz6dCCYLeaDChwTdMQ0sitkJ9%2Bbn0qAEDsqg0BI%3D",
+              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+            },
+            {
+              "cycleKey": "2026-12-17",
+              "app": "2026-1886",
+              "linkedAppNo": "",
+              "name": "Hollis Flats",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "D. Variances",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "Variance",
+              "developer": "Robert Kness",
+              "lots": "0",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under D. Variances)",
+              "tier": "1",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0440240000255",
+              "address": "8101 E HOUSTON RD",
+              "yearBuilt": "1940",
+              "designation": "None found",
+              "threatCategory": "Significant Building Threatened",
+              "why": "Atlas matched HCAD parcel at 8101 E HOUSTON RD with a standing structure built in 1940 in EAST HOUSTON.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94168/OriginalFiles/068916921_Hollis_Flats_Plat_V2.pdf?sv=2021-08-06&se=2051-11-13T18%3A21%3A29Z&sr=b&sp=r&sig=wVEKaz6dCCYLeaDChwTdMQ0sitkJ9%2Bbn0qAEDsqg0BI%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],

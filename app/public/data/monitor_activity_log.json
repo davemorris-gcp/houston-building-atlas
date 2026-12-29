@@ -1,17 +1,16 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-28T21:56:38Z",
-  "lastSweepAt": "2026-12-28T21:54:27Z",
+  "generatedAt": "2026-12-29T19:36:08Z",
+  "lastSweepAt": "2026-12-29T19:31:10Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-09-30",
+  "retentionFloorDate": "2026-10-01",
   "lastSweepHealth": {
-    "timestamp": "2026-12-28T21:54:27Z",
+    "timestamp": "2026-12-29T19:31:10Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 6,
+    "succeededAgencies": 7,
     "failedAgencies": [
-      "chk-10",
       "chk-15"
     ],
     "skippedAgencies": [],
@@ -42,10 +41,10 @@
         "error": ""
       },
       "chk-10": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TDLR Architectural Barriers (TABS)",
-        "error": "TDLR TABS (908 Morris): HTTP request failed or timed out; TDLR TABS (2501 CANAL): HTTP request failed or timed out; TDLR TABS (2507 CANAL): HTTP request failed or timed out; TDLR TABS circuit breaker open after 3 consecutive failures; TDLR TABS circuit breaker open after 3 consecutive failures"
+        "error": ""
       },
       "chk-13": {
         "status": "ok",
@@ -68,20 +67,40 @@
     }
   },
   "summary": {
-    "totalEvents": 1353,
-    "criticalCount": 587,
+    "totalEvents": 1356,
+    "criticalCount": 590,
     "warningCount": 255,
     "infoCount": 511,
     "byStream": {
       "watchlist": 0,
       "agenda": 690,
       "staff": 0,
-      "permits": 663
+      "permits": 666
     },
-    "operationalNoticeCount": 37,
+    "operationalNoticeCount": 38,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-29",
+      "lastRunAt": "2026-12-29T19:36:08Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 5,
+      "adverseEventCount": 5,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 5
+      }
+    },
     {
       "date": "2026-12-28",
       "lastRunAt": "2026-12-28T21:56:38Z",
@@ -1783,28 +1802,353 @@
         "staff": 0,
         "permits": 3
       }
-    },
-    {
-      "date": "2026-09-30",
-      "lastRunAt": "2026-09-30T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 2,
-      "adverseEventCount": 2,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 0,
-        "staff": 0,
-        "permits": 2
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0813600000048:26046030",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-28",
+      "localDate": "2026-12-29",
+      "timestamp": "2026-12-29T19:36:08Z",
+      "discoveredAt": "2026-12-29T19:36:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26046030): 1710 WYCLIFFE DR",
+      "summary": "1710 WYCLIFFE DR (Built 1955): DEMO RES / SEWER DISC issued 2026-12-28 to MCPHERSON JOHN.",
+      "address": "1710 WYCLIFFE DR",
+      "hcad": "0813600000048",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0813600000048",
+      "lat": 29.79775,
+      "lng": -95.57426,
+      "yearBuilt": 1955,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1710 WYCLIFFE DR",
+        "address": "1710 WYCLIFFE DR",
+        "hcad_num": "0813600000048",
+        "related_hcads": [
+          "0813600000048"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0813600000048",
+        "year_built": 1955,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79775,
+        "lng": -95.57426,
+        "record": {
+          "project_no": "26046030",
+          "date": "2026-12-28",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES / SEWER DISC",
+          "owner_occupant": "*STONE MANOR",
+          "buyer": "MCPHERSON JOHN",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0772850030007:26112800",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-28",
+      "localDate": "2026-12-29",
+      "timestamp": "2026-12-29T19:36:08Z",
+      "discoveredAt": "2026-12-29T19:36:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112800): 3903 COLQUITT ST",
+      "summary": "3903 COLQUITT ST (Built 1949): DEMO RES/SEWER DISC issued 2026-12-28 to MONREAL CELESTINO.",
+      "address": "3903 COLQUITT ST",
+      "hcad": "0772850030007",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0772850030007",
+      "lat": 29.73507,
+      "lng": -95.44178,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3903 COLQUITT ST",
+        "address": "3903 COLQUITT ST",
+        "hcad_num": "0772850030007",
+        "related_hcads": [
+          "0772850030007"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0772850030007",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73507,
+        "lng": -95.44178,
+        "record": {
+          "project_no": "26112800",
+          "date": "2026-12-28",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "STUART DANA",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0720130080014:26113564",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-28",
+      "localDate": "2026-12-29",
+      "timestamp": "2026-12-29T19:36:08Z",
+      "discoveredAt": "2026-12-29T19:36:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26113564): 1811 W 14TH 1/2 ST",
+      "summary": "1811 W 14TH 1/2 ST (Built 1950): RES DEMO/SEWER DISC issued 2026-12-28 to MURILLO MARCELINO.",
+      "address": "1811 W 14TH 1/2 ST",
+      "hcad": "0720130080014",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0720130080014",
+      "lat": 29.79648,
+      "lng": -95.41446,
+      "yearBuilt": 1950,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1811 W 14TH 1/2 ST",
+        "address": "1811 W 14TH 1/2 ST",
+        "hcad_num": "0720130080014",
+        "related_hcads": [
+          "0720130080014"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0720130080014",
+        "year_built": 1950,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.79648,
+        "lng": -95.41446,
+        "record": {
+          "project_no": "26113564",
+          "date": "2026-12-28",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "RES DEMO/SEWER DISC",
+          "owner_occupant": "*2025 A4 HOLDINGS LLC",
+          "buyer": "MURILLO MARCELINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0710290040107:26113610",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-28",
+      "localDate": "2026-12-29",
+      "timestamp": "2026-12-29T19:36:08Z",
+      "discoveredAt": "2026-12-29T19:36:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26113610): 8810 LANEWOOD DR",
+      "summary": "8810 LANEWOOD DR (Built 1946): DEMO RES/SEWER DISC issued 2026-12-28 to *RODRIGUEZ FELIX.",
+      "address": "8810 LANEWOOD DR",
+      "hcad": "0710290040107",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0710290040107",
+      "lat": 29.84139,
+      "lng": -95.30436,
+      "yearBuilt": 1946,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "8810 LANEWOOD DR",
+        "address": "8810 LANEWOOD DR",
+        "hcad_num": "0710290040107",
+        "related_hcads": [
+          "0710290040107"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0710290040107",
+        "year_built": 1946,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.84139,
+        "lng": -95.30436,
+        "record": {
+          "project_no": "26113610",
+          "date": "2026-12-28",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "*BROWN WILLIE R",
+          "buyer": "*RODRIGUEZ FELIX",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0581500890004:26112807",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-28",
+      "localDate": "2026-12-29",
+      "timestamp": "2026-12-29T19:36:08Z",
+      "discoveredAt": "2026-12-29T19:36:08Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26112807): 1313 S LOOP W",
+      "summary": "1313 S LOOP W (Built 1976): DEMO BLD/SEWE DISC issued 2026-12-28 to MONREAL CELESTINO.",
+      "address": "1313 S LOOP W",
+      "hcad": "0581500890004",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0581500890004",
+      "lat": 29.67973,
+      "lng": -95.39651,
+      "yearBuilt": 1976,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1313 S LOOP W",
+        "address": "1313 S LOOP W",
+        "hcad_num": "0581500890004",
+        "related_hcads": [
+          "0581500890004"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0581500890004",
+        "year_built": 1976,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.67973,
+        "lng": -95.39651,
+        "record": {
+          "project_no": "26112807",
+          "date": "2026-12-28",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO BLD/SEWE DISC",
+          "owner_occupant": "*ELECTRONIC TIRES + MORE",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-29:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-29",
+      "localDate": "2026-12-29",
+      "timestamp": "2026-12-29T19:31:10Z",
+      "discoveredAt": "2026-12-29T19:31:10Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "wl:sweep:2026-12-28:degraded:chk-10-chk-15",
       "stream": "watchlist",
@@ -64398,138 +64742,6 @@
           "url": ""
         }
       ]
-    },
-    {
-      "id": "permit:dshs:0451750010100:2026005639",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-30",
-      "localDate": "2026-09-30",
-      "timestamp": "2026-09-30T12:00:00Z",
-      "discoveredAt": "2026-09-30T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005639): 701 N POST OAK RD",
-      "summary": "701 N POST OAK RD (Built 1971): DSHS Notification #2026005639 filed 2026-09-30 (scheduled 2026-10-15 to 2026-10-16).",
-      "address": "701 N POST OAK RD",
-      "hcad": "0451750010100",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0451750010100",
-      "lat": 29.77992,
-      "lng": -95.4576,
-      "yearBuilt": 1971,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005639",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2447741"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234684"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "701 N POST OAK RD",
-        "address": "701 N POST OAK RD",
-        "hcad_num": "0451750010100",
-        "related_hcads": [
-          "0451750010100"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0451750010100",
-        "year_built": 1971,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.77992,
-        "lng": -95.4576,
-        "record": {
-          "notification_number": "2026005639",
-          "start_date": "2026-10-15",
-          "end_date": "2026-10-16",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2447741",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234684",
-          "filing_date": "2026-09-30",
-          "work_type": "Abatement"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0410700000222:2026005645",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-09-30",
-      "localDate": "2026-09-30",
-      "timestamp": "2026-09-30T12:00:00Z",
-      "discoveredAt": "2026-09-30T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement/Demolition Filing (#2026005645): 7500 LIBERTY RD",
-      "summary": "7500 LIBERTY RD (Built 1974): DSHS Notification #2026005645 filed 2026-09-30 (scheduled 2026-11-09 to 2026-11-13).",
-      "address": "7500 LIBERTY RD",
-      "hcad": "0410700000222",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0410700000222",
-      "lat": 29.79757,
-      "lng": -95.29052,
-      "yearBuilt": 1974,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005645",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2447788"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234694"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "7500 LIBERTY RD",
-        "address": "7500 LIBERTY RD",
-        "hcad_num": "0410700000222",
-        "related_hcads": [
-          "0410700000222"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0410700000222",
-        "year_built": 1974,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.79757,
-        "lng": -95.29052,
-        "record": {
-          "notification_number": "2026005645",
-          "start_date": "2026-11-09",
-          "end_date": "2026-11-13",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2447788",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234694",
-          "filing_date": "2026-09-30",
-          "work_type": "Abatement/Demolition"
-        }
-      }
     }
   ],
   "publicOnly": true,
