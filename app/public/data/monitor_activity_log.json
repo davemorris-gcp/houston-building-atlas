@@ -1,20 +1,18 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T19:36:08Z",
-  "lastSweepAt": "2026-12-29T19:31:10Z",
+  "generatedAt": "2026-12-30T23:37:31Z",
+  "lastSweepAt": "2026-12-30T23:31:14Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-10-01",
+  "retentionFloorDate": "2026-10-02",
   "lastSweepHealth": {
-    "timestamp": "2026-12-29T19:31:10Z",
+    "timestamp": "2026-12-30T23:31:14Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 7,
-    "failedAgencies": [
-      "chk-15"
-    ],
+    "succeededAgencies": 8,
+    "failedAgencies": [],
     "skippedAgencies": [],
-    "allOk": false,
+    "allOk": true,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -59,28 +57,46 @@
         "error": ""
       },
       "chk-15": {
-        "status": "failed",
-        "ok": false,
+        "status": "ok",
+        "ok": true,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
+        "error": ""
       }
     }
   },
   "summary": {
-    "totalEvents": 1356,
-    "criticalCount": 590,
-    "warningCount": 255,
+    "totalEvents": 1353,
+    "criticalCount": 598,
+    "warningCount": 244,
     "infoCount": 511,
     "byStream": {
       "watchlist": 0,
-      "agenda": 690,
+      "agenda": 679,
       "staff": 0,
-      "permits": 666
+      "permits": 674
     },
     "operationalNoticeCount": 38,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-30",
+      "lastRunAt": "2026-12-30T23:37:31Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 8,
+      "failedAgencies": [],
+      "allOk": true,
+      "eventCount": 10,
+      "adverseEventCount": 10,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 10
+      }
+    },
     {
       "date": "2026-12-29",
       "lastRunAt": "2026-12-29T19:36:08Z",
@@ -477,13 +493,13 @@
         "chk-15"
       ],
       "allOk": false,
-      "eventCount": 8,
-      "adverseEventCount": 8,
+      "eventCount": 9,
+      "adverseEventCount": 9,
       "byStream": {
         "watchlist": 0,
         "agenda": 0,
         "staff": 0,
-        "permits": 8
+        "permits": 9
       }
     },
     {
@@ -1783,28 +1799,624 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-10-01",
-      "lastRunAt": "2026-10-01T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 14,
-      "adverseEventCount": 3,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 11,
-        "staff": 0,
-        "permits": 3
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:dshs:1323610010001:2026007566",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2027-01-12",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007566): 7600 BEECHNUT ST",
+      "summary": "7600 BEECHNUT ST (Built 1975): DSHS Notification #2026007566 filed 2027-01-12 (scheduled 2027-01-12 to 2027-12-31).",
+      "address": "7600 BEECHNUT ST",
+      "hcad": "1323610010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_1323610010001",
+      "lat": 29.69341,
+      "lng": -95.52092,
+      "yearBuilt": 1975,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007566",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2472420"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "7600 BEECHNUT ST",
+        "address": "7600 BEECHNUT ST",
+        "hcad_num": "1323610010001",
+        "related_hcads": [
+          "1323610010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_1323610010001",
+        "year_built": 1975,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.69341,
+        "lng": -95.52092,
+        "record": {
+          "notification_number": "2026007566",
+          "start_date": "2027-01-12",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2472420"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:1185990010006:2026007524",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2027-01-11",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007524): Hermann Professional Building",
+      "summary": "6410 FANNIN ST (Built 1949): DSHS Notification #2026007524 filed 2027-01-11 (scheduled 2027-01-11 to 2027-12-31) | City Landmark: Hermann Professional Building | 1998 Good Brick Award.",
+      "address": "6410 FANNIN ST",
+      "hcad": "1185990010006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "1185990010006",
+      "lat": 29.714398,
+      "lng": -95.397915,
+      "yearBuilt": 1949,
+      "designation": "City Landmark: Hermann Professional Building | 1998 Good Brick Award",
+      "links": [
+        {
+          "label": "DSHS #2026007524",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471918"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "Hermann Professional Building",
+        "address": "6410 FANNIN ST",
+        "hcad_num": "1185990010006",
+        "related_hcads": [
+          "1185990010006"
+        ],
+        "watchlist_id": "",
+        "building_id": "1185990010006",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "1958",
+        "style": "",
+        "neighborhood": "Texas Medical Center",
+        "historic_district": "",
+        "landmark_name": "Hermann Professional Building",
+        "good_brick_summary": "1998 Good Brick Award",
+        "owner": "",
+        "lat": 29.714398,
+        "lng": -95.397915,
+        "record": {
+          "notification_number": "2026007524",
+          "start_date": "2027-01-11",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471918"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0450010000023:2026007601",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2027-01-13",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007601): 2400 YORKTOWN ST",
+      "summary": "2400 YORKTOWN ST (Built 1966): DSHS Notification #2026007601 filed 2027-01-13 (scheduled 2027-01-13 to 2027-12-31).",
+      "address": "2400 YORKTOWN ST",
+      "hcad": "0450010000023",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0450010000023",
+      "lat": 29.74378,
+      "lng": -95.47362,
+      "yearBuilt": 1966,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007601",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2472891"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "2400 YORKTOWN ST",
+        "address": "2400 YORKTOWN ST",
+        "hcad_num": "0450010000023",
+        "related_hcads": [
+          "0450010000023"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0450010000023",
+        "year_built": 1966,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74378,
+        "lng": -95.47362,
+        "record": {
+          "notification_number": "2026007601",
+          "start_date": "2027-01-13",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2472891"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0440980000065:2026007535",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2027-01-11",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007535): HCAD 0440980000065",
+      "summary": "(Built 2008): DSHS Notification #2026007535 filed 2027-01-11 (scheduled 2027-01-11 to 2027-12-31) | Historic District: Rice University Campus.",
+      "address": "",
+      "hcad": "0440980000065",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "good_brick_BLD:0440980000065#rice_13_raymond_and_susan_brochstein",
+      "lat": 29.717843,
+      "lng": -95.400828,
+      "yearBuilt": 2008,
+      "designation": "Historic District: Rice University Campus",
+      "links": [
+        {
+          "label": "DSHS #2026007535",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471952"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "HCAD 0440980000065",
+        "address": "",
+        "hcad_num": "0440980000065",
+        "related_hcads": [
+          "0440980000065"
+        ],
+        "watchlist_id": "",
+        "building_id": "good_brick_BLD:0440980000065#rice_13_raymond_and_susan_brochstein",
+        "year_built": 2008,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "Rice University Campus",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.717843,
+        "lng": -95.400828,
+        "record": {
+          "notification_number": "2026007535",
+          "start_date": "2027-01-11",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471952"
+        }
+      }
+    },
+    {
+      "id": "permit:dshs:0421790000001:2026007535",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2027-01-11",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007535): HCAD 0421790000001",
+      "summary": "(Built 1912): DSHS Notification #2026007535 filed 2027-01-11 (scheduled 2027-01-11 to 2027-12-31) | Historic District: Rice University Campus.",
+      "address": "",
+      "hcad": "0421790000001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "good_brick_BLD:0421790000001#rice_62_mechanical_laboratory_campan",
+      "lat": 29.720768,
+      "lng": -95.399992,
+      "yearBuilt": 1912,
+      "designation": "Historic District: Rice University Campus",
+      "links": [
+        {
+          "label": "DSHS #2026007535",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471952"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "HCAD 0421790000001",
+        "address": "",
+        "hcad_num": "0421790000001",
+        "related_hcads": [
+          "0421790000001"
+        ],
+        "watchlist_id": "",
+        "building_id": "good_brick_BLD:0421790000001#rice_62_mechanical_laboratory_campan",
+        "year_built": 1912,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "Rice University Campus",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.720768,
+        "lng": -95.399992,
+        "record": {
+          "notification_number": "2026007535",
+          "start_date": "2027-01-11",
+          "end_date": "2027-12-31",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471952"
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0932020000356:26113760",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-29",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26113760): 10031 BRIAR ROSE DR",
+      "summary": "10031 BRIAR ROSE DR (Built 1967): DEMO RES/EWER DISC issued 2026-12-29 to LOPEZ JORGE.",
+      "address": "10031 BRIAR ROSE DR",
+      "hcad": "0932020000356",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0932020000356",
+      "lat": 29.74635,
+      "lng": -95.55044,
+      "yearBuilt": 1967,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "10031 BRIAR ROSE DR",
+        "address": "10031 BRIAR ROSE DR",
+        "hcad_num": "0932020000356",
+        "related_hcads": [
+          "0932020000356"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0932020000356",
+        "year_built": 1967,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.74635,
+        "lng": -95.55044,
+        "record": {
+          "project_no": "26113760",
+          "date": "2026-12-29",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/EWER DISC",
+          "owner_occupant": "PATTERSON W E",
+          "buyer": "LOPEZ JORGE",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0770290010009:26113960",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-29",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26113960): 3 GAGE CT",
+      "summary": "3 GAGE CT (Built 1960): DEMO RES/SEWER DISC (GUESTHOUSE) issued 2026-12-29 to TOPETE LOPEZ MARIO.",
+      "address": "3 GAGE CT",
+      "hcad": "0770290010009",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0770290010009",
+      "lat": 29.77542,
+      "lng": -95.53268,
+      "yearBuilt": 1960,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3 GAGE CT",
+        "address": "3 GAGE CT",
+        "hcad_num": "0770290010009",
+        "related_hcads": [
+          "0770290010009"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0770290010009",
+        "year_built": 1960,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.77542,
+        "lng": -95.53268,
+        "record": {
+          "project_no": "26113960",
+          "date": "2026-12-29",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC (GUESTHOUSE)",
+          "owner_occupant": "*KARIM S. DADELAHI",
+          "buyer": "TOPETE LOPEZ MARIO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0730210100011:26030815",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-29",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "Building Demolition Permit (2 of 2) (#26030815): 11807 BEDFORD ST",
+      "summary": "11807 BEDFORD ST (Built 1968): DEMO RES/SER DISC issued 2026-12-29 to POSHTIBAN MASOUD.",
+      "address": "11807 BEDFORD ST",
+      "hcad": "0730210100011",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0730210100011",
+      "lat": 29.6505,
+      "lng": -95.55306,
+      "yearBuilt": 1968,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "11807 BEDFORD ST",
+        "address": "11807 BEDFORD ST",
+        "hcad_num": "0730210100011",
+        "related_hcads": [
+          "0730210100011"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0730210100011",
+        "year_built": 1968,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.6505,
+        "lng": -95.55306,
+        "record": {
+          "project_no": "26030815",
+          "date": "2026-12-29",
+          "permit_type": "SD",
+          "permit_type_label": "Building Demolition Permit (2 of 2)",
+          "use_desc": "DEMO RES/SER DISC",
+          "owner_occupant": "POSHTIBAN MASOUD",
+          "buyer": "POSHTIBAN MASOUD",
+          "is_sewer_disconnect": false,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0611310460011:26108415",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-29",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26108415): 3205 SHENANDOAH ST",
+      "summary": "3205 SHENANDOAH ST (Built 1949): DEMO RES/SEWER DISC issued 2026-12-29 to HALL JERRALD.",
+      "address": "3205 SHENANDOAH ST",
+      "hcad": "0611310460011",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0611310460011",
+      "lat": 29.70945,
+      "lng": -95.37337,
+      "yearBuilt": 1949,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "3205 SHENANDOAH ST",
+        "address": "3205 SHENANDOAH ST",
+        "hcad_num": "0611310460011",
+        "related_hcads": [
+          "0611310460011"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0611310460011",
+        "year_built": 1949,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.70945,
+        "lng": -95.37337,
+        "record": {
+          "project_no": "26108415",
+          "date": "2026-12-29",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "LEMOND GLORIA",
+          "buyer": "HALL JERRALD",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "permit:coh:0262020010001:26111516",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-29",
+      "localDate": "2026-12-30",
+      "timestamp": "2026-12-30T23:37:31Z",
+      "discoveredAt": "2026-12-30T23:37:31Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26111516): 1403 MARSHALL ST",
+      "summary": "1403 MARSHALL ST (Built 1920): DEMO RES/SEWER DISC issued 2026-12-29 to MONREAL CELESTINO.",
+      "address": "1403 MARSHALL ST",
+      "hcad": "0262020010001",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0262020010001",
+      "lat": 29.73936,
+      "lng": -95.39594,
+      "yearBuilt": 1920,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "1403 MARSHALL ST",
+        "address": "1403 MARSHALL ST",
+        "hcad_num": "0262020010001",
+        "related_hcads": [
+          "0262020010001"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0262020010001",
+        "year_built": 1920,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.73936,
+        "lng": -95.39594,
+        "record": {
+          "project_no": "26111516",
+          "date": "2026-12-29",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DISC",
+          "owner_occupant": "CHENG JESSICA",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
     {
       "id": "permit:coh:0813600000048:26046030",
       "stream": "permits",
@@ -15212,6 +15824,65 @@
       "yearBuilt": null,
       "designation": "",
       "links": []
+    },
+    {
+      "id": "permit:dshs:0021040000005:2026007516",
+      "stream": "permits",
+      "kind": "permit_dshs_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-09",
+      "localDate": "2026-12-09",
+      "timestamp": "2026-12-09T12:00:00Z",
+      "discoveredAt": "2026-12-09T12:00:00Z",
+      "loggedAt": "",
+      "title": "TX DSHS Asbestos/Demolition Filing (#2026007516): 1801 MAIN ST",
+      "summary": "1801 MAIN ST (Built 1956): DSHS Notification #2026007516 filed 2026-12-09 (scheduled 2026-12-09 to 2026-12-11).",
+      "address": "1801 MAIN ST",
+      "hcad": "0021040000005",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0021040000005",
+      "lat": 29.7505,
+      "lng": -95.36937,
+      "yearBuilt": 1956,
+      "designation": "",
+      "links": [
+        {
+          "label": "DSHS #2026007516",
+          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471872"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "dshs",
+        "title": "1801 MAIN ST",
+        "address": "1801 MAIN ST",
+        "hcad_num": "0021040000005",
+        "related_hcads": [
+          "0021040000005"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0021040000005",
+        "year_built": 1956,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.7505,
+        "lng": -95.36937,
+        "record": {
+          "notification_number": "2026007516",
+          "start_date": "2026-12-09",
+          "end_date": "2026-12-11",
+          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2471872"
+        }
+      }
     },
     {
       "id": "permit:dshs:1407710010001:2026006770",
@@ -64209,537 +64880,6 @@
         {
           "label": "Plat PDF",
           "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93886/OriginalFiles/05-Refoka_Estates_at_Canal_Subdivision_Plat.pdf?sv=2021-08-06&se=2051-10-02T11%3A52%3A10Z&sr=b&sp=r&sig=3X6mU%2FTN4SLbAbeflBdaFZ%2FkBde5plfmUAuJ%2FmIAfJc%3D"
-        }
-      ]
-    },
-    {
-      "id": "permit:dshs:0451800000266:2026005662",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement/Demolition Filing (#2026005662): 15041 HOOPER RD",
-      "summary": "15041 HOOPER RD (Built 1950): DSHS Notification #2026005662 filed 2026-10-01 (scheduled 2026-10-19 to 2026-10-28).",
-      "address": "15041 HOOPER RD",
-      "hcad": "0451800000266",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0451800000266",
-      "lat": 29.58437,
-      "lng": -95.40403,
-      "yearBuilt": 1950,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005662",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2448000"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234743"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "15041 HOOPER RD",
-        "address": "15041 HOOPER RD",
-        "hcad_num": "0451800000266",
-        "related_hcads": [
-          "0451800000266"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0451800000266",
-        "year_built": 1950,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.58437,
-        "lng": -95.40403,
-        "record": {
-          "notification_number": "2026005662",
-          "start_date": "2026-10-19",
-          "end_date": "2026-10-28",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2448000",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234743",
-          "filing_date": "2026-10-01",
-          "work_type": "Abatement/Demolition"
-        }
-      }
-    },
-    {
-      "id": "permit:dshs:0401600010010:2026005659",
-      "stream": "permits",
-      "kind": "permit_dshs_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "TX DSHS Abatement Filing (#2026005659): 12320 KINGSRIDE LN",
-      "summary": "12320 KINGSRIDE LN (Built 1967): DSHS Notification #2026005659 filed 2026-10-01 (scheduled 2026-10-15 to 2026-10-15) by ABSOLUTE ENVIRONMENTAL SERVICES.",
-      "address": "12320 KINGSRIDE LN",
-      "hcad": "0401600010010",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "bld_0401600010010",
-      "lat": 29.77942,
-      "lng": -95.54568,
-      "yearBuilt": 1967,
-      "designation": "",
-      "links": [
-        {
-          "label": "DSHS #2026005659",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2447942"
-        },
-        {
-          "label": "DSHS Record",
-          "url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234738"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "dshs",
-        "title": "12320 KINGSRIDE LN",
-        "address": "12320 KINGSRIDE LN",
-        "hcad_num": "0401600010010",
-        "related_hcads": [
-          "0401600010010"
-        ],
-        "watchlist_id": "",
-        "building_id": "bld_0401600010010",
-        "year_built": 1967,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.77942,
-        "lng": -95.54568,
-        "record": {
-          "notification_number": "2026005659",
-          "start_date": "2026-10-15",
-          "end_date": "2026-10-15",
-          "print_action_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationPrintAction.do?licId=2447942",
-          "pdf_url": "https://vo.ras.dshs.state.tx.us/datamart/notificationSearchResultAction.do?noteId=234738",
-          "filing_date": "2026-10-01",
-          "work_type": "Abatement",
-          "abatement_contractor": "ABSOLUTE ENVIRONMENTAL SERVICES"
-        }
-      }
-    },
-    {
-      "id": "permit:coh:0210590000005:26080189",
-      "stream": "permits",
-      "kind": "permit_coh_alert",
-      "severity": "critical",
-      "adverse": true,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Sewer Disconnection Permit (#26080189): 101 HEIGHTS BLVD",
-      "summary": "101 HEIGHTS BLVD (Built 1940): DEMO BLD/SEWER DISC issued 2026-10-01 to SPENCER ERICKA.",
-      "address": "101 HEIGHTS BLVD",
-      "hcad": "0210590000005",
-      "checkId": "",
-      "cycleKey": "",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "0210590000005",
-      "lat": 29.770658,
-      "lng": -95.39769,
-      "yearBuilt": 1940,
-      "designation": "",
-      "links": [
-        {
-          "label": "Houston Sold Permits",
-          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
-        }
-      ],
-      "permitMeta": {
-        "alertKind": "coh",
-        "title": "101 HEIGHTS BLVD",
-        "address": "101 HEIGHTS BLVD",
-        "hcad_num": "0210590000005",
-        "related_hcads": [
-          "0210590000005"
-        ],
-        "watchlist_id": "",
-        "building_id": "0210590000005",
-        "year_built": 1940,
-        "yr_remodel": 0,
-        "architect": "",
-        "style": "",
-        "neighborhood": "",
-        "historic_district": "",
-        "landmark_name": "",
-        "good_brick_summary": "",
-        "owner": "",
-        "lat": 29.770658,
-        "lng": -95.39769,
-        "record": {
-          "project_no": "26080189",
-          "date": "2026-10-01",
-          "permit_type": "SD",
-          "permit_type_label": "Sewer Disconnection Permit",
-          "use_desc": "DEMO BLD/SEWER DISC",
-          "owner_occupant": "*HEIGHTS PITSTOP LLC",
-          "buyer": "SPENCER ERICKA",
-          "is_sewer_disconnect": true,
-          "is_structural_demo": true
-        }
-      }
-    },
-    {
-      "id": "agenda:item:2026-10-01:DPV-323-WYCLIFFE:dpv",
-      "stream": "agenda",
-      "kind": "agenda_item_dpv",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Section K DPV Filed (2026-10-01): 323 Wycliffe Drive",
-      "summary": "Development Plat Variance (DPV) in K. Development Plat Variances | Built 1960 | Hearing 2026-10-01 | Section K Development Plat with Variance Request (DPV, Deferred 1) at 323 Wycliffe Drive (1960 residence)..",
-      "address": "323 WYCLIFFE DR",
-      "hcad": "0915710000011",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "DPV-323-WYCLIFFE",
-      "occKey": "2026-10-01::DPV-323-WYCLIFFE",
-      "buildingId": "",
-      "lat": 29.76715,
-      "lng": -95.57476,
-      "yearBuilt": 1960,
-      "designation": "",
-      "links": []
-    },
-    {
-      "id": "agenda:item:2026-10-01:DPV-105:dpv",
-      "stream": "agenda",
-      "kind": "agenda_item_dpv",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Section K DPV Filed (2026-10-01): 2360 Rice Boulevard",
-      "summary": "Development Plat Variance (DPV) in K. Development Plat Variances | Built 2025 | Hearing 2026-10-01.",
-      "address": "2360 RICE BLVD",
-      "hcad": "0591290010028",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "DPV-105",
-      "occKey": "2026-10-01::DPV-105",
-      "buildingId": "",
-      "lat": 29.71776,
-      "lng": -95.41401,
-      "yearBuilt": 2025,
-      "designation": "",
-      "links": []
-    },
-    {
-      "id": "agenda:item:2026-10-01:DPV-104:dpv",
-      "stream": "agenda",
-      "kind": "agenda_item_dpv",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Section K DPV Filed (2026-10-01): 12806 Boheme Drive",
-      "summary": "Development Plat Variance (DPV) in K. Development Plat Variances | Built 1956 | Hearing 2026-10-01.",
-      "address": "12806 BOHEME DR",
-      "hcad": "0900240000028",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "DPV-104",
-      "occKey": "2026-10-01::DPV-104",
-      "buildingId": "",
-      "lat": 29.76797,
-      "lng": -95.56142,
-      "yearBuilt": 1956,
-      "designation": "",
-      "links": []
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1570:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "New Agenda Item Added (2026-10-01): Bacher Manor (2026-1570)",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in C. Public Hearing Notice Posted (Hearing: Oct 15, 2026) | Vacant / Demolished (verified override) | The applicant is requesting a variance for a 5\u2019 side building line on the south side of the property, along an undeveloped local street..",
-      "address": "5603 BACHER ST",
-      "hcad": "0381770000024",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1570",
-      "occKey": "2026-10-01::2026-1570",
-      "buildingId": "",
-      "lat": 29.81229,
-      "lng": -95.27768,
-      "yearBuilt": 0,
-      "designation": "",
-      "links": [
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1570-Bacher-Manor.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1569:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice Posted (2026-10-01): Kafi Commons",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in IV. Establish Public Hearing Date (Oct 29, 2026) | Built 1955 | Hearing 2026-10-29.",
-      "address": "4710 W ALABAMA ST",
-      "hcad": "0410170020150",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1569",
-      "occKey": "2026-10-01::2026-1569",
-      "buildingId": "",
-      "lat": 29.73812,
-      "lng": -95.45692,
-      "yearBuilt": 1955,
-      "designation": "",
-      "links": [
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1569-Kafi-Commons-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1554:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice Posted (2026-10-01): Richland Drive Villas",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in IV. Establish Public Hearing Date (Oct 29, 2026) | Hearing 2026-10-29.",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1554",
-      "occKey": "2026-10-01::2026-1554",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1554-Richland-Drive-Villas-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1520:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice Posted (2026-10-01): Partial Replat of Sandalwood Sec 2 and 3 partial replat no 1",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in IV. Establish Public Hearing Date (Oct 29, 2026) | Built 1958 | Hearing 2026-10-29.",
-      "address": "54 PATTI LYNN LN",
-      "hcad": "0912960000011",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1520",
-      "occKey": "2026-10-01::2026-1520",
-      "buildingId": "",
-      "lat": 29.75224,
-      "lng": -95.5344,
-      "yearBuilt": 1958,
-      "designation": "",
-      "links": [
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1520-Partial-Replat-of-Sandalwood-Sec-2-and-3-prno1-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1502:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice Posted (2026-10-01): Sevilla Commercial",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in IV. Establish Public Hearing Date (Oct 29, 2026) | Hearing 2026-10-29.",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1502",
-      "occKey": "2026-10-01::2026-1502",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/planning/notices/2026/2026-1502-Sevilla-Commercial-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1481:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice Posted (2026-10-01): Jutland Homes",
-      "summary": "Class 3 Replat with Public Hearing Notice (C3N) in IV. Establish Public Hearing Date (Oct 29, 2026) | Hearing 2026-10-29.",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1481",
-      "occKey": "2026-10-01::2026-1481",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/migrated/planning/notices/2026/2026-1481-Jutland-Homes-PH.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-01:2026-1454:notice_pdf",
-      "stream": "agenda",
-      "kind": "agenda_item_notice_pdf",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Public Hearing Notice PDF Posted: Winged Oaks (2026-1454)",
-      "summary": "Official Public Hearing Notice PDF posted for Winged Oaks (Hearing 2026-12-17).",
-      "address": "1334 BRITTMOORE RD",
-      "hcad": "1190740010012, 1190740010013",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "2026-1454",
-      "occKey": "2026-10-01::2026-1454",
-      "buildingId": "",
-      "lat": 29.79562,
-      "lng": -95.56825,
-      "yearBuilt": 2018,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D"
-        },
-        {
-          "label": "Public Hearing Notice PDF",
-          "url": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf"
-        }
-      ]
-    },
-    {
-      "id": "agenda:cycle:2026-10-01",
-      "stream": "agenda",
-      "kind": "agenda_cycle_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-01",
-      "localDate": "2026-10-01",
-      "timestamp": "2026-10-01T12:00:00Z",
-      "discoveredAt": "2026-10-01T12:00:00Z",
-      "loggedAt": "",
-      "title": "Planning Commission Agenda Posted: 2026-10-01",
-      "summary": "Ingested 131 agenda items (73 flagged for historic review, 3 Section K Development Plat Variance(s), 25 Public Hearing Notice(s)).",
-      "address": "",
-      "hcad": "",
-      "checkId": "",
-      "cycleKey": "2026-10-01",
-      "appNo": "",
-      "occKey": "",
-      "buildingId": "",
-      "lat": null,
-      "lng": null,
-      "yearBuilt": null,
-      "designation": "",
-      "links": [
-        {
-          "label": "Agenda Spreadsheet (.xlsx)",
-          "url": "https://www.houstontx.gov/planning/DevelopRegs/docs_pdfs/Plat_report/2026/Plat-Current-Agenda-Spreadsheet-10-01-2026.xlsx"
-        },
-        {
-          "label": "PC Draft Agenda Outline (PDF)",
-          "url": ""
         }
       ]
     }

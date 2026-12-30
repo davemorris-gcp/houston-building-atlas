@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-29T19:31:05Z",
+  "generatedAt": "2026-12-30T23:31:09Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -16,14 +16,14 @@
   "summary": {
     "totalAgendaItems": 112,
     "spreadsheetPlatCount": 139,
-    "dpvVarianceCount": 3,
+    "dpvVarianceCount": 0,
     "publicHearingNoticeCount": 27,
-    "gisPolygonMatchCount": 144,
-    "gisAutoHcadCount": 52,
+    "gisPolygonMatchCount": 140,
+    "gisAutoHcadCount": 51,
     "onMeetingAgendaCount": 112,
     "cycleFilingOnlyCount": 45,
     "toCheckCount": 62,
-    "preEnrichedCount": 105,
+    "preEnrichedCount": 101,
     "designatedCount": 0,
     "etjCount": 44,
     "screenedOutCount": 6
@@ -19257,7 +19257,7 @@
         "appNo": "2026-1914",
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -25091,7 +25091,7 @@
         "appCode": "C2R",
         "appTypeLabel": "Class 2 Replat (C2R)",
         "appStatus": "Action Form Completed",
-        "recordationStatus": "Submitted",
+        "recordationStatus": "Complete & Accepted",
         "reviewCycle": "2026-25",
         "pcDateIso": "2026-12-17",
         "submittedIso": "2026-11-13",
@@ -33897,334 +33897,6 @@
       ]
     },
     {
-      "name": "311 South Wayside Drive",
-      "app": "DPV-23098734",
-      "pcDate": "46373.6041666667",
-      "pcDateIso": "2026-12-17",
-      "submitted": "46373.6041666667",
-      "submittedIso": "2026-12-17",
-      "hearingDateIso": "2026-12-17",
-      "type": "Development Plat Variance (DPV)",
-      "special": "Development Plat Variance (Section K)",
-      "section": "K. Development Plat Variances",
-      "council": "",
-      "city": "City",
-      "county": "Harris",
-      "precinct": "",
-      "keymap": "",
-      "tract": "",
-      "zip": "",
-      "isd": "HISD",
-      "prevSub": "Existing Urban Parcel (Development Plat Variance)",
-      "tirz": "",
-      "mgmt": "",
-      "hd": "",
-      "superN": "",
-      "park": "",
-      "thoroughfare": "",
-      "landUse": "Commercial / Redevelopment",
-      "acreage": "",
-      "lots": "1",
-      "hcad": "0410070200002",
-      "developer": "City of Houston",
-      "org": "",
-      "applicant": "",
-      "phone": "",
-      "pdf": "",
-      "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_23098734_311-South-Wayside-Drive_notice.pdf",
-      "noticeLocation": "west of South 75 th Street and south of Harrisburg Boulevard",
-      "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along South Wayside Drive and Lawndale Street, both are major thoroughfares, for a new monument sign.",
-      "agendaItemNo": "116",
-      "deferral": "",
-      "onMeetingAgenda": true,
-      "occurrenceKey": "2026-12-17::DPV-23098734",
-      "meetingAction": "Agenda Item #116 \u00b7 K. Development Plat Variances",
-      "atlas": {
-        "addresses": [
-          "311 WAYSIDE DR"
-        ],
-        "primaryAddress": "311 WAYSIDE DR",
-        "earliestYearBuilt": 1973,
-        "allYearsBuilt": [
-          1973
-        ],
-        "parcelBreakdown": [
-          {
-            "hcad": "0410070200002",
-            "address": "311 WAYSIDE DR",
-            "buildingName": "",
-            "oldestYearBuilt": 1973,
-            "allYearsBuilt": [
-              1973
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
-          }
-        ],
-        "owner": "CITY OF HOUSTON",
-        "ownerAcquiredDate": "1988-01-01",
-        "lng": -95.30733,
-        "lat": 29.72856,
-        "coordSource": "parcel",
-        "buildingId": "",
-        "buildingName": "",
-        "subdivisionMatch": "",
-        "subdivisionId": "",
-        "subdivisionEarliestYear": null,
-        "subdivisionMedianYear": null,
-        "subdivisionPre1940Count": 0,
-        "subdivisionPre1965Count": 0,
-        "superNeighborhoodMatch": "",
-        "superNeighborhoodId": "",
-        "superNeighborhoodEarliestYear": null,
-        "superNeighborhoodMedianYear": null,
-        "designations": [],
-        "smlsProtections": [],
-        "hasActivePermit": false,
-        "activePermitHeadline": "",
-        "suggestedTier": "1"
-      },
-      "_c": {
-        "group": "check",
-        "reason": "",
-        "originalReason": "",
-        "overriddenFromOut": false,
-        "flags": [
-          "dpv",
-          "variance",
-          "use",
-          "pre1976"
-        ],
-        "score": 12,
-        "code": "DPV",
-        "inCity": true
-      },
-      "continuityKey": "app:DPV-23098734",
-      "priorCycles": [],
-      "materialChanges": [],
-      "firstCycleKey": "2026-12-17",
-      "allCycles": [
-        "2026-12-17"
-      ]
-    },
-    {
-      "name": "403 West Gray Street",
-      "app": "DPV-26038588",
-      "pcDate": "46373.6041666667",
-      "pcDateIso": "2026-12-17",
-      "submitted": "46373.6041666667",
-      "submittedIso": "2026-12-17",
-      "hearingDateIso": "2026-12-17",
-      "type": "Development Plat Variance (DPV)",
-      "special": "Development Plat Variance (Section K)",
-      "section": "K. Development Plat Variances",
-      "council": "",
-      "city": "City",
-      "county": "Harris",
-      "precinct": "",
-      "keymap": "",
-      "tract": "",
-      "zip": "",
-      "isd": "HISD",
-      "prevSub": "Existing Urban Parcel (Development Plat Variance)",
-      "tirz": "",
-      "mgmt": "",
-      "hd": "",
-      "superN": "",
-      "park": "",
-      "thoroughfare": "",
-      "landUse": "Commercial / Redevelopment",
-      "acreage": "",
-      "lots": "1",
-      "hcad": "0560410000006",
-      "developer": "A\u2019DOR LLC",
-      "org": "",
-      "applicant": "",
-      "phone": "",
-      "pdf": "",
-      "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26038588_403-West-Gray-Street_notice.pdf",
-      "noticeLocation": "east of Montrose Boulevard and south of West Dallas Street",
-      "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along West Gray Street, a major thoroughfare, for a new covered patio addition to an existing restaurant.",
-      "agendaItemNo": "117",
-      "deferral": "",
-      "onMeetingAgenda": true,
-      "occurrenceKey": "2026-12-17::DPV-26038588",
-      "meetingAction": "Agenda Item #117 \u00b7 K. Development Plat Variances",
-      "atlas": {
-        "addresses": [
-          "403 W GRAY ST"
-        ],
-        "primaryAddress": "403 W GRAY ST",
-        "earliestYearBuilt": 1930,
-        "allYearsBuilt": [
-          1930
-        ],
-        "parcelBreakdown": [
-          {
-            "hcad": "0560410000006",
-            "address": "403 W GRAY ST",
-            "buildingName": "",
-            "oldestYearBuilt": 1930,
-            "allYearsBuilt": [
-              1930
-            ],
-            "usedCuratedOverride": false,
-            "isVacant": false
-          }
-        ],
-        "owner": "ETA GROUP INVESTMENTS LLC",
-        "ownerAcquiredDate": "2020-11-24",
-        "lng": -95.38673,
-        "lat": 29.75316,
-        "coordSource": "parcel",
-        "buildingId": "",
-        "buildingName": "",
-        "subdivisionMatch": "",
-        "subdivisionId": "",
-        "subdivisionEarliestYear": null,
-        "subdivisionMedianYear": null,
-        "subdivisionPre1940Count": 0,
-        "subdivisionPre1965Count": 0,
-        "superNeighborhoodMatch": "",
-        "superNeighborhoodId": "",
-        "superNeighborhoodEarliestYear": null,
-        "superNeighborhoodMedianYear": null,
-        "designations": [],
-        "smlsProtections": [],
-        "hasActivePermit": false,
-        "activePermitHeadline": "",
-        "suggestedTier": "1"
-      },
-      "_c": {
-        "group": "check",
-        "reason": "",
-        "originalReason": "",
-        "overriddenFromOut": false,
-        "flags": [
-          "dpv",
-          "variance",
-          "use",
-          "pre1976"
-        ],
-        "score": 12,
-        "code": "DPV",
-        "inCity": true
-      },
-      "continuityKey": "app:DPV-26038588",
-      "priorCycles": [],
-      "materialChanges": [],
-      "firstCycleKey": "2026-12-17",
-      "allCycles": [
-        "2026-12-17"
-      ]
-    },
-    {
-      "name": "1125 West Webster Street",
-      "app": "DPV-26097261",
-      "pcDate": "46373.6041666667",
-      "pcDateIso": "2026-12-17",
-      "submitted": "46373.6041666667",
-      "submittedIso": "2026-12-17",
-      "hearingDateIso": "2026-12-17",
-      "type": "Development Plat Variance (DPV)",
-      "special": "Development Plat Variance (Section K)",
-      "section": "K. Development Plat Variances",
-      "council": "",
-      "city": "City",
-      "county": "Harris",
-      "precinct": "",
-      "keymap": "",
-      "tract": "",
-      "zip": "",
-      "isd": "HISD",
-      "prevSub": "Existing Urban Parcel (Development Plat Variance)",
-      "tirz": "",
-      "mgmt": "",
-      "hd": "",
-      "superN": "",
-      "park": "",
-      "thoroughfare": "",
-      "landUse": "Commercial / Redevelopment",
-      "acreage": "",
-      "lots": "1",
-      "hcad": "0513560000003",
-      "developer": "Nguyen Yen",
-      "org": "",
-      "applicant": "",
-      "phone": "",
-      "pdf": "",
-      "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26097261_1125-West-Webster-Street_notice.pdf",
-      "noticeLocation": "west of Bagby Street and south of West Gray Street",
-      "varianceSummary": "The applicant is requesting a 2-foot building line in lieu of the city ordinance 10-foot building line and to not dedicate to the right of way along West Webster Street, a 30\u2019 wide local street, for a new single-family home.",
-      "agendaItemNo": "118",
-      "deferral": "",
-      "onMeetingAgenda": true,
-      "occurrenceKey": "2026-12-17::DPV-26097261",
-      "meetingAction": "Agenda Item #118 \u00b7 K. Development Plat Variances",
-      "atlas": {
-        "addresses": [
-          "1125 W WEBSTER ST"
-        ],
-        "primaryAddress": "1125 W WEBSTER ST",
-        "earliestYearBuilt": 0,
-        "allYearsBuilt": [],
-        "parcelBreakdown": [
-          {
-            "hcad": "",
-            "address": "1125 W WEBSTER ST",
-            "buildingName": "",
-            "oldestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "usedCuratedOverride": false,
-            "isVacant": false
-          }
-        ],
-        "owner": "NGUYEN YEN P",
-        "ownerAcquiredDate": "2014-01-07",
-        "lng": -95.37946,
-        "lat": 29.75194,
-        "coordSource": "parcel",
-        "buildingId": "",
-        "buildingName": "",
-        "subdivisionMatch": "",
-        "subdivisionId": "",
-        "subdivisionEarliestYear": null,
-        "subdivisionMedianYear": null,
-        "subdivisionPre1940Count": 0,
-        "subdivisionPre1965Count": 0,
-        "superNeighborhoodMatch": "",
-        "superNeighborhoodId": "",
-        "superNeighborhoodEarliestYear": null,
-        "superNeighborhoodMedianYear": null,
-        "designations": [],
-        "smlsProtections": [],
-        "hasActivePermit": false,
-        "activePermitHeadline": "",
-        "suggestedTier": "2"
-      },
-      "_c": {
-        "group": "check",
-        "reason": "",
-        "originalReason": "",
-        "overriddenFromOut": false,
-        "flags": [
-          "dpv",
-          "variance",
-          "use"
-        ],
-        "score": 8,
-        "code": "DPV",
-        "inCity": true
-      },
-      "continuityKey": "app:DPV-26097261",
-      "priorCycles": [],
-      "materialChanges": [],
-      "firstCycleKey": "2026-12-17",
-      "allCycles": [
-        "2026-12-17"
-      ]
-    },
-    {
       "name": "Indian Springs Sec 4 partial replat no 1",
       "app": "2026-1763",
       "pcDate": "46373.6041666667",
@@ -35696,7 +35368,7 @@
         "appNo": "2026-1979",
         "appCode": "C2",
         "appTypeLabel": "Class 2 Plat (C2)",
-        "appStatus": "Awaiting Assignment",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
         "reviewCycle": "2027-01",
         "pcDateIso": "2027-01-07",
@@ -35871,6 +35543,334 @@
       "allCycles": [
         "2026-11-12",
         "2026-12-03",
+        "2026-12-17"
+      ]
+    },
+    {
+      "name": "311 South Wayside Drive",
+      "app": "DPV-23098734",
+      "pcDate": "46373.6041666667",
+      "pcDateIso": "2026-12-17",
+      "submitted": "46373.6041666667",
+      "submittedIso": "2026-12-17",
+      "hearingDateIso": "2026-12-17",
+      "type": "Development Plat Variance (DPV)",
+      "special": "Development Plat Variance (Section K)",
+      "section": "K. Development Plat Variances",
+      "council": "",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "",
+      "keymap": "",
+      "tract": "",
+      "zip": "",
+      "isd": "HISD",
+      "prevSub": "Existing Urban Parcel (Development Plat Variance)",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Commercial / Redevelopment",
+      "acreage": "",
+      "lots": "1",
+      "hcad": "0410070200002",
+      "developer": "City of Houston",
+      "org": "",
+      "applicant": "",
+      "phone": "",
+      "pdf": "",
+      "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_23098734_311-South-Wayside-Drive_notice.pdf",
+      "noticeLocation": "west of South 75 th Street and south of Harrisburg Boulevard",
+      "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along South Wayside Drive and Lawndale Street, both are major thoroughfares, for a new monument sign.",
+      "agendaItemNo": "116",
+      "deferral": "",
+      "onMeetingAgenda": true,
+      "occurrenceKey": "2026-12-17::DPV-23098734",
+      "meetingAction": "Agenda Item #116 \u00b7 K. Development Plat Variances",
+      "atlas": {
+        "addresses": [
+          "311 WAYSIDE DR"
+        ],
+        "primaryAddress": "311 WAYSIDE DR",
+        "earliestYearBuilt": 1973,
+        "allYearsBuilt": [
+          1973
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "0410070200002",
+            "address": "311 WAYSIDE DR",
+            "buildingName": "",
+            "oldestYearBuilt": 1973,
+            "allYearsBuilt": [
+              1973
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "CITY OF HOUSTON",
+        "ownerAcquiredDate": "1988-01-01",
+        "lng": -95.30733,
+        "lat": 29.72856,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "",
+        "superNeighborhoodId": "",
+        "superNeighborhoodEarliestYear": null,
+        "superNeighborhoodMedianYear": null,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": "1"
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "dpv",
+          "variance",
+          "use",
+          "pre1976"
+        ],
+        "score": 12,
+        "code": "DPV",
+        "inCity": true
+      },
+      "continuityKey": "app:DPV-23098734",
+      "priorCycles": [],
+      "materialChanges": [],
+      "firstCycleKey": "2026-12-17",
+      "allCycles": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "name": "403 West Gray Street",
+      "app": "DPV-26038588",
+      "pcDate": "46373.6041666667",
+      "pcDateIso": "2026-12-17",
+      "submitted": "46373.6041666667",
+      "submittedIso": "2026-12-17",
+      "hearingDateIso": "2026-12-17",
+      "type": "Development Plat Variance (DPV)",
+      "special": "Development Plat Variance (Section K)",
+      "section": "K. Development Plat Variances",
+      "council": "",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "",
+      "keymap": "",
+      "tract": "",
+      "zip": "",
+      "isd": "HISD",
+      "prevSub": "Existing Urban Parcel (Development Plat Variance)",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Commercial / Redevelopment",
+      "acreage": "",
+      "lots": "1",
+      "hcad": "0560410000006",
+      "developer": "A\u2019DOR LLC",
+      "org": "",
+      "applicant": "",
+      "phone": "",
+      "pdf": "",
+      "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26038588_403-West-Gray-Street_notice.pdf",
+      "noticeLocation": "east of Montrose Boulevard and south of West Dallas Street",
+      "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along West Gray Street, a major thoroughfare, for a new covered patio addition to an existing restaurant.",
+      "agendaItemNo": "117",
+      "deferral": "",
+      "onMeetingAgenda": true,
+      "occurrenceKey": "2026-12-17::DPV-26038588",
+      "meetingAction": "Agenda Item #117 \u00b7 K. Development Plat Variances",
+      "atlas": {
+        "addresses": [
+          "403 W GRAY ST"
+        ],
+        "primaryAddress": "403 W GRAY ST",
+        "earliestYearBuilt": 1930,
+        "allYearsBuilt": [
+          1930
+        ],
+        "parcelBreakdown": [
+          {
+            "hcad": "0560410000006",
+            "address": "403 W GRAY ST",
+            "buildingName": "",
+            "oldestYearBuilt": 1930,
+            "allYearsBuilt": [
+              1930
+            ],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "ETA GROUP INVESTMENTS LLC",
+        "ownerAcquiredDate": "2020-11-24",
+        "lng": -95.38673,
+        "lat": 29.75316,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "",
+        "superNeighborhoodId": "",
+        "superNeighborhoodEarliestYear": null,
+        "superNeighborhoodMedianYear": null,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": "1"
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "dpv",
+          "variance",
+          "use",
+          "pre1976"
+        ],
+        "score": 12,
+        "code": "DPV",
+        "inCity": true
+      },
+      "continuityKey": "app:DPV-26038588",
+      "priorCycles": [],
+      "materialChanges": [],
+      "firstCycleKey": "2026-12-17",
+      "allCycles": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "name": "1125 West Webster Street",
+      "app": "DPV-26097261",
+      "pcDate": "46373.6041666667",
+      "pcDateIso": "2026-12-17",
+      "submitted": "46373.6041666667",
+      "submittedIso": "2026-12-17",
+      "hearingDateIso": "2026-12-17",
+      "type": "Development Plat Variance (DPV)",
+      "special": "Development Plat Variance (Section K)",
+      "section": "K. Development Plat Variances",
+      "council": "",
+      "city": "City",
+      "county": "Harris",
+      "precinct": "",
+      "keymap": "",
+      "tract": "",
+      "zip": "",
+      "isd": "HISD",
+      "prevSub": "Existing Urban Parcel (Development Plat Variance)",
+      "tirz": "",
+      "mgmt": "",
+      "hd": "",
+      "superN": "",
+      "park": "",
+      "thoroughfare": "",
+      "landUse": "Commercial / Redevelopment",
+      "acreage": "",
+      "lots": "1",
+      "hcad": "0513560000003",
+      "developer": "Nguyen Yen",
+      "org": "",
+      "applicant": "",
+      "phone": "",
+      "pdf": "",
+      "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26097261_1125-West-Webster-Street_notice.pdf",
+      "noticeLocation": "west of Bagby Street and south of West Gray Street",
+      "varianceSummary": "The applicant is requesting a 2-foot building line in lieu of the city ordinance 10-foot building line and to not dedicate to the right of way along West Webster Street, a 30\u2019 wide local street, for a new single-family home.",
+      "agendaItemNo": "118",
+      "deferral": "",
+      "onMeetingAgenda": true,
+      "occurrenceKey": "2026-12-17::DPV-26097261",
+      "meetingAction": "Agenda Item #118 \u00b7 K. Development Plat Variances",
+      "atlas": {
+        "addresses": [
+          "1125 W WEBSTER ST"
+        ],
+        "primaryAddress": "1125 W WEBSTER ST",
+        "earliestYearBuilt": 0,
+        "allYearsBuilt": [],
+        "parcelBreakdown": [
+          {
+            "hcad": "",
+            "address": "1125 W WEBSTER ST",
+            "buildingName": "",
+            "oldestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "usedCuratedOverride": false,
+            "isVacant": false
+          }
+        ],
+        "owner": "NGUYEN YEN P",
+        "ownerAcquiredDate": "2014-01-07",
+        "lng": -95.37946,
+        "lat": 29.75194,
+        "coordSource": "parcel",
+        "buildingId": "",
+        "buildingName": "",
+        "subdivisionMatch": "",
+        "subdivisionId": "",
+        "subdivisionEarliestYear": null,
+        "subdivisionMedianYear": null,
+        "subdivisionPre1940Count": 0,
+        "subdivisionPre1965Count": 0,
+        "superNeighborhoodMatch": "",
+        "superNeighborhoodId": "",
+        "superNeighborhoodEarliestYear": null,
+        "superNeighborhoodMedianYear": null,
+        "designations": [],
+        "smlsProtections": [],
+        "hasActivePermit": false,
+        "activePermitHeadline": "",
+        "suggestedTier": "2"
+      },
+      "_c": {
+        "group": "check",
+        "reason": "",
+        "originalReason": "",
+        "overriddenFromOut": false,
+        "flags": [
+          "dpv",
+          "variance",
+          "use"
+        ],
+        "score": 8,
+        "code": "DPV",
+        "inCity": true
+      },
+      "continuityKey": "app:DPV-26097261",
+      "priorCycles": [],
+      "materialChanges": [],
+      "firstCycleKey": "2026-12-17",
+      "allCycles": [
         "2026-12-17"
       ]
     },
@@ -61878,7 +61878,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-21",
             "pcDateIso": "2026-10-15",
             "submittedIso": "2026-09-21",
@@ -126215,7 +126215,7 @@
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-23",
             "pcDateIso": "2026-11-12",
             "submittedIso": "2026-10-18",
@@ -141669,7 +141669,7 @@
             "designations": [],
             "smlsProtections": [],
             "hasActivePermit": true,
-            "activePermitHeadline": "City sewer disconnection plumbing permit (1 of 2, #26112807, issued 2026-12-28) paired with Texas DSHS asbestos abatement filing (#2026006886, scheduled 2026-12-29 to 2027-01-08).",
+            "activePermitHeadline": "Both required City of Houston demolition permits pulled (#26112807, 1/2 Plumbing Permit + 2/2 Demolition Permit, latest 2026-12-29) paired with Texas DSHS asbestos abatement filing (#2026006886, scheduled 2026-12-29 to 2027-01-08).",
             "suggestedTier": "2"
           },
           "_c": {
@@ -143587,7 +143587,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Incomplete",
+            "recordationStatus": "Sent",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-16",
@@ -146467,7 +146467,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Incomplete",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-13",
@@ -147385,7 +147385,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-13",
@@ -148110,7 +148110,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-13",
@@ -148269,7 +148269,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "",
+            "recordationStatus": "Submitted",
             "reviewCycle": "2026-24",
             "pcDateIso": "2026-12-03",
             "submittedIso": "2026-11-13",
@@ -170755,14 +170755,14 @@
       "summary": {
         "totalAgendaItems": 112,
         "spreadsheetPlatCount": 139,
-        "dpvVarianceCount": 3,
+        "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 144,
-        "gisAutoHcadCount": 52,
+        "gisPolygonMatchCount": 140,
+        "gisAutoHcadCount": 51,
         "onMeetingAgendaCount": 112,
         "cycleFilingOnlyCount": 45,
         "toCheckCount": 62,
-        "preEnrichedCount": 105,
+        "preEnrichedCount": 101,
         "designatedCount": 0,
         "etjCount": 44,
         "screenedOutCount": 6
@@ -189996,7 +189996,7 @@
             "appNo": "2026-1914",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -195830,7 +195830,7 @@
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
             "appStatus": "Action Form Completed",
-            "recordationStatus": "Submitted",
+            "recordationStatus": "Complete & Accepted",
             "reviewCycle": "2026-25",
             "pcDateIso": "2026-12-17",
             "submittedIso": "2026-11-13",
@@ -204636,334 +204636,6 @@
           ]
         },
         {
-          "name": "311 South Wayside Drive",
-          "app": "DPV-23098734",
-          "pcDate": "46373.6041666667",
-          "pcDateIso": "2026-12-17",
-          "submitted": "46373.6041666667",
-          "submittedIso": "2026-12-17",
-          "hearingDateIso": "2026-12-17",
-          "type": "Development Plat Variance (DPV)",
-          "special": "Development Plat Variance (Section K)",
-          "section": "K. Development Plat Variances",
-          "council": "",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "HISD",
-          "prevSub": "Existing Urban Parcel (Development Plat Variance)",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Commercial / Redevelopment",
-          "acreage": "",
-          "lots": "1",
-          "hcad": "0410070200002",
-          "developer": "City of Houston",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_23098734_311-South-Wayside-Drive_notice.pdf",
-          "noticeLocation": "west of South 75 th Street and south of Harrisburg Boulevard",
-          "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along South Wayside Drive and Lawndale Street, both are major thoroughfares, for a new monument sign.",
-          "agendaItemNo": "116",
-          "deferral": "",
-          "onMeetingAgenda": true,
-          "occurrenceKey": "2026-12-17::DPV-23098734",
-          "meetingAction": "Agenda Item #116 \u00b7 K. Development Plat Variances",
-          "atlas": {
-            "addresses": [
-              "311 WAYSIDE DR"
-            ],
-            "primaryAddress": "311 WAYSIDE DR",
-            "earliestYearBuilt": 1973,
-            "allYearsBuilt": [
-              1973
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0410070200002",
-                "address": "311 WAYSIDE DR",
-                "buildingName": "",
-                "oldestYearBuilt": 1973,
-                "allYearsBuilt": [
-                  1973
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "CITY OF HOUSTON",
-            "ownerAcquiredDate": "1988-01-01",
-            "lng": -95.30733,
-            "lat": 29.72856,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "1"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "dpv",
-              "variance",
-              "use",
-              "pre1976"
-            ],
-            "score": 12,
-            "code": "DPV",
-            "inCity": true
-          },
-          "continuityKey": "app:DPV-23098734",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2026-12-17",
-          "allCycles": [
-            "2026-12-17"
-          ]
-        },
-        {
-          "name": "403 West Gray Street",
-          "app": "DPV-26038588",
-          "pcDate": "46373.6041666667",
-          "pcDateIso": "2026-12-17",
-          "submitted": "46373.6041666667",
-          "submittedIso": "2026-12-17",
-          "hearingDateIso": "2026-12-17",
-          "type": "Development Plat Variance (DPV)",
-          "special": "Development Plat Variance (Section K)",
-          "section": "K. Development Plat Variances",
-          "council": "",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "HISD",
-          "prevSub": "Existing Urban Parcel (Development Plat Variance)",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Commercial / Redevelopment",
-          "acreage": "",
-          "lots": "1",
-          "hcad": "0560410000006",
-          "developer": "A\u2019DOR LLC",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26038588_403-West-Gray-Street_notice.pdf",
-          "noticeLocation": "east of Montrose Boulevard and south of West Dallas Street",
-          "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along West Gray Street, a major thoroughfare, for a new covered patio addition to an existing restaurant.",
-          "agendaItemNo": "117",
-          "deferral": "",
-          "onMeetingAgenda": true,
-          "occurrenceKey": "2026-12-17::DPV-26038588",
-          "meetingAction": "Agenda Item #117 \u00b7 K. Development Plat Variances",
-          "atlas": {
-            "addresses": [
-              "403 W GRAY ST"
-            ],
-            "primaryAddress": "403 W GRAY ST",
-            "earliestYearBuilt": 1930,
-            "allYearsBuilt": [
-              1930
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0560410000006",
-                "address": "403 W GRAY ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1930,
-                "allYearsBuilt": [
-                  1930
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "ETA GROUP INVESTMENTS LLC",
-            "ownerAcquiredDate": "2020-11-24",
-            "lng": -95.38673,
-            "lat": 29.75316,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "1"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "dpv",
-              "variance",
-              "use",
-              "pre1976"
-            ],
-            "score": 12,
-            "code": "DPV",
-            "inCity": true
-          },
-          "continuityKey": "app:DPV-26038588",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2026-12-17",
-          "allCycles": [
-            "2026-12-17"
-          ]
-        },
-        {
-          "name": "1125 West Webster Street",
-          "app": "DPV-26097261",
-          "pcDate": "46373.6041666667",
-          "pcDateIso": "2026-12-17",
-          "submitted": "46373.6041666667",
-          "submittedIso": "2026-12-17",
-          "hearingDateIso": "2026-12-17",
-          "type": "Development Plat Variance (DPV)",
-          "special": "Development Plat Variance (Section K)",
-          "section": "K. Development Plat Variances",
-          "council": "",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "HISD",
-          "prevSub": "Existing Urban Parcel (Development Plat Variance)",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Commercial / Redevelopment",
-          "acreage": "",
-          "lots": "1",
-          "hcad": "0513560000003",
-          "developer": "Nguyen Yen",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26097261_1125-West-Webster-Street_notice.pdf",
-          "noticeLocation": "west of Bagby Street and south of West Gray Street",
-          "varianceSummary": "The applicant is requesting a 2-foot building line in lieu of the city ordinance 10-foot building line and to not dedicate to the right of way along West Webster Street, a 30\u2019 wide local street, for a new single-family home.",
-          "agendaItemNo": "118",
-          "deferral": "",
-          "onMeetingAgenda": true,
-          "occurrenceKey": "2026-12-17::DPV-26097261",
-          "meetingAction": "Agenda Item #118 \u00b7 K. Development Plat Variances",
-          "atlas": {
-            "addresses": [
-              "1125 W WEBSTER ST"
-            ],
-            "primaryAddress": "1125 W WEBSTER ST",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "",
-                "address": "1125 W WEBSTER ST",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "NGUYEN YEN P",
-            "ownerAcquiredDate": "2014-01-07",
-            "lng": -95.37946,
-            "lat": 29.75194,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "2"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "dpv",
-              "variance",
-              "use"
-            ],
-            "score": 8,
-            "code": "DPV",
-            "inCity": true
-          },
-          "continuityKey": "app:DPV-26097261",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2026-12-17",
-          "allCycles": [
-            "2026-12-17"
-          ]
-        },
-        {
           "name": "Indian Springs Sec 4 partial replat no 1",
           "app": "2026-1763",
           "pcDate": "46373.6041666667",
@@ -206435,7 +206107,7 @@
             "appNo": "2026-1979",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -206610,6 +206282,334 @@
           "allCycles": [
             "2026-11-12",
             "2026-12-03",
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "311 South Wayside Drive",
+          "app": "DPV-23098734",
+          "pcDate": "46373.6041666667",
+          "pcDateIso": "2026-12-17",
+          "submitted": "46373.6041666667",
+          "submittedIso": "2026-12-17",
+          "hearingDateIso": "2026-12-17",
+          "type": "Development Plat Variance (DPV)",
+          "special": "Development Plat Variance (Section K)",
+          "section": "K. Development Plat Variances",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "HISD",
+          "prevSub": "Existing Urban Parcel (Development Plat Variance)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Commercial / Redevelopment",
+          "acreage": "",
+          "lots": "1",
+          "hcad": "0410070200002",
+          "developer": "City of Houston",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_23098734_311-South-Wayside-Drive_notice.pdf",
+          "noticeLocation": "west of South 75 th Street and south of Harrisburg Boulevard",
+          "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along South Wayside Drive and Lawndale Street, both are major thoroughfares, for a new monument sign.",
+          "agendaItemNo": "116",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "occurrenceKey": "2026-12-17::DPV-23098734",
+          "meetingAction": "Agenda Item #116 \u00b7 K. Development Plat Variances",
+          "atlas": {
+            "addresses": [
+              "311 WAYSIDE DR"
+            ],
+            "primaryAddress": "311 WAYSIDE DR",
+            "earliestYearBuilt": 1973,
+            "allYearsBuilt": [
+              1973
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0410070200002",
+                "address": "311 WAYSIDE DR",
+                "buildingName": "",
+                "oldestYearBuilt": 1973,
+                "allYearsBuilt": [
+                  1973
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "CITY OF HOUSTON",
+            "ownerAcquiredDate": "1988-01-01",
+            "lng": -95.30733,
+            "lat": 29.72856,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "dpv",
+              "variance",
+              "use",
+              "pre1976"
+            ],
+            "score": 12,
+            "code": "DPV",
+            "inCity": true
+          },
+          "continuityKey": "app:DPV-23098734",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "403 West Gray Street",
+          "app": "DPV-26038588",
+          "pcDate": "46373.6041666667",
+          "pcDateIso": "2026-12-17",
+          "submitted": "46373.6041666667",
+          "submittedIso": "2026-12-17",
+          "hearingDateIso": "2026-12-17",
+          "type": "Development Plat Variance (DPV)",
+          "special": "Development Plat Variance (Section K)",
+          "section": "K. Development Plat Variances",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "HISD",
+          "prevSub": "Existing Urban Parcel (Development Plat Variance)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Commercial / Redevelopment",
+          "acreage": "",
+          "lots": "1",
+          "hcad": "0560410000006",
+          "developer": "A\u2019DOR LLC",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26038588_403-West-Gray-Street_notice.pdf",
+          "noticeLocation": "east of Montrose Boulevard and south of West Dallas Street",
+          "varianceSummary": "The applicant is requesting a 0-foot building line in lieu of the city ordinance 25-foot building line along West Gray Street, a major thoroughfare, for a new covered patio addition to an existing restaurant.",
+          "agendaItemNo": "117",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "occurrenceKey": "2026-12-17::DPV-26038588",
+          "meetingAction": "Agenda Item #117 \u00b7 K. Development Plat Variances",
+          "atlas": {
+            "addresses": [
+              "403 W GRAY ST"
+            ],
+            "primaryAddress": "403 W GRAY ST",
+            "earliestYearBuilt": 1930,
+            "allYearsBuilt": [
+              1930
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0560410000006",
+                "address": "403 W GRAY ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1930,
+                "allYearsBuilt": [
+                  1930
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "ETA GROUP INVESTMENTS LLC",
+            "ownerAcquiredDate": "2020-11-24",
+            "lng": -95.38673,
+            "lat": 29.75316,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "dpv",
+              "variance",
+              "use",
+              "pre1976"
+            ],
+            "score": 12,
+            "code": "DPV",
+            "inCity": true
+          },
+          "continuityKey": "app:DPV-26038588",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
+            "2026-12-17"
+          ]
+        },
+        {
+          "name": "1125 West Webster Street",
+          "app": "DPV-26097261",
+          "pcDate": "46373.6041666667",
+          "pcDateIso": "2026-12-17",
+          "submitted": "46373.6041666667",
+          "submittedIso": "2026-12-17",
+          "hearingDateIso": "2026-12-17",
+          "type": "Development Plat Variance (DPV)",
+          "special": "Development Plat Variance (Section K)",
+          "section": "K. Development Plat Variances",
+          "council": "",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "HISD",
+          "prevSub": "Existing Urban Parcel (Development Plat Variance)",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Commercial / Redevelopment",
+          "acreage": "",
+          "lots": "1",
+          "hcad": "0513560000003",
+          "developer": "Nguyen Yen",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/DPV_26097261_1125-West-Webster-Street_notice.pdf",
+          "noticeLocation": "west of Bagby Street and south of West Gray Street",
+          "varianceSummary": "The applicant is requesting a 2-foot building line in lieu of the city ordinance 10-foot building line and to not dedicate to the right of way along West Webster Street, a 30\u2019 wide local street, for a new single-family home.",
+          "agendaItemNo": "118",
+          "deferral": "",
+          "onMeetingAgenda": true,
+          "occurrenceKey": "2026-12-17::DPV-26097261",
+          "meetingAction": "Agenda Item #118 \u00b7 K. Development Plat Variances",
+          "atlas": {
+            "addresses": [
+              "1125 W WEBSTER ST"
+            ],
+            "primaryAddress": "1125 W WEBSTER ST",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "",
+                "address": "1125 W WEBSTER ST",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "NGUYEN YEN P",
+            "ownerAcquiredDate": "2014-01-07",
+            "lng": -95.37946,
+            "lat": 29.75194,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "2"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "dpv",
+              "variance",
+              "use"
+            ],
+            "score": 8,
+            "code": "DPV",
+            "inCity": true
+          },
+          "continuityKey": "app:DPV-26097261",
+          "priorCycles": [],
+          "materialChanges": [],
+          "firstCycleKey": "2026-12-17",
+          "allCycles": [
             "2026-12-17"
           ]
         },
@@ -207815,12 +207815,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 132,
-        "gisAutoHcadCount": 114,
+        "gisPolygonMatchCount": 130,
+        "gisAutoHcadCount": 112,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 132,
+        "cycleFilingOnlyCount": 130,
         "toCheckCount": 0,
-        "preEnrichedCount": 113,
+        "preEnrichedCount": 111,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -215902,7 +215902,7 @@
           "submittedIso": "2026-12-04",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -215940,7 +215940,7 @@
             "appNo": "2026-1914",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -221885,7 +221885,7 @@
             "appNo": "2026-1979",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -224612,7 +224612,7 @@
           "submittedIso": "2026-12-18",
           "hearingDateIso": "",
           "type": "Class 2 Replat (C2R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -224650,7 +224650,7 @@
             "appNo": "2026-2003",
             "appCode": "C2R",
             "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -225858,48 +225858,46 @@
           ]
         },
         {
-          "name": "Enclave At Newport Partial Replat No 1",
+          "name": "Enclave at Newport",
           "app": "2026-2010",
           "pcDate": "2027-01-07",
           "pcDateIso": "2027-01-07",
           "submitted": "2026-12-18",
           "submittedIso": "2026-12-18",
-          "hearingDateIso": "2026-12-17",
+          "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Public Hearing Notification",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
-          "city": "ETJ",
+          "city": "City",
           "county": "Harris",
-          "precinct": "H3",
-          "keymap": "419C",
-          "tract": "251902",
-          "zip": "77532",
-          "isd": "Crosby ISD",
-          "prevSub": "Enclave at Newport",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "ENCLAVE AT NEWPORT",
           "tirz": "",
           "mgmt": "",
           "hd": "",
           "superN": "",
           "park": "",
-          "thoroughfare": "DIAMONDHEAD",
+          "thoroughfare": "",
           "landUse": "Subdivision / Replat Filing",
           "acreage": "1.5836",
           "lots": "9",
           "hcad": "1497090020003",
-          "developer": "DRP Multistate D LLC",
-          "org": "LJA Inc.",
-          "applicant": "Adam Clent",
-          "phone": "281-674-1181",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94000/OriginalFiles/Enclave_at_Newport_PRP_1_2026-10-16.pdf?sv=2021-08-06&se=2051-10-16T19%3A29%3A29Z&sr=b&sp=r&sig=OnD0ZTmXBVq10z%2BAReXhSOkVN4JTP04EQAdbgxOe868%3D",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1688_Enclave-at-Newport-partial-replat-no-1_PHS.pdf",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
           "noticeLocation": "",
           "varianceSummary": "",
           "agendaItemNo": "",
           "deferral": "",
           "isEarlyGisFiling": true,
-          "linkedAppNo": "2026-1688",
-          "linkedSourceCycle": "2026-12-17",
           "onMeetingAgenda": false,
           "hcadSource": "plattracker_gis",
           "platTracker": {
@@ -226208,14 +226206,14 @@
             "suggestedTier": ""
           },
           "_c": {
-            "group": "etj",
-            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
-            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
             "overriddenFromOut": false,
             "flags": [],
             "score": 0,
             "code": "C3F",
-            "inCity": false
+            "inCity": true
           },
           "continuityKey": "app:2026-2010",
           "priorCycles": [
@@ -226314,7 +226312,7 @@
           ]
         },
         {
-          "name": "Kroozin On Yale",
+          "name": "Kroozin on Yale",
           "app": "2026-2011",
           "pcDate": "2027-01-07",
           "pcDateIso": "2027-01-07",
@@ -226477,285 +226475,6 @@
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",
           "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
-          "name": "Lakeside Terrace Enclave",
-          "app": "2026-2012",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-18",
-          "submittedIso": "2026-12-18",
-          "hearingDateIso": "",
-          "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District E",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "LAKESIDE TERRACE",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "LAKE HOUSTON",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Subdivision / Replat Filing",
-          "acreage": "0.9529",
-          "lots": "2",
-          "hcad": "0904820090001",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2012",
-            "appCode": "C2",
-            "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-18",
-            "uploadDateIso": "2026-12-18",
-            "lotCount": 2,
-            "reserveCount": 0,
-            "acreage": 0.9529,
-            "centroid": [
-              -95.169772,
-              29.930362
-            ],
-            "interiorPoint": [
-              -95.169772,
-              29.930362
-            ],
-            "bbox": [
-              -95.170405,
-              29.929989,
-              -95.169229,
-              29.930642
-            ],
-            "polygon": [
-              [
-                [
-                  -95.169475,
-                  29.929989
-                ],
-                [
-                  -95.170405,
-                  29.930482
-                ],
-                [
-                  -95.169796,
-                  29.930642
-                ],
-                [
-                  -95.169229,
-                  29.930342
-                ],
-                [
-                  -95.169475,
-                  29.929989
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2012",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [
-              "14171 LAKESIDE TERRACE DR"
-            ],
-            "primaryAddress": "14171 LAKESIDE TERRACE DR",
-            "earliestYearBuilt": 1988,
-            "allYearsBuilt": [
-              1988
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0904820090001",
-                "address": "14171 LAKESIDE TERRACE DR",
-                "buildingName": "",
-                "oldestYearBuilt": 1988,
-                "allYearsBuilt": [
-                  1988
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "GARCIA ERIC",
-            "ownerAcquiredDate": "2022-07-18",
-            "lng": -95.16968,
-            "lat": 29.93032,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "LAKESIDE TERRACE",
-            "subdivisionId": "plat_3138_lakeside_terrace",
-            "subdivisionEarliestYear": 1955,
-            "subdivisionMedianYear": 1997,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 4,
-            "superNeighborhoodMatch": "Lake Houston",
-            "superNeighborhoodId": "snbr_44",
-            "superNeighborhoodEarliestYear": 1899,
-            "superNeighborhoodMedianYear": 2007,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [],
-            "score": 0,
-            "code": "C2",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2012",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-29",
-              "app": "2026-1692",
-              "linkedAppNo": "",
-              "name": "Lakeside Terrace Enclave",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "A. Consent",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "",
-              "developer": "AK Solution Designs",
-              "lots": "2",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under A. Consent)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0904820090001",
-              "address": "14171 LAKESIDE TERRACE DR",
-              "yearBuilt": "1988",
-              "designation": "None found",
-              "threatCategory": "",
-              "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
-              "followup": ""
-            },
-            {
-              "cycleKey": "2026-11-12",
-              "app": "2026-1692",
-              "linkedAppNo": "",
-              "name": "Lakeside Terrace Enclave",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "A. Consent",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "",
-              "developer": "AK Solution Designs",
-              "lots": "2",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under A. Consent)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0904820090001",
-              "address": "14171 LAKESIDE TERRACE DR",
-              "yearBuilt": "1988",
-              "designation": "None found",
-              "threatCategory": "",
-              "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
-              "followup": ""
-            },
-            {
-              "cycleKey": "2026-12-03",
-              "app": "2026-1692",
-              "linkedAppNo": "",
-              "name": "Lakeside Terrace Enclave",
-              "agendaItemNo": "32",
-              "onMeetingAgenda": true,
-              "deferral": "",
-              "section": "A. Consent",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "",
-              "developer": "AK Solution Designs",
-              "lots": "2",
-              "hearingDateIso": "",
-              "meetingAction": "Agenda Item #32 \u00b7 A. Consent",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0904820090001",
-              "address": "14171 LAKESIDE TERRACE DR",
-              "yearBuilt": "1988",
-              "designation": "None found",
-              "threatCategory": "",
-              "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
-              "followup": ""
-            },
-            {
-              "cycleKey": "2026-12-17",
-              "app": "2026-1692",
-              "linkedAppNo": "",
-              "name": "Lakeside Terrace Enclave",
-              "agendaItemNo": "30",
-              "onMeetingAgenda": true,
-              "deferral": "DEF1",
-              "section": "A. Consent",
-              "type": "Class 2 subdivision plat (C2)",
-              "special": "",
-              "developer": "AK Solution Designs",
-              "lots": "2",
-              "hearingDateIso": "",
-              "meetingAction": "Agenda Item #30 \u00b7 A. Consent \u00b7 Deferred (DEF1 - deferral #1)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0904820090001",
-              "address": "14171 LAKESIDE TERRACE DR",
-              "yearBuilt": "1988",
-              "designation": "None found",
-              "threatCategory": "",
-              "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-29",
-          "allCycles": [
-            "2026-10-29",
-            "2026-11-12",
-            "2026-12-03",
-            "2026-12-17",
             "2027-01-07"
           ]
         },
@@ -231851,7 +231570,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Application Submitted)",
+          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -231888,7 +231607,7 @@
             "appNo": "2026-2040",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Application Submitted",
+            "appStatus": "Awaiting Completeness",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -232435,7 +232154,7 @@
           ]
         },
         {
-          "name": "Santo Rosario At Tabor",
+          "name": "Santo Rosario at Tabor",
           "app": "2026-2044",
           "pcDate": "2027-01-07",
           "pcDateIso": "2027-01-07",
@@ -234447,406 +234166,6 @@
             "inCity": true
           },
           "continuityKey": "app:2026-2045",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2027-01-07",
-          "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
-          "name": "Morton Creek Ranch Sec 16",
-          "app": "2026-2046",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-21",
-          "submittedIso": "2026-12-21",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "MORTON CREEK RANCH SEC 11",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Subdivision / Replat Filing",
-          "acreage": "12.9912",
-          "lots": "59",
-          "hcad": "1478810020008",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2046",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-21",
-            "uploadDateIso": "2026-12-08",
-            "lotCount": 59,
-            "reserveCount": 7,
-            "acreage": 12.9912,
-            "centroid": [
-              -95.775572,
-              29.819339
-            ],
-            "interiorPoint": [
-              -95.775572,
-              29.819339
-            ],
-            "bbox": [
-              -95.777991,
-              29.818522,
-              -95.773389,
-              29.820452
-            ],
-            "polygon": [
-              [
-                [
-                  -95.774781,
-                  29.819296
-                ],
-                [
-                  -95.774779,
-                  29.819283
-                ],
-                [
-                  -95.774775,
-                  29.819271
-                ],
-                [
-                  -95.774768,
-                  29.81926
-                ],
-                [
-                  -95.77476,
-                  29.81925
-                ],
-                [
-                  -95.77475,
-                  29.819241
-                ],
-                [
-                  -95.774739,
-                  29.819235
-                ],
-                [
-                  -95.774727,
-                  29.81923
-                ],
-                [
-                  -95.774715,
-                  29.819228
-                ],
-                [
-                  -95.774702,
-                  29.819228
-                ],
-                [
-                  -95.77437,
-                  29.81923
-                ],
-                [
-                  -95.774376,
-                  29.819742
-                ],
-                [
-                  -95.774381,
-                  29.820327
-                ],
-                [
-                  -95.773467,
-                  29.820334
-                ],
-                [
-                  -95.773404,
-                  29.820334
-                ],
-                [
-                  -95.773389,
-                  29.818748
-                ],
-                [
-                  -95.774131,
-                  29.818742
-                ],
-                [
-                  -95.774131,
-                  29.818765
-                ],
-                [
-                  -95.776892,
-                  29.818743
-                ],
-                [
-                  -95.776951,
-                  29.818632
-                ],
-                [
-                  -95.776979,
-                  29.818522
-                ],
-                [
-                  -95.777513,
-                  29.818559
-                ],
-                [
-                  -95.777512,
-                  29.818565
-                ],
-                [
-                  -95.777991,
-                  29.818601
-                ],
-                [
-                  -95.777941,
-                  29.818742
-                ],
-                [
-                  -95.777884,
-                  29.818881
-                ],
-                [
-                  -95.777822,
-                  29.819016
-                ],
-                [
-                  -95.777754,
-                  29.819149
-                ],
-                [
-                  -95.777681,
-                  29.819279
-                ],
-                [
-                  -95.777601,
-                  29.819406
-                ],
-                [
-                  -95.777516,
-                  29.819529
-                ],
-                [
-                  -95.777426,
-                  29.819648
-                ],
-                [
-                  -95.777414,
-                  29.81966
-                ],
-                [
-                  -95.777399,
-                  29.81967
-                ],
-                [
-                  -95.777384,
-                  29.819678
-                ],
-                [
-                  -95.777367,
-                  29.819682
-                ],
-                [
-                  -95.77735,
-                  29.819684
-                ],
-                [
-                  -95.777332,
-                  29.819683
-                ],
-                [
-                  -95.777315,
-                  29.819679
-                ],
-                [
-                  -95.777299,
-                  29.819672
-                ],
-                [
-                  -95.777285,
-                  29.819663
-                ],
-                [
-                  -95.777157,
-                  29.819785
-                ],
-                [
-                  -95.777183,
-                  29.819805
-                ],
-                [
-                  -95.777192,
-                  29.819813
-                ],
-                [
-                  -95.777201,
-                  29.819823
-                ],
-                [
-                  -95.777207,
-                  29.819835
-                ],
-                [
-                  -95.777211,
-                  29.819847
-                ],
-                [
-                  -95.777213,
-                  29.81986
-                ],
-                [
-                  -95.777213,
-                  29.819872
-                ],
-                [
-                  -95.777211,
-                  29.819885
-                ],
-                [
-                  -95.777206,
-                  29.819897
-                ],
-                [
-                  -95.7772,
-                  29.819909
-                ],
-                [
-                  -95.777191,
-                  29.819918
-                ],
-                [
-                  -95.777074,
-                  29.820036
-                ],
-                [
-                  -95.776952,
-                  29.820148
-                ],
-                [
-                  -95.776825,
-                  29.820255
-                ],
-                [
-                  -95.776694,
-                  29.820356
-                ],
-                [
-                  -95.776558,
-                  29.820452
-                ],
-                [
-                  -95.77619,
-                  29.82004
-                ],
-                [
-                  -95.776313,
-                  29.819953
-                ],
-                [
-                  -95.776432,
-                  29.81986
-                ],
-                [
-                  -95.776096,
-                  29.819547
-                ],
-                [
-                  -95.774942,
-                  29.819556
-                ],
-                [
-                  -95.774939,
-                  29.819295
-                ],
-                [
-                  -95.774781,
-                  29.819296
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2046",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [
-              "23202 RED BIRD TREE LN"
-            ],
-            "primaryAddress": "23202 RED BIRD TREE LN",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "1478810020008",
-                "address": "23202 RED BIRD TREE LN",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "WOODMERE DEVLOPMENT CO LTD",
-            "ownerAcquiredDate": "",
-            "lng": -95.775572,
-            "lat": 29.819339,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "MORTON CREEK RANCH SEC 11",
-            "subdivisionId": "plat_3819_morton_creek_ranch",
-            "subdivisionEarliestYear": 2008,
-            "subdivisionMedianYear": 2017,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing"
-            ],
-            "score": 2,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2046",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",
@@ -241749,7 +241068,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Preliminary Plat (C3P)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -241787,7 +241106,7 @@
             "appNo": "2026-2054",
             "appCode": "C3P",
             "appTypeLabel": "Class 3 Preliminary Plat (C3P)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -242162,7 +241481,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 3 Replat (C3R)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -242200,7 +241519,7 @@
             "appNo": "2026-2055",
             "appCode": "C3R",
             "appTypeLabel": "Class 3 Replat (C3R)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -243354,7 +242673,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "Class 2 Plat (C2)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -243392,7 +242711,7 @@
             "appNo": "2026-2060",
             "appCode": "C2",
             "appTypeLabel": "Class 2 Plat (C2)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -244914,7 +244233,7 @@
           "submittedIso": "2026-12-21",
           "hearingDateIso": "",
           "type": "General Plan (GP)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Assignment)",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
           "council": "",
           "city": "City",
@@ -244951,7 +244270,7 @@
             "appNo": "2026-2069",
             "appCode": "GP",
             "appTypeLabel": "General Plan (GP)",
-            "appStatus": "Awaiting Assignment",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
@@ -246760,12 +246079,12 @@
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
         "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 10,
-        "gisAutoHcadCount": 9,
+        "gisPolygonMatchCount": 11,
+        "gisAutoHcadCount": 10,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 10,
+        "cycleFilingOnlyCount": 11,
         "toCheckCount": 0,
-        "preEnrichedCount": 10,
+        "preEnrichedCount": 11,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -247251,10 +246570,10 @@
               "lots": "2",
               "hearingDateIso": "2027-01-21",
               "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2027-01-21)",
-              "tier": "3",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "1495240010001",
               "address": "",
               "yearBuilt": "Vacant parcel",
@@ -247479,7 +246798,7 @@
               "tier": "1",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0520580330004",
               "address": "1803 MORSE ST",
               "yearBuilt": "1938",
@@ -248587,18 +247906,18 @@
               "lots": "2",
               "hearingDateIso": "2027-01-21",
               "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2027-01-21)",
-              "tier": "1",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
               "isHumanReviewed": false,
               "hcad": "0660640360006",
               "address": "404 MILWAUKEE ST",
               "yearBuilt": "1947",
-              "designation": "None found",
-              "threatCategory": "Lot Split / Subdividing Historic Lot",
-              "why": "Atlas matched HCAD parcel at 404 MILWAUKEE ST with a standing structure built in 1947 in Milwaukee Village. Proposed replat divides 0.24329999999999999 ac into 2 lots (Single Family Residential (Public Street)).",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93036/OriginalFiles/404_MILWAUKEE_VILLAGE_REPLAT.pdf?sv=2021-08-06&se=2051-06-01T02%3A10%3A54Z&sr=b&sp=r&sig=BEt2T2iJlEpa9uSpzIZrlMkP99wzQ5NyXbBKktcQbGs%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             }
           ],
           "materialChanges": [],
@@ -249067,6 +248386,285 @@
           "materialChanges": [],
           "firstCycleKey": "2027-01-21",
           "allCycles": [
+            "2027-01-21"
+          ]
+        },
+        {
+          "name": "Lakeside Terrace Enclave",
+          "app": "2026-2012",
+          "pcDate": "2027-01-21",
+          "pcDateIso": "2027-01-21",
+          "submitted": "2026-12-18",
+          "submittedIso": "2026-12-18",
+          "hearingDateIso": "",
+          "type": "Class 2 Plat (C2)",
+          "special": "Early PlatTracker GIS Filing (Check-In Complete)",
+          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
+          "council": "City Council District E",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "LAKESIDE TERRACE",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "LAKE HOUSTON",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Subdivision / Replat Filing",
+          "acreage": "0.9529",
+          "lots": "2",
+          "hcad": "0904820090001",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "isEarlyGisFiling": true,
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-2012",
+            "appCode": "C2",
+            "appTypeLabel": "Class 2 Plat (C2)",
+            "appStatus": "Check-In Complete",
+            "recordationStatus": "",
+            "reviewCycle": "2027-02",
+            "pcDateIso": "2027-01-21",
+            "submittedIso": "2026-12-18",
+            "uploadDateIso": "2026-12-18",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 0.9529,
+            "centroid": [
+              -95.169772,
+              29.930362
+            ],
+            "interiorPoint": [
+              -95.169772,
+              29.930362
+            ],
+            "bbox": [
+              -95.170405,
+              29.929989,
+              -95.169229,
+              29.930642
+            ],
+            "polygon": [
+              [
+                [
+                  -95.169475,
+                  29.929989
+                ],
+                [
+                  -95.170405,
+                  29.930482
+                ],
+                [
+                  -95.169796,
+                  29.930642
+                ],
+                [
+                  -95.169229,
+                  29.930342
+                ],
+                [
+                  -95.169475,
+                  29.929989
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2027-01-21::2026-2012",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
+          "atlas": {
+            "addresses": [
+              "14171 LAKESIDE TERRACE DR"
+            ],
+            "primaryAddress": "14171 LAKESIDE TERRACE DR",
+            "earliestYearBuilt": 1988,
+            "allYearsBuilt": [
+              1988
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0904820090001",
+                "address": "14171 LAKESIDE TERRACE DR",
+                "buildingName": "",
+                "oldestYearBuilt": 1988,
+                "allYearsBuilt": [
+                  1988
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "GARCIA ERIC",
+            "ownerAcquiredDate": "2022-07-18",
+            "lng": -95.16968,
+            "lat": 29.93032,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "LAKESIDE TERRACE",
+            "subdivisionId": "plat_3138_lakeside_terrace",
+            "subdivisionEarliestYear": 1955,
+            "subdivisionMedianYear": 1997,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 4,
+            "superNeighborhoodMatch": "Lake Houston",
+            "superNeighborhoodId": "snbr_44",
+            "superNeighborhoodEarliestYear": 1899,
+            "superNeighborhoodMedianYear": 2007,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [],
+            "score": 0,
+            "code": "C2",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-2012",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-29",
+              "app": "2026-1692",
+              "linkedAppNo": "",
+              "name": "Lakeside Terrace Enclave",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "A. Consent",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "",
+              "developer": "AK Solution Designs",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under A. Consent)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0904820090001",
+              "address": "14171 LAKESIDE TERRACE DR",
+              "yearBuilt": "1988",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
+              "followup": ""
+            },
+            {
+              "cycleKey": "2026-11-12",
+              "app": "2026-1692",
+              "linkedAppNo": "",
+              "name": "Lakeside Terrace Enclave",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "A. Consent",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "",
+              "developer": "AK Solution Designs",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under A. Consent)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0904820090001",
+              "address": "14171 LAKESIDE TERRACE DR",
+              "yearBuilt": "1988",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
+              "followup": ""
+            },
+            {
+              "cycleKey": "2026-12-03",
+              "app": "2026-1692",
+              "linkedAppNo": "",
+              "name": "Lakeside Terrace Enclave",
+              "agendaItemNo": "32",
+              "onMeetingAgenda": true,
+              "deferral": "",
+              "section": "A. Consent",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "",
+              "developer": "AK Solution Designs",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Agenda Item #32 \u00b7 A. Consent",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0904820090001",
+              "address": "14171 LAKESIDE TERRACE DR",
+              "yearBuilt": "1988",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
+              "followup": ""
+            },
+            {
+              "cycleKey": "2026-12-17",
+              "app": "2026-1692",
+              "linkedAppNo": "",
+              "name": "Lakeside Terrace Enclave",
+              "agendaItemNo": "30",
+              "onMeetingAgenda": true,
+              "deferral": "DEF1",
+              "section": "A. Consent",
+              "type": "Class 2 subdivision plat (C2)",
+              "special": "",
+              "developer": "AK Solution Designs",
+              "lots": "2",
+              "hearingDateIso": "",
+              "meetingAction": "Agenda Item #30 \u00b7 A. Consent \u00b7 Deferred (DEF1 - deferral #1)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0904820090001",
+              "address": "14171 LAKESIDE TERRACE DR",
+              "yearBuilt": "1988",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93967/OriginalFiles/260903_-_Lakeside_Terrace_Enclave_-_Plat.pdf?sv=2021-08-06&se=2051-10-16T20%3A19%3A25Z&sr=b&sp=r&sig=oZV97Mtwkm5tBAfmyCiKXA5RWUgYARMjiJxBb7MevXQ%3D",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29",
+            "2026-11-12",
+            "2026-12-03",
+            "2026-12-17",
             "2027-01-21"
           ]
         }
