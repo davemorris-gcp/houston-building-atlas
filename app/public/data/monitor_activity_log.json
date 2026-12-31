@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T23:37:31Z",
-  "lastSweepAt": "2026-12-30T23:31:14Z",
+  "generatedAt": "2026-12-31T19:23:56Z",
+  "lastSweepAt": "2026-12-31T19:19:34Z",
   "timezone": "America/Chicago",
   "retentionDays": 90,
-  "retentionFloorDate": "2026-10-02",
+  "retentionFloorDate": "2026-10-03",
   "lastSweepHealth": {
-    "timestamp": "2026-12-30T23:31:14Z",
+    "timestamp": "2026-12-31T19:19:34Z",
     "sweepsExecuted": true,
     "totalAgencies": 8,
-    "succeededAgencies": 8,
-    "failedAgencies": [],
+    "succeededAgencies": 7,
+    "failedAgencies": [
+      "chk-15"
+    ],
     "skippedAgencies": [],
-    "allOk": true,
+    "allOk": false,
     "agencies": {
       "chk-04": {
         "status": "ok",
@@ -57,28 +59,48 @@
         "error": ""
       },
       "chk-15": {
-        "status": "ok",
-        "ok": true,
+        "status": "failed",
+        "ok": false,
         "label": "TX DSHS Asbestos & Demolition",
-        "error": ""
+        "error": "DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)"
       }
     }
   },
   "summary": {
-    "totalEvents": 1353,
-    "criticalCount": 598,
-    "warningCount": 244,
+    "totalEvents": 1352,
+    "criticalCount": 599,
+    "warningCount": 242,
     "infoCount": 511,
     "byStream": {
       "watchlist": 0,
-      "agenda": 679,
+      "agenda": 677,
       "staff": 0,
-      "permits": 674
+      "permits": 675
     },
-    "operationalNoticeCount": 38,
+    "operationalNoticeCount": 39,
     "daysTracked": 89
   },
   "dailyRuns": [
+    {
+      "date": "2026-12-31",
+      "lastRunAt": "2026-12-31T19:23:56Z",
+      "runCount": 1,
+      "sweepsExecuted": true,
+      "totalAgencies": 8,
+      "succeededAgencies": 7,
+      "failedAgencies": [
+        "chk-15"
+      ],
+      "allOk": false,
+      "eventCount": 1,
+      "adverseEventCount": 1,
+      "byStream": {
+        "watchlist": 0,
+        "agenda": 0,
+        "staff": 0,
+        "permits": 1
+      }
+    },
     {
       "date": "2026-12-30",
       "lastRunAt": "2026-12-30T23:37:31Z",
@@ -1780,28 +1802,97 @@
         "staff": 0,
         "permits": 0
       }
-    },
-    {
-      "date": "2026-10-02",
-      "lastRunAt": "2026-10-02T12:00:00Z",
-      "runCount": 1,
-      "sweepsExecuted": true,
-      "totalAgencies": 8,
-      "succeededAgencies": 8,
-      "failedAgencies": [],
-      "allOk": true,
-      "seededHistory": true,
-      "eventCount": 2,
-      "adverseEventCount": 0,
-      "byStream": {
-        "watchlist": 0,
-        "agenda": 2,
-        "staff": 0,
-        "permits": 0
-      }
     }
   ],
   "events": [
+    {
+      "id": "permit:coh:0660460230006:26113615",
+      "stream": "permits",
+      "kind": "permit_coh_alert",
+      "severity": "critical",
+      "adverse": true,
+      "date": "2026-12-30",
+      "localDate": "2026-12-31",
+      "timestamp": "2026-12-31T19:23:56Z",
+      "discoveredAt": "2026-12-31T19:23:56Z",
+      "loggedAt": "",
+      "title": "Sewer Disconnect Plumbing Permit (1 of 2) (#26113615): 721 SUE BARNETT DR",
+      "summary": "721 SUE BARNETT DR (Built 1939): DEMO RES/SEWER DIS issued 2026-12-30 to MONREAL CELESTINO.",
+      "address": "721 SUE BARNETT DR",
+      "hcad": "0660460230006",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "bld_0660460230006",
+      "lat": 29.81957,
+      "lng": -95.412,
+      "yearBuilt": 1939,
+      "designation": "",
+      "links": [
+        {
+          "label": "Houston Sold Permits",
+          "url": "https://cohtora.houstontx.gov/approot/soldpermits/online_permit.htm"
+        }
+      ],
+      "permitMeta": {
+        "alertKind": "coh",
+        "title": "721 SUE BARNETT DR",
+        "address": "721 SUE BARNETT DR",
+        "hcad_num": "0660460230006",
+        "related_hcads": [
+          "0660460230006"
+        ],
+        "watchlist_id": "",
+        "building_id": "bld_0660460230006",
+        "year_built": 1939,
+        "yr_remodel": 0,
+        "architect": "",
+        "style": "",
+        "neighborhood": "",
+        "historic_district": "",
+        "landmark_name": "",
+        "good_brick_summary": "",
+        "owner": "",
+        "lat": 29.81957,
+        "lng": -95.412,
+        "record": {
+          "project_no": "26113615",
+          "date": "2026-12-30",
+          "permit_type": "12",
+          "permit_type_label": "Sewer Disconnect Plumbing Permit (1 of 2)",
+          "use_desc": "DEMO RES/SEWER DIS",
+          "owner_occupant": "WOODARD QUINN",
+          "buyer": "MONREAL CELESTINO",
+          "is_sewer_disconnect": true,
+          "is_structural_demo": true
+        }
+      }
+    },
+    {
+      "id": "wl:sweep:2026-12-31:degraded:chk-15",
+      "stream": "watchlist",
+      "kind": "watchlist_sweep_degraded",
+      "severity": "warning",
+      "adverse": false,
+      "date": "2026-12-31",
+      "localDate": "2026-12-31",
+      "timestamp": "2026-12-31T19:19:34Z",
+      "discoveredAt": "2026-12-31T19:19:34Z",
+      "loggedAt": "",
+      "title": "Daily 8-Agency Sweep Degraded (7/8 agencies OK)",
+      "summary": "1 agency endpoint(s) did not complete cleanly: TX DSHS Asbestos & Demolition (DSHS asbestos portal unreachable after 4 attempts (transient DNS failure: <urlopen error [Errno -2] Name or service not known>)). Verify affected checks manually if time-sensitive.",
+      "checkId": "",
+      "cycleKey": "",
+      "appNo": "",
+      "occKey": "",
+      "buildingId": "",
+      "lat": null,
+      "lng": null,
+      "yearBuilt": null,
+      "designation": "",
+      "links": []
+    },
     {
       "id": "permit:dshs:1323610010001:2026007566",
       "stream": "permits",
@@ -64818,68 +64909,6 @@
         {
           "label": "Plat PDF",
           "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93921/OriginalFiles/LAWRENCE_STREET_GROVE_10-3-2026_PDF.pdf?sv=2021-08-06&se=2051-10-04T06%3A29%3A02Z&sr=b&sp=r&sig=5%2BrfeZech3AAlxQ7n7V1eFMKPQGmRYkVAIas5Mh7A4o%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-29:2026-1587:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-02",
-      "localDate": "2026-10-02",
-      "timestamp": "2026-10-02T12:00:00Z",
-      "discoveredAt": "2026-10-02T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-29): Refokas Estates at Canal Street (2026-1587)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
-      "address": "2501 CANAL ST; 2507 CANAL ST",
-      "hcad": "0231000000006, 0231000000007",
-      "checkId": "",
-      "cycleKey": "2026-10-29",
-      "appNo": "2026-1587",
-      "occKey": "2026-10-29::2026-1587",
-      "buildingId": "",
-      "lat": 29.75718,
-      "lng": -95.34493,
-      "yearBuilt": 1930,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93886/OriginalFiles/05-Refoka_Estates_at_Canal_Subdivision_Plat.pdf?sv=2021-08-06&se=2051-10-02T11%3A52%3A10Z&sr=b&sp=r&sig=3X6mU%2FTN4SLbAbeflBdaFZ%2FkBde5plfmUAuJ%2FmIAfJc%3D"
-        }
-      ]
-    },
-    {
-      "id": "agenda:item:2026-10-15:2026-1587:added",
-      "stream": "agenda",
-      "kind": "agenda_item_added",
-      "severity": "warning",
-      "adverse": false,
-      "date": "2026-10-02",
-      "localDate": "2026-10-02",
-      "timestamp": "2026-10-02T12:00:00Z",
-      "discoveredAt": "2026-10-02T12:00:00Z",
-      "loggedAt": "",
-      "title": "Notable Plat Filing (2026-10-15): Refokas Estates at Canal Street (2026-1587)",
-      "summary": "Class 2 subdivision replat (C2R) in B. Replats | Built 1930.",
-      "address": "2501 CANAL ST; 2507 CANAL ST",
-      "hcad": "0231000000006, 0231000000007",
-      "checkId": "",
-      "cycleKey": "2026-10-15",
-      "appNo": "2026-1587",
-      "occKey": "2026-10-15::2026-1587",
-      "buildingId": "",
-      "lat": 29.75718,
-      "lng": -95.34493,
-      "yearBuilt": 1930,
-      "designation": "",
-      "links": [
-        {
-          "label": "Plat PDF",
-          "url": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93886/OriginalFiles/05-Refoka_Estates_at_Canal_Subdivision_Plat.pdf?sv=2021-08-06&se=2051-10-02T11%3A52%3A10Z&sr=b&sp=r&sig=3X6mU%2FTN4SLbAbeflBdaFZ%2FkBde5plfmUAuJ%2FmIAfJc%3D"
         }
       ]
     }

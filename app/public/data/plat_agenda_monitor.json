@@ -1,7 +1,7 @@
 {
   "app": "Plat Agenda Monitor",
   "version": 3,
-  "generatedAt": "2026-12-30T23:31:09Z",
+  "generatedAt": "2026-12-31T19:19:29Z",
   "autoSweepSchedule": "Daily at 7:00 AM CT",
   "scrapeFailed": false,
   "error": "",
@@ -17,7 +17,7 @@
     "totalAgendaItems": 112,
     "spreadsheetPlatCount": 139,
     "dpvVarianceCount": 0,
-    "publicHearingNoticeCount": 27,
+    "publicHearingNoticeCount": 17,
     "gisPolygonMatchCount": 140,
     "gisAutoHcadCount": 51,
     "onMeetingAgendaCount": 112,
@@ -11453,7 +11453,7 @@
         },
         {
           "cycleKey": "2026-10-29",
-          "app": "PH-122",
+          "app": "PH-121",
           "linkedAppNo": "2026-1647",
           "name": "Andores Rest",
           "agendaItemNo": "Sec. III",
@@ -19020,10 +19020,10 @@
         "appNo": "2026-1915",
         "appCode": "C3N",
         "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-        "appStatus": "Awaiting Completeness",
+        "appStatus": "Being Reviewed",
         "recordationStatus": "",
-        "reviewCycle": "2027-01",
-        "pcDateIso": "2027-01-07",
+        "reviewCycle": "2027-03",
+        "pcDateIso": "2027-02-04",
         "submittedIso": "2026-12-04",
         "uploadDateIso": "2026-11-16",
         "lotCount": 1,
@@ -27871,18 +27871,18 @@
           "lots": "18",
           "hearingDateIso": "2026-12-17",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "tier": "2",
+          "tier": "",
           "tierConfirmed": false,
           "hasDirectTierDecision": false,
-          "isHumanReviewed": false,
+          "isHumanReviewed": true,
           "hcad": "0162630000179, 0162630000178",
           "address": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
-          "yearBuilt": "1975",
-          "designation": "None found",
-          "threatCategory": "Neighborhood / District Context Impact",
-          "why": "Atlas matched HCAD parcel at 2309 FERGUSON WAY; 2315 FERGUSON WAY (built 1975) in HIGHLAND ACRE HOMES.",
-          "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1813_Fox-Creek-Village_PHS.pdf",
-          "followup": "Monitor for demolition or building permit filings."
+          "yearBuilt": "1948",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
         }
       ],
       "materialChanges": [
@@ -28102,7 +28102,7 @@
           "designation": "None found",
           "threatCategory": "",
           "why": "",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1811-Residence-at-New-Heights-notification.pdf",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D",
           "followup": ""
         },
         {
@@ -28123,14 +28123,14 @@
           "tier": "",
           "tierConfirmed": false,
           "hasDirectTierDecision": false,
-          "isHumanReviewed": false,
+          "isHumanReviewed": true,
           "hcad": "0211110000005, 0211110000007",
           "address": "506 E 31ST ST",
           "yearBuilt": "ca. 1906 (subdiv.)",
           "designation": "None found",
           "threatCategory": "",
           "why": "",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1811-Residence-at-New-Heights-notification.pdf",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D",
           "followup": ""
         }
       ],
@@ -28464,16 +28464,14 @@
       "occurrenceKey": "2026-12-17::2026-1804",
       "meetingAction": "Agenda Item #96 \u00b7 D. Variances",
       "atlas": {
-        "addresses": [
-          "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records"
-        ],
-        "primaryAddress": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
+        "addresses": [],
+        "primaryAddress": "",
         "earliestYearBuilt": 0,
         "allYearsBuilt": [],
         "parcelBreakdown": [
           {
             "hcad": "1152830330021",
-            "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
+            "address": "",
             "buildingName": "",
             "oldestYearBuilt": 0,
             "allYearsBuilt": [],
@@ -28565,14 +28563,14 @@
           "tier": "",
           "tierConfirmed": false,
           "hasDirectTierDecision": false,
-          "isHumanReviewed": false,
+          "isHumanReviewed": true,
           "hcad": "1152830330021",
           "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
           "yearBuilt": "",
-          "designation": "None found",
+          "designation": "",
           "threatCategory": "",
           "why": "",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94116/OriginalFiles/Plat-24123-Shady_Maples_LS.pdf?sv=2021-08-06&se=2051-11-02T15%3A54%3A24Z&sr=b&sp=r&sig=04ZcNSSslyH2mByJT1RwdG5g%2F3AZcHGTDXvmk5tYEJk%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1804-Shady-Maples-Lift-Station-Special-Request.pdf",
+          "sources": "",
           "followup": ""
         },
         {
@@ -28593,14 +28591,14 @@
           "tier": "",
           "tierConfirmed": false,
           "hasDirectTierDecision": false,
-          "isHumanReviewed": false,
+          "isHumanReviewed": true,
           "hcad": "1152830330021",
           "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
           "yearBuilt": "",
-          "designation": "None found",
+          "designation": "",
           "threatCategory": "",
           "why": "",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94116/OriginalFiles/Plat-24123-Shady_Maples_LS.pdf?sv=2021-08-06&se=2051-11-02T15%3A54%3A24Z&sr=b&sp=r&sig=04ZcNSSslyH2mByJT1RwdG5g%2F3AZcHGTDXvmk5tYEJk%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1804-Shady-Maples-Lift-Station-Special-Request.pdf",
+          "sources": "",
           "followup": ""
         }
       ],
@@ -29974,18 +29972,18 @@
           "lots": "2",
           "hearingDateIso": "2026-12-17",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "tier": "1",
+          "tier": "",
           "tierConfirmed": false,
           "hasDirectTierDecision": false,
-          "isHumanReviewed": false,
+          "isHumanReviewed": true,
           "hcad": "0731320000507",
           "address": "7328 SPRINGDALE ST",
           "yearBuilt": "1948",
-          "designation": "None found",
-          "threatCategory": "Lot Split / Subdividing Historic Lot",
-          "why": "Atlas matched HCAD parcel at 7328 SPRINGDALE ST with a standing structure built in 1948 in ROSEWOOD ESTATES SEC 2. Proposed replat divides 0.1925 ac into 2 lots (Single Family Residential Replat).",
-          "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1776_Homes-at-Springdale_PH.pdf",
-          "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
         }
       ],
       "materialChanges": [],
@@ -32021,18 +32019,18 @@
           "lots": "2",
           "hearingDateIso": "2026-12-17",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "tier": "3",
+          "tier": "",
           "tierConfirmed": false,
           "hasDirectTierDecision": false,
-          "isHumanReviewed": false,
+          "isHumanReviewed": true,
           "hcad": "0750910050002",
           "address": "6817 BACHER ST",
-          "yearBuilt": "Vacant parcel",
-          "designation": "None found",
-          "threatCategory": "No Historic Impact",
-          "why": "City PlatTracker GIS polygon matched HCAD parcel 0750910050002 (6817 BACHER ST) in JUNE GARDENS with zero standing structures (vacant parcel).",
-          "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
-          "followup": "Confirmed vacant parcel via City PlatTracker GIS + HCAD; monitor only if adjacent historic district context applies."
+          "yearBuilt": "",
+          "designation": "",
+          "threatCategory": "",
+          "why": "",
+          "sources": "",
+          "followup": ""
         }
       ],
       "materialChanges": [],
@@ -32225,8 +32223,8 @@
           "yearBuilt": "1941",
           "designation": "None found",
           "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+          "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
           "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
         },
         {
@@ -32253,8 +32251,8 @@
           "yearBuilt": "1941",
           "designation": "None found",
           "threatCategory": "Significant Building Threatened",
-          "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+          "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+          "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
           "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
         }
       ],
@@ -33405,15 +33403,15 @@
         },
         {
           "cycleKey": "2026-10-29",
-          "app": "2026-1614",
+          "app": "PH-124",
           "linkedAppNo": "2026-1614",
           "name": "Cruz Auto Shop",
           "agendaItemNo": "Sec. III",
           "onMeetingAgenda": true,
           "deferral": "",
           "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+          "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+          "special": "Establish Public Hearing Date (Dec 3, 2026)",
           "developer": "Cruz Differential",
           "lots": "0",
           "hearingDateIso": "2026-12-03",
@@ -37136,7 +37134,7 @@
         "totalAgendaItems": 93,
         "spreadsheetPlatCount": 117,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 17,
         "gisPolygonMatchCount": 104,
         "gisAutoHcadCount": 51,
         "onMeetingAgendaCount": 93,
@@ -71040,7 +71038,7 @@
         "totalAgendaItems": 94,
         "spreadsheetPlatCount": 117,
         "dpvVarianceCount": 2,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 17,
         "gisPolygonMatchCount": 114,
         "gisAutoHcadCount": 59,
         "onMeetingAgendaCount": 94,
@@ -98380,203 +98378,6 @@
           ]
         },
         {
-          "name": "Cruz Auto Shop",
-          "app": "2026-1614",
-          "pcDate": "46324.6041666667",
-          "pcDateIso": "2026-10-29",
-          "submitted": "46297.6154976852",
-          "submittedIso": "2026-10-02",
-          "hearingDateIso": "2026-12-03",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
-          "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-          "council": "",
-          "city": "ETJ",
-          "county": "Harris",
-          "precinct": "H2",
-          "keymap": "373P",
-          "tract": "241500",
-          "zip": "77032",
-          "isd": "Aldine ISD",
-          "prevSub": "Gatewood Addition, Section 4",
-          "tirz": "",
-          "mgmt": "Aldine North Expansion Tract1",
-          "hd": "",
-          "superN": "",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted",
-          "acreage": "0.3903000000",
-          "lots": "0",
-          "hcad": "0902600000527",
-          "developer": "Cruz Differential",
-          "org": "REKHA ENGINEERING INC.",
-          "applicant": "JOHN ENGLISH",
-          "phone": "713-895-8080",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D",
-          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "Sec. III",
-          "deferral": "",
-          "linkedSourceCycle": "2026-10-15",
-          "onMeetingAgenda": true,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1614",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Action Form Completed",
-            "recordationStatus": "",
-            "reviewCycle": "2026-25",
-            "pcDateIso": "2026-12-17",
-            "submittedIso": "2026-10-02",
-            "uploadDateIso": "2026-10-02",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 0.3899,
-            "centroid": [
-              -95.376107,
-              29.943282
-            ],
-            "interiorPoint": [
-              -95.376107,
-              29.943282
-            ],
-            "bbox": [
-              -95.376325,
-              29.943108,
-              -95.37589,
-              29.943457
-            ],
-            "polygon": [
-              [
-                [
-                  -95.376325,
-                  29.943452
-                ],
-                [
-                  -95.375895,
-                  29.943457
-                ],
-                [
-                  -95.37589,
-                  29.943113
-                ],
-                [
-                  -95.37632,
-                  29.943108
-                ],
-                [
-                  -95.376325,
-                  29.943452
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2026-10-29::2026-1614",
-          "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
-          "atlas": {
-            "addresses": [
-              "954 SALTER DR"
-            ],
-            "primaryAddress": "954 SALTER DR",
-            "earliestYearBuilt": 2013,
-            "allYearsBuilt": [
-              2013
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0902600000527",
-                "address": "954 SALTER DR",
-                "buildingName": "",
-                "oldestYearBuilt": 2013,
-                "allYearsBuilt": [
-                  2013
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "CRUZ AMILCAR M",
-            "ownerAcquiredDate": "2013-01-29",
-            "lng": -95.3762,
-            "lat": 29.94325,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "GATEWOOD SEC 1",
-            "subdivisionId": "plat_2138_gatewood",
-            "subdivisionEarliestYear": 1920,
-            "subdivisionMedianYear": 1974,
-            "subdivisionPre1940Count": 2,
-            "subdivisionPre1965Count": 99,
-            "superNeighborhoodMatch": "",
-            "superNeighborhoodId": "",
-            "superNeighborhoodEarliestYear": null,
-            "superNeighborhoodMedianYear": null,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "etj",
-            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
-            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "use",
-              "reserve"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": false
-          },
-          "linkedAppNo": "2026-1614",
-          "continuityKey": "app:2026-1614",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-15",
-              "app": "2026-1614",
-              "linkedAppNo": "",
-              "name": "Cruz Auto Shop",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing",
-              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
-              "special": "Variance",
-              "developer": "Cruz Differential",
-              "lots": "0",
-              "hearingDateIso": "2026-12-03",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0902600000527",
-              "address": "954 SALTER DR",
-              "yearBuilt": "2013",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-15",
-          "allCycles": [
-            "2026-10-15",
-            "2026-10-29"
-          ]
-        },
-        {
           "name": "High Meadows Sec 2 partial replat no 1",
           "app": "2026-1735",
           "pcDate": "46324.6041666667",
@@ -98744,7 +98545,7 @@
         },
         {
           "name": "Andores Rest",
-          "app": "PH-122",
+          "app": "PH-121",
           "pcDate": "46324.6041666667",
           "pcDateIso": "2026-10-29",
           "submitted": "46300.403912037",
@@ -98840,7 +98641,7 @@
             "autoResolvedHcad": true,
             "matchedParcelCount": 1
           },
-          "occurrenceKey": "2026-10-29::PH-122",
+          "occurrenceKey": "2026-10-29::PH-121",
           "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
           "atlas": {
             "addresses": [
@@ -98939,7 +98740,7 @@
         },
         {
           "name": "Aisla Villas",
-          "app": "PH-123",
+          "app": "PH-122",
           "pcDate": "46324.6041666667",
           "pcDateIso": "2026-10-29",
           "submitted": "46324.6041666667",
@@ -98978,7 +98779,7 @@
           "agendaItemNo": "Sec. III",
           "deferral": "",
           "onMeetingAgenda": true,
-          "occurrenceKey": "2026-10-29::PH-123",
+          "occurrenceKey": "2026-10-29::PH-122",
           "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
           "atlas": {
             "addresses": [],
@@ -99031,7 +98832,7 @@
         },
         {
           "name": "Churchs Cullen",
-          "app": "PH-124",
+          "app": "PH-123",
           "pcDate": "46324.6041666667",
           "pcDateIso": "2026-10-29",
           "submitted": "46284.8557175926",
@@ -99134,7 +98935,7 @@
             "autoResolvedHcad": false,
             "matchedParcelCount": 1
           },
-          "occurrenceKey": "2026-10-29::PH-124",
+          "occurrenceKey": "2026-10-29::PH-123",
           "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
           "atlas": {
             "addresses": [
@@ -99223,6 +99024,203 @@
               "threatCategory": "",
               "why": "",
               "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93815/OriginalFiles/065030713-Churchs_Cullen_V1.pdf?sv=2021-08-06&se=2051-09-20T01%3A30%3A42Z&sr=b&sp=r&sig=XWJyZMmJBDvHy6suIQIV7KXQpQLfEbXJ2NR3%2BFXzQ%2FY%3D",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15",
+            "2026-10-29"
+          ]
+        },
+        {
+          "name": "Cruz Auto Shop",
+          "app": "PH-124",
+          "pcDate": "46324.6041666667",
+          "pcDateIso": "2026-10-29",
+          "submitted": "46297.6154976852",
+          "submittedIso": "2026-10-02",
+          "hearingDateIso": "2026-12-03",
+          "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+          "special": "Establish Public Hearing Date (Dec 3, 2026)",
+          "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
+          "council": "",
+          "city": "ETJ",
+          "county": "Harris",
+          "precinct": "H2",
+          "keymap": "373P",
+          "tract": "241500",
+          "zip": "77032",
+          "isd": "Aldine ISD",
+          "prevSub": "Gatewood Addition, Section 4",
+          "tirz": "",
+          "mgmt": "Aldine North Expansion Tract1",
+          "hd": "",
+          "superN": "",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Unrestricted",
+          "acreage": "0.3903000000",
+          "lots": "0",
+          "hcad": "0902600000527",
+          "developer": "Cruz Differential",
+          "org": "REKHA ENGINEERING INC.",
+          "applicant": "JOHN ENGLISH",
+          "phone": "713-895-8080",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/93905/OriginalFiles/4689-PLAT.pdf?sv=2021-08-06&se=2051-10-02T19%3A11%3A57Z&sr=b&sp=r&sig=X1PLjbmLoSS%2FD%2FhZ%2FohKir878DkYSRmFMyEpggz0aZQ%3D",
+          "noticePdf": "https://houstontx.gov/sites/default/files/planning/2026/2026-1614_Cruz-Auto-Shop_PHS.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "Sec. III",
+          "deferral": "",
+          "linkedAppNo": "2026-1614",
+          "linkedSourceCycle": "2026-10-15",
+          "onMeetingAgenda": true,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1614",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Action Form Completed",
+            "recordationStatus": "",
+            "reviewCycle": "2026-25",
+            "pcDateIso": "2026-12-17",
+            "submittedIso": "2026-10-02",
+            "uploadDateIso": "2026-10-02",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.3899,
+            "centroid": [
+              -95.376107,
+              29.943282
+            ],
+            "interiorPoint": [
+              -95.376107,
+              29.943282
+            ],
+            "bbox": [
+              -95.376325,
+              29.943108,
+              -95.37589,
+              29.943457
+            ],
+            "polygon": [
+              [
+                [
+                  -95.376325,
+                  29.943452
+                ],
+                [
+                  -95.375895,
+                  29.943457
+                ],
+                [
+                  -95.37589,
+                  29.943113
+                ],
+                [
+                  -95.37632,
+                  29.943108
+                ],
+                [
+                  -95.376325,
+                  29.943452
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-10-29::PH-124",
+          "meetingAction": "Agenda Item #Sec. III \u00b7 Established public hearing date (2026-12-03)",
+          "atlas": {
+            "addresses": [
+              "954 SALTER DR"
+            ],
+            "primaryAddress": "954 SALTER DR",
+            "earliestYearBuilt": 2013,
+            "allYearsBuilt": [
+              2013
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0902600000527",
+                "address": "954 SALTER DR",
+                "buildingName": "",
+                "oldestYearBuilt": 2013,
+                "allYearsBuilt": [
+                  2013
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "CRUZ AMILCAR M",
+            "ownerAcquiredDate": "2013-01-29",
+            "lng": -95.3762,
+            "lat": 29.94325,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "GATEWOOD SEC 1",
+            "subdivisionId": "plat_2138_gatewood",
+            "subdivisionEarliestYear": 1920,
+            "subdivisionMedianYear": 1974,
+            "subdivisionPre1940Count": 2,
+            "subdivisionPre1965Count": 99,
+            "superNeighborhoodMatch": "",
+            "superNeighborhoodId": "",
+            "superNeighborhoodEarliestYear": null,
+            "superNeighborhoodMedianYear": null,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "etj",
+            "reason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "originalReason": "Outside city limits (ETJ). Skim for cemeteries, farmsteads or rural churches.",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "use",
+              "reserve"
+            ],
+            "score": 5,
+            "code": "C3N",
+            "inCity": false
+          },
+          "continuityKey": "app:2026-1614",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1614",
+              "linkedAppNo": "",
+              "name": "Cruz Auto Shop",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing",
+              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
+              "special": "Variance",
+              "developer": "Cruz Differential",
+              "lots": "0",
+              "hearingDateIso": "2026-12-03",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0902600000527",
+              "address": "954 SALTER DR",
+              "yearBuilt": "2013",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
               "followup": ""
             }
           ],
@@ -105746,7 +105744,7 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 120,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 17,
         "gisPolygonMatchCount": 109,
         "gisAutoHcadCount": 46,
         "onMeetingAgendaCount": 0,
@@ -108086,16 +108084,14 @@
           "occurrenceKey": "2026-11-12::2026-1804",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under B. Replats)",
           "atlas": {
-            "addresses": [
-              "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records"
-            ],
-            "primaryAddress": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
+            "addresses": [],
+            "primaryAddress": "",
             "earliestYearBuilt": 0,
             "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "1152830330021",
-                "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
+                "address": "",
                 "buildingName": "",
                 "oldestYearBuilt": 0,
                 "allYearsBuilt": [],
@@ -135697,9 +135693,9 @@
         "totalAgendaItems": 112,
         "spreadsheetPlatCount": 140,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 137,
-        "gisAutoHcadCount": 40,
+        "publicHearingNoticeCount": 17,
+        "gisPolygonMatchCount": 131,
+        "gisAutoHcadCount": 35,
         "onMeetingAgendaCount": 112,
         "cycleFilingOnlyCount": 48,
         "toCheckCount": 61,
@@ -160939,7 +160935,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-122",
+              "app": "PH-121",
               "linkedAppNo": "2026-1647",
               "name": "Andores Rest",
               "agendaItemNo": "Sec. III",
@@ -162525,8 +162521,8 @@
               "yearBuilt": "1941",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -165163,15 +165159,15 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "2026-1614",
+              "app": "PH-124",
               "linkedAppNo": "2026-1614",
               "name": "Cruz Auto Shop",
               "agendaItemNo": "Sec. III",
               "onMeetingAgenda": true,
               "deferral": "",
               "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+              "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+              "special": "Establish Public Hearing Date (Dec 3, 2026)",
               "developer": "Cruz Differential",
               "lots": "0",
               "hearingDateIso": "2026-12-03",
@@ -165576,7 +165572,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-124",
+              "app": "PH-123",
               "linkedAppNo": "2026-1551",
               "name": "Churchs Cullen",
               "agendaItemNo": "Sec. III",
@@ -166583,6 +166579,961 @@
           ]
         },
         {
+          "name": "Melanie Court partial replat no 2",
+          "app": "2026-1799",
+          "pcDate": "46359.6041666667",
+          "pcDateIso": "2026-12-03",
+          "submitted": "46359.6041666667",
+          "submittedIso": "2026-12-03",
+          "hearingDateIso": "2026-12-17",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+          "council": "City Council District G",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "MELANIE COURT",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "AFTON OAKS / RIVER OAKS AREA",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential Replat",
+          "acreage": "0.9584",
+          "lots": "0",
+          "hcad": "0622020020014",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1799_Melanie-Court-partial-replat-no-2_PHS.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1799",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-11-02",
+            "uploadDateIso": "2026-10-30",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 0.9584,
+            "centroid": [
+              -95.410994,
+              29.746355
+            ],
+            "interiorPoint": [
+              -95.410994,
+              29.746355
+            ],
+            "bbox": [
+              -95.411189,
+              29.745891,
+              -95.410787,
+              29.746815
+            ],
+            "polygon": [
+              [
+                [
+                  -95.411181,
+                  29.745891
+                ],
+                [
+                  -95.411189,
+                  29.746812
+                ],
+                [
+                  -95.410795,
+                  29.746815
+                ],
+                [
+                  -95.410787,
+                  29.745894
+                ],
+                [
+                  -95.411181,
+                  29.745891
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-03::2026-1799",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+          "atlas": {
+            "addresses": [
+              "2110 S SHEPHERD DR"
+            ],
+            "primaryAddress": "2110 S SHEPHERD DR",
+            "earliestYearBuilt": 1960,
+            "allYearsBuilt": [
+              1960
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0622020020014",
+                "address": "2110 S SHEPHERD DR",
+                "buildingName": "",
+                "oldestYearBuilt": 1960,
+                "allYearsBuilt": [
+                  1960
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "FRIENDSWOOD SERGI LLC",
+            "ownerAcquiredDate": "2009-04-27",
+            "lng": -95.41103,
+            "lat": 29.74625,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "MELANIE COURT",
+            "subdivisionId": "plat_3625_melanie_court",
+            "subdivisionEarliestYear": 1945,
+            "subdivisionMedianYear": 1995,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 5,
+            "superNeighborhoodMatch": "Afton Oaks / River Oaks Area",
+            "superNeighborhoodId": "snbr_23",
+            "superNeighborhoodEarliestYear": 1911,
+            "superNeighborhoodMedianYear": 1979,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "reserve",
+              "pre1976"
+            ],
+            "score": 7,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1799",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-29",
+              "app": "2026-1799",
+              "linkedAppNo": "",
+              "name": "Melanie Court partial replat no 2",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+              "developer": "",
+              "lots": "0",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0622020020014",
+              "address": "2110 S SHEPHERD DR",
+              "yearBuilt": "1960",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29",
+            "2026-12-03"
+          ]
+        },
+        {
+          "name": "Cashmere Owl Development",
+          "app": "2026-1802",
+          "pcDate": "46359.6041666667",
+          "pcDateIso": "2026-12-03",
+          "submitted": "46359.6041666667",
+          "submittedIso": "2026-12-03",
+          "hearingDateIso": "2026-12-17",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+          "council": "City Council District D",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "SOUTHLAND PLACE",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "GREATER OST / SOUTH UNION",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential Replat",
+          "acreage": "0.1563",
+          "lots": "2",
+          "hcad": "0660950060009",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1802_Cashmere-Owl-Development_PH.pdf",
+          "noticeLocation": "",
+          "varianceSummary": "",
+          "agendaItemNo": "",
+          "deferral": "",
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1802",
+            "appCode": "C3N",
+            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-11-02",
+            "uploadDateIso": "2026-11-05",
+            "lotCount": 2,
+            "reserveCount": 0,
+            "acreage": 0.1563,
+            "centroid": [
+              -95.366557,
+              29.69859
+            ],
+            "interiorPoint": [
+              -95.366352,
+              29.698616
+            ],
+            "bbox": [
+              -95.366536,
+              29.698375,
+              -95.36623,
+              29.698696
+            ],
+            "polygon": [
+              [
+                [
+                  -95.366434,
+                  29.698696
+                ],
+                [
+                  -95.36623,
+                  29.698635
+                ],
+                [
+                  -95.366333,
+                  29.698375
+                ],
+                [
+                  -95.366536,
+                  29.698436
+                ],
+                [
+                  -95.366434,
+                  29.698696
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-03::2026-1802",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+          "atlas": {
+            "addresses": [
+              "6653 WINTON ST"
+            ],
+            "primaryAddress": "6653 WINTON ST",
+            "earliestYearBuilt": 0,
+            "allYearsBuilt": [],
+            "parcelBreakdown": [
+              {
+                "hcad": "0660950060009",
+                "address": "6653 WINTON ST",
+                "buildingName": "",
+                "oldestYearBuilt": 0,
+                "allYearsBuilt": [],
+                "usedCuratedOverride": false,
+                "isVacant": true
+              }
+            ],
+            "owner": "CUMBA CRAIG",
+            "ownerAcquiredDate": "",
+            "lng": -95.366352,
+            "lat": 29.698616,
+            "coordSource": "plattracker_gis",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "SOUTHLAND PLACE",
+            "subdivisionId": "plat_5416_southland_place",
+            "subdivisionEarliestYear": 1937,
+            "subdivisionMedianYear": 1955,
+            "subdivisionPre1940Count": 2,
+            "subdivisionPre1965Count": 122,
+            "superNeighborhoodMatch": "Greater OST / South Union",
+            "superNeighborhoodId": "snbr_68",
+            "superNeighborhoodEarliestYear": 1910,
+            "superNeighborhoodMedianYear": 1950,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "split"
+            ],
+            "score": 5,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1802",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-29",
+              "app": "2026-1802",
+              "linkedAppNo": "",
+              "name": "Cashmere Owl Development",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+              "developer": "",
+              "lots": "2",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0660950060009",
+              "address": "6653 WINTON ST",
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29",
+            "2026-12-03"
+          ]
+        },
+        {
+          "name": "Winged Oaks",
+          "app": "2026-1845",
+          "pcDate": "46359.6041666667",
+          "pcDateIso": "2026-12-03",
+          "submitted": "46269.6142476852",
+          "submittedIso": "2026-09-04",
+          "hearingDateIso": "2026-12-17",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+          "council": "A",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "H4",
+          "keymap": "449Y",
+          "tract": "543200",
+          "zip": "77043",
+          "isd": "Spring Branch ISD",
+          "prevSub": "C.C.N. PARK",
+          "tirz": "",
+          "mgmt": "Spring Branch MD",
+          "hd": "",
+          "superN": "SPRING BRANCH WEST",
+          "park": "19 West Side Outside Beltway North IH 10",
+          "thoroughfare": "BRITTMOORE",
+          "landUse": "Unrestricted; Commercial; Drainage or Detention; Landscape or Open Space; Residential Guest Parking; Single Family Residential (PAE 1/PAE 2)",
+          "acreage": "8.1535000000",
+          "lots": "20",
+          "hcad": "1190740010012, 1190740010013",
+          "developer": "Altar Group",
+          "org": "DVJ GROUP",
+          "applicant": "Chris Garcia",
+          "phone": "281-213-2517",
+          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf",
+          "noticeLocation": "1334 Brittmoore Road, along the east side of Brittmoore Road, north of Westview Drive",
+          "varianceSummary": "The applicant is requesting a variance to allow the 20 single-family lots to take access to Brittmoore Road through recorded access easements across Unrestricted Reserve \u201cA\u201d, instead of platted Type 2 permanent access easements.",
+          "agendaItemNo": "",
+          "deferral": "",
+          "linkedAppNo": "2026-1454",
+          "linkedSourceCycle": "2026-10-15",
+          "onMeetingAgenda": false,
+          "platTracker": {
+            "appNo": "2026-1845",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-11-13",
+            "uploadDateIso": "2026-11-13",
+            "lotCount": 20,
+            "reserveCount": 1,
+            "acreage": 8.1284,
+            "centroid": [
+              -95.56778,
+              29.795623
+            ],
+            "interiorPoint": [
+              -95.56778,
+              29.795623
+            ],
+            "bbox": [
+              -95.569733,
+              29.795142,
+              -95.566226,
+              29.796173
+            ],
+            "polygon": [
+              [
+                [
+                  -95.568829,
+                  29.795884
+                ],
+                [
+                  -95.568827,
+                  29.795885
+                ],
+                [
+                  -95.568826,
+                  29.795885
+                ],
+                [
+                  -95.568824,
+                  29.795886
+                ],
+                [
+                  -95.568823,
+                  29.795887
+                ],
+                [
+                  -95.568821,
+                  29.795888
+                ],
+                [
+                  -95.56882,
+                  29.795889
+                ],
+                [
+                  -95.56882,
+                  29.795891
+                ],
+                [
+                  -95.568819,
+                  29.795892
+                ],
+                [
+                  -95.568819,
+                  29.795894
+                ],
+                [
+                  -95.568821,
+                  29.796148
+                ],
+                [
+                  -95.568212,
+                  29.796147
+                ],
+                [
+                  -95.568212,
+                  29.796173
+                ],
+                [
+                  -95.566226,
+                  29.796151
+                ],
+                [
+                  -95.566226,
+                  29.795142
+                ],
+                [
+                  -95.569732,
+                  29.795174
+                ],
+                [
+                  -95.569733,
+                  29.795614
+                ],
+                [
+                  -95.569109,
+                  29.795606
+                ],
+                [
+                  -95.569108,
+                  29.795719
+                ],
+                [
+                  -95.569103,
+                  29.795748
+                ],
+                [
+                  -95.569094,
+                  29.795775
+                ],
+                [
+                  -95.56908,
+                  29.795801
+                ],
+                [
+                  -95.569062,
+                  29.795824
+                ],
+                [
+                  -95.56904,
+                  29.795844
+                ],
+                [
+                  -95.569016,
+                  29.795859
+                ],
+                [
+                  -95.568989,
+                  29.795871
+                ],
+                [
+                  -95.568961,
+                  29.795878
+                ],
+                [
+                  -95.568931,
+                  29.79588
+                ],
+                [
+                  -95.568829,
+                  29.795884
+                ]
+              ]
+            ],
+            "autoResolvedHcad": false,
+            "matchedParcelCount": 1
+          },
+          "occurrenceKey": "2026-12-03::2026-1845",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+          "atlas": {
+            "addresses": [
+              "1334 BRITTMOORE RD"
+            ],
+            "primaryAddress": "1334 BRITTMOORE RD",
+            "earliestYearBuilt": 2018,
+            "allYearsBuilt": [
+              2018
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "1190740010012",
+                "address": "1334 BRITTMOORE RD",
+                "buildingName": "",
+                "oldestYearBuilt": 2018,
+                "allYearsBuilt": [
+                  2018
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "BRITTMOORE FOUNDERS DISTRICT LLC",
+            "ownerAcquiredDate": "2026-03-25",
+            "lng": -95.56825,
+            "lat": 29.79562,
+            "coordSource": "parcel",
+            "buildingId": "",
+            "buildingName": "",
+            "subdivisionMatch": "",
+            "subdivisionId": "",
+            "subdivisionEarliestYear": null,
+            "subdivisionMedianYear": null,
+            "subdivisionPre1940Count": 0,
+            "subdivisionPre1965Count": 0,
+            "superNeighborhoodMatch": "Spring Branch West",
+            "superNeighborhoodId": "snbr_10",
+            "superNeighborhoodEarliestYear": 1899,
+            "superNeighborhoodMedianYear": 1968,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": ""
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "use",
+              "shared"
+            ],
+            "score": 5,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1845",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-15",
+              "app": "2026-1454",
+              "linkedAppNo": "",
+              "name": "Winged Oaks",
+              "agendaItemNo": "63",
+              "onMeetingAgenda": true,
+              "deferral": "DEF2",
+              "section": "B. Replats",
+              "type": "Class 3 subdivision preliminary replat (C3R)",
+              "special": "",
+              "developer": "Altar Group",
+              "lots": "20",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Agenda Item #63 \u00b7 B. Replats \u00b7 Deferred (DEF2 - deferral #2)",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "1190740010012, 1190740010013",
+              "address": "1334 BRITTMOORE RD",
+              "yearBuilt": "2018",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf",
+              "followup": ""
+            },
+            {
+              "cycleKey": "2026-10-29",
+              "app": "2026-1845",
+              "linkedAppNo": "2026-1454",
+              "name": "Winged Oaks",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+              "developer": "Altar Group",
+              "lots": "20",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": true,
+              "hcad": "1190740010012, 1190740010013",
+              "address": "1334 BRITTMOORE RD",
+              "yearBuilt": "2018",
+              "designation": "None found",
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-15",
+          "allCycles": [
+            "2026-10-15",
+            "2026-10-29",
+            "2026-12-03"
+          ]
+        },
+        {
+          "name": "Bonita Grand replat no 1 and extension",
+          "app": "2026-1866",
+          "pcDate": "46359.6041666667",
+          "pcDateIso": "2026-12-03",
+          "submitted": "46359.6041666667",
+          "submittedIso": "2026-12-03",
+          "hearingDateIso": "2026-12-17",
+          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+          "council": "City Council District H",
+          "city": "City",
+          "county": "Harris",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "LUBBOCK GROVE",
+          "tirz": "",
+          "mgmt": "",
+          "hd": "",
+          "superN": "SECOND WARD",
+          "park": "",
+          "thoroughfare": "",
+          "landUse": "Single Family Residential Replat",
+          "acreage": "2.4074",
+          "lots": "0",
+          "hcad": "0230990000001, 0230990000021, 0230990000015, 1498900010001",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1866-Bonita-Grand-replat-no-1-and-extension-notification.pdf",
+          "noticeLocation": "the block bounded by N Live Oak Street, Commerce Street, N St Charles Street, and Canal Street",
+          "varianceSummary": "The applicant is requesting a variance not to dedicate 5\u2019 of widening to Live Oak Street and to allow a 0' dual building line for an existing structure.",
+          "agendaItemNo": "",
+          "deferral": "",
+          "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
+          "platTracker": {
+            "appNo": "2026-1866",
+            "appCode": "C2R",
+            "appTypeLabel": "Class 2 Replat (C2R)",
+            "appStatus": "Being Reviewed",
+            "recordationStatus": "",
+            "reviewCycle": "2027-01",
+            "pcDateIso": "2027-01-07",
+            "submittedIso": "2026-11-16",
+            "uploadDateIso": "2026-11-15",
+            "lotCount": 0,
+            "reserveCount": 1,
+            "acreage": 2.4074,
+            "centroid": [
+              -95.345356,
+              29.756044
+            ],
+            "interiorPoint": [
+              -95.345356,
+              29.756044
+            ],
+            "bbox": [
+              -95.346113,
+              29.755383,
+              -95.344671,
+              29.756818
+            ],
+            "polygon": [
+              [
+                [
+                  -95.345393,
+                  29.756258
+                ],
+                [
+                  -95.344949,
+                  29.756818
+                ],
+                [
+                  -95.344755,
+                  29.7567
+                ],
+                [
+                  -95.34493,
+                  29.75648
+                ],
+                [
+                  -95.344671,
+                  29.756322
+                ],
+                [
+                  -95.345415,
+                  29.755383
+                ],
+                [
+                  -95.346113,
+                  29.755808
+                ],
+                [
+                  -95.345638,
+                  29.756408
+                ],
+                [
+                  -95.345393,
+                  29.756258
+                ]
+              ]
+            ],
+            "autoResolvedHcad": true,
+            "matchedParcelCount": 4
+          },
+          "occurrenceKey": "2026-12-03::2026-1866",
+          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+          "atlas": {
+            "addresses": [
+              "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
+              "2501 COMMERCE ST",
+              "30 N SAINT CHARLES ST",
+              "25 LIVE OAK ALLEY"
+            ],
+            "primaryAddress": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
+            "earliestYearBuilt": 1938,
+            "allYearsBuilt": [
+              1938,
+              1968,
+              2015
+            ],
+            "parcelBreakdown": [
+              {
+                "hcad": "0230990000001",
+                "address": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
+                "buildingName": "Olshan Lumber Company",
+                "oldestYearBuilt": 1938,
+                "allYearsBuilt": [
+                  1938
+                ],
+                "usedCuratedOverride": true,
+                "isVacant": false
+              },
+              {
+                "hcad": "0230990000021",
+                "address": "2501 COMMERCE ST",
+                "buildingName": "",
+                "oldestYearBuilt": 1968,
+                "allYearsBuilt": [
+                  1968
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "0230990000015",
+                "address": "30 N SAINT CHARLES ST",
+                "buildingName": "",
+                "oldestYearBuilt": 2015,
+                "allYearsBuilt": [
+                  2015
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              },
+              {
+                "hcad": "1498900010001",
+                "address": "25 LIVE OAK ALLEY",
+                "buildingName": "",
+                "oldestYearBuilt": 1938,
+                "allYearsBuilt": [
+                  1938
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
+              }
+            ],
+            "owner": "BONITA GRAND HOLDINGS QUALIFIED / BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC / CV GROUP LLC / BONITA GRAND HOLDINGS QUALITIED",
+            "ownerAcquiredDate": "2024-05-24",
+            "lng": -95.3454,
+            "lat": 29.75563,
+            "coordSource": "parcel",
+            "buildingId": "1498900010001#rec_290",
+            "buildingName": "Olshan Lumber Company",
+            "subdivisionMatch": "LUBBOCK GROVE",
+            "subdivisionId": "plat_3381_lubbock_grove",
+            "subdivisionEarliestYear": 1903,
+            "subdivisionMedianYear": 1940,
+            "subdivisionPre1940Count": 5,
+            "subdivisionPre1965Count": 43,
+            "superNeighborhoodMatch": "Second Ward",
+            "superNeighborhoodId": "snbr_63",
+            "superNeighborhoodEarliestYear": 1895,
+            "superNeighborhoodMedianYear": 1939,
+            "designations": [],
+            "smlsProtections": [],
+            "hasActivePermit": false,
+            "activePermitHeadline": "",
+            "suggestedTier": "1"
+          },
+          "_c": {
+            "group": "check",
+            "reason": "",
+            "originalReason": "",
+            "overriddenFromOut": false,
+            "flags": [
+              "hearing",
+              "reserve",
+              "pre1976"
+            ],
+            "score": 7,
+            "code": "C3N",
+            "inCity": true
+          },
+          "continuityKey": "app:2026-1866",
+          "priorCycles": [
+            {
+              "cycleKey": "2026-10-29",
+              "app": "2026-1866",
+              "linkedAppNo": "",
+              "name": "Bonita Grand replat no 1 and extension",
+              "agendaItemNo": "",
+              "onMeetingAgenda": false,
+              "deferral": "",
+              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
+              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
+              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
+              "developer": "",
+              "lots": "0",
+              "hearingDateIso": "2026-12-17",
+              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
+              "tier": "",
+              "tierConfirmed": false,
+              "hasDirectTierDecision": false,
+              "isHumanReviewed": false,
+              "hcad": "0230990000001, 0230990000021, 0230990000015, 1498900010001",
+              "address": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
+              "yearBuilt": "1938",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
+            }
+          ],
+          "materialChanges": [],
+          "firstCycleKey": "2026-10-29",
+          "allCycles": [
+            "2026-10-29",
+            "2026-12-03"
+          ]
+        },
+        {
           "name": "Enclave at Newport partial replat no 1",
           "app": "2026-1688",
           "pcDate": "46359.6041666667",
@@ -167366,391 +168317,6 @@
           ]
         },
         {
-          "name": "Melanie Court partial replat no 2",
-          "app": "2026-1799",
-          "pcDate": "46359.6041666667",
-          "pcDateIso": "2026-12-03",
-          "submitted": "46359.6041666667",
-          "submittedIso": "2026-12-03",
-          "hearingDateIso": "2026-12-17",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-          "council": "City Council District G",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "MELANIE COURT",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "AFTON OAKS / RIVER OAKS AREA",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Single Family Residential Replat",
-          "acreage": "0.9584",
-          "lots": "0",
-          "hcad": "0622020020014",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1799_Melanie-Court-partial-replat-no-2_PHS.pdf",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1799",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-02",
-            "uploadDateIso": "2026-10-30",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 0.9584,
-            "centroid": [
-              -95.410994,
-              29.746355
-            ],
-            "interiorPoint": [
-              -95.410994,
-              29.746355
-            ],
-            "bbox": [
-              -95.411189,
-              29.745891,
-              -95.410787,
-              29.746815
-            ],
-            "polygon": [
-              [
-                [
-                  -95.411181,
-                  29.745891
-                ],
-                [
-                  -95.411189,
-                  29.746812
-                ],
-                [
-                  -95.410795,
-                  29.746815
-                ],
-                [
-                  -95.410787,
-                  29.745894
-                ],
-                [
-                  -95.411181,
-                  29.745891
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2026-12-03::2026-1799",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "atlas": {
-            "addresses": [
-              "2110 S SHEPHERD DR"
-            ],
-            "primaryAddress": "2110 S SHEPHERD DR",
-            "earliestYearBuilt": 1960,
-            "allYearsBuilt": [
-              1960
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0622020020014",
-                "address": "2110 S SHEPHERD DR",
-                "buildingName": "",
-                "oldestYearBuilt": 1960,
-                "allYearsBuilt": [
-                  1960
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "FRIENDSWOOD SERGI LLC",
-            "ownerAcquiredDate": "2009-04-27",
-            "lng": -95.41103,
-            "lat": 29.74625,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "MELANIE COURT",
-            "subdivisionId": "plat_3625_melanie_court",
-            "subdivisionEarliestYear": 1945,
-            "subdivisionMedianYear": 1995,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 5,
-            "superNeighborhoodMatch": "Afton Oaks / River Oaks Area",
-            "superNeighborhoodId": "snbr_23",
-            "superNeighborhoodEarliestYear": 1911,
-            "superNeighborhoodMedianYear": 1979,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "1"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "reserve",
-              "pre1976"
-            ],
-            "score": 7,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1799",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-29",
-              "app": "2026-1799",
-              "linkedAppNo": "",
-              "name": "Melanie Court partial replat no 2",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-              "developer": "",
-              "lots": "0",
-              "hearingDateIso": "2026-12-17",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0622020020014",
-              "address": "2110 S SHEPHERD DR",
-              "yearBuilt": "1960",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-29",
-          "allCycles": [
-            "2026-10-29",
-            "2026-12-03"
-          ]
-        },
-        {
-          "name": "Cashmere Owl Development",
-          "app": "2026-1802",
-          "pcDate": "46359.6041666667",
-          "pcDateIso": "2026-12-03",
-          "submitted": "46359.6041666667",
-          "submittedIso": "2026-12-03",
-          "hearingDateIso": "2026-12-17",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-          "council": "City Council District D",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "SOUTHLAND PLACE",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "GREATER OST / SOUTH UNION",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Single Family Residential Replat",
-          "acreage": "0.1563",
-          "lots": "2",
-          "hcad": "0660950060009",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1802_Cashmere-Owl-Development_PH.pdf",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1802",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Being Reviewed",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-02",
-            "uploadDateIso": "2026-11-05",
-            "lotCount": 2,
-            "reserveCount": 0,
-            "acreage": 0.1563,
-            "centroid": [
-              -95.366557,
-              29.69859
-            ],
-            "interiorPoint": [
-              -95.366352,
-              29.698616
-            ],
-            "bbox": [
-              -95.366536,
-              29.698375,
-              -95.36623,
-              29.698696
-            ],
-            "polygon": [
-              [
-                [
-                  -95.366434,
-                  29.698696
-                ],
-                [
-                  -95.36623,
-                  29.698635
-                ],
-                [
-                  -95.366333,
-                  29.698375
-                ],
-                [
-                  -95.366536,
-                  29.698436
-                ],
-                [
-                  -95.366434,
-                  29.698696
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2026-12-03::2026-1802",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "atlas": {
-            "addresses": [
-              "6653 WINTON ST"
-            ],
-            "primaryAddress": "6653 WINTON ST",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "0660950060009",
-                "address": "6653 WINTON ST",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "CUMBA CRAIG",
-            "ownerAcquiredDate": "",
-            "lng": -95.366352,
-            "lat": 29.698616,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "SOUTHLAND PLACE",
-            "subdivisionId": "plat_5416_southland_place",
-            "subdivisionEarliestYear": 1937,
-            "subdivisionMedianYear": 1955,
-            "subdivisionPre1940Count": 2,
-            "subdivisionPre1965Count": 122,
-            "superNeighborhoodMatch": "Greater OST / South Union",
-            "superNeighborhoodId": "snbr_68",
-            "superNeighborhoodEarliestYear": 1910,
-            "superNeighborhoodMedianYear": 1950,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "split"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1802",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-29",
-              "app": "2026-1802",
-              "linkedAppNo": "",
-              "name": "Cashmere Owl Development",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-              "developer": "",
-              "lots": "2",
-              "hearingDateIso": "2026-12-17",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0660950060009",
-              "address": "6653 WINTON ST",
-              "yearBuilt": "",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-29",
-          "allCycles": [
-            "2026-10-29",
-            "2026-12-03"
-          ]
-        },
-        {
           "name": "Shady Maples Lift Station",
           "app": "2026-1804",
           "pcDate": "46359.6041666667",
@@ -167963,14 +168529,14 @@
               "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "1152830330021",
               "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
               "yearBuilt": "",
-              "designation": "None found",
+              "designation": "",
               "threatCategory": "",
               "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94116/OriginalFiles/Plat-24123-Shady_Maples_LS.pdf?sv=2021-08-06&se=2051-11-02T15%3A54%3A24Z&sr=b&sp=r&sig=04ZcNSSslyH2mByJT1RwdG5g%2F3AZcHGTDXvmk5tYEJk%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1804-Shady-Maples-Lift-Station-Special-Request.pdf",
+              "sources": "",
               "followup": ""
             }
           ],
@@ -168190,7 +168756,7 @@
               "designation": "None found",
               "threatCategory": "",
               "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1811-Residence-at-New-Heights-notification.pdf",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D",
               "followup": ""
             }
           ],
@@ -168392,576 +168958,6 @@
               "hcad": "0162630000179, 0162630000178",
               "address": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
               "yearBuilt": "1948",
-              "designation": "",
-              "threatCategory": "",
-              "why": "",
-              "sources": "",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-29",
-          "allCycles": [
-            "2026-10-29",
-            "2026-12-03"
-          ]
-        },
-        {
-          "name": "Winged Oaks",
-          "app": "2026-1845",
-          "pcDate": "46359.6041666667",
-          "pcDateIso": "2026-12-03",
-          "submitted": "46269.6142476852",
-          "submittedIso": "2026-09-04",
-          "hearingDateIso": "2026-12-17",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-          "council": "A",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "H4",
-          "keymap": "449Y",
-          "tract": "543200",
-          "zip": "77043",
-          "isd": "Spring Branch ISD",
-          "prevSub": "C.C.N. PARK",
-          "tirz": "",
-          "mgmt": "Spring Branch MD",
-          "hd": "",
-          "superN": "SPRING BRANCH WEST",
-          "park": "19 West Side Outside Beltway North IH 10",
-          "thoroughfare": "BRITTMOORE",
-          "landUse": "Unrestricted; Commercial; Drainage or Detention; Landscape or Open Space; Residential Guest Parking; Single Family Residential (PAE 1/PAE 2)",
-          "acreage": "8.1535000000",
-          "lots": "20",
-          "hcad": "1190740010012, 1190740010013",
-          "developer": "Altar Group",
-          "org": "DVJ GROUP",
-          "applicant": "Chris Garcia",
-          "phone": "281-213-2517",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf",
-          "noticeLocation": "1334 Brittmoore Road, along the east side of Brittmoore Road, north of Westview Drive",
-          "varianceSummary": "The applicant is requesting a variance to allow the 20 single-family lots to take access to Brittmoore Road through recorded access easements across Unrestricted Reserve \u201cA\u201d, instead of platted Type 2 permanent access easements.",
-          "agendaItemNo": "",
-          "deferral": "",
-          "linkedAppNo": "2026-1454",
-          "linkedSourceCycle": "2026-10-15",
-          "onMeetingAgenda": false,
-          "platTracker": {
-            "appNo": "2026-1845",
-            "appCode": "C2R",
-            "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-13",
-            "uploadDateIso": "2026-11-13",
-            "lotCount": 20,
-            "reserveCount": 1,
-            "acreage": 8.1284,
-            "centroid": [
-              -95.56778,
-              29.795623
-            ],
-            "interiorPoint": [
-              -95.56778,
-              29.795623
-            ],
-            "bbox": [
-              -95.569733,
-              29.795142,
-              -95.566226,
-              29.796173
-            ],
-            "polygon": [
-              [
-                [
-                  -95.568829,
-                  29.795884
-                ],
-                [
-                  -95.568827,
-                  29.795885
-                ],
-                [
-                  -95.568826,
-                  29.795885
-                ],
-                [
-                  -95.568824,
-                  29.795886
-                ],
-                [
-                  -95.568823,
-                  29.795887
-                ],
-                [
-                  -95.568821,
-                  29.795888
-                ],
-                [
-                  -95.56882,
-                  29.795889
-                ],
-                [
-                  -95.56882,
-                  29.795891
-                ],
-                [
-                  -95.568819,
-                  29.795892
-                ],
-                [
-                  -95.568819,
-                  29.795894
-                ],
-                [
-                  -95.568821,
-                  29.796148
-                ],
-                [
-                  -95.568212,
-                  29.796147
-                ],
-                [
-                  -95.568212,
-                  29.796173
-                ],
-                [
-                  -95.566226,
-                  29.796151
-                ],
-                [
-                  -95.566226,
-                  29.795142
-                ],
-                [
-                  -95.569732,
-                  29.795174
-                ],
-                [
-                  -95.569733,
-                  29.795614
-                ],
-                [
-                  -95.569109,
-                  29.795606
-                ],
-                [
-                  -95.569108,
-                  29.795719
-                ],
-                [
-                  -95.569103,
-                  29.795748
-                ],
-                [
-                  -95.569094,
-                  29.795775
-                ],
-                [
-                  -95.56908,
-                  29.795801
-                ],
-                [
-                  -95.569062,
-                  29.795824
-                ],
-                [
-                  -95.56904,
-                  29.795844
-                ],
-                [
-                  -95.569016,
-                  29.795859
-                ],
-                [
-                  -95.568989,
-                  29.795871
-                ],
-                [
-                  -95.568961,
-                  29.795878
-                ],
-                [
-                  -95.568931,
-                  29.79588
-                ],
-                [
-                  -95.568829,
-                  29.795884
-                ]
-              ]
-            ],
-            "autoResolvedHcad": false,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2026-12-03::2026-1845",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "atlas": {
-            "addresses": [
-              "1334 BRITTMOORE RD"
-            ],
-            "primaryAddress": "1334 BRITTMOORE RD",
-            "earliestYearBuilt": 2018,
-            "allYearsBuilt": [
-              2018
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "1190740010012",
-                "address": "1334 BRITTMOORE RD",
-                "buildingName": "",
-                "oldestYearBuilt": 2018,
-                "allYearsBuilt": [
-                  2018
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "BRITTMOORE FOUNDERS DISTRICT LLC",
-            "ownerAcquiredDate": "2026-03-25",
-            "lng": -95.56825,
-            "lat": 29.79562,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "Spring Branch West",
-            "superNeighborhoodId": "snbr_10",
-            "superNeighborhoodEarliestYear": 1899,
-            "superNeighborhoodMedianYear": 1968,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "use",
-              "shared"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1845",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-15",
-              "app": "2026-1454",
-              "linkedAppNo": "",
-              "name": "Winged Oaks",
-              "agendaItemNo": "63",
-              "onMeetingAgenda": true,
-              "deferral": "DEF2",
-              "section": "B. Replats",
-              "type": "Class 3 subdivision preliminary replat (C3R)",
-              "special": "",
-              "developer": "Altar Group",
-              "lots": "20",
-              "hearingDateIso": "2026-12-17",
-              "meetingAction": "Agenda Item #63 \u00b7 B. Replats \u00b7 Deferred (DEF2 - deferral #2)",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "1190740010012, 1190740010013",
-              "address": "1334 BRITTMOORE RD",
-              "yearBuilt": "2018",
-              "designation": "None found",
-              "threatCategory": "",
-              "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf",
-              "followup": ""
-            },
-            {
-              "cycleKey": "2026-10-29",
-              "app": "2026-1845",
-              "linkedAppNo": "2026-1454",
-              "name": "Winged Oaks",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-              "developer": "Altar Group",
-              "lots": "20",
-              "hearingDateIso": "2026-12-17",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": true,
-              "hcad": "1190740010012, 1190740010013",
-              "address": "1334 BRITTMOORE RD",
-              "yearBuilt": "2018",
-              "designation": "None found",
-              "threatCategory": "",
-              "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1454/OriginalFiles/Plat_combined.pdf?sv=2021-08-06&se=2051-09-16T15%3A33%3A56Z&sr=b&sp=r&sig=lmJaB6BKXd6vclOayuDb4pQh9sI812diU6TFD86j3gM%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1845-Winged-Oaks-notification.pdf",
-              "followup": ""
-            }
-          ],
-          "materialChanges": [],
-          "firstCycleKey": "2026-10-15",
-          "allCycles": [
-            "2026-10-15",
-            "2026-10-29",
-            "2026-12-03"
-          ]
-        },
-        {
-          "name": "Bonita Grand replat no 1 and extension",
-          "app": "2026-1866",
-          "pcDate": "46359.6041666667",
-          "pcDateIso": "2026-12-03",
-          "submitted": "46359.6041666667",
-          "submittedIso": "2026-12-03",
-          "hearingDateIso": "2026-12-17",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-          "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-          "council": "City Council District H",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "LUBBOCK GROVE",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "SECOND WARD",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Single Family Residential Replat",
-          "acreage": "2.4074",
-          "lots": "0",
-          "hcad": "0230990000001, 0230990000021, 0230990000015, 1498900010001",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1866-Bonita-Grand-replat-no-1-and-extension-notification.pdf",
-          "noticeLocation": "the block bounded by N Live Oak Street, Commerce Street, N St Charles Street, and Canal Street",
-          "varianceSummary": "The applicant is requesting a variance not to dedicate 5\u2019 of widening to Live Oak Street and to allow a 0' dual building line for an existing structure.",
-          "agendaItemNo": "",
-          "deferral": "",
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1866",
-            "appCode": "C2R",
-            "appTypeLabel": "Class 2 Replat (C2R)",
-            "appStatus": "Being Reviewed",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-11-16",
-            "uploadDateIso": "2026-11-15",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 2.4074,
-            "centroid": [
-              -95.345356,
-              29.756044
-            ],
-            "interiorPoint": [
-              -95.345356,
-              29.756044
-            ],
-            "bbox": [
-              -95.346113,
-              29.755383,
-              -95.344671,
-              29.756818
-            ],
-            "polygon": [
-              [
-                [
-                  -95.345393,
-                  29.756258
-                ],
-                [
-                  -95.344949,
-                  29.756818
-                ],
-                [
-                  -95.344755,
-                  29.7567
-                ],
-                [
-                  -95.34493,
-                  29.75648
-                ],
-                [
-                  -95.344671,
-                  29.756322
-                ],
-                [
-                  -95.345415,
-                  29.755383
-                ],
-                [
-                  -95.346113,
-                  29.755808
-                ],
-                [
-                  -95.345638,
-                  29.756408
-                ],
-                [
-                  -95.345393,
-                  29.756258
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 4
-          },
-          "occurrenceKey": "2026-12-03::2026-1866",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-          "atlas": {
-            "addresses": [
-              "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
-              "2501 COMMERCE ST",
-              "30 N SAINT CHARLES ST",
-              "25 LIVE OAK ALLEY"
-            ],
-            "primaryAddress": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
-            "earliestYearBuilt": 1938,
-            "allYearsBuilt": [
-              1938,
-              1968,
-              2015
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0230990000001",
-                "address": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
-                "buildingName": "Olshan Lumber Company",
-                "oldestYearBuilt": 1938,
-                "allYearsBuilt": [
-                  1938
-                ],
-                "usedCuratedOverride": true,
-                "isVacant": false
-              },
-              {
-                "hcad": "0230990000021",
-                "address": "2501 COMMERCE ST",
-                "buildingName": "",
-                "oldestYearBuilt": 1968,
-                "allYearsBuilt": [
-                  1968
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0230990000015",
-                "address": "30 N SAINT CHARLES ST",
-                "buildingName": "",
-                "oldestYearBuilt": 2015,
-                "allYearsBuilt": [
-                  2015
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "1498900010001",
-                "address": "25 LIVE OAK ALLEY",
-                "buildingName": "",
-                "oldestYearBuilt": 1938,
-                "allYearsBuilt": [
-                  1938
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "BONITA GRAND HOLDINGS QUALIFIED / BONITA GRAND HOLDINGS QUALIFIED OPPORTUNITY FUND INC / CV GROUP LLC / BONITA GRAND HOLDINGS QUALITIED",
-            "ownerAcquiredDate": "2024-05-24",
-            "lng": -95.3454,
-            "lat": 29.75563,
-            "coordSource": "parcel",
-            "buildingId": "1498900010001#rec_290",
-            "buildingName": "Olshan Lumber Company",
-            "subdivisionMatch": "LUBBOCK GROVE",
-            "subdivisionId": "plat_3381_lubbock_grove",
-            "subdivisionEarliestYear": 1903,
-            "subdivisionMedianYear": 1940,
-            "subdivisionPre1940Count": 5,
-            "subdivisionPre1965Count": 43,
-            "superNeighborhoodMatch": "Second Ward",
-            "superNeighborhoodId": "snbr_63",
-            "superNeighborhoodEarliestYear": 1895,
-            "superNeighborhoodMedianYear": 1939,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "1"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "reserve",
-              "pre1976"
-            ],
-            "score": 7,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1866",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-10-29",
-              "app": "2026-1866",
-              "linkedAppNo": "",
-              "name": "Bonita Grand replat no 1 and extension",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing Notice Posted (Hearing: Dec 17, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 17, 2026)",
-              "developer": "",
-              "lots": "0",
-              "hearingDateIso": "2026-12-17",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0230990000001, 0230990000021, 0230990000015, 1498900010001",
-              "address": "15 LIVE OAK ALY; 2501 COMMERCE ST; 30 N SAINT CHARLES ST; 25 LIVE OAK ALLEY",
-              "yearBuilt": "1938",
               "designation": "",
               "threatCategory": "",
               "why": "",
@@ -170756,7 +170752,7 @@
         "totalAgendaItems": 112,
         "spreadsheetPlatCount": 139,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 17,
         "gisPolygonMatchCount": 140,
         "gisAutoHcadCount": 51,
         "onMeetingAgendaCount": 112,
@@ -182192,7 +182188,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-122",
+              "app": "PH-121",
               "linkedAppNo": "2026-1647",
               "name": "Andores Rest",
               "agendaItemNo": "Sec. III",
@@ -189759,10 +189755,10 @@
             "appNo": "2026-1915",
             "appCode": "C3N",
             "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Completeness",
+            "appStatus": "Being Reviewed",
             "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
+            "reviewCycle": "2027-03",
+            "pcDateIso": "2027-02-04",
             "submittedIso": "2026-12-04",
             "uploadDateIso": "2026-11-16",
             "lotCount": 1,
@@ -198610,18 +198606,18 @@
               "lots": "18",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "2",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0162630000179, 0162630000178",
               "address": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
-              "yearBuilt": "1975",
-              "designation": "None found",
-              "threatCategory": "Neighborhood / District Context Impact",
-              "why": "Atlas matched HCAD parcel at 2309 FERGUSON WAY; 2315 FERGUSON WAY (built 1975) in HIGHLAND ACRE HOMES.",
-              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1813_Fox-Creek-Village_PHS.pdf",
-              "followup": "Monitor for demolition or building permit filings."
+              "yearBuilt": "1948",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             }
           ],
           "materialChanges": [
@@ -198841,7 +198837,7 @@
               "designation": "None found",
               "threatCategory": "",
               "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1811-Residence-at-New-Heights-notification.pdf",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D",
               "followup": ""
             },
             {
@@ -198862,14 +198858,14 @@
               "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0211110000005, 0211110000007",
               "address": "506 E 31ST ST",
               "yearBuilt": "ca. 1906 (subdiv.)",
               "designation": "None found",
               "threatCategory": "",
               "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1811-Residence-at-New-Heights-notification.pdf",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94139/OriginalFiles/11022026_RESIDENCE_AT_NEW_HEIGHTS.pdf?sv=2021-08-06&se=2051-11-02T16%3A17%3A19Z&sr=b&sp=r&sig=QeCZaTZnuZZjL5ucruQHIMZnOWkRJBC9iznnSRlRqOQ%3D",
               "followup": ""
             }
           ],
@@ -199203,16 +199199,14 @@
           "occurrenceKey": "2026-12-17::2026-1804",
           "meetingAction": "Agenda Item #96 \u00b7 D. Variances",
           "atlas": {
-            "addresses": [
-              "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records"
-            ],
-            "primaryAddress": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
+            "addresses": [],
+            "primaryAddress": "",
             "earliestYearBuilt": 0,
             "allYearsBuilt": [],
             "parcelBreakdown": [
               {
                 "hcad": "1152830330021",
-                "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
+                "address": "",
                 "buildingName": "",
                 "oldestYearBuilt": 0,
                 "allYearsBuilt": [],
@@ -199304,14 +199298,14 @@
               "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "1152830330021",
               "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
               "yearBuilt": "",
-              "designation": "None found",
+              "designation": "",
               "threatCategory": "",
               "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94116/OriginalFiles/Plat-24123-Shady_Maples_LS.pdf?sv=2021-08-06&se=2051-11-02T15%3A54%3A24Z&sr=b&sp=r&sig=04ZcNSSslyH2mByJT1RwdG5g%2F3AZcHGTDXvmk5tYEJk%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1804-Shady-Maples-Lift-Station-Special-Request.pdf",
+              "sources": "",
               "followup": ""
             },
             {
@@ -199332,14 +199326,14 @@
               "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "1152830330021",
               "address": "the southwest intersection of Shady Maple Drive and W. Lake Houston Pkwy. Pursuant to the City of Houston's Code of Ordinances, Chapter 42, the Department has mailed written notice of this application with special request to all property owners within 300ft of the boundary of the proposed plat per the most recent property tax records",
               "yearBuilt": "",
-              "designation": "None found",
+              "designation": "",
               "threatCategory": "",
               "why": "",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94116/OriginalFiles/Plat-24123-Shady_Maples_LS.pdf?sv=2021-08-06&se=2051-11-02T15%3A54%3A24Z&sr=b&sp=r&sig=04ZcNSSslyH2mByJT1RwdG5g%2F3AZcHGTDXvmk5tYEJk%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1804-Shady-Maples-Lift-Station-Special-Request.pdf",
+              "sources": "",
               "followup": ""
             }
           ],
@@ -200713,18 +200707,18 @@
               "lots": "2",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "1",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0731320000507",
               "address": "7328 SPRINGDALE ST",
               "yearBuilt": "1948",
-              "designation": "None found",
-              "threatCategory": "Lot Split / Subdividing Historic Lot",
-              "why": "Atlas matched HCAD parcel at 7328 SPRINGDALE ST with a standing structure built in 1948 in ROSEWOOD ESTATES SEC 2. Proposed replat divides 0.1925 ac into 2 lots (Single Family Residential Replat).",
-              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1776_Homes-at-Springdale_PH.pdf",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             }
           ],
           "materialChanges": [],
@@ -202760,18 +202754,18 @@
               "lots": "2",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "3",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0750910050002",
               "address": "6817 BACHER ST",
-              "yearBuilt": "Vacant parcel",
-              "designation": "None found",
-              "threatCategory": "No Historic Impact",
-              "why": "City PlatTracker GIS polygon matched HCAD parcel 0750910050002 (6817 BACHER ST) in JUNE GARDENS with zero standing structures (vacant parcel).",
-              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
-              "followup": "Confirmed vacant parcel via City PlatTracker GIS + HCAD; monitor only if adjacent historic district context applies."
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             }
           ],
           "materialChanges": [],
@@ -202964,8 +202958,8 @@
               "yearBuilt": "1941",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             },
             {
@@ -202992,8 +202986,8 @@
               "yearBuilt": "1941",
               "designation": "None found",
               "threatCategory": "Significant Building Threatened",
-              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition. The applicant is requesting a variance for a reduced building line along IH-10 (Katy Freeway Service Road) of 20' in lieu of the ordinance required 25' and to allow one lot to have direct vehicular access to IH-10 service road.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D\nhttps://houstontx.gov/sites/default/files/planning/2026/2026-1716-Thompson-Heights-notification.pdf",
+              "why": "Atlas matched HCAD parcel at 1816 THOMPSON ST with a standing structure built in 1941 in Spencer Addition.",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94027/OriginalFiles/261063125-Model.pdf?sv=2021-08-06&se=2051-10-19T13%3A38%3A41Z&sr=b&sp=r&sig=TF43byiCA%2FceMXRmsxdGXbD61HZh93lPxOT1%2BSbQT7I%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -204144,15 +204138,15 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "2026-1614",
+              "app": "PH-124",
               "linkedAppNo": "2026-1614",
               "name": "Cruz Auto Shop",
               "agendaItemNo": "Sec. III",
               "onMeetingAgenda": true,
               "deferral": "",
               "section": "III. Establish Public Hearing Date (Dec 3, 2026)",
-              "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-              "special": "Public Hearing Notification (Hearing Date: Dec 3, 2026)",
+              "type": "Class 3 Replat - Establish Public Hearing Date (C3N)",
+              "special": "Establish Public Hearing Date (Dec 3, 2026)",
               "developer": "Cruz Differential",
               "lots": "0",
               "hearingDateIso": "2026-12-03",
@@ -207814,13 +207808,13 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
-        "gisPolygonMatchCount": 130,
+        "publicHearingNoticeCount": 17,
+        "gisPolygonMatchCount": 128,
         "gisAutoHcadCount": 112,
         "onMeetingAgendaCount": 0,
-        "cycleFilingOnlyCount": 130,
+        "cycleFilingOnlyCount": 128,
         "toCheckCount": 0,
-        "preEnrichedCount": 111,
+        "preEnrichedCount": 109,
         "designatedCount": 0,
         "etjCount": 0,
         "screenedOutCount": 0
@@ -216094,276 +216088,6 @@
           ]
         },
         {
-          "name": "Shadder Hill",
-          "app": "2026-1915",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-04",
-          "submittedIso": "2026-12-04",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District G",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "RIVER OAKS SEC 1",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "AFTON OAKS / RIVER OAKS AREA",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Subdivision / Replat Filing",
-          "acreage": "4.9456",
-          "lots": "1",
-          "hcad": "0601580000004, 0601580000003",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-1915",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-04",
-            "uploadDateIso": "2026-11-16",
-            "lotCount": 1,
-            "reserveCount": 0,
-            "acreage": 4.9456,
-            "centroid": [
-              -95.416128,
-              29.759022
-            ],
-            "interiorPoint": [
-              -95.416128,
-              29.759022
-            ],
-            "bbox": [
-              -95.417007,
-              29.758164,
-              -95.415189,
-              29.76017
-            ],
-            "polygon": [
-              [
-                [
-                  -95.415334,
-                  29.758609
-                ],
-                [
-                  -95.415392,
-                  29.758606
-                ],
-                [
-                  -95.415449,
-                  29.758596
-                ],
-                [
-                  -95.415505,
-                  29.758581
-                ],
-                [
-                  -95.415559,
-                  29.75856
-                ],
-                [
-                  -95.41561,
-                  29.758533
-                ],
-                [
-                  -95.415658,
-                  29.758501
-                ],
-                [
-                  -95.415702,
-                  29.758463
-                ],
-                [
-                  -95.415742,
-                  29.758422
-                ],
-                [
-                  -95.415777,
-                  29.758376
-                ],
-                [
-                  -95.415807,
-                  29.758327
-                ],
-                [
-                  -95.415832,
-                  29.758275
-                ],
-                [
-                  -95.415851,
-                  29.75822
-                ],
-                [
-                  -95.415864,
-                  29.758164
-                ],
-                [
-                  -95.416977,
-                  29.758536
-                ],
-                [
-                  -95.417007,
-                  29.758665
-                ],
-                [
-                  -95.416598,
-                  29.759423
-                ],
-                [
-                  -95.415994,
-                  29.76017
-                ],
-                [
-                  -95.415189,
-                  29.758616
-                ],
-                [
-                  -95.415334,
-                  29.758609
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 2
-          },
-          "occurrenceKey": "2027-01-07::2026-1915",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [
-              "6 SHADDER WAY",
-              "8 SHADDER WAY"
-            ],
-            "primaryAddress": "6 SHADDER WAY; 8 SHADDER WAY",
-            "earliestYearBuilt": 1947,
-            "allYearsBuilt": [
-              1947,
-              1996
-            ],
-            "parcelBreakdown": [
-              {
-                "hcad": "0601580000004",
-                "address": "6 SHADDER WAY",
-                "buildingName": "",
-                "oldestYearBuilt": 1996,
-                "allYearsBuilt": [
-                  1996
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              },
-              {
-                "hcad": "0601580000003",
-                "address": "8 SHADDER WAY",
-                "buildingName": "",
-                "oldestYearBuilt": 1947,
-                "allYearsBuilt": [
-                  1947
-                ],
-                "usedCuratedOverride": false,
-                "isVacant": false
-              }
-            ],
-            "owner": "OLLA TRUST",
-            "ownerAcquiredDate": "2025-05-12",
-            "lng": -95.41565,
-            "lat": 29.75887,
-            "coordSource": "parcel",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "RIVER OAKS SEC 1",
-            "subdivisionId": "plat_4870_river_oaks",
-            "subdivisionEarliestYear": 1916,
-            "subdivisionMedianYear": 1950,
-            "subdivisionPre1940Count": 457,
-            "subdivisionPre1965Count": 859,
-            "superNeighborhoodMatch": "Afton Oaks / River Oaks Area",
-            "superNeighborhoodId": "snbr_23",
-            "superNeighborhoodEarliestYear": 1911,
-            "superNeighborhoodMedianYear": 1979,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": "1"
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "pre1976"
-            ],
-            "score": 6,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-1915",
-          "priorCycles": [
-            {
-              "cycleKey": "2026-12-17",
-              "app": "2026-1915",
-              "linkedAppNo": "",
-              "name": "Shadder Hill",
-              "agendaItemNo": "",
-              "onMeetingAgenda": false,
-              "deferral": "",
-              "section": "C. Public Hearing",
-              "type": "Class 3 subdivision replat Public Hearing Notification (C3N)",
-              "special": "",
-              "developer": "Macdonald Engineering",
-              "lots": "1",
-              "hearingDateIso": "",
-              "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing)",
-              "tier": "1",
-              "tierConfirmed": false,
-              "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
-              "hcad": "0601580000004, 0601580000003",
-              "address": "6 SHADDER WAY; 8 SHADDER WAY",
-              "yearBuilt": "1947",
-              "designation": "None found",
-              "threatCategory": "Neighborhood / District Context Impact",
-              "why": "Atlas matched HCAD parcel at 6 SHADDER WAY; 8 SHADDER WAY with a standing structure built in 1947 in Block No 55 River Oaks.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94236/OriginalFiles/20261204-PLAT-SHADDER_HILL-61418-P139465.pdf?sv=2021-08-06&se=2051-12-04T15%3A18%3A06Z&sr=b&sp=r&sig=vwK2aoiEkAoL4s1BU%2B9RHPVABrtxXo%2B4zWMDs%2FktNfg%3D",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
-            }
-          ],
-          "materialChanges": [
-            "New public hearing scheduled (2027-01-07)"
-          ],
-          "firstCycleKey": "2026-12-17",
-          "allCycles": [
-            "2026-12-17",
-            "2027-01-07"
-          ]
-        },
-        {
           "name": "Reserves at Greens Crossing Boulevard",
           "app": "2026-1916",
           "pcDate": "2027-01-07",
@@ -224089,7 +223813,7 @@
             },
             {
               "cycleKey": "2026-10-29",
-              "app": "PH-124",
+              "app": "PH-123",
               "linkedAppNo": "2026-1551",
               "name": "Churchs Cullen",
               "agendaItemNo": "Sec. III",
@@ -224370,7 +224094,7 @@
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-18",
-            "uploadDateIso": "2026-12-16",
+            "uploadDateIso": "2026-12-30",
             "lotCount": 0,
             "reserveCount": 2,
             "acreage": 7.8431,
@@ -229282,43 +229006,42 @@
           "pcDateIso": "2027-01-07",
           "submitted": "2026-12-20",
           "submittedIso": "2026-12-20",
-          "hearingDateIso": "2026-12-17",
+          "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Public Hearing Notification",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "B",
+          "council": "City Council District B",
           "city": "City",
           "county": "Harris",
-          "precinct": "H1",
-          "keymap": "455E",
-          "tract": "230800",
-          "zip": "77028",
-          "isd": "Houston ISD",
-          "prevSub": "Final Plat of Rosewood Estates Section 2",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "ROSEWOOD ESTATES SEC 2",
           "tirz": "",
           "mgmt": "",
           "hd": "",
           "superN": "TRINITY / HOUSTON GARDENS",
-          "park": "4 Northeast Side",
+          "park": "",
           "thoroughfare": "",
           "landUse": "Subdivision / Replat Filing",
           "acreage": "0.1925",
           "lots": "2",
           "hcad": "0731320000507",
-          "developer": "3h Engineering & Construction Inc",
-          "org": "PLS CONSTRUCTION LAYOUT INC",
-          "applicant": "URIEL FIGUEROA",
-          "phone": "713-480-4075",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1776/OriginalFiles/Homes_at_Springdale_v2.pdf?sv=2021-08-06&se=2051-11-04T15%3A53%3A06Z&sr=b&sp=r&sig=VKR6zOs7geZrHLbZNQdGidM%2BYJzWyq4%2FcEz6N43%2Fiow%3D",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1776_Homes-at-Springdale_PH.pdf",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
           "noticeLocation": "",
           "varianceSummary": "",
           "agendaItemNo": "",
           "deferral": "",
           "isEarlyGisFiling": true,
-          "linkedAppNo": "2026-1776",
-          "linkedSourceCycle": "2026-12-17",
           "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-2030",
             "appCode": "C3F",
@@ -229370,7 +229093,7 @@
                 ]
               ]
             ],
-            "autoResolvedHcad": false,
+            "autoResolvedHcad": true,
             "matchedParcelCount": 1
           },
           "occurrenceKey": "2027-01-07::2026-2030",
@@ -229478,18 +229201,18 @@
               "lots": "2",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "1",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0731320000507",
               "address": "7328 SPRINGDALE ST",
               "yearBuilt": "1948",
-              "designation": "None found",
-              "threatCategory": "Lot Split / Subdividing Historic Lot",
-              "why": "Atlas matched HCAD parcel at 7328 SPRINGDALE ST with a standing structure built in 1948 in ROSEWOOD ESTATES SEC 2. Proposed replat divides 0.1925 ac into 2 lots (Single Family Residential Replat).",
-              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1776_Homes-at-Springdale_PH.pdf",
-              "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             },
             {
               "cycleKey": "2026-12-17",
@@ -229516,7 +229239,7 @@
               "designation": "None found",
               "threatCategory": "Lot Split / Subdividing Historic Lot",
               "why": "Atlas matched HCAD parcel at 7328 SPRINGDALE ST with a standing structure built in 1948 in Final Plat of Rosewood Estates Section 2. Proposed replat divides 0.1928000000 ac into 2 lots (Single Family Residential (Public Street)).",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1776/OriginalFiles/Homes_at_Springdale_v2.pdf?sv=2021-08-06&se=2051-11-04T15%3A53%3A06Z&sr=b&sp=r&sig=VKR6zOs7geZrHLbZNQdGidM%2BYJzWyq4%2FcEz6N43%2Fiow%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1776_Homes-at-Springdale_PH.pdf",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1776/OriginalFiles/Homes_at_Springdale_v2.pdf?sv=2021-08-06&se=2051-11-04T15%3A53%3A06Z&sr=b&sp=r&sig=VKR6zOs7geZrHLbZNQdGidM%2BYJzWyq4%2FcEz6N43%2Fiow%3D",
               "followup": "Public hearing / variance opportunity - evaluate for comment to speakercomments.pc@houstontx.gov."
             }
           ],
@@ -229907,7 +229630,7 @@
             "reviewCycle": "2027-01",
             "pcDateIso": "2027-01-07",
             "submittedIso": "2026-12-21",
-            "uploadDateIso": "2026-12-21",
+            "uploadDateIso": "2026-12-30",
             "lotCount": 0,
             "reserveCount": 1,
             "acreage": 19.8133,
@@ -230058,42 +229781,40 @@
           "pcDateIso": "2027-01-07",
           "submitted": "2026-12-21",
           "submittedIso": "2026-12-21",
-          "hearingDateIso": "2026-12-17",
+          "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Public Hearing Notification",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "B",
+          "council": "City Council District B",
           "city": "City",
           "county": "Harris",
-          "precinct": "H1",
-          "keymap": "455K",
-          "tract": "230900",
-          "zip": "77028",
-          "isd": "Houston ISD",
-          "prevSub": "June Gardens partial replat no 1",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "JUNE GARDENS",
           "tirz": "",
           "mgmt": "",
           "hd": "",
           "superN": "SETTEGAST",
-          "park": "4 Northeast Side",
+          "park": "",
           "thoroughfare": "",
           "landUse": "Subdivision / Replat Filing",
           "acreage": "0.2135",
           "lots": "2",
           "hcad": "0750910050002",
-          "developer": "New Era Development & Land Services",
-          "org": "New Era Development & Land Services",
-          "applicant": "Nahom Tesfa",
-          "phone": "713-470-9280",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94002/OriginalFiles/BACHER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-19T13%3A31%3A13Z&sr=b&sp=r&sig=bJFR9%2BDneoU3LIxLjyFm4Dg7v629%2FZt2HawjlQencsA%3D",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
           "noticeLocation": "",
           "varianceSummary": "",
           "agendaItemNo": "",
           "deferral": "",
           "isEarlyGisFiling": true,
-          "linkedAppNo": "2026-1718",
-          "linkedSourceCycle": "2026-12-17",
           "onMeetingAgenda": false,
           "hcadSource": "plattracker_gis",
           "platTracker": {
@@ -230250,18 +229971,18 @@
               "lots": "2",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "3",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0750910050002",
               "address": "6817 BACHER ST",
-              "yearBuilt": "Vacant parcel",
-              "designation": "None found",
-              "threatCategory": "No Historic Impact",
-              "why": "City PlatTracker GIS polygon matched HCAD parcel 0750910050002 (6817 BACHER ST) in JUNE GARDENS with zero standing structures (vacant parcel).",
-              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
-              "followup": "Confirmed vacant parcel via City PlatTracker GIS + HCAD; monitor only if adjacent historic district context applies."
+              "yearBuilt": "",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             },
             {
               "cycleKey": "2026-12-17",
@@ -230288,7 +230009,7 @@
               "designation": "None found",
               "threatCategory": "No Historic Impact",
               "why": "City PlatTracker GIS polygon matched HCAD parcel 0750910050002 (6817 BACHER ST) in June Gardens partial replat no 1 with zero standing structures (vacant parcel).",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94002/OriginalFiles/BACHER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-19T13%3A31%3A13Z&sr=b&sp=r&sig=bJFR9%2BDneoU3LIxLjyFm4Dg7v629%2FZt2HawjlQencsA%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1718-Bacher-Park-Residences_PH.pdf",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Drafts/94002/OriginalFiles/BACHER_PARK_RESIDENCES-Layout1.pdf?sv=2021-08-06&se=2051-10-19T13%3A31%3A13Z&sr=b&sp=r&sig=bJFR9%2BDneoU3LIxLjyFm4Dg7v629%2FZt2HawjlQencsA%3D",
               "followup": "Confirmed vacant parcel via City PlatTracker GIS + HCAD; monitor only if adjacent historic district context applies."
             }
           ],
@@ -241904,43 +241625,42 @@
           "pcDateIso": "2027-01-07",
           "submitted": "2026-12-21",
           "submittedIso": "2026-12-21",
-          "hearingDateIso": "2026-12-17",
+          "hearingDateIso": "",
           "type": "Class 3 Final Plat (C3F)",
-          "special": "Public Hearing Notification",
+          "special": "Early PlatTracker GIS Filing (Being Reviewed)",
           "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "B",
+          "council": "City Council District B",
           "city": "City",
           "county": "Harris",
-          "precinct": "H1",
-          "keymap": "412N",
-          "tract": "533100",
-          "zip": "77088",
-          "isd": "Aldine ISD",
-          "prevSub": "Fox Grove Village",
+          "precinct": "",
+          "keymap": "",
+          "tract": "",
+          "zip": "",
+          "isd": "",
+          "prevSub": "HIGHLAND ACRE HOMES",
           "tirz": "",
           "mgmt": "",
           "hd": "",
-          "superN": "ACRES HOME,Acres Home",
-          "park": "1 Northwest Side",
+          "superN": "ACRES HOME",
+          "park": "",
           "thoroughfare": "",
           "landUse": "Subdivision / Replat Filing",
           "acreage": "1.3947",
           "lots": "18",
-          "hcad": "0162630000179, 0162630000033, 0162630000180",
-          "developer": "NSPT Homes",
-          "org": "Pioneer Engineering LLC",
-          "applicant": "Karla Martinez",
-          "phone": "832-307-0010",
-          "pdf": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1813/OriginalFiles/25042_Plat_v2.pdf?sv=2021-08-06&se=2051-11-06T17%3A56%3A37Z&sr=b&sp=r&sig=SyrRPdta2B8cldk8eKswKj0a%2FOq9usCY9Nxj7QFYyGg%3D",
-          "noticePdf": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1813_Fox-Creek-Village_PHS.pdf",
+          "hcad": "0162630000179, 0162630000178",
+          "developer": "",
+          "org": "",
+          "applicant": "",
+          "phone": "",
+          "pdf": "",
+          "noticePdf": "",
           "noticeLocation": "",
           "varianceSummary": "",
           "agendaItemNo": "",
           "deferral": "",
           "isEarlyGisFiling": true,
-          "linkedAppNo": "2026-1813",
-          "linkedSourceCycle": "2026-12-17",
           "onMeetingAgenda": false,
+          "hcadSource": "plattracker_gis",
           "platTracker": {
             "appNo": "2026-2056",
             "appCode": "C3F",
@@ -241992,18 +241712,21 @@
                 ]
               ]
             ],
-            "autoResolvedHcad": false,
+            "autoResolvedHcad": true,
             "matchedParcelCount": 2
           },
           "occurrenceKey": "2027-01-07::2026-2056",
           "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
           "atlas": {
             "addresses": [
-              "2309 FERGUSON WAY"
+              "2309 FERGUSON WAY",
+              "2315 FERGUSON WAY"
             ],
-            "primaryAddress": "2309 FERGUSON WAY",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
+            "primaryAddress": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
+            "earliestYearBuilt": 1975,
+            "allYearsBuilt": [
+              1975
+            ],
             "parcelBreakdown": [
               {
                 "hcad": "0162630000179",
@@ -242013,21 +241736,32 @@
                 "allYearsBuilt": [],
                 "usedCuratedOverride": true,
                 "isVacant": true
+              },
+              {
+                "hcad": "0162630000178",
+                "address": "2315 FERGUSON WAY",
+                "buildingName": "",
+                "oldestYearBuilt": 1975,
+                "allYearsBuilt": [
+                  1975
+                ],
+                "usedCuratedOverride": false,
+                "isVacant": false
               }
             ],
             "owner": "NSPT HOMES LLC",
-            "ownerAcquiredDate": "2025-03-07",
+            "ownerAcquiredDate": "2025-03-19",
             "lng": -95.4455,
             "lat": 29.87774,
             "coordSource": "parcel",
             "buildingId": "",
             "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
+            "subdivisionMatch": "HIGHLAND ACRE HOMES",
+            "subdivisionId": "plat_2549_highland_acre_homes",
+            "subdivisionEarliestYear": 1919,
+            "subdivisionMedianYear": 1977,
+            "subdivisionPre1940Count": 39,
+            "subdivisionPre1965Count": 429,
             "superNeighborhoodMatch": "Acres Homes",
             "superNeighborhoodId": "snbr_6",
             "superNeighborhoodEarliestYear": 1895,
@@ -242036,7 +241770,7 @@
             "smlsProtections": [],
             "hasActivePermit": false,
             "activePermitHeadline": "",
-            "suggestedTier": ""
+            "suggestedTier": "2"
           },
           "_c": {
             "group": "check",
@@ -242095,18 +241829,18 @@
               "lots": "18",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under C. Public Hearing Notice Posted (Hearing: Dec 17, 2026))",
-              "tier": "2",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
-              "isHumanReviewed": false,
+              "isHumanReviewed": true,
               "hcad": "0162630000179, 0162630000178",
               "address": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
-              "yearBuilt": "1975",
-              "designation": "None found",
-              "threatCategory": "Neighborhood / District Context Impact",
-              "why": "Atlas matched HCAD parcel at 2309 FERGUSON WAY; 2315 FERGUSON WAY (built 1975) in HIGHLAND ACRE HOMES.",
-              "sources": "https://www.houstontx.gov/sites/default/files/planning/2026/2026-1813_Fox-Creek-Village_PHS.pdf",
-              "followup": "Monitor for demolition or building permit filings."
+              "yearBuilt": "1948",
+              "designation": "",
+              "threatCategory": "",
+              "why": "",
+              "sources": "",
+              "followup": ""
             },
             {
               "cycleKey": "2026-12-17",
@@ -242123,18 +241857,18 @@
               "lots": "18",
               "hearingDateIso": "2026-12-17",
               "meetingAction": "Agenda Item #82 \u00b7 C. Public Hearing \u00b7 Public hearing scheduled (2026-12-17)",
-              "tier": "2",
+              "tier": "",
               "tierConfirmed": false,
               "hasDirectTierDecision": false,
               "isHumanReviewed": false,
-              "hcad": "0162630000179, 0162630000033, 0162630000180",
-              "address": "2309 FERGUSON WAY",
-              "yearBuilt": "1975",
+              "hcad": "0162630000179, 0162630000178",
+              "address": "2309 FERGUSON WAY; 2315 FERGUSON WAY",
+              "yearBuilt": "1948",
               "designation": "None found",
-              "threatCategory": "Neighborhood / District Context Impact",
-              "why": "Atlas matched HCAD parcel at 2309 FERGUSON WAY; 2315 FERGUSON WAY (built 1975) in HIGHLAND ACRE HOMES.",
-              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1813/OriginalFiles/25042_Plat_v2.pdf?sv=2021-08-06&se=2051-11-06T17%3A56%3A37Z&sr=b&sp=r&sig=SyrRPdta2B8cldk8eKswKj0a%2FOq9usCY9Nxj7QFYyGg%3D\nhttps://www.houstontx.gov/sites/default/files/planning/2026/2026-1813_Fox-Creek-Village_PHS.pdf",
-              "followup": "Monitor for demolition or building permit filings."
+              "threatCategory": "",
+              "why": "",
+              "sources": "https://sablobgtxpptprod.blob.core.usgovcloudapi.net/plattracker-documents/Submitted/2026-1813/OriginalFiles/25042_Plat_v2.pdf?sv=2021-08-06&se=2051-11-06T17%3A56%3A37Z&sr=b&sp=r&sig=SyrRPdta2B8cldk8eKswKj0a%2FOq9usCY9Nxj7QFYyGg%3D",
+              "followup": ""
             }
           ],
           "materialChanges": [],
@@ -243404,206 +243138,6 @@
             "inCity": true
           },
           "continuityKey": "app:2026-2063",
-          "priorCycles": [],
-          "materialChanges": [],
-          "firstCycleKey": "2027-01-07",
-          "allCycles": [
-            "2027-01-07"
-          ]
-        },
-        {
-          "name": "Richmond Villas",
-          "app": "2026-2064",
-          "pcDate": "2027-01-07",
-          "pcDateIso": "2027-01-07",
-          "submitted": "2026-12-21",
-          "submittedIso": "2026-12-21",
-          "hearingDateIso": "2027-01-07",
-          "type": "Class 3 Replat with Public Hearing Notice (C3N)",
-          "special": "Early PlatTracker GIS Filing (Awaiting Completeness)",
-          "section": "GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet)",
-          "council": "City Council District F",
-          "city": "City",
-          "county": "Harris",
-          "precinct": "",
-          "keymap": "",
-          "tract": "",
-          "zip": "",
-          "isd": "",
-          "prevSub": "RICHMOND VILLAS",
-          "tirz": "",
-          "mgmt": "",
-          "hd": "",
-          "superN": "ELDRIDGE / WEST OAKS",
-          "park": "",
-          "thoroughfare": "",
-          "landUse": "Unrestricted / Commercial Reserve",
-          "acreage": "0.1147",
-          "lots": "0",
-          "hcad": "1423940020019",
-          "developer": "",
-          "org": "",
-          "applicant": "",
-          "phone": "",
-          "pdf": "",
-          "noticePdf": "",
-          "noticeLocation": "",
-          "varianceSummary": "",
-          "agendaItemNo": "",
-          "deferral": "",
-          "isEarlyGisFiling": true,
-          "onMeetingAgenda": false,
-          "hcadSource": "plattracker_gis",
-          "platTracker": {
-            "appNo": "2026-2064",
-            "appCode": "C3N",
-            "appTypeLabel": "Class 3 Replat with Public Hearing Notice (C3N)",
-            "appStatus": "Awaiting Completeness",
-            "recordationStatus": "",
-            "reviewCycle": "2027-01",
-            "pcDateIso": "2027-01-07",
-            "submittedIso": "2026-12-21",
-            "uploadDateIso": "2026-12-22",
-            "lotCount": 0,
-            "reserveCount": 1,
-            "acreage": 0.1147,
-            "centroid": [
-              -95.632848,
-              29.729096
-            ],
-            "interiorPoint": [
-              -95.632238,
-              29.728851
-            ],
-            "bbox": [
-              -95.632324,
-              29.728771,
-              -95.632123,
-              29.72909
-            ],
-            "polygon": [
-              [
-                [
-                  -95.632318,
-                  29.728771
-                ],
-                [
-                  -95.632324,
-                  29.729089
-                ],
-                [
-                  -95.632266,
-                  29.72909
-                ],
-                [
-                  -95.632266,
-                  29.729063
-                ],
-                [
-                  -95.632203,
-                  29.729064
-                ],
-                [
-                  -95.632201,
-                  29.728978
-                ],
-                [
-                  -95.6322,
-                  29.728954
-                ],
-                [
-                  -95.632195,
-                  29.728931
-                ],
-                [
-                  -95.632187,
-                  29.728908
-                ],
-                [
-                  -95.632177,
-                  29.728887
-                ],
-                [
-                  -95.63214,
-                  29.728823
-                ],
-                [
-                  -95.632132,
-                  29.728807
-                ],
-                [
-                  -95.632126,
-                  29.72879
-                ],
-                [
-                  -95.632123,
-                  29.728773
-                ],
-                [
-                  -95.632318,
-                  29.728771
-                ]
-              ]
-            ],
-            "autoResolvedHcad": true,
-            "matchedParcelCount": 1
-          },
-          "occurrenceKey": "2027-01-07::2026-2064",
-          "meetingAction": "Not on Commission meeting agenda (Plat Tracker filing under GIS. Early PlatTracker GIS Filing (Pre-Spreadsheet))",
-          "atlas": {
-            "addresses": [],
-            "primaryAddress": "",
-            "earliestYearBuilt": 0,
-            "allYearsBuilt": [],
-            "parcelBreakdown": [
-              {
-                "hcad": "1423940020019",
-                "address": "",
-                "buildingName": "",
-                "oldestYearBuilt": 0,
-                "allYearsBuilt": [],
-                "usedCuratedOverride": false,
-                "isVacant": true
-              }
-            ],
-            "owner": "CITYWIDE INVESTMENT GROUP LP",
-            "ownerAcquiredDate": "",
-            "lng": -95.632238,
-            "lat": 29.728851,
-            "coordSource": "plattracker_gis",
-            "buildingId": "",
-            "buildingName": "",
-            "subdivisionMatch": "",
-            "subdivisionId": "",
-            "subdivisionEarliestYear": null,
-            "subdivisionMedianYear": null,
-            "subdivisionPre1940Count": 0,
-            "subdivisionPre1965Count": 0,
-            "superNeighborhoodMatch": "Eldridge / West Oaks",
-            "superNeighborhoodId": "snbr_17",
-            "superNeighborhoodEarliestYear": 1960,
-            "superNeighborhoodMedianYear": 1989,
-            "designations": [],
-            "smlsProtections": [],
-            "hasActivePermit": false,
-            "activePermitHeadline": "",
-            "suggestedTier": ""
-          },
-          "_c": {
-            "group": "check",
-            "reason": "",
-            "originalReason": "",
-            "overriddenFromOut": false,
-            "flags": [
-              "hearing",
-              "use",
-              "reserve"
-            ],
-            "score": 5,
-            "code": "C3N",
-            "inCity": true
-          },
-          "continuityKey": "app:2026-2064",
           "priorCycles": [],
           "materialChanges": [],
           "firstCycleKey": "2027-01-07",
@@ -246078,7 +245612,7 @@
         "totalAgendaItems": 0,
         "spreadsheetPlatCount": 0,
         "dpvVarianceCount": 0,
-        "publicHearingNoticeCount": 27,
+        "publicHearingNoticeCount": 17,
         "gisPolygonMatchCount": 11,
         "gisAutoHcadCount": 10,
         "onMeetingAgendaCount": 0,
